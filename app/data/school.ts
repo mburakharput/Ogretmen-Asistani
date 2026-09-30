@@ -39,8 +39,8 @@ function createDemoStudents(
     number: startNumber + index,
     firstName: "Demo",
     lastName: `Öğrenci ${index + 1}`,
-    bep: false,
-    inclusion: false,
+    bep: index === 0,
+inclusion: index === 0,
   }));
 }
 
@@ -91,5 +91,15 @@ export function getTotalStudentCount() {
   return classes.reduce(
     (total, item) => total + item.students.length,
     0
+  );
+}export function getStudentById(classId: string, studentId: string) {
+  const schoolClass = getClassById(classId);
+
+  if (!schoolClass) {
+    return undefined;
+  }
+
+  return schoolClass.students.find(
+    (student) => student.id === studentId
   );
 }

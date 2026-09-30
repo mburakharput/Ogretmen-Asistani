@@ -131,8 +131,12 @@ export default async function ClassPage({
                 </div>
 
                 <button className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50">
-                  Öğrenci Kartı →
-                </button>
+<Link
+  href={`/siniflarim/${classId}/ogrenciler/${student.id}`}
+  className="font-semibold text-blue-600 hover:text-blue-700"
+>
+  Öğrenci Kartı →
+</Link>                </button>
               </div>
             ))}
           </div>
