@@ -1,3 +1,4 @@
+import { classes, getTotalStudentCount } from "./data/school";
 const menuItems = [
   ["🏠", "Ana Panel"],
   ["👨‍🎓", "Sınıflarım"],
@@ -12,55 +13,11 @@ const menuItems = [
   ["⚙️", "Ayarlar"],
 ];
 
-const classes = [
-  { name: "5/A", students: 30, info: "Türkçe" },
-  { name: "5/B", students: 29, info: "Türkçe" },
-  { name: "5/C", students: 31, info: "Türkçe" },
-  { name: "5/D", students: 30, info: "Türkçe • Rehberlik" },
-];
-
 export default function Home() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="flex min-h-screen">
 
-        {/* SOL MENÜ */}
-        <aside className="hidden w-72 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-          <div className="border-b border-slate-200 px-6 py-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-xl text-white">
-                🎓
-              </div>
-              <div>
-                <h1 className="font-bold">Öğretmen Asistanı</h1>
-                <p className="text-xs text-slate-500">2026–2027</p>
-              </div>
-            </div>
-          </div>
-
-          <nav className="flex-1 space-y-1 p-4">
-            {menuItems.map(([icon, label], index) => (
-              <button
-                key={label}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm transition ${
-                  index === 0
-                    ? "bg-blue-50 font-semibold text-blue-700"
-                    : "text-slate-600 hover:bg-slate-100"
-                }`}
-              >
-                <span className="text-lg">{icon}</span>
-                {label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="border-t border-slate-200 p-5">
-            <p className="text-sm font-semibold">Türkçe Öğretmeni</p>
-            <p className="mt-1 text-xs text-slate-500">
-              Karacailyas Ortaokulu
-            </p>
-          </div>
-        </aside>
 
         {/* ANA İÇERİK */}
         <main className="min-w-0 flex-1">
@@ -92,15 +49,15 @@ export default function Home() {
             {/* ÖZET KARTLARI */}
             <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <StatCard
-                icon="📚"
-                title="Sınıflarım"
-                value="4"
-                detail="5/A • 5/B • 5/C • 5/D"
-              />
+  icon="📚"
+  title="Sınıflarım"
+  value={String(classes.length)}
+  detail={classes.map((item) => item.name).join(" • ")}
+/>
               <StatCard
                 icon="👨‍🎓"
                 title="Öğrenciler"
-                value="120"
+                value={String(getTotalStudentCount())}
                 detail="Demo öğrenci verisi"
               />
               <StatCard
@@ -210,12 +167,15 @@ export default function Home() {
                     </div>
 
                     <h4 className="mt-5 font-bold">{item.name} Sınıfı</h4>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {item.students} öğrenci
-                    </p>
-                    <p className="mt-3 text-xs font-medium text-slate-400">
-                      {item.info}
-                    </p>
+<p className="mt-1 text-sm text-slate-500">
+  {item.students.length} öğrenci
+</p>
+
+<p className="mt-3 text-sm text-slate-500">
+  {item.guidance
+    ? `${item.branch} • Rehberlik`
+    : item.branch}
+</p>
                   </div>
                 ))}
               </div>
