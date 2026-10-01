@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getClassById } from "../../data/school";
 import { createClient } from "../../../utils/supabase/server";
+import StudentList from "./StudentList";
 export default async function ClassPage({
   params,
 }: {
@@ -114,9 +115,6 @@ Bu sınıfa kayıtlı öğrenciler listeleniyor.
             </div>
 
             <div className="flex gap-2">
-              <button className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold">
-                🔍 Ara
-              </button>
 
               <Link
   href={`/siniflarim/${classId}/aktar`}
@@ -127,39 +125,20 @@ Bu sınıfa kayıtlı öğrenciler listeleniyor.
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
-            {error ? (
-              <p role="alert" className="p-6 text-sm text-red-600">Öğrenci listesi yüklenemedi. Lütfen tekrar deneyin.</p>
-            ) : students.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">Bu sınıfa henüz öğrenci kaydedilmedi.</p>
-            ) : null}
-{students.map((student, index) => (
-              <div
-                key={student.id}
-                className="flex items-center gap-4 p-4 transition hover:bg-slate-50"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700">
-                  {index + 1}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold">
-                    {student.first_name} {student.last_name}
-                  </p>
-                  <p className="text-sm text-slate-500">
-                    Öğrenci No: {student.student_no}
-                  </p>
-                </div>
-
-                <Link
-                  href={`/siniflarim/${classId}/ogrenciler/${student.id}`}
-                  className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50"
-                >
-                  Öğrenci Kartı →
-                </Link>
-              </div>
-            ))}
-          </div>
+          {error ? (
+  <p role="alert" className="p-6 text-sm text-red-600">
+    Öğrenci listesi yüklenemedi. Lütfen tekrar deneyin.
+  </p>
+) : students.length === 0 ? (
+  <p className="p-6 text-sm text-slate-500">
+    Bu sınıfa henüz öğrenci kaydedilmedi.
+  </p>
+) : (
+  <StudentList
+    students={students}
+    classId={classId}
+  />
+)}
 
           <div className="border-t border-slate-200 p-4 text-center text-sm text-slate-500">
             {error ? "Öğrenci sayısı yüklenemedi" : `${students.length} kayıtlı öğrenci`}
