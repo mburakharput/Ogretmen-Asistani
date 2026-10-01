@@ -1,11 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import {
+  FormEvent,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "../../../../../../../utils/supabase/client";
 
 type BookStatus = "reading" | "completed" | "abandoned";
+
+type ClassBook = {
+  id: number;
+  class_id: string;
+  title: string;
+  author: string | null;
+  page_count: number | null;
+  created_at: string;
+};
 
 export default function AddBookPage() {
   const params = useParams<{
@@ -21,9 +35,26 @@ export default function AddBookPage() {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [pageCount, setPageCount] = useState("");
-  const [status, setStatus] = useState<BookStatus>("reading");
+
+  const [status, setStatus] =
+    useState<BookStatus>("reading");
+
   const [startedAt, setStartedAt] = useState("");
   const [finishedAt, setFinishedAt] = useState("");
+
+  const [classBooks, setClassBooks] = useState<ClassBook[]>(
+    []
+  );
+
+  const [selectedClassBookId, setSelectedClassBookId] =
+    useState("");
+
+  const [librarySearch, setLibrarySearch] = useState("");
+
+  const [loadingLibrary, setLoadingLibrary] =
+    useState(true);
+
+  const [libraryError, setLibraryError] = useState("");
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -31,7 +62,110 @@ export default function AddBookPage() {
   const booksUrl =
     `/siniflarim/${classId}/ogrenciler/${studentId}/kitaplar`;
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const classLibraryUrl =
+    `/siniflarim/${classId}/kitaplar/kitaplik`;
+
+  useEffect(() => {
+    async function loadClassLibrary() {
+      setLoadingLibrary(true);
+      setLibraryError("");
+
+      try {
+        const supabase = createClient();
+
+        const {
+          data: { user },
+          error: authError,
+        } = await supabase.auth.getUser();
+
+        if (authError || !user) {
+          setLibraryError(
+            "Sınıf kitaplığı yüklenemedi. Oturum bilgisi alınamadı."
+          );
+          return;
+        }
+
+        const { data, error: loadError } = await supabase
+          .from("class_books")
+          .select(
+            "id, class_id, title, author, page_count, created_at"
+          )
+          .eq("class_id", classId)
+          .order("title", { ascending: true });
+
+        if (loadError) {
+          console.error(loadError);
+
+          setLibraryError(
+            "Sınıf kitaplığı yüklenirken bir hata oluştu."
+          );
+
+          return;
+        }
+
+        setClassBooks((data ?? []) as ClassBook[]);
+      } catch (err) {
+        console.error(err);
+
+        setLibraryError(
+          "Sınıf kitaplığı yüklenirken beklenmeyen bir hata oluştu."
+        );
+      } finally {
+        setLoadingLibrary(false);
+      }
+    }
+
+    void loadClassLibrary();
+  }, [classId]);
+
+  const filteredClassBooks = useMemo(() => {
+    const search = librarySearch
+      .trim()
+      .toLocaleLowerCase("tr-TR");
+
+    if (!search) {
+      return classBooks;
+    }
+
+    return classBooks.filter((book) => {
+      const titleText = book.title.toLocaleLowerCase("tr-TR");
+
+      const authorText = (book.author ?? "")
+        .toLocaleLowerCase("tr-TR");
+
+      return (
+        titleText.includes(search) ||
+        authorText.includes(search)
+      );
+    });
+  }, [classBooks, librarySearch]);
+
+  function selectClassBook(book: ClassBook) {
+    setSelectedClassBookId(String(book.id));
+
+    setTitle(book.title);
+    setAuthor(book.author ?? "");
+
+    setPageCount(
+      book.page_count !== null
+        ? String(book.page_count)
+        : ""
+    );
+
+    setError("");
+  }
+
+  function clearClassBookSelection() {
+    setSelectedClassBookId("");
+    setTitle("");
+    setAuthor("");
+    setPageCount("");
+    setError("");
+  }
+
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     setError("");
@@ -53,7 +187,9 @@ export default function AddBookPage() {
         !Number.isInteger(numericPageCount) ||
         numericPageCount <= 0
       ) {
-        setError("Sayfa sayısı 0'dan büyük bir tam sayı olmalıdır.");
+        setError(
+          "Sayfa sayısı 0'dan büyük bir tam sayı olmalıdır."
+        );
         return;
       }
     }
@@ -95,7 +231,9 @@ export default function AddBookPage() {
           .maybeSingle();
 
       if (studentError) {
-        setError("Öğrenci bilgileri kontrol edilemedi.");
+        setError(
+          "Öğrenci bilgileri kontrol edilemedi."
+        );
         return;
       }
 
@@ -128,6 +266,7 @@ export default function AddBookPage() {
         setError(
           `Kitap kaydedilemedi: ${insertError.message}`
         );
+
         return;
       }
 
@@ -146,7 +285,7 @@ export default function AddBookPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-3xl space-y-6 p-5 md:p-8">
+      <div className="mx-auto max-w-4xl space-y-6 p-5 md:p-8">
         {/* GERİ DÖN */}
         <div>
           <Link
@@ -175,11 +314,192 @@ export default function AddBookPage() {
                 </h1>
 
                 <p className="mt-1 text-sm text-slate-500">
-                  Öğrencinin okuma kaydına yeni bir kitap ekle.
+                  Sınıf kitaplığından bir kitap seç veya
+                  bilgileri elle gir.
                 </p>
               </div>
             </div>
           </div>
+        </section>
+
+        {/* SINIF KİTAPLIĞI */}
+        <section className="rounded-3xl border border-amber-200 bg-white p-6 shadow-sm md:p-7">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">📚</span>
+
+                <h2 className="text-lg font-bold text-slate-900">
+                  Sınıf Kitaplığından Seç
+                </h2>
+              </div>
+
+              <p className="mt-2 text-sm leading-6 text-slate-500">
+                Kitabı seçtiğinde kitap adı, yazar ve sayfa
+                sayısı otomatik doldurulur.
+              </p>
+            </div>
+
+            <Link
+              href={classLibraryUrl}
+              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800 transition hover:bg-amber-100"
+            >
+              📖 Sınıf Kitaplığını Aç
+            </Link>
+          </div>
+
+          {loadingLibrary ? (
+            <div className="mt-6 rounded-2xl bg-slate-50 p-6 text-center">
+              <div className="text-2xl">⏳</div>
+
+              <p className="mt-2 text-sm font-medium text-slate-500">
+                Sınıf kitaplığı yükleniyor...
+              </p>
+            </div>
+          ) : libraryError ? (
+            <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+              {libraryError}
+            </div>
+          ) : classBooks.length === 0 ? (
+            <div className="mt-6 rounded-2xl border border-dashed border-amber-300 bg-amber-50 p-6 text-center">
+              <div className="text-3xl">📭</div>
+
+              <h3 className="mt-3 font-bold text-slate-900">
+                Sınıf kitaplığı boş
+              </h3>
+
+              <p className="mt-2 text-sm text-slate-600">
+                İstersen aşağıdaki alanlardan kitabı elle
+                ekleyebilirsin.
+              </p>
+
+              <Link
+                href={`${classLibraryUrl}/ekle`}
+                className="mt-4 inline-flex rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-600"
+              >
+                + Sınıf Kitaplığına Kitap Ekle
+              </Link>
+            </div>
+          ) : (
+            <>
+              {/* ARAMA */}
+              <div className="mt-6">
+                <label
+                  htmlFor="librarySearch"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Kitap Ara
+                </label>
+
+                <input
+                  id="librarySearch"
+                  type="text"
+                  value={librarySearch}
+                  onChange={(event) =>
+                    setLibrarySearch(event.target.value)
+                  }
+                  placeholder="Kitap adı veya yazar ara..."
+                  disabled={saving}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100 disabled:bg-slate-100"
+                />
+              </div>
+
+              {/* KİTAP LİSTESİ */}
+              <div className="mt-4 max-h-80 space-y-2 overflow-y-auto pr-1">
+                {filteredClassBooks.length === 0 ? (
+                  <div className="rounded-2xl bg-slate-50 p-5 text-center text-sm text-slate-500">
+                    Aramana uygun kitap bulunamadı.
+                  </div>
+                ) : (
+                  filteredClassBooks.map((book) => {
+                    const selected =
+                      selectedClassBookId ===
+                      String(book.id);
+
+                    return (
+                      <button
+                        key={book.id}
+                        type="button"
+                        onClick={() =>
+                          selectClassBook(book)
+                        }
+                        disabled={saving}
+                        className={`w-full rounded-2xl border p-4 text-left transition ${
+                          selected
+                            ? "border-amber-400 bg-amber-50 ring-2 ring-amber-100"
+                            : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/50"
+                        } disabled:cursor-not-allowed disabled:opacity-60`}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg">
+                                {selected
+                                  ? "✅"
+                                  : "📖"}
+                              </span>
+
+                              <p className="truncate font-bold text-slate-900">
+                                {book.title}
+                              </p>
+                            </div>
+
+                            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-7 text-xs text-slate-500">
+                              <span>
+                                ✍️{" "}
+                                {book.author ||
+                                  "Yazar belirtilmedi"}
+                              </span>
+
+                              <span>
+                                📄{" "}
+                                {book.page_count !== null
+                                  ? `${book.page_count} sayfa`
+                                  : "Sayfa sayısı belirtilmedi"}
+                              </span>
+                            </div>
+                          </div>
+
+                          <span
+                            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                              selected
+                                ? "bg-amber-500 text-white"
+                                : "bg-slate-100 text-slate-600"
+                            }`}
+                          >
+                            {selected
+                              ? "Seçildi"
+                              : "Seç"}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+
+              <div className="mt-4 flex flex-col gap-3 rounded-2xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-slate-600">
+                  Kitaplıkta{" "}
+                  <strong className="text-slate-900">
+                    {classBooks.length}
+                  </strong>{" "}
+                  kitap var.
+                </p>
+
+                {selectedClassBookId && (
+                  <button
+                    type="button"
+                    onClick={clearClassBookSelection}
+                    disabled={saving}
+                    className="text-left text-sm font-semibold text-red-600 transition hover:text-red-700 disabled:opacity-50"
+                  >
+                    ✕ Seçimi temizle
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </section>
 
         {/* FORM */}
@@ -187,6 +507,36 @@ export default function AddBookPage() {
           onSubmit={handleSubmit}
           className="space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7"
         >
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">
+              Kitap ve Okuma Bilgileri
+            </h2>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Kitaplıktan seçim yaptıysan bilgiler otomatik
+              gelir. Gerekirse bu alanları değiştirebilirsin.
+            </p>
+          </div>
+
+          {selectedClassBookId && (
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+              <div className="flex gap-3">
+                <span className="text-xl">✅</span>
+
+                <div>
+                  <p className="text-sm font-bold text-emerald-900">
+                    Sınıf kitaplığından kitap seçildi
+                  </p>
+
+                  <p className="mt-1 text-sm text-emerald-700">
+                    Kitap bilgileri aşağıdaki alanlara
+                    aktarıldı.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* KİTAP ADI */}
           <div>
             <label
@@ -205,7 +555,6 @@ export default function AddBookPage() {
               }
               placeholder="Örn. Küçük Prens"
               disabled={saving}
-              autoFocus
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-100"
             />
           </div>
@@ -350,9 +699,7 @@ export default function AddBookPage() {
           {/* BİLGİ */}
           <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
             <div className="flex gap-3">
-              <span className="text-xl">
-                💡
-              </span>
+              <span className="text-xl">💡</span>
 
               <div>
                 <p className="text-sm font-semibold text-blue-900">
@@ -363,7 +710,8 @@ export default function AddBookPage() {
                   Kitabı öğrenci henüz bitirmediyse
                   &quot;Okuyor&quot; olarak ekleyebilirsin.
                   Bitirdiğinde durumunu daha sonra
-                  &quot;Tamamlandı&quot; olarak değiştireceğiz.
+                  &quot;Tamamlandı&quot; olarak
+                  değiştirebiliriz.
                 </p>
               </div>
             </div>
