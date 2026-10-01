@@ -20,6 +20,7 @@ export default function OgrenciDuzenlePage() {
   const [loading, setLoading] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
 
   const cardUrl = `/siniflarim/${classId}/ogrenciler/${studentId}`;
@@ -141,7 +142,69 @@ export default function OgrenciDuzenlePage() {
       setSaving(false);
     }
   }
+async function handleDelete() {
+  if (deleting || saving || !loaded) return;
 
+  const studentName = `${firstName} ${lastName}`.trim();
+
+  const confirmed = window.confirm(
+    `${studentName} adlı öğrenciyi silmek istediğine emin misin?\n\nBu işlem geri alınamaz.`
+  );
+
+  if (!confirmed) return;
+
+  setDeleting(true);
+  setError("");
+
+  try {
+    const supabase = createClient();
+
+    const { data: auth, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !auth.user) {
+      setError("Oturumun açık değil. Önce giriş yap.");
+      return;
+    }
+
+    const { error: deleteError } = await supabase
+      .from("students")
+      .delete()
+      .eq("class_id", classId)
+      .eq("id", studentId);
+
+    if (deleteError) {
+      console.error("Öğrenci silme hatası:", deleteError);
+      setError(`Öğrenci silinemedi: ${deleteError.message}`);
+      return;
+    }
+
+    const { data: remainingStudent, error: checkError } = await supabase
+      .from("students")
+      .select("id")
+      .eq("class_id", classId)
+      .eq("id", studentId)
+      .maybeSingle();
+
+    if (checkError) {
+      console.error("Silme kontrolü hatası:", checkError);
+      setError("Silme işlemi kontrol edilemedi. Lütfen tekrar dene.");
+      return;
+    }
+
+    if (remainingStudent) {
+      setError("Öğrenci silinemedi. Silme yetkisi engelleniyor olabilir.");
+      return;
+    }
+
+    router.replace(`/siniflarim/${classId}`);
+    router.refresh();
+  } catch {
+    setError("Bağlantı kurulamadı. Lütfen tekrar dene.");
+  } finally {
+    setDeleting(false);
+  }
+}
   const inputClass =
     "w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
@@ -264,6 +327,20 @@ export default function OgrenciDuzenlePage() {
               >
                 {saving ? "Kaydediliyor…" : "Değişiklikleri Kaydet"}
               </button>
+              <div className="border-t border-slate-200 pt-5">
+  <p className="mb-3 text-sm text-slate-500">
+    Bu öğrenciyi sınıftan kalıcı olarak silebilirsin.
+  </p>
+
+  <button
+    type="button"
+    onClick={handleDelete}
+    disabled={deleting || saving}
+    className="rounded-xl border border-red-200 bg-red-50 px-5 py-3 font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    {deleting ? "Öğrenci Siliniyor…" : "🗑️ Öğrenciyi Sil"}
+  </button>
+</div>
             </form>
           )}
         </section>
