@@ -1,8 +1,10 @@
+import { getStudentCounts } from "../data/students";
 import Link from "next/link";
-import { classes, getTotalStudentCount, teacher } from "../data/school";
+import { classes, teacher } from "../data/school";
 
 
-export default function SiniflarimPage() {
+export default async function SiniflarimPage() {
+  const { byClass, total } = await getStudentCounts();
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
       <div className="mx-auto max-w-7xl">
@@ -45,7 +47,7 @@ export default function SiniflarimPage() {
 
 <SummaryCard
   title="Toplam Öğrenci"
-  value={String(getTotalStudentCount())}
+  value={total === null ? "—" : String(total)}
   icon="👨‍🎓"
 />
 
@@ -96,7 +98,7 @@ export default function SiniflarimPage() {
                 </h3>
 
                 <p className="mt-1 text-sm text-slate-500">
-                  {item.students.length} öğrenci
+                  {byClass[item.id] ?? "—"} öğrenci
                 </p>
 
                 <div className="mt-5 border-t border-slate-100 pt-4">

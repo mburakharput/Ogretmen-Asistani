@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getClassById } from "../../data/school";
-
+import { createClient } from "../../../utils/supabase/server";
 export default async function ClassPage({
   params,
 }: {
@@ -8,7 +8,6 @@ export default async function ClassPage({
 }) {
   const { classId } = await params;
   const currentClass = getClassById(classId);
-
   if (!currentClass) {
     return (
       <main className="min-h-screen bg-slate-50 p-10">
@@ -24,6 +23,17 @@ export default async function ClassPage({
       </main>
     );
   }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("students")
+    .select("id, first_name, last_name, student_no, class_id, bep, inclusion")
+    .eq("class_id", classId)
+    .order("student_no", { ascending: true });
+  const students = [...(data ?? [])].sort(
+  (a, b) => Number(a.student_no) - Number(b.student_no)
+);
+
 
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
@@ -51,17 +61,20 @@ export default async function ClassPage({
             </div>
 
             <p className="mt-2 text-slate-500">
-              {currentClass.students.length} öğrenci • {currentClass.branch} • 2026–2027
+              {error ? "—" : students.length} öğrenci • {currentClass.branch} • 2026–2027
             </p>
           </div>
 
-          <button className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white">
-            + Öğrenci Ekle
-          </button>
+          <Link
+  href={`/siniflarim/${classId}/ekle`}
+  className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white"
+>
+  + Öğrenci Ekle
+</Link>
         </section>
 
         <section className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <ToolCard icon="👨‍🎓" title="Öğrenciler" detail={`${currentClass.students.length} öğrenci`} />
+          <ToolCard icon="👨‍🎓" title="Öğrenciler" detail={`${error ? "—" : students.length} öğrenci`} />
           <ToolCard icon="📊" title="Başarı Analizi" detail="Sınav ve kazanım sonuçları" />
           <ToolCard icon="📚" title="Kitap & Okuma" detail="Okuma ve sınıf kitaplığı" />
           <ToolCard icon="📝" title="Sınavlar" detail="Yazılı, dinleme, konuşma" />
@@ -96,7 +109,7 @@ export default async function ClassPage({
             <div>
               <h2 className="text-lg font-bold">Öğrenci Listesi</h2>
               <p className="text-sm text-slate-500">
-                Şimdilik demo öğrenciler kullanılacak.
+Bu sınıfa kayıtlı öğrenciler listeleniyor.
               </p>
             </div>
 
@@ -105,16 +118,24 @@ export default async function ClassPage({
                 🔍 Ara
               </button>
 
-              <button className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold">
-                📥 Excel&apos;den Aktar
-              </button>
+              <Link
+  href={`/siniflarim/${classId}/aktar`}
+  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold"
+>
+  📥 Excel&apos;den Aktar
+</Link>
             </div>
           </div>
 
           <div className="divide-y divide-slate-100">
-            {currentClass.students.map((student, index) => (
+            {error ? (
+              <p role="alert" className="p-6 text-sm text-red-600">Öğrenci listesi yüklenemedi. Lütfen tekrar deneyin.</p>
+            ) : students.length === 0 ? (
+              <p className="p-6 text-sm text-slate-500">Bu sınıfa henüz öğrenci kaydedilmedi.</p>
+            ) : null}
+{students.map((student, index) => (
               <div
-                key={index}
+                key={student.id}
                 className="flex items-center gap-4 p-4 transition hover:bg-slate-50"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700">
@@ -123,26 +144,25 @@ export default async function ClassPage({
 
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">
-                    {student.firstName} {student.lastName}
+                    {student.first_name} {student.last_name}
                   </p>
                   <p className="text-sm text-slate-500">
-                    Öğrenci No: {student.number}
+                    Öğrenci No: {student.student_no}
                   </p>
                 </div>
 
-                <button className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50">
-<Link
-  href={`/siniflarim/${classId}/ogrenciler/${student.id}`}
-  className="font-semibold text-blue-600 hover:text-blue-700"
->
-  Öğrenci Kartı →
-</Link>                </button>
+                <Link
+                  href={`/siniflarim/${classId}/ogrenciler/${student.id}`}
+                  className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50"
+                >
+                  Öğrenci Kartı →
+                </Link>
               </div>
             ))}
           </div>
 
           <div className="border-t border-slate-200 p-4 text-center text-sm text-slate-500">
-            Demo görünüm • Gerçek öğrenci listeleri daha sonra aktarılacak
+            {error ? "Öğrenci sayısı yüklenemedi" : `${students.length} kayıtlı öğrenci`}
           </div>
         </section>
 

@@ -1,19 +1,7 @@
-import { classes, getTotalStudentCount } from "./data/school";
-const menuItems = [
-  ["🏠", "Ana Panel"],
-  ["👨‍🎓", "Sınıflarım"],
-  ["📘", "Planlama"],
-  ["📝", "Sınav Merkezi"],
-  ["🧩", "E-Okul Merkezi"],
-  ["🧭", "Rehberlik & Sınıf Yönetimi"],
-  ["🧠", "Maarif Modeli"],
-  ["📑", "Evrak Merkezi"],
-  ["🇹🇷", "Tören & Etkinlikler"],
-  ["📅", "Takvim"],
-  ["⚙️", "Ayarlar"],
-];
-
-export default function Home() {
+import { getStudentCounts } from "./data/students";
+import { classes } from "./data/school";
+export default async function Home() {
+  const { byClass, total } = await getStudentCounts();
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="flex min-h-screen">
@@ -57,8 +45,8 @@ export default function Home() {
               <StatCard
                 icon="👨‍🎓"
                 title="Öğrenciler"
-                value={String(getTotalStudentCount())}
-                detail="Demo öğrenci verisi"
+                value={total === null ? "—" : String(total)}
+                detail={total === null ? "Öğrenci sayısı yüklenemedi" : "Kayıtlı öğrenciler"}
               />
               <StatCard
                 icon="📋"
@@ -168,7 +156,7 @@ export default function Home() {
 
                     <h4 className="mt-5 font-bold">{item.name} Sınıfı</h4>
 <p className="mt-1 text-sm text-slate-500">
-  {item.students.length} öğrenci
+  {byClass[item.id] ?? "—"} öğrenci
 </p>
 
 <p className="mt-3 text-sm text-slate-500">
@@ -187,8 +175,7 @@ export default function Home() {
                 🚀 Öğretmen Asistanı v0.1
               </p>
               <p className="mt-1 text-sm text-blue-700">
-                İlk geliştirme sürümü çalışıyor. Şimdilik demo verileri
-                kullanıyoruz.
+                İlk geliştirme sürümü çalışıyor. Öğrenci kayıtları sisteme bağlı.
               </p>
             </section>
 

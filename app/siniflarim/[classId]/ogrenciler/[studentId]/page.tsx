@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  getClassById,
-  getStudentById,
-} from "../../../../data/school";
+import { getClassById } from "../../../../data/school";
+import { createClient } from "../../../../../utils/supabase/server";
 
 type StudentPageProps = {
   params: Promise<{
@@ -18,13 +16,22 @@ export default async function StudentPage({
   const { classId, studentId } = await params;
 
   const currentClass = getClassById(classId);
-  const student = getStudentById(classId, studentId);
-
-  if (!currentClass || !student) {
-    notFound();
+  if (!currentClass) notFound();
+  const supabase = await createClient();
+  const { data: student, error } = await supabase.from("students")
+    .select("id, first_name, last_name, student_no, class_id, bep, inclusion")
+    .eq("class_id", classId).eq("id", studentId).maybeSingle();
+  if (error) {
+    return (
+      <main className="min-h-screen bg-slate-50 p-6 md:p-10">
+        <Link href={`/siniflarim/${classId}`} className="font-semibold text-blue-600">← Sınıfa dön</Link>
+        <p role="alert" className="mt-6 text-red-600">Öğrenci bilgileri yüklenemedi. Lütfen tekrar deneyin.</p>
+      </main>
+    );
   }
+  if (!student) notFound();
 
-  const fullName = `${student.firstName} ${student.lastName}`;
+  const fullName = `${student.first_name} ${student.last_name}`;
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -67,15 +74,18 @@ export default async function StudentPage({
                 </div>
 
                 <p className="mt-1 text-sm text-slate-500">
-                  Öğrenci No: {student.number} • {currentClass.name} •{" "}
+                  Öğrenci No: {student.student_no} • {currentClass.name} •{" "}
                   {currentClass.branch}
                 </p>
               </div>
             </div>
 
-            <button className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
-              Öğrenciyi Düzenle
-            </button>
+            <Link
+  href={`/siniflarim/${classId}/ogrenciler/${studentId}/duzenle`}
+  className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+>
+  Öğrenciyi Düzenle
+</Link>
           </div>
         </section>
 
