@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "../../../../../../utils/supabase/client";
-
+import { classes } from "../../../../../data/school";
 export default function OgrenciDuzenlePage() {
   const { classId, studentId } = useParams<{
     classId: string;
@@ -15,6 +15,7 @@ export default function OgrenciDuzenlePage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [studentNo, setStudentNo] = useState("");
+  const [selectedClassId, setSelectedClassId] = useState(classId);
   const [bep, setBep] = useState(false);
   const [inclusion, setInclusion] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -108,13 +109,14 @@ export default function OgrenciDuzenlePage() {
 
       const { data, error: updateError } = await supabase
         .from("students")
-        .update({
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
-          student_no: number,
-          bep,
-          inclusion,
-        })
+       .update({
+  first_name: firstName.trim(),
+  last_name: lastName.trim(),
+  student_no: number,
+  class_id: selectedClassId,
+  bep,
+  inclusion,
+})
         .eq("class_id", classId)
         .eq("id", studentId)
         .select("id")
@@ -134,7 +136,9 @@ export default function OgrenciDuzenlePage() {
         return;
       }
 
-      router.replace(cardUrl);
+      router.replace(
+  `/siniflarim/${selectedClassId}/ogrenciler/${studentId}`
+);
       router.refresh();
     } catch {
       setError("Bağlantı kurulamadı. Lütfen tekrar dene.");
@@ -297,7 +301,27 @@ async function handleDelete() {
                   className={inputClass}
                 />
               </div>
+<div>
+  <label
+    htmlFor="classId"
+    className="mb-2 block text-sm font-semibold"
+  >
+    Sınıf
+  </label>
 
+  <select
+    id="classId"
+    value={selectedClassId}
+    onChange={(event) => setSelectedClassId(event.target.value)}
+    className={inputClass}
+  >
+    {classes.map((schoolClass) => (
+      <option key={schoolClass.id} value={schoolClass.id}>
+        {schoolClass.name}
+      </option>
+    ))}
+  </select>
+</div>
               <div className="flex flex-wrap gap-6">
                 <label className="flex items-center gap-2 text-sm font-medium">
                   <input
