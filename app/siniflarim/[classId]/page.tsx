@@ -1,15 +1,23 @@
+"use client";
 import Link from "next/link";
 import { getClassById } from "../../data/school";
-import { createClient } from "../../../utils/supabase/server";
+import { useParams } from "next/navigation";
+import useClassData from "./useClassData";
 import StudentList from "./StudentList";
 
-export default async function ClassPage({
-  params,
-}: {
-  params: Promise<{ classId: string }>;
-}) {
-  const { classId } = await params;
+export default function ClassPage() {
+  const { classId } = useParams<{ classId: string }>();
+
   const currentClass = getClassById(classId);
+
+  const {
+    students,
+    books,
+    error,
+    bookError,
+    loading,
+    reload,
+  } = useClassData(classId);
 
   if (!currentClass) {
     return (
@@ -30,28 +38,6 @@ export default async function ClassPage({
     );
   }
 
-  const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from("students")
-    .select(
-      "id, first_name, last_name, student_no, class_id, bep, inclusion"
-    )
-    .eq("class_id", classId)
-    .order("student_no", { ascending: true });
-
-  const students = [...(data ?? [])].sort(
-    (a, b) =>
-      Number(a.student_no) - Number(b.student_no)
-  );
-
-  const { data: bookData, error: bookError } =
-    await supabase
-      .from("student_books")
-      .select("id, student_id, page_count, status")
-      .eq("class_id", classId);
-
-  const books = bookData ?? [];
 
   const completedBooks = books.filter(
     (book) => book.status === "completed"
@@ -254,19 +240,29 @@ export default async function ClassPage({
               <Link
                 href={`/siniflarim/${classId}/aktar`}
                 className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold transition hover:bg-slate-50"
-              >
+              ><button
+  type="button"
+  disabled={loading}
+  onClick={() => void reload()}
+  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold disabled:opacity-40"
+>
+  {loading ? "Yükleniyor…" : "🔄 Listeyi yenile"}
+</button>
                 📥 Excel&apos;den Aktar
               </Link>
             </div>
           </div>
 
-          {error ? (
+          {loading ? (
+  <p className="p-6 text-sm text-slate-500">
+    Öğrenciler yükleniyor…
+  </p>
+) : error ? (
             <p
               role="alert"
               className="p-6 text-sm text-red-600"
             >
-              Öğrenci listesi yüklenemedi. Lütfen tekrar
-              deneyin.
+              Öğrenci listesi yüklenemedi: {error}
             </p>
           ) : students.length === 0 ? (
             <p className="p-6 text-sm text-slate-500">
@@ -274,9 +270,10 @@ export default async function ClassPage({
             </p>
           ) : (
             <StudentList
-              students={students}
-              classId={classId}
-            />
+  students={students}
+  classId={classId}
+  onChanged={reload}
+/>
           )}
 
           <div className="border-t border-slate-200 p-4 text-center text-sm text-slate-500">

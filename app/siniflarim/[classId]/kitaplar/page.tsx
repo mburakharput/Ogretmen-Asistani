@@ -201,12 +201,18 @@ export default async function ClassBooksPage({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
   <Link
     href={`/siniflarim/${classId}/kitaplar/kitaplik`}
     className="inline-flex items-center justify-center rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-600"
   >
     📚 Sınıf Kitaplığı
+  </Link>
+  <Link
+    href={`/siniflarim/${classId}/kitaplar/eokul`}
+    className="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+  >
+    🏫 e-Okul&apos;a Aktar
   </Link>
 
   <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3">

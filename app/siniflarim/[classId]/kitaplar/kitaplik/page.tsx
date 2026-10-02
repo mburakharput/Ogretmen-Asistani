@@ -1,4 +1,7 @@
 import Link from "next/link";
+import BookEditor from "./BookEditor";
+import LibraryResearch from "./LibraryResearch";
+import EstimatedPages from "./EstimatedPages";
 import { notFound } from "next/navigation";
 import { getClassById } from "../../../../data/school";
 import { createClient } from "../../../../../utils/supabase/server";
@@ -15,6 +18,7 @@ type ClassBook = {
   title: string;
   author: string | null;
   page_count: number | null;
+  page_count_estimated: boolean;
   created_at: string;
 };
 
@@ -34,7 +38,7 @@ export default async function LibraryPage({
   const { data, error } = await supabase
     .from("class_books")
     .select(
-      "id, class_id, title, author, page_count, created_at"
+      "id, class_id, title, author, page_count, page_count_estimated, created_at"
     )
     .eq("class_id", classId)
     .order("title", { ascending: true });
@@ -51,7 +55,7 @@ export default async function LibraryPage({
   ).length;
 
   const booksWithPageCount = books.filter(
-    (book) => book.page_count !== null
+    (book) => book.page_count !== null && book.page_count > 0
   ).length;
 
   return (
@@ -157,6 +161,20 @@ export default async function LibraryPage({
             detail={`${books.length - booksWithPageCount} kitapta sayfa eksik`}
           />
         </section>
+
+        {!error && books.length > 0 && (
+          <EstimatedPages key={`estimates-${classId}`} books={books} classId={classId} />
+        )}
+        {!error && books.some((book) => book.page_count_estimated) && (
+          <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            {books.filter((book) => book.page_count_estimated).length} kitapta tahmini sayfa sayısı var.
+            Bu değerler gerçek baskı bilgisi değildir; e-Okul aktarımından önce kontrol et.
+          </p>
+        )}
+
+        {!error && books.length > 0 && (
+          <LibraryResearch key={classId} books={books} classId={classId} />
+        )}
 
         {/* KİTAP LİSTESİ */}
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
@@ -278,7 +296,7 @@ export default async function LibraryPage({
                         <td className="px-6 py-4 text-center">
                           {book.page_count ? (
                             <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                              {book.page_count}
+                              {book.page_count}{book.page_count_estimated ? " · Tahmini" : ""}
                             </span>
                           ) : (
                             <span className="text-sm text-slate-400">
@@ -288,6 +306,7 @@ export default async function LibraryPage({
                         </td>
 
                         <td className="px-6 py-4 text-right">
+                          <BookEditor book={book} classId={classId} />
                           <Link
                             href={`/siniflarim/${classId}/kitaplar/kitaplik/${book.id}`}
                             className="inline-flex rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
@@ -325,13 +344,17 @@ export default async function LibraryPage({
                         <div className="mt-3 flex flex-wrap gap-2">
                           {book.page_count ? (
                             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
-                              📄 {book.page_count} sayfa
+                              📄 {book.page_count} sayfa{book.page_count_estimated ? " · Tahmini" : ""}
                             </span>
                           ) : (
                             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-400">
                               Sayfa bilgisi yok
                             </span>
                           )}
+                        </div>
+
+                        <div className="mt-4">
+                          <BookEditor book={book} classId={classId} />
                         </div>
 
                         <Link

@@ -1,0 +1,173 @@
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { createClient } from "../../../utils/supabase/client";
+
+type Student = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  student_no: string;
+  class_id: string;
+  bep: boolean | null;
+  inclusion: boolean | null;
+};
+
+type Book = {
+  id: string;
+  student_id: string;
+  page_count: number | null;
+  status: string;
+};
+
+export default function useClassData(classId: string) {
+  const [students, setStudents] = useState<Student[]>([]);
+  const [books, setBooks] = useState<Book[]>([]);
+
+  const [error, setError] = useState<string | null>(null);
+
+  const [bookError, setBookError] =
+    useState<string | null>(null);
+
+  const [loading, setLoading] = useState(true);
+
+  const active = useRef<AbortController | null>(null);
+
+  const reload = useCallback(async () => {
+    active.current?.abort();
+
+    const controller = new AbortController();
+    active.current = controller;
+
+    setLoading(true);
+    setError(null);
+    setBookError(null);
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      15000
+    );
+
+    try {
+      const supabase = createClient();
+
+      const [studentResult, bookResult] =
+        await Promise.all([
+          supabase
+            .from("students")
+            .select(
+              "id, first_name, last_name, student_no, class_id, bep, inclusion"
+            )
+            .eq("class_id", classId)
+            .order("student_no", { ascending: true })
+            .abortSignal(controller.signal),
+
+          supabase
+            .from("student_books")
+            .select(
+              "id, student_id, page_count, status"
+            )
+            .eq("class_id", classId)
+            .abortSignal(controller.signal),
+        ]);
+
+      if (active.current !== controller) return;
+
+      const timeoutMessage =
+        "Bağlantı 15 saniyede tamamlanamadı.";
+
+      if (studentResult.error) {
+        setError(
+          controller.signal.aborted
+            ? timeoutMessage
+            : studentResult.error.message
+        );
+      } else {
+        setStudents(
+          (studentResult.data ?? [])
+            .map((student) => ({
+              id: String(student.id),
+              first_name: String(
+                student.first_name ?? ""
+              ),
+              last_name: String(
+                student.last_name ?? ""
+              ),
+              student_no: String(
+                student.student_no ?? ""
+              ),
+              class_id: String(student.class_id),
+              bep: student.bep ?? null,
+              inclusion: student.inclusion ?? null,
+            }))
+            .sort((a, b) =>
+              a.student_no.localeCompare(
+                b.student_no,
+                "tr",
+                { numeric: true }
+              )
+            )
+        );
+      }
+
+      if (bookResult.error) {
+        setBookError(
+          controller.signal.aborted
+            ? timeoutMessage
+            : bookResult.error.message
+        );
+      } else {
+        setBooks(
+          (bookResult.data ?? []).map((book) => ({
+            id: String(book.id),
+            student_id: String(book.student_id),
+            page_count: book.page_count ?? null,
+            status: String(book.status ?? ""),
+          }))
+        );
+      }
+    } catch (cause) {
+      if (active.current !== controller) return;
+
+      const message = controller.signal.aborted
+        ? "Bağlantı 15 saniyede tamamlanamadı."
+        : cause instanceof Error
+          ? cause.message
+          : "Bağlantı kurulamadı.";
+
+      setError(message);
+      setBookError(message);
+    } finally {
+      clearTimeout(timeout);
+
+      if (active.current === controller) {
+        setLoading(false);
+      }
+    }
+  }, [classId]);
+
+  useEffect(() => {
+    setStudents([]);
+    setBooks([]);
+    void reload();
+
+    return () => {
+      active.current?.abort();
+      active.current = null;
+    };
+  }, [reload]);
+
+  return {
+    students,
+    books,
+    error,
+    bookError,
+    loading,
+    reload,
+  };
+}

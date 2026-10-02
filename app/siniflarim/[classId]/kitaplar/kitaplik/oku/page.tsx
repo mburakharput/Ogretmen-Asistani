@@ -31,7 +31,7 @@ type StudentBook = {
   finished_at?: string | null;
 };
 
-type Status = "reading" | "finished";
+type Status = "reading" | "completed";
 
 export default function ProcessBookPage() {
   const params = useParams<{ classId: string }>();
@@ -370,7 +370,7 @@ export default function ProcessBookPage() {
     }
 
     if (
-      status === "finished" &&
+      status === "completed" &&
       finishDate < startDate
     ) {
       setError(
@@ -464,7 +464,7 @@ export default function ProcessBookPage() {
             status,
             started_at: startDate,
             finished_at:
-              status === "finished"
+              status === "completed"
                 ? finishDate
                 : null,
           })
@@ -884,10 +884,10 @@ export default function ProcessBookPage() {
                 <button
                   type="button"
                   onClick={() =>
-                    setStatus("finished")
+                    setStatus("completed")
                   }
                   className={`rounded-xl border p-4 text-left ${
-                    status === "finished"
+                    status === "completed"
                       ? "border-emerald-300 bg-emerald-50"
                       : "border-slate-200"
                   }`}
@@ -925,7 +925,7 @@ export default function ProcessBookPage() {
                 />
               </label>
 
-              {status === "finished" && (
+              {status === "completed" && (
                 <label className="block">
                   <span className="mb-2 block text-sm font-semibold text-slate-700">
                     Bitirme tarihi

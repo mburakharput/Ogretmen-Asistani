@@ -19,9 +19,11 @@ type Student = {
 export default function StudentList({
   students,
   classId,
+  onChanged,
 }: {
   students: Student[];
   classId: string;
+  onChanged?: () => void | Promise<void>;
 }) {
   const router = useRouter();
 
@@ -180,7 +182,8 @@ export default function StudentList({
       setShowMove(false);
       setTargetClassId("");
 
-      router.refresh();
+      await onChanged?.();
+router.refresh();
     } catch {
       setActionError("Bağlantı kurulamadı. Lütfen tekrar dene.");
     } finally {
@@ -257,7 +260,8 @@ export default function StudentList({
       setSelectedIds([]);
       setTargetClassId("");
 
-      router.refresh();
+      await onChanged?.();
+router.refresh();
     } catch {
       setActionError("Bağlantı kurulamadı. Lütfen tekrar dene.");
     } finally {
