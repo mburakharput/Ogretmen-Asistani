@@ -1,0 +1,9 @@
+export const imageStyles={
+ storybook:{label:"Çocuk kitabı illüstrasyonu",positive:"Children’s storybook illustration for ages 10 to 12, soft rounded shapes, friendly expressive characters, hand painted gouache, gentle muted colors, simple clear composition, light uncluttered background, softly shaded forms, no lettering",negative:"photograph, photorealistic, hyperrealistic, dark, dense hatching, intricate line work, crowded scene"},
+ cartoon:{label:"Karikatür — çocuklara uygun",positive:"Friendly children’s cartoon illustration, expressive characters, rounded shapes, clean simple outlines, gentle colors, minimal background, easy to understand educational scene, no lettering",negative:"photograph, photorealistic, hyperrealistic, dark, dense hatching, crowded scene"},
+ realistic:{label:"Gerçekçi — siyah beyaz",positive:"Realistic grayscale photograph, natural proportions, soft daylight, clear subjects, simple uncluttered composition, readable when printed in black and white, no lettering",negative:"line art, sketch, drawing, cartoon, anime, dense hatching"},
+ color:{label:"Gerçekçi — renkli",positive:"Realistic color photograph, natural colors and proportions, soft daylight, clear subjects, simple uncluttered composition, no lettering",negative:"line art, sketch, drawing, cartoon, anime, dense hatching"},
+ line:{label:"Sade çizgi çizim",positive:"Simple black and white schoolbook line drawing, clean outlines, few details, white background, no lettering",negative:"dense hatching, busy background"},
+} as const;
+export type ImageStyle=keyof typeof imageStyles;
+export function stylePrompt(style:ImageStyle,description:string){const preset=imageStyles[style];return {positive:`${preset.positive}. ${description}`,negative:`${preset.negative}, text, letters, watermark, blur, low quality, distorted faces, extra limbs, graphic violence, nudity`};}

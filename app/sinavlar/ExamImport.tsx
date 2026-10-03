@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import QuestionMediaEditor from "./QuestionMediaEditor";
+import { readWordMedia, readPdfMedia } from "./read-exam-media";
+import { cleanImageMarkers, imageMarker, inferQuestionLayout } from "./question-layout";
+import type { QuestionImage } from "./question-layout";
 import type { Question, Scenario } from "./model";
 import { splitQuestions } from "./importer";
 import { outcomesFor } from "./meb-curriculum";
@@ -29,6 +33,7 @@ const button =
   "rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40";
 
 export default function ExamImport({ scenarios, onSave }: Props) {
+  const [media, setMedia] = useState<Record<string, QuestionImage>>({});
   const [raw, setRaw] = useState("");
   const [source, setSource] = useState("");
   const [grade, setGrade] = useState(5);
@@ -70,6 +75,7 @@ export default function ExamImport({ scenarios, onSave }: Props) {
     setHints([]);
     setRaw("");
     setSource(file.name);
+    setMedia({});
 
     try {
       if (file.size > 15 * 1024 * 1024) {
@@ -81,72 +87,11 @@ export default function ExamImport({ scenarios, onSave }: Props) {
 
       if (extension === "txt") {
         text = await file.text();
-      } else if (extension === "docx") {
-        const mammoth = await import("mammoth");
-
-        await mammoth.convertToHtml(
-          { arrayBuffer: await file.arrayBuffer() },
-          {
-            transformDocument: (document) => {
-              text = blocksToExamText(documentBlocks(document));
-              return document;
-            },
-            convertImage: mammoth.images.imgElement(async () => ({
-              src: "",
-            })),
-          }
-        );
-
-        setNote(
-          "Word metni alındı. Soruları ayırdıktan sonra ortak metinleri ve soru sayısını kontrol et. Görseller henüz aktarılmıyor."
-        );
-      } else if (extension === "pdf") {
-        const pdfjs = await import("pdfjs-dist");
-
-        pdfjs.GlobalWorkerOptions.workerSrc =
-          "/exam-pdf.worker.min.mjs";
-
-        const task = pdfjs.getDocument({
-          data: new Uint8Array(await file.arrayBuffer()),
-        });
-
-        try {
-          const pdf = await task.promise;
-
-          if (pdf.numPages > 40) {
-            throw new Error(
-              "En fazla 40 sayfalık sınav yükleyebilirsin."
-            );
-          }
-
-          for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-            const page = await pdf.getPage(pageNumber);
-            const content = await page.getTextContent();
-            let lastY: number | null = null;
-
-            for (const item of content.items) {
-              if ("str" in item) {
-                const y = item.transform[5];
-
-                if (lastY !== null && Math.abs(y - lastY) > 4) {
-                  text += "\n";
-                }
-
-                text += item.str + (item.hasEOL ? "\n" : " ");
-                lastY = y;
-              }
-            }
-
-            text += "\n";
-            page.cleanup();
-          }
-        } finally {
-          await task.destroy();
-        }
-
-        setNote(
-          "PDF metni alındı. Çok sütunlu sayfaları ve ortak okuma metinlerini kontrol et."
-        );
+      } else if (extension === "docx" || extension === "pdf") {
+        const document = extension === "docx" ? await readWordMedia(file) : await readPdfMedia(file);
+        text = document.text;
+        setMedia(document.images);
+        setNote(document.note);
       } else {
         throw new Error(
           "DOCX, metin içeren PDF veya TXT seç. Eski DOC dosyasını DOCX olarak kaydet."
@@ -193,11 +138,16 @@ export default function ExamImport({ scenarios, onSave }: Props) {
         grade,
         program,
         outcome: "",
-        text: question.text,
+        text: cleanImageMarkers(question.text),
+        images: [...new Set([...question.text.matchAll(imageMarker)].map(m => m[1]))].map(id => media[id]).filter(Boolean).slice(0,4),
+        layout: inferQuestionLayout(question.text),
                 sourceQuestionNumber: question.sourceQuestionNumber,
         sharedPassage: question.sharedPassage
           ? {
               ...question.sharedPassage,
+              image: [...question.sharedPassage.text.matchAll(imageMarker)].map(marker=>media[marker[1]]).find(Boolean),
+              imagePosition: "side",
+              text: cleanImageMarkers(question.sharedPassage.text),
               id: `${source || "uploaded"}:${question.sharedPassage.id}`,
             }
           : undefined,
@@ -334,11 +284,13 @@ text: question.sharedPassage
       previous.map((question, questionIndex) =>
         questionIndex === index
           ? { ...question, ...patch, approved: false }
-          : question
+          : patch.sharedPassage && previous[index]?.sharedPassage?.id && question.sharedPassage?.id===previous[index].sharedPassage?.id
+            ? {...question,sharedPassage:structuredClone(patch.sharedPassage),approved:false}
+            : question
       )
     );
 
-    if ("text" in patch) {
+    if ("text" in patch && !patch.sharedPassage) {
       setItems((previous) =>
         previous.map((question, questionIndex) =>
           questionIndex === index
@@ -545,6 +497,19 @@ text: question.sharedPassage
         </div>
       )}
 
+      {items.length > 0 && Object.keys(media).length > 0 && <details className="rounded-xl border bg-white p-4">
+        <summary className="cursor-pointer font-bold">Belgedeki görselleri kontrol et / başka soruya taşı</summary>
+        <p className="mt-2 text-sm">Otomatik bağlantıyı kontrol et. Bağlanmamış görselleri uygun soruya ekle.</p>
+        <div className="mt-3 flex flex-wrap gap-4">{Object.values(media).map(image => <div className="rounded-lg border p-2" key={image.id}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image.src} alt="Kaynak belgeden alınan görsel" className="h-24 max-w-48 object-contain" />
+          <select disabled={busy} className="mt-2 block rounded border p-2 text-sm" value={items.find(q => q.images?.some(i => i.id === image.id))?.id || ""}
+            onChange={e => { const target = e.target.value; setItems(previous => previous.map(q => ({ ...q, approved: false, images: [...(q.images || []).filter(i => i.id !== image.id), ...(q.id === target ? [image] : [])] }))); }}>
+            <option value="">Bir soruya bağla…</option>
+            {items.map((q,i) => <option value={q.id} key={q.id}>Soru {i+1}</option>)}
+          </select>
+        </div>)}</div>
+      </details>}
       <fieldset disabled={busy} className="space-y-4">
         {items.map((question, index) => (
           <article
@@ -610,6 +575,7 @@ text: question.sharedPassage
               }
             />
 
+            <QuestionMediaEditor question={question} disabled={busy} onChange={patch => update(index, patch)} />
             <div className="grid gap-3 sm:grid-cols-2">
                             <label className="text-sm">
                 Kazanım / öğrenme çıktısı

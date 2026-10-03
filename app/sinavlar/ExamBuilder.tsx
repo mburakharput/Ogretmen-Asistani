@@ -1,11 +1,14 @@
 "use client";
 
+import PassageMediaEditor from "./PassageMediaEditor";
+import VocabularyPuzzleWizard from "./VocabularyPuzzleWizard";
 import { useEffect, useRef, useState } from "react";
 import type { SchoolClass } from "../data/school";
+import { outcomesFor } from "./meb-curriculum";
 import { examErrors } from "./model";
 import type { Exam, Question, Scenario } from "./model";
 import { scoreExamQuestions } from "./exam-scoring";
-import { writingLast } from "./question-order";
+import { writingLast, scenarioOrder } from "./question-order";
 
 type Props = {
   classes: SchoolClass[];
@@ -137,10 +140,11 @@ useEffect(() => {
   const [term, setTerm] = useState("1");
   const [number, setNumber] = useState("1");
   const [title, setTitle] = useState("Türkçe Yazılı Sınavı");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(() => new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));
   const [duration, setDuration] = useState(40);
   const [scenarioId, setScenarioId] = useState("");
   const [includePending, setIncludePending] = useState(true);
+  const [questionOverrides, setQuestionOverrides] = useState<Record<string, Partial<Question>>>({});
   const [ids, setIds] = useState<string[]>([]);
   useEffect(() => {
   setReviewApproved(false);
@@ -194,7 +198,7 @@ useEffect(() => {
 
   const selected = ids
     .map((id) => classPool.find((q) => q.id === id))
-    .filter((q): q is Question => !!q);
+    .filter((q): q is Question => !!q).map(q=>({...q,...questionOverrides[q.id]}));
 
   const effectiveScenario =
     mode === "scenario"
@@ -221,8 +225,9 @@ const scoringWarning =
   (selected.length < 4 || selected.length > 20)
     ? "Her soru 5–30 puan ve toplam 100 olacak şekilde 4–20 soru seçmelisin."
     : "";
+  const reviewedSnapshot = reviewApproved ? snapshot.map(question=>({...question,approved:true})) : snapshot;
   const errors = effectiveScenario
-    ? examErrors(snapshot, effectiveScenario)
+    ? examErrors(reviewedSnapshot, effectiveScenario)
     : [
         mode === "scenario"
           ? "Senaryo seç."
@@ -299,8 +304,8 @@ setReviewApproved(false);
       return;
     }
 
-    if (!draft && errors.length) {
-      setMessage(errors.join(" "));
+    if (!draft && (!reviewApproved || errors.length)) {
+      setMessage(reviewApproved ? errors.join(" ") : "Önce seçilen soruları kontrol edip onay kutusunu işaretle.");
       return;
     }
 
@@ -314,7 +319,7 @@ setReviewApproved(false);
       number,
       duration,
       scenario: structuredClone(effectiveScenario),
-      questions: snapshot,
+      questions: draft ? snapshot : reviewedSnapshot,
       createdAt: new Date().toISOString(),
     };
 
@@ -582,10 +587,10 @@ setReviewApproved(false);
 >
   Soruları elle seç / kontrol et →
 </button>
+{ids.length > 0 && <div className="rounded-xl border border-blue-200 bg-blue-50 p-3"><p className="mb-2 text-sm">Seçtiğin sorular ve düzenlemeler korunuyor. Yeniden rastgele seçim yapmadan devam edebilirsin.</p><button type="button" className={button} disabled={disabled} onClick={()=>setReview(true)}>Seçilen sorulara geri dön →</button></div>}
 </div>
 
-{review && (
-  <div ref={reviewTop} className="space-y-5 scroll-mt-5">
+<div hidden={!review} ref={reviewTop} className="space-y-5 scroll-mt-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h3 className="text-lg font-bold">
         2. Soruları kontrol et
@@ -701,6 +706,10 @@ setReviewApproved(false);
             key={q.id}
             className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-3"
           >
+            <div className="w-full rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-950">
+              <strong>Soru {index + 1} · {q.outcome.trim() || "Kazanım seçilmedi"}</strong>
+              <p className="mt-1">{outcomesFor(q.grade, q.program).find(outcome => outcome.code === q.outcome.trim())?.title || "Bu kazanımın açıklaması seçilen sınıf ve program kataloğunda bulunamadı."}</p>
+            </div>
             <span className="whitespace-pre-wrap text-sm">
               {index + 1}. {q.text}
               {" · "}
@@ -736,6 +745,8 @@ setReviewApproved(false);
                 Çıkar
               </button>
             </div>
+            <PassageMediaEditor key={q.id+":passage"} question={q} disabled={disabled} onApply={patch=>{setQuestionOverrides(previous=>{const next={...previous,[q.id]:{...previous[q.id],...patch}};if(patch.sharedPassage)for(const other of selected)if(q.sharedPassage?.id && other.id!==q.id && other.sharedPassage?.id===q.sharedPassage.id)next[other.id]={...previous[other.id],sharedPassage:structuredClone(patch.sharedPassage),approved:false};return next;});setReviewApproved(false);}} />
+            <VocabularyPuzzleWizard question={q} disabled={disabled} onApply={patch=>{setQuestionOverrides(previous=>({...previous,[q.id]:{...previous[q.id],...patch}}));setReviewApproved(false);}} onRemove={()=>{setQuestionOverrides(previous=>{const next={...previous};delete next[q.id];return next;});setReviewApproved(false);}} />
           </div>
         ))}
 
@@ -753,8 +764,17 @@ setReviewApproved(false);
     disabled={!selected.length || disabled}
     onChange={(e) => setReviewApproved(e.target.checked)}
   />{" "}
-  Seçilen soruları kontrol ettim
+  Seçilen soruları, cevap anahtarlarını ve puanlama ölçütlerini kontrol ettim; bu sınav için onaylıyorum
 </label>
+        {!basicReady && <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Devam etmek için: {[
+          !currentClass && "sınıfı seç",
+          !title.trim() && "sınav başlığını yaz",
+          !date && "sınav tarihini gir",
+          !program.trim() && "program sürümünü gir",
+          (!Number.isInteger(duration)||duration<1||duration>240) && "süreyi 1–240 dakika arasında gir",
+          (selected.length<4||selected.length>20) && "4–20 soru seç",
+          !effectiveScenario && "senaryo seç"
+        ].filter(Boolean).join("; ")}. Önceki adıma dönerek eksik bilgileri tamamlayabilirsin.</p>}
         <div className="flex flex-wrap gap-3">
           <button
             className={button}
@@ -771,6 +791,7 @@ setReviewApproved(false);
             disabled={
               disabled ||
               !basicReady ||
+              !reviewApproved ||
               !!errors.length
             }
             onClick={() => createExam(false)}
@@ -795,7 +816,6 @@ setReviewApproved(false);
         )}
            </div>
         </div>
-      )}
     </section>
   );
 }

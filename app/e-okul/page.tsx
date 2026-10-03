@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import EOkulExamGrades from "./EOkulExamGrades";
 import TransferPanel from "../siniflarim/[classId]/kitaplar/eokul/TransferPanel";
 
 
@@ -19,7 +20,7 @@ const groups: {title: string; items: MenuItem[]}[] = [
   {title: "Not İşlemleri", items: [
     {title: "Sınav Tarihleri", description: "Derslerin sınav tarihlerini hazırlama."},
     {title: "Davranış Notları", description: "Öğrencilerin dönemlik davranış değerlendirmeleri."},
-    {title: "Hızlı Ders Notu Girişi", description: "Ders ve sınav bazında öğrenci notlarını hazırlama."},
+    {title: "Hızlı Ders Notu Girişi", description: "Sınav Merkezi’ndeki yazılı puanları ile dinleme ve konuşma puanlarını hazırlama.", path: "exam-grades"},
     {title: "Karne Bilgileri Öğretmen Görüşü", description: "Öğrenciye özel karne görüşlerini hazırlama ve düzenleme."},
     {title: "Gelişim Düzeyleri Girişi", description: "Öğrenci gelişim değerlendirmeleri ve gelişim raporları."},
     {title: "Sosyal Duygusal Öğrenme Becerileri ve Göstergeleri", description: "İlgili beceri ve gösterge değerlendirmeleri."},
@@ -62,7 +63,7 @@ export default function EOkulCenterPage() {
             e-Okul İşlemleri <span className="ml-2 text-xs font-normal text-slate-300">İşlem gruplarını göster / gizle</span>
           </summary>
           <div className="space-y-3 border-t border-slate-100 p-4 md:p-6">
-            <p className="mb-4 text-sm text-slate-500">İşlem grubunu açıp ilgili bölüme ulaş. Tüm işlemler {label} rehberlik sınıfı içindir.</p>
+            <p className="mb-4 text-sm text-slate-500">İşlem grubunu açıp ilgili bölüme ulaş. Kitap işlemleri {label} rehberlik sınıfı içindir; not hazırlığında tüm ders sınıflarının sınavları kullanılabilir.</p>
             {groups.map(group => <details open key={group.title} className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
               <summary className="cursor-pointer bg-gradient-to-r from-slate-50 to-white px-5 py-4 font-semibold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"><span className="ml-2 inline-flex items-center gap-3"><span aria-hidden="true" className={"inline-flex h-10 w-10 items-center justify-center rounded-xl text-xl " + groupStyles[group.title].color}>{groupStyles[group.title].icon}</span>{group.title}<span className="rounded-full bg-white px-2 py-1 text-xs text-slate-500">{group.items.length}</span></span></summary>
               <ul className="divide-y divide-slate-100">
@@ -72,15 +73,17 @@ export default function EOkulCenterPage() {
                     <p className="mt-1 text-sm text-slate-500">{item.description}</p>
                   </div>
                   {item.path ? <button type="button" onClick={() => setActiveSection(item.path!)}
-                    aria-controls="book-operation-panel" aria-expanded={activeSection === item.path}
+                    aria-controls={item.path === "exam-grades" ? "exam-grades-panel" : "book-operation-panel"} aria-expanded={activeSection === item.path}
                     className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">{activeSection === item.path ? "Açık" : "Aç ↓"}</button> :
                     <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">Bağlantı hazırlanacak</span>}
+                  {item.path === "exam-grades" && activeSection === item.path && <div id="exam-grades-panel" className="mt-3 w-full min-w-0 basis-full"><EOkulExamGrades /></div>}
                 </li>)}
               </ul>
             </details>)}
           </div>
         </details>
-        {activeSection && <section id="book-operation-panel" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        
+        {activeSection && activeSection !== "exam-grades" && <section id="book-operation-panel" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
             <h2 className="text-lg font-bold text-slate-900">{activeSection.includes("reading") ? "Öğrenci Kitap Bilgileri" : "Sınıf Kitaplığı Oluşturma"} · {label}</h2>
             <Link href={"/siniflarim/" + selectedClass + "/kitaplar/" + activeSection} className="text-sm font-semibold text-emerald-700 underline">Ayrı sayfada aç →</Link>

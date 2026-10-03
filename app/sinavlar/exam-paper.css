@@ -468,3 +468,51 @@
 .draft-question-points {
   white-space: nowrap;
 }
+
+/* Süslemeler, soru ve cevap alanının ölçüsüne dahildir. */
+.draft-header { border-bottom: 1.5px solid #444; }
+.draft-passage { padding: 2.5mm; margin: 2mm 0; border: 1px solid #aaa; border-radius: 2mm; }
+.draft-question-start { display: grid; grid-template-columns: minmax(0,1fr) 12mm; gap: 3mm; align-items: start; margin: 1mm 0 2mm; }
+.draft-question-start .draft-score { float: none; width: 12mm; height: 12mm; padding: 0; margin: 0; border: 1.2px solid #555; border-radius: 1mm; }
+.draft-question-label { white-space: nowrap; font-weight: bold; }
+.draft-question-points { white-space: nowrap; }
+.draft-question-start > .draft-text { text-align: justify; text-align-last: start; overflow-wrap: break-word; }
+.draft-question-images { min-width: 0; }
+.draft-question-images figure { margin: 1mm 0; }
+.draft-question-images img { display: block; max-width: 100%; height: auto; object-fit: contain; margin: 0 auto; }
+.draft-image-side { display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); gap: 5mm; align-items: start; }
+.draft-two-columns .draft-image-side, .draft-side-group .draft-image-side { display: block; }
+.draft-text-types { display: grid; grid-template-columns: repeat(auto-fit,minmax(45mm,1fr)); gap: 4mm; }
+.draft-types-stacked { display: block; }
+.draft-type-card { min-width: 0; padding: 2mm; border: 1px solid #aaa; border-radius: 1.5mm; }
+.draft-types-stacked .draft-type-card + .draft-type-card { margin-top: 2mm; }
+.draft-type-card > .draft-text { text-align: justify; text-align-last: start; }
+.draft-type-label { display: block; font-size: 9pt; margin-top: 2mm; }
+.draft-word-item { display: grid; grid-template-columns: fit-content(65%) minmax(25mm,1fr); gap: 3mm; align-items: start; padding: 1mm 0; }
+.draft-word-item > .draft-text { margin-bottom: 0.5mm; }
+.draft-puzzle { padding: 2mm 0; font-size: 9pt; }
+.draft-puzzle-grid { border-collapse: collapse; margin: 0 0 2mm; table-layout: fixed; }
+.draft-puzzle-grid td, .draft-puzzle-grid th { position: relative; border: 1px solid #888; width: var(--puzzle-cell,5mm); min-width: var(--puzzle-cell,5mm); height: var(--puzzle-cell,5mm); padding: 0; text-align: center; font: bold 9pt Arial,sans-serif; }
+.draft-puzzle-grid th { width: 5mm; }
+.draft-puzzle-grid small { position: absolute; top: 0; left: 0.2mm; font: 5pt Arial,sans-serif; }
+.draft-puzzle-block { background: #ccc; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.draft-puzzle p { padding: 0.5mm 0; }
+.draft-layout-error { color: #a00; font-size: 10pt; padding: 2mm; }
+
+.draft-passage-illustrated {display:grid;gap:3mm;align-items:start;}
+.draft-passage-image-side {grid-template-columns:minmax(0,38%) minmax(0,1fr);}
+.draft-passage-image-above {grid-template-columns:minmax(0,1fr);}
+.draft-passage-image {margin:0;text-align:center;min-width:0;}
+.draft-passage-image img {display:block;max-width:100%;height:auto;object-fit:contain;margin:0 auto;}
+.draft-passage-illustrated > .draft-text {min-width:0;margin:0;text-align:justify;}
+
+/* Bulmaca ve ipuçları: okunur boyut, yer varsa yan yana. */
+.draft-puzzle {display:flex;flex-wrap:wrap;gap:3mm 5mm;align-items:flex-start;font-size:10.5pt;line-height:1.3;}
+.draft-puzzle-grid {flex:0 0 auto;margin:0;border-collapse:collapse;}
+.draft-puzzle-grid td,.draft-puzzle-grid th {width:var(--puzzle-cell,6mm);min-width:var(--puzzle-cell,6mm);height:var(--puzzle-cell,6mm);font-size:10.5pt;box-sizing:border-box;}
+.draft-puzzle-grid small {font-size:7.5pt;line-height:1;top:0.2mm;left:0.2mm;}
+.draft-puzzle-clues {flex:1 1 50mm;min-width:50mm;}
+.draft-puzzle-clues p {margin:0;padding:0.7mm 0;text-align:left;}
+.draft-puzzle-clues > div + div {margin-top:2mm;}
+.draft-puzzle-hide-unused .draft-puzzle-block {background:transparent;border-color:transparent;}
+.draft-puzzle-hide-unused .draft-puzzle-grid {border-collapse:separate;border-spacing:0;}

@@ -45,6 +45,8 @@ function apportion(
 export function answerUnits(
   question: Question
 ): { count: number; writing: boolean } {
+  if (question.layout?.kind.startsWith("puzzle-") && question.layout.puzzle?.length) return { count: question.layout.puzzle.length, writing: false };
+  if (question.layout && question.layout.kind !== "standard" && question.layout.entries.length) return { count: question.layout.entries.length, writing: false };
   const text = question.text.toLocaleLowerCase("tr");
 
   const writing =
@@ -297,6 +299,7 @@ export function scoreExamQuestions(
     // İçe aktarılan eski puanlar yeni başlıkla çelişmesin.
     question.text = removeOldPoints(question.text);
     question.answer = removeOldPoints(question.answer);
+    if (question.layout) question.layout.prompt = removeOldPoints(question.layout.prompt);
 
     question.rubric = scaleRubric(
       question.rubric,

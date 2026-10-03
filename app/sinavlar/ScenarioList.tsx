@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Scenario } from "./model";
 
 type Props = {
   scenarios: Scenario[];
+  manualEditor?:ReactNode;
 };
 
 type ScenarioMetadata = Scenario & {
@@ -19,7 +20,8 @@ const selectedButton =
 const normalButton =
   "rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 hover:bg-blue-50";
 
-export default function ScenarioList({ scenarios }: Props) {
+export default function ScenarioList({ scenarios,manualEditor }: Props) {
+  const [manualOpen,setManualOpen]=useState(false);
   const [grade, setGrade] = useState(5);
   const [term, setTerm] = useState(1);
   const [examNumber, setExamNumber] = useState(1);
@@ -133,9 +135,12 @@ export default function ScenarioList({ scenarios }: Props) {
     <section className="space-y-5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
+          <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-xl font-bold text-slate-900">
             📚 Sınav senaryoları
           </h2>
+            {manualEditor && <button type="button" aria-expanded={manualOpen} aria-controls="manual-scenario-editor" className="rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700" onClick={()=>setManualOpen(value=>!value)}>{manualOpen?"Elle eklemeyi kapat":"+ Senaryo dağılımını elle ekle"}</button>}
+          </div>
 
           <p className="mt-1 text-sm text-slate-500">
             Sınıfı, dönemi ve sınavı seçerek senaryoları görüntüle.
@@ -180,6 +185,8 @@ export default function ScenarioList({ scenarios }: Props) {
           )}
         </div>
       </div>
+
+      {manualEditor && <div id="manual-scenario-editor" hidden={!manualOpen}>{manualEditor}</div>}
 
       {/* Dönemler yan yana */}
       <div

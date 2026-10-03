@@ -1,4 +1,12 @@
+import {readingTextError,type ReadingText} from "./reading-bank";
+import { gradeErrors, type ExamGrades } from "./exam-grades";
+import type { QuestionImage, QuestionLayout } from "./question-layout";
+import { validQuestionImage } from "./question-layout";
+import { crossword, puzzleError } from "./question-puzzle";
 export type SharedPassage = {
+  image?: QuestionImage;
+  imagePosition?: "side" | "above";
+  imageWidth?: number;
   id: string;
   text: string;
 };
@@ -25,17 +33,29 @@ export type Question = {
   // İçe aktarılan belgedeki soru numarası.
   // Yeni sınav çıktısının numarası bundan bağımsızdır.
   sourceQuestionNumber?: number;
+  images?: QuestionImage[];
+  layout?: QuestionLayout;
 };export type Requirement = { outcome: string; count: number };
 export type Scenario = { id: string; title: string; source: string; subject: string; grade: number; program: string; requirements: Requirement[] };
-export type Exam = { id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
-export type Store = { version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
+export type Exam = { grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
+export type Store = { passages?:ReadingText[]; version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
 export type Student = { id: string; first_name: string; last_name: string; student_no: string; class_id: string };
-export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [] });
+export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [], passages:[] });
 export function questionErrors(q: Question): string[] {
   const errors: string[] = [];
   if (![q.id,q.subject,q.program,q.outcome,q.text,q.answer,q.rubric,q.source].every(v => typeof v === 'string' && v.trim())) errors.push('Soru, cevap, ölçüt, kaynak ve kazanım alanlarını doldur.');
   if (!Number.isInteger(q.grade) || q.grade < 5 || q.grade > 8) errors.push('Sınıf seviyesi 5–8 olmalı.');
   if (!Number.isInteger(q.points) || q.points < 1 || q.points > 100) errors.push('Bu sürümde soru puanı 1–100 arasında tam sayı olmalı.');
+  if (q.sharedPassage && (typeof q.sharedPassage.id !== 'string' || !q.sharedPassage.id.trim() || typeof q.sharedPassage.text !== 'string' || !q.sharedPassage.text.trim() || (q.sharedPassage.image && !validQuestionImage(q.sharedPassage.image)) || (q.sharedPassage.imagePosition && !['side','above'].includes(q.sharedPassage.imagePosition)) || (q.sharedPassage.imageWidth !== undefined && (!Number.isFinite(q.sharedPassage.imageWidth) || q.sharedPassage.imageWidth < 35 || q.sharedPassage.imageWidth > 150)))) errors.push('Okuma metni veya metin görseli geçersiz.');
+  if (q.images && (!Array.isArray(q.images) || q.images.length > 4 || q.images.some(i => !validQuestionImage(i)))) errors.push('Görseller geçersiz veya bir soruda 4 görsel sınırı aşıldı.');
+  if (q.layout) {
+    const layout = q.layout;
+    if (!['standard','word-meanings','definition-words','text-types','puzzle-rows','puzzle-columns','puzzle-crossword'].includes(layout.kind) || typeof layout.prompt !== 'string' || !Array.isArray(layout.entries) || layout.entries.some(e => typeof e !== 'string') || !['auto','side','below'].includes(layout.imageLayout)) errors.push('Soru görünümü geçersiz.');
+    else if (layout.kind.startsWith('puzzle-')) {
+      if (!Array.isArray(layout.puzzle) || layout.puzzle.some(e => !e || typeof e.clue !== 'string' || typeof e.answer !== 'string' || !Array.isArray(e.revealed))) errors.push('Bulmaca verilerini doldur.');
+      else { const error = puzzleError(layout.puzzle); if(error) errors.push(error); else if(layout.kind === 'puzzle-crossword' && !crossword(layout.puzzle)) errors.push('Bu sözcükler kesiştirilemedi.'); }
+    } else if (layout.kind !== 'standard' && (!layout.prompt.trim() || !layout.entries.length || layout.entries.some(e => !e.trim()))) errors.push('Soru görünümündeki yönerge ve verilenleri doldur.');
+  }
   return errors;
 }
 export function scenarioErrors(s: Scenario): string[] {
@@ -98,5 +118,7 @@ export function decodeStore(raw: string): Store {
   for (const s of data.scenarios) if (scenarioErrors(s).length) throw new Error('Yedekte geçersiz senaryo var.');
   for (const list of [data.questions,data.scenarios,data.exams]) if (new Set(list.map(item => item.id)).size !== list.length) throw new Error('Yedekte yinelenen kimlik var.');
   for (const e of data.exams) if (!e.id || !e.title || !e.classId || !Array.isArray(e.questions) || examErrors(e.questions,e.scenario).length) throw new Error('Yedekte geçersiz sınav var.');
+  for (const exam of data.exams) if (exam.grades && gradeErrors(exam,exam.grades).length) throw new Error("Yedekte geçersiz öğrenci puanları var.");
+  if(data.passages!==undefined && (!Array.isArray(data.passages)||data.passages.length>1000||data.passages.some(t=>readingTextError(t))||new Set(data.passages.map(t=>t.id)).size!==data.passages.length))throw new Error("Yedekte geçersiz metin havuzu var.");
   return data;
 }

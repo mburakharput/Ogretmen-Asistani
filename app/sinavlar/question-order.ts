@@ -42,7 +42,7 @@ export function writingLast(questions: Question[]): Question[] {
     const code = question.outcome.trim();
 
     // Yazma yöntemi ve yaratıcı yazma kazanımları.
-    if (/^T\.Y\.\d+\.(2|5)$/.test(code)) return true;
+    if (/^T\.Y\.\d+\./.test(code)) return true;
 
     // “Cevabı yazınız” gibi kısa cevapları sona taşımaz.
     return /(?:metin|hikâye|hikaye|öykü|masal|şiir|paragraf|yazı|kompozisyon)[\s\S]{0,100}(?:yazınız|yazın\b|oluşturunuz|oluşturun\b|tamamlayınız|tamamlayın\b|devam ettir)/u.test(text);
@@ -57,4 +57,13 @@ export function writingLast(questions: Question[]): Question[] {
   );
 
   return [...normal, ...final].flat();
+}
+
+// Ortak metin bir blok olarak korunur; bloğun ilk kazanımı yerini belirler.
+export function scenarioOrder(questions: Question[], requirements: {outcome:string}[]): Question[] {
+  const ranks = new Map<string,number>();
+  requirements.forEach((requirement,index)=>{if(!ranks.has(requirement.outcome.trim()))ranks.set(requirement.outcome.trim(),index);});
+  const rank = (question: Question) => ranks.get(question.outcome.trim()) ?? requirements.length;
+  const sorted = [...questions].sort((a,b)=>rank(a)-rank(b));
+  return writingLast(sorted);
 }

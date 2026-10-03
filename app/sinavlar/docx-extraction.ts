@@ -1,8 +1,9 @@
 // Mammoth's document tree preserves automatic numbering, unlike extractRawText.
-type Node = { type:string; value?:string; children?:Node[]; numbering?:{isOrdered:boolean;level:string}|null; isBold?:boolean; isUnderline?:boolean };
+type Node = { type:string; altText?:string; value?:string; children?:Node[]; numbering?:{isOrdered:boolean;level:string}|null; isBold?:boolean; isUnderline?:boolean };
 export type DocBlock = {text:string; numbered:boolean; emphasized:string[]; image:boolean};
 function plain(node:Node):string {
   if(node.type==='text') return node.value??'';
+  if(node.type==='image') return node.altText??'';
   if(node.type==='tab') return '\t';
   if(node.type==='break') return '\n';
   return (node.children??[]).map(plain).join('');
@@ -35,7 +36,7 @@ export function blocksToExamText(blocks:DocBlock[]):string {
     }
     lines.push(block.text);
     if(block.emphasized.length && /(?:isim|fiil|altı çizili)/iu.test(blocks.map(b=>b.text).join(' ')) && block.emphasized.some(t=>t.length<20) && block.text.length>100) lines.push(`[Kaynakta vurgulanan sözcükler: ${block.emphasized.join(', ')}]`);
-    if(block.image && block.text)lines.push('[Kaynak belgede görsel var; orijinal belgeyle kontrol et.]');
+    if(block.image && block.text && !block.text.includes('[[GORSEL:'))lines.push('[Kaynak belgede görsel var; orijinal belgeyle kontrol et.]');
   }
   return lines.join('\n\n');
 }

@@ -10,6 +10,12 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import type { Exam, Question, Student } from "./model";
 import "./exam-paper.css";
+import PassageIllustration from "./PassageIllustration";
+import QuestionBody from "./QuestionBody";
+import { fitAnswerAreas } from "./fit-answer-areas";
+import { answerUnits } from "./exam-scoring";
+import { resolveQuestionLayout } from "./question-layout";
+import { crossword, puzzleError } from "./question-puzzle";
 
 export type PassagePosition = "above" | "below" | "side";
 
@@ -175,6 +181,7 @@ export default function ExamPaper(props: Props) {
   const columns = props.layout?.columns || localColumns;
 
   function updateArea(key: string, area: AnswerArea) {
+    setFitWarning("");
     const next = { ...areas, [key]: area };
 
     if (props.onLayoutChange) {
@@ -227,6 +234,59 @@ export default function ExamPaper(props: Props) {
       blank: false,
     };
 
+  const [fitWarning, setFitWarning] = useState("");
+  const autoFitKey = useRef("");
+
+  function balanceAnswers() {
+    if (!probe.current || printAnswers) return;
+    const items = groups.flatMap(group => group.items);
+    const fitted = fitAnswerAreas(
+      probe.current,
+      items.map(item => {
+        const unit = answerUnits({ ...item.question, text: item.text });
+        const layout = resolveQuestionLayout(item.question.layout, item.text);
+        const puzzle = layout?.kind.startsWith("puzzle-");
+        const entries = layout?.entries.filter(v => v.trim()).length || 0;
+        const specialized = layout && layout.kind !== "standard" && !puzzle;
+        return {
+          id: item.question.id,
+          minimum: puzzle ? 0 : specialized ? Math.max(1, entries) : unit.writing ? 4 : Math.min(4, Math.max(2, unit.count)),
+          maximum: puzzle ? 0 : specialized ? Math.max(1, entries) * (layout.kind === "word-meanings" ? 2 : 1) : unit.writing ? 32 : Math.min(10, Math.max(4, unit.count + 2)),
+          weight: unit.writing ? 4 : Math.max(1, unit.count),
+        };
+      }),
+      columnCount
+    );
+
+    if (!fitted) {
+      setFitWarning("Sorular, ortak metinler ve en az cevap alanları tek A4 kâğıdın iki yüzüne sığmıyor. Soru sayısını veya metin uzunluğunu azalt; iki sütunu da deneyebilirsin.");
+      return;
+    }
+    const next = { ...areas };
+    for (const item of items) {
+      const key = `${exam.id}:${item.question.id}`;
+      next[key] = { ...areaFor(item), lines: fitted[item.question.id] };
+    }
+    if (props.onLayoutChange) props.onLayoutChange({ columns, areas: next });
+    else setLocalAreas(next);
+    setFitWarning("");
+  }
+
+  useEffect(() => {
+    if (printAnswers || props.controls === false) return;
+    const key = JSON.stringify([
+      exam.id, props.variant, columnCount, passagePosition, maximum, groups,
+    ]);
+    let disposed = false;
+    void document.fonts.ready.then(() => {
+      if (disposed || autoFitKey.current === key) return;
+      autoFitKey.current = key;
+      balanceAnswers();
+    });
+    return () => { disposed = true; };
+  }, [groups, columnCount, passagePosition, printAnswers, exam.id, props.variant, props.controls, maximum]);
+
+
   useLayoutEffect(() => {
     let disposed = false;
 
@@ -252,6 +312,8 @@ const backLimit = printAnswers
   ? frontLimit
   : (backRuler?.getBoundingClientRect().height ||
       ruler.getBoundingClientRect().height) - 2;
+
+if (frontLimit <= 0 || backLimit <= 0) return;
 
 const blocks = Array.from(
   probe.current.querySelectorAll<HTMLElement>(
@@ -333,7 +395,7 @@ blocks.forEach((block, index) => {
     setActualOverflow(
       Array.from(nodes || []).some(
         (node) =>
-          node.scrollHeight > node.clientHeight + 2
+          node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2
       )
     );
   }, [
@@ -356,7 +418,15 @@ blocks.forEach((block, index) => {
     tooTall ||
     actualOverflow ||
     (!printAnswers && pages.length > 2) ||
-    !copies.length;
+    !copies.length ||
+    (!printAnswers && !!fitWarning) ||
+    groups.some(group => group.items.some(item => {
+      if (!item.question.images?.length && !item.question.sharedPassage?.image && /(?:aşağıdaki|yandaki|verilen)\s+(?:görsel|karikatür|resim|fotoğraf)/iu.test(item.text)) return true;
+      const layout = resolveQuestionLayout(item.question.layout, item.text);
+      if (!layout || layout.kind === 'standard') return false;
+      if (layout.kind.startsWith('puzzle-')) return !!puzzleError(layout.puzzle || []) || (layout.kind === 'puzzle-crossword' && !crossword(layout.puzzle || []));
+      return !layout.prompt.trim() || !layout.entries.length || layout.entries.some(e => !e.trim());
+    }));
 
   useEffect(() => {
     props.onReady?.(!invalid);
@@ -378,70 +448,10 @@ blocks.forEach((block, index) => {
       ? [...pages, [[]]]
       : pages;
 
-  function renderQuestion(item: Item) {
-    const question = item.question;
+  function renderQuestion(item: Item, readingPosition?:PassagePosition) {
     const area = areaFor(item);
-
-    return (
-      <article
-        className="draft-question"
-        key={question.id}
-      >
-        <div className="draft-question-start">
-  {!printAnswers && (
-    <span
-      className="draft-score"
-      aria-label={`${item.number}. sorunun öğretmen puanı`}
-    />
-  )}
-
-  <p className="draft-text">
-    <strong>{item.number}. Soru</strong>{" "}
-    {item.text.trimEnd()}{" "}
-    <span className="draft-question-points">
-      ({question.points} puan)
-    </span>
-  </p>
-</div>
-
-        {printAnswers ? (
-          <div className="draft-answer-key">
-            <p className="draft-text">
-              <strong>Cevap: </strong>
-              {question.answer}
-            </p>
-
-            <p className="draft-text">
-              <strong>Puanlama: </strong>
-              {question.rubric}
-            </p>
-
-            <p className="draft-text">
-              <strong>Kazanım: </strong>
-              {question.outcome}
-            </p>
-          </div>
-        ) : (
-          <div
-            className={
-              area.blank
-                ? "draft-blank-answer"
-                : "draft-answer-lines"
-            }
-          >
-            {Array.from(
-              { length: area.lines },
-              (_, index) => (
-                <div
-                  className="draft-answer-line"
-                  key={index}
-                />
-              )
-            )}
-          </div>
-        )}
-      </article>
-    );
+    return <QuestionBody key={item.question.id} question={item.question} text={item.text}
+      readingPosition={readingPosition} number={item.number} lines={area.lines} blank={area.blank} printAnswers={printAnswers} />;
   }
 
   function renderGroup(index: number) {
@@ -451,15 +461,13 @@ blocks.forEach((block, index) => {
     if (!group.passage) {
       return (
         <div className="draft-group">
-          {group.items.map(renderQuestion)}
+          {group.items.map(item=>renderQuestion(item,group.passage?passagePosition:undefined))}
         </div>
       );
     }
 
     const text = (
-      <div className="draft-passage">
-        <p className="draft-text">{group.passage}</p>
-      </div>
+      <PassageIllustration text={group.passage} passage={group.items.find(item=>item.question.sharedPassage?.image)?.question.sharedPassage || group.items[0]?.question.sharedPassage} />
     );
 
     const direction =
@@ -482,7 +490,7 @@ blocks.forEach((block, index) => {
             {text}
             <div>
               {direction}
-              {group.items.map(renderQuestion)}
+              {group.items.map(item=>renderQuestion(item,group.passage?passagePosition:undefined))}
             </div>
           </>
         ) : (
@@ -499,7 +507,7 @@ blocks.forEach((block, index) => {
               </>
             )}
 
-            {group.items.map(renderQuestion)}
+            {group.items.map(item=>renderQuestion(item,group.passage?passagePosition:undefined))}
           </>
         )}
       </div>
@@ -613,6 +621,10 @@ blocks.forEach((block, index) => {
             Her sorunun cevap alanını aşağıdan ayarlayabilirsin.
           </p>
 
+          {!printAnswers && <>
+            <button type="button" onClick={balanceAnswers}>Cevap alanlarını iki yüze dengele</button>
+            {fitWarning && <p role="alert">{fitWarning}</p>}
+          </>}
           <label>
             Sayfa düzeni
             <select
@@ -650,16 +662,14 @@ blocks.forEach((block, index) => {
                         <input
                           type="number"
                           min={0}
-                          max={16}
+                          max={32}
                           value={area.lines}
                           onChange={(event) =>
                             updateArea(key, {
                               ...area,
                               lines: Math.max(
                                 0,
-                                Math.min(
-                                  16,
-                                  Number(event.target.value) || 0
+                                Math.min(32, Number(event.target.value) || 0
                                 )
                               ),
                             })

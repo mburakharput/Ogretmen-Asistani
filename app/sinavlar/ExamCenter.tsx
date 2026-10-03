@@ -25,11 +25,17 @@ import { MEB_SCENARIOS, randomQuestions } from "./meb-curriculum";
 import ExamPaper from "./ExamPaper";
 import type { PassagePosition } from "./ExamPaper";
 import MebScenarioImport from "./MebScenarioImport";
+import ReadingTextBank from "./ReadingTextBank";
 import ScenarioList from "./ScenarioList";
 import QuestionAnswerAssistant from "./QuestionAnswerAssistant";
+import QuestionMediaEditor from "./QuestionMediaEditor";
 import ExamBuilder from "./ExamBuilder";
 import Grade5BankSeed from "./Grade5BankSeed";
 import { createClient as createBrowserSupabase } from "../../utils/supabase/client";
+import ExamOutcomeAnalysis from "./ExamOutcomeAnalysis";
+import ExamScorePhotoImport from "./ExamScorePhotoImport";
+import ExamGradeEntry from "./ExamGradeEntry";
+import SaveExamPreview from "./SaveExamPreview";
 import ExamPrintFlow from "./ExamPrintFlow";
 
 const KEY = "ogretmen-asistani:sinav-merkezi:v1";
@@ -126,6 +132,10 @@ export default function ExamCenter({
   const [scenarioId, setScenarioId] = useState("");
   const [selectionMode, setSelectionMode] = useState("random");
   const [selected, setSelected] = useState<Question[]>([]);
+  const [analysisId,setAnalysisId] = useState<string | null>(null);
+  const [photoExamId,setPhotoExamId] = useState<string|null>(null);
+  const [gradingId, setGradingId] = useState<string | null>(null);
+  const [gradesDirty, setGradesDirty] = useState(false);
   const [preview, setPreview] = useState<Exam | null>(null);
   const [printAnswers, setPrintAnswers] = useState(false);
   const [personal, setPersonal] = useState(true);
@@ -350,7 +360,7 @@ function deleteAllQuestions() {
         questions: [
           ...store.questions.filter(
             (saved) => saved.id !== item.id
-          ),
+          ).map(saved=>item.sharedPassage && saved.sharedPassage?.id===item.sharedPassage.id ? {...saved,sharedPassage:structuredClone(item.sharedPassage),approved:false} : saved),
           item,
         ],
       })
@@ -496,6 +506,7 @@ function deleteAllQuestions() {
   ["home", "Genel bakış"],
   ["import", "Sınav yükle"],
   ["pool", "Soru havuzu"],
+  ["texts", "Metin havuzu"],
   ["scenarios", "Senaryolar"],
   ["wizard", "Sınav hazırla"],
   ["exams", "Sınavlarım"],
@@ -572,6 +583,8 @@ function deleteAllQuestions() {
               key={id}
               className={tab === id ? button : secondary}
               onClick={() => {
+                if (gradesDirty && id !== tab && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden bu ekrandan çıkılsın mı?")) return;
+                if(id !== tab) {setGradesDirty(false);setGradingId(null);}
                 setTab(id);
                 setMessage("");
               }}
@@ -706,6 +719,8 @@ function deleteAllQuestions() {
                   <h2 className="text-lg font-bold">
                     {question.id ? "Soruyu düzenle" : "Soru ekle"}
                   </h2>
+<QuestionMediaEditor key={question.id || "new-question"} question={question} disabled={!loaded || locked}
+  onChange={patch => setQuestion(current => ({ ...current, ...patch, approved: false }))} />
 <QuestionAnswerAssistant
   question={question}
   disabled={!loaded || locked}
@@ -977,6 +992,7 @@ function deleteAllQuestions() {
               </section>
             )}
 
+            <div hidden={tab!=="texts"}><ReadingTextBank store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div>
             {tab === "scenarios" && (
               <section className="space-y-4">
                 <MebScenarioImport
@@ -1008,7 +1024,8 @@ function deleteAllQuestions() {
                   Hizmetleri →
                 </a>
 
-                <div className="rounded-2xl border bg-white p-5">
+                <ScenarioList scenarios={allScenarios} manualEditor={
+<div className="rounded-2xl border bg-white p-5">
                   <h2 className="text-lg font-bold">
                     Senaryo dağılımını elle ekle
                   </h2>
@@ -1091,8 +1108,7 @@ function deleteAllQuestions() {
                     Dağılımı kaydet
                   </button>
                 </div>
-
-                              <ScenarioList scenarios={allScenarios} />
+                } />
             </section>
           )}
 
@@ -1134,6 +1150,7 @@ function deleteAllQuestions() {
 </div>
             {tab === "exams" && (
               <section className="space-y-4">
+                {preview && !store.exams.some(exam=>exam.id===preview.id) && <SaveExamPreview key={preview.id} exam={preview} disabled={!loaded||locked} onSave={exam=>{const saved=persist({...store,exams:[...store.exams,exam]});if(saved){setPreview(exam);setMessage("Sınav programa kaydedildi. Puanları gir düğmesini kullanabilirsin.");}return saved;}} />}
                 {!store.exams.length && (
                   <p className="p-8 text-center text-slate-500">
                     Henüz sınav hazırlanmadı.
@@ -1157,117 +1174,26 @@ function deleteAllQuestions() {
                       </p>
                     </div>
 
+                    <button type="button" className={secondary} onClick={()=>{if(gradesDirty && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden analize geçilsin mi?"))return;setGradesDirty(false);setGradingId(null);setPreview(null);setPhotoExamId(null);setAnalysisId(analysisId===exam.id?null:exam.id);}}>Kazanım analizi</button>
+                    <button type="button" className={button} disabled={!loaded || locked} onClick={()=>{if(gradesDirty && gradingId!==exam.id && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden diğer sınava geçilsin mi?"))return; if(gradingId!==exam.id)setGradesDirty(false);setAnalysisId(null);setPhotoExamId(null);setGradingId(exam.id);setPreview(null);}}>Puanları gir</button>
                     <button
                       className={secondary}
                       onClick={() => {
+                        if(gradesDirty && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden önizlemeye geçilsin mi?"))return;
+                        setGradesDirty(false);setGradingId(null);setAnalysisId(null);setPhotoExamId(null);
                         setPreview(exam);
                         setPrintAnswers(false);
                       }}
                     >
                       Çıktı önizle
                     </button>
+                    <button type="button" className={secondary} disabled={!loaded||locked} onClick={()=>{if(gradesDirty&&!window.confirm("Kaydedilmemiş puanlar var. Fotoğraf okumaya geçilsin mi?"))return;setGradesDirty(false);setGradingId(null);setAnalysisId(null);setPreview(null);setPhotoExamId(photoExamId===exam.id?null:exam.id);}}>Fotoğraftan puan oku</button>
+                    {gradingId===exam.id && <div className="w-full min-w-0 basis-full"><ExamGradeEntry key={exam.id} exam={exam} students={students.filter(student=>student.class_id===exam.classId)} disabled={!loaded||locked} onDirtyChange={setGradesDirty} onClose={()=>{setGradesDirty(false);setGradingId(null);}} onSave={grades=>persist({...store,exams:store.exams.map(item=>item.id===exam.id?{...item,grades}:item)})}/></div>}
+                    {photoExamId===exam.id && <div className="w-full min-w-0 basis-full"><ExamScorePhotoImport exam={exam} students={students.filter(student=>student.class_id===exam.classId)} disabled={!loaded||locked} onClose={()=>setPhotoExamId(null)} onSave={grades=>persist({...store,exams:store.exams.map(item=>item.id===exam.id?{...item,grades}:item)})}/></div>}
+                    {analysisId===exam.id && <div className="w-full min-w-0 basis-full"><ExamOutcomeAnalysis key={exam.id} exam={exam} onClose={()=>setAnalysisId(null)}/></div>}
                   </article>
                 ))}
 
-                {preview && (
-                  <div className="hidden">
-                    <h2 className="font-bold">
-                      Çıktı: {preview.title}
-                    </h2>
-
-                    <div className="my-4 flex flex-wrap gap-3">
-                      <label className="text-sm">
-                        <input
-                          type="checkbox"
-                          checked={printAnswers}
-                          onChange={(event) =>
-                            setPrintAnswers(event.target.checked)
-                          }
-                        />{" "}
-                        Öğretmen cevap anahtarı
-                      </label>
-
-                      {!printAnswers && (
-                        <label className="text-sm">
-                          <input
-                            type="checkbox"
-                            checked={personal}
-                            onChange={(event) =>
-                              setPersonal(event.target.checked)
-                            }
-                          />{" "}
-                          Öğrenci bilgileri basılı (
-                          {classStudents.length} öğrenci)
-                        </label>
-                      )}
-                    </div>
-
-                    <div className="my-4 grid gap-3 sm:grid-cols-2">
-                      <Field title="Ortak metnin yerleşimi">
-                        <select
-                          className={input}
-                          value={passagePosition}
-                          onChange={(event) =>
-                            setPassagePosition(
-                              event.target.value as PassagePosition
-                            )
-                          }
-                        >
-                          <option value="above">
-                            Metin üstte — yukarıdaki metne göre
-                          </option>
-                          <option value="below">
-                            Metin yönergenin altında — aşağıdaki metne göre
-                          </option>
-                          <option value="side">
-                            Metin solda — yandaki metne göre
-                          </option>
-                        </select>
-                      </Field>
-
-                      <Field title="Her soru için cevap satırı">
-                        <input
-                          type="number"
-                          min={2}
-                          max={20}
-                          className={input}
-                          value={answerLines}
-                          onChange={(event) =>
-                            setAnswerLines(
-                              Math.max(
-                                2,
-                                Math.min(
-                                  20,
-                                  Number(event.target.value) || 2
-                                )
-                              )
-                            )
-                          }
-                        />
-                      </Field>
-                    </div>
-
-                    <button
-                      className={button}
-                      disabled={
-                        !printAnswers &&
-                        personal &&
-                        !classStudents.length
-                      }
-                      onClick={() => window.print()}
-                    >
-                      Yazdır / PDF olarak kaydet
-                    </button>
-
-                    <p className="mt-3 text-xs text-slate-500">
-                      Önce aşağıdaki önizlemeyi kontrol et.
-                      Yazdırma ekranında A4 ve %100 ölçek seç.
-                      Çift taraflı çıktı için uzun kenardan
-                      çevir ayarını kullan. İki sayfa sınırı
-                      henüz otomatik kontrol edilmiyor.
-                    </p>
-                  </div>
-                )}
               </section>
             )}
 
@@ -1302,7 +1228,9 @@ function deleteAllQuestions() {
         )}
       </div>
 
-      {tab === "exams" && preview && (
+      {tab === "exams" && preview && !gradingId && !photoExamId && !analysisId && (
+  <section className="w-full">
+    <div className="mb-3 flex items-center justify-between gap-3 print:hidden"><h2 className="font-bold">Çıktı önizle · {preview.title}</h2><button type="button" className={secondary} onClick={()=>setPreview(null)}>Önizlemeyi kapat</button></div>
   <ExamPrintFlow
     key={`${preview.id}:${preview.createdAt}`}
     exam={preview}
@@ -1314,6 +1242,7 @@ function deleteAllQuestions() {
     }
     students={classStudents}
   />
+  </section>
 )}
     </main>
   );
