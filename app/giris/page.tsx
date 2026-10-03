@@ -10,6 +10,8 @@ export default function GirisPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resetSent,setResetSent]=useState(false);
+  async function reset(){if(!email.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){setError("Önce e-posta adresini yaz.");return;}setLoading(true);setError("");try{const {error}=await createClient().auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+"/auth/sifre-donus"});if(error)throw error;setResetSent(true);}catch{setError("Sıfırlama e-postası gönderilemedi. Biraz sonra tekrar dene.");}finally{setLoading(false);}}
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,6 +107,8 @@ export default function GirisPage() {
             {loading ? "Giriş yapılıyor…" : "Giriş Yap"}
           </button>
         </form>
+        <button type="button" disabled={loading} onClick={()=>void reset()} className="mt-4 text-sm font-semibold text-blue-700 underline">Şifremi unuttum</button>
+        {resetSent&&<p role="status" className="mt-3 rounded bg-blue-50 p-3 text-sm">Bu adrese kayıtlı hesap varsa sıfırlama e-postası gönderildi. Gelen kutunu ve spam klasörünü kontrol et. Bağlantıyı e-postayı istediğin aynı tarayıcıda aç.</p>}
       </section>
     </main>
   );
