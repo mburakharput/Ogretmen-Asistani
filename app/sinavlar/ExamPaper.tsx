@@ -1,5 +1,6 @@
 "use client";
 
+import {useAccountProfile} from "../components/AccountProfile";
 import {
   useEffect,
   useLayoutEffect,
@@ -7,11 +8,13 @@ import {
   useRef,
   useState,
 } from "react";
+import {paperQrValue,studentPaperCode,displayPaperCode} from "./paper-identity";
 import { QRCodeSVG } from "qrcode.react";
 import type { Exam, Question, Student } from "./model";
 import "./exam-paper.css";
 import PassageIllustration from "./PassageIllustration";
 import QuestionBody from "./QuestionBody";
+import {paperRows} from "./paper-rows";
 import { fitAnswerAreas } from "./fit-answer-areas";
 import { answerUnits } from "./exam-scoring";
 import { resolveQuestionLayout } from "./question-layout";
@@ -155,6 +158,7 @@ function suggestedLines(text: string, maximum: number) {
 }
 
 export default function ExamPaper(props: Props) {
+ const profile=useAccountProfile();
   const {
     exam,
     school,
@@ -171,6 +175,7 @@ export default function ExamPaper(props: Props) {
     [exam.questions]
   );
 
+  const fullWidth=(index:number)=>{const group=groups[index];if(!group)return true;return (group.passage?.length||0)>450||group.items.length>1||group.items.some(item=>item.question.images?.length||item.question.sharedPassage?.image||answerUnits(item.question).writing||item.text.length>400||["text-types","puzzle-crossword","puzzle-rows","puzzle-columns"].includes(item.question.layout?.kind||""));};
   const [localAreas, setLocalAreas] = useState<
     Record<string, AnswerArea>
   >({});
@@ -192,6 +197,8 @@ export default function ExamPaper(props: Props) {
   }
 
   function updateColumns(nextColumns: number) {
+    setFitWarning("");
+    setAutoFitNotice("");
     if (props.onLayoutChange) {
       props.onLayoutChange({
         columns: nextColumns,
@@ -235,14 +242,13 @@ export default function ExamPaper(props: Props) {
     };
 
   const [fitWarning, setFitWarning] = useState("");
-  const autoFitKey = useRef("");
+  const overflowFitKey = useRef("");
+  const [autoFitNotice,setAutoFitNotice]=useState("");
 
   function balanceAnswers() {
     if (!probe.current || printAnswers) return;
     const items = groups.flatMap(group => group.items);
-    const fitted = fitAnswerAreas(
-      probe.current,
-      items.map(item => {
+    const fitItems = items.map(item => {
         const unit = answerUnits({ ...item.question, text: item.text });
         const layout = resolveQuestionLayout(item.question.layout, item.text);
         const puzzle = layout?.kind.startsWith("puzzle-");
@@ -254,12 +260,12 @@ export default function ExamPaper(props: Props) {
           maximum: puzzle ? 0 : specialized ? Math.max(1, entries) * (layout.kind === "word-meanings" ? 2 : 1) : unit.writing ? 32 : Math.min(10, Math.max(4, unit.count + 2)),
           weight: unit.writing ? 4 : Math.max(1, unit.count),
         };
-      }),
-      columnCount
-    );
+      });
+    const nextColumns=columnCount;
+    const fitted=fitAnswerAreas(probe.current,fitItems,nextColumns);
 
     if (!fitted) {
-      setFitWarning("Sorular, ortak metinler ve en az cevap alanları tek A4 kâğıdın iki yüzüne sığmıyor. Soru sayısını veya metin uzunluğunu azalt; iki sütunu da deneyebilirsin.");
+      setFitWarning("Sorular, ortak metinler ve en az cevap alanları tek A4 kâğıdın iki yüzüne sığmıyor. Otomatik yerleşim denendi. Metni kısaltmak veya soru sayısını azaltmak gerekiyor.");
       return;
     }
     const next = { ...areas };
@@ -267,25 +273,11 @@ export default function ExamPaper(props: Props) {
       const key = `${exam.id}:${item.question.id}`;
       next[key] = { ...areaFor(item), lines: fitted[item.question.id] };
     }
-    if (props.onLayoutChange) props.onLayoutChange({ columns, areas: next });
-    else setLocalAreas(next);
+    const changed=nextColumns!==columns||items.some(item=>areas[`${exam.id}:${item.question.id}`]?.lines!==fitted![item.question.id]);
+    if(changed){if (props.onLayoutChange) props.onLayoutChange({ columns:nextColumns, areas: next });else{setLocalAreas(next);setLocalColumns(nextColumns);}}
+    setAutoFitNotice(nextColumns!==columnCount?"Taşmayı önlemek için karma yerleşime geçildi; geniş sorular tek, kısa sorular iki sütunda dengelendi.":"Cevap alanları iki yüze otomatik dengelendi.");
     setFitWarning("");
   }
-
-  useEffect(() => {
-    if (printAnswers || props.controls === false) return;
-    const key = JSON.stringify([
-      exam.id, props.variant, columnCount, passagePosition, maximum, groups,
-    ]);
-    let disposed = false;
-    void document.fonts.ready.then(() => {
-      if (disposed || autoFitKey.current === key) return;
-      autoFitKey.current = key;
-      balanceAnswers();
-    });
-    return () => { disposed = true; };
-  }, [groups, columnCount, passagePosition, printAnswers, exam.id, props.variant, props.controls, maximum]);
-
 
   useLayoutEffect(() => {
     let disposed = false;
@@ -321,6 +313,10 @@ const blocks = Array.from(
   )
 );
 
+if(columnCount===2){
+ const result=paperRows(blocks.map((block,index)=>({height:block.getBoundingClientRect().height,full:fullWidth(index)})),frontLimit,backLimit);
+ setTooTall(result.tooTall);setPages(current=>JSON.stringify(current)===JSON.stringify(result.pages)?current:result.pages);return;
+}
 const stacks: number[][] = [[]];
 let used = 0;
 let oversize = false;
@@ -413,6 +409,19 @@ blocks.forEach((block, index) => {
     columnCount,
   ]);
 
+  useEffect(()=>{
+    if(printAnswers||props.controls===false||(!tooTall&&!actualOverflow&&pages.length<=2))return;
+    const key=JSON.stringify([exam.id,groups,columnCount,areas,passagePosition,maximum,personal]);
+    if(overflowFitKey.current===key)return;
+    let disposed=false;
+    void document.fonts.ready.then(async()=>{
+      const images=Array.from(probe.current?.querySelectorAll("img")||[]);
+      await Promise.all(images.map(image=>image.decode().catch(()=>{})));
+      if(disposed||overflowFitKey.current===key)return;
+      overflowFitKey.current=key;balanceAnswers();
+    });return()=>{disposed=true;};
+  },[tooTall,actualOverflow,pages.length,groups,areas,columnCount,passagePosition,maximum,printAnswers,props.controls,exam.id]);
+
   const invalid =
     !pages.length ||
     tooTall ||
@@ -442,11 +451,7 @@ blocks.forEach((block, index) => {
     printAnswers,
   ]);
 
-  // Her öğrenci mutlaka iki yüz alır.
-  const pageList =
-    !printAnswers && pages.length === 1
-      ? [...pages, [[]]]
-      : pages;
+  const pageList = pages;
 
   function renderQuestion(item: Item, readingPosition?:PassagePosition) {
     const area = areaFor(item);
@@ -514,24 +519,12 @@ blocks.forEach((block, index) => {
     );
   }
 
+  const qrLayout=personal&&!printAnswers;
   function header(
     student: Student | null,
     page: number
   ) {
-    const qr = JSON.stringify({
-      v: 1,
-      layout: "grouped-ab-v1",
-      examId: exam.id,
-      examVersion: exam.createdAt,
-      variant: props.variant || "single",
-      classId: exam.classId,
-      className,
-      studentId: student?.id ?? null,
-      studentNo: student?.student_no ?? null,
-      firstName: student?.first_name ?? null,
-      lastName: student?.last_name ?? null,
-      page: page + 1,
-    });
+    const qr=student?paperQrValue(exam,student,props.variant||"A",page+1):"";
 
     return (
       <header className="draft-header">
@@ -564,7 +557,7 @@ blocks.forEach((block, index) => {
             <QRCodeSVG
               value={qr}
               size={100}
-              level="M"
+              level="H"
               marginSize={4}
               title="Öğrenci sınav grup ve sayfa kodu"
             />
@@ -606,10 +599,10 @@ blocks.forEach((block, index) => {
 
   return (
     <div
-      className={`exam-print draft-print ${
+      className={`exam-print draft-print ${personal&&!printAnswers?"draft-qr-layout":""} ${
         invalid ? "draft-invalid" : "draft-ready"
       } ${
-        columnCount === 2 ? "draft-two-columns" : ""
+        columnCount === 2 ? "draft-two-columns draft-mixed-layout" : ""
       }`}
     >
       {props.controls !== false && (
@@ -624,6 +617,7 @@ blocks.forEach((block, index) => {
           {!printAnswers && <>
             <button type="button" onClick={balanceAnswers}>Cevap alanlarını iki yüze dengele</button>
             {fitWarning && <p role="alert">{fitWarning}</p>}
+            {!fitWarning&&autoFitNotice&&<p role="status">{autoFitNotice}</p>}
           </>}
           <label>
             Sayfa düzeni
@@ -636,7 +630,7 @@ blocks.forEach((block, index) => {
               }
             >
               <option value={1}>Tek sütun</option>
-              <option value={2}>İki sütun</option>
+              <option value={2}>Akıllı karma yerleşim</option>
             </select>
           </label>
 
@@ -706,7 +700,7 @@ blocks.forEach((block, index) => {
                   : `${pages.length} yüz gerekiyor veya bir bölüm taşıyor. Cevap alanlarını azaltabilir ya da iki sütun seçebilirsin.`
               : printAnswers
                 ? `Öğretmen anahtarı: ${pages.length} sayfa.`
-                : "Hazır: bir A4 yaprak, ön ve arka yüz."}
+                : `Hazır: ${pages.length === 1 ? "tek yüz" : "bir A4 yaprak, ön ve arka yüz"}.`}
           </p>
 
           <button
@@ -734,6 +728,8 @@ blocks.forEach((block, index) => {
         {groups.map((_, index) => (
           <div
             className="draft-measure-block"
+            data-full-width={fullWidth(index)?"true":"false"}
+            style={{width:columnCount===2&&!fullWidth(index)?"87.5mm":"180mm"}}
             key={index}
           >
             {renderGroup(index)}
@@ -755,9 +751,10 @@ blocks.forEach((block, index) => {
                 key={page}
               >
                 {(printAnswers || page === 0) && header(student, page)}
+                {!printAnswers&&page>0&&qrLayout&&<div className="draft-back-identity"><span>Arka yüz · Kâğıt kodu: {student?displayPaperCode(studentPaperCode(exam,student,props.variant||"A")):"—"}<br/>QR alanlarını boş bırakınız.</span>{student&&<QRCodeSVG value={paperQrValue(exam,student,props.variant||"A",page+1)} size={100} level="H" marginSize={4} title="Arka yüz kâğıt kimliği"/>}</div>}
 
                 <div className="draft-page-body">
-                  {stacks.map((indices, column) => (
+                  {columnCount===2 ? stacks.map((indices,row)=><div className={"draft-mixed-row "+(fullWidth(indices[0])?"draft-full-row":"draft-short-row")} key={row}>{indices.map(index=><div className="draft-mixed-cell" key={index}>{renderGroup(index)}</div>)}</div>) : stacks.map((indices, column) => (
                     <div
                       className="draft-page-column"
                       key={column}
@@ -777,8 +774,9 @@ blocks.forEach((block, index) => {
                   ))}
                 </div>
 
-                <footer className="draft-footer">
+                <footer className="draft-footer draft-signed-footer">{student&&!printAnswers&&<div className="draft-backup-qr"><QRCodeSVG value={paperQrValue(exam,student,props.variant||"A",page+1)} size={100} level="H" marginSize={4} title="Yedek kâğıt kimliği"/></div>}<span className="draft-footer-reference">
                   {className}
+                  {student&&!printAnswers&&<><br/>Kâğıt: {displayPaperCode(studentPaperCode(exam,student,props.variant||"A"))}<br/>QR alanlarını boş bırakınız.</>}
                   {" · "}
                   {student &&
                     `Öğrenci no: ${student.student_no} · `}
@@ -789,6 +787,7 @@ blocks.forEach((block, index) => {
                     (page === 0
                       ? " · Ön yüz"
                       : " · Arka yüz")}
+                  </span>{!printAnswers&&page===pageList.length-1&&<span className="draft-teacher-signature"><strong>{profile.teacherName}</strong><span> · Başarılar dilerim.</span></span>}
                 </footer>
               </section>
             ))}

@@ -1,3 +1,4 @@
+import SavedExamResults from "../../../../sinavlar/SavedExamResults";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClassById } from "../../../../data/school";
@@ -175,12 +176,7 @@ export default async function StudentPage({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <SummaryCard
-              icon="📝"
-              title="Sınav Ortalaması"
-              value="—"
-              detail="Henüz sınav verisi yok"
-            />
+            <SavedExamResults classId={classId} studentId={studentId} summary/>
 
             <SummaryCard
               icon="📚"
@@ -210,6 +206,7 @@ export default async function StudentPage({
           </div>
         </section>
 
+        <SavedExamResults classId={classId} studentId={studentId}/>
         {/* AKADEMİK */}
         <ModuleSection
           title="Akademik"

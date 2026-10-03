@@ -7,6 +7,6 @@ export function examReadingLanguage(text:string,position?:"above"|"below"|"side"
  if(/^metne\s+göre\b/iu.test(text))return text.replace(/^metne\s+göre/iu,`${location} metne göre`);
  if(/^metindeki\b/iu.test(text))return text.replace(/^metindeki/iu,`${location} metindeki`);
  if(/^metinden\b/iu.test(text))return text.replace(/^metinden/iu,`${location} metinden`);
- if(/^(?:metnin|metne|okuduğunuz\s+metnin)\b/iu.test(text))return `${location} metne göre, ${text[0].toLocaleLowerCase("tr-TR")}${text.slice(1)}`;
+ if(/^(?:metnin|okuduğunuz\s+metnin)\b/iu.test(text))return text.replace(/^(?:metnin|okuduğunuz\s+metnin)/iu,`${location} metnin`);
  return `${location} metne göre, ${text[0]?.toLocaleLowerCase("tr-TR")||""}${text.slice(1)}`;
 }

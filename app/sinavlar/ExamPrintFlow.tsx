@@ -1,5 +1,7 @@
 "use client";
 
+import useAccountPreference from "./useAccountPreference";
+import {useEditExitGuard} from "./edit-exit-guard";
 import { useEffect, useMemo, useState } from "react";
 import ExamPaper, {
   type PaperLayout,
@@ -110,64 +112,19 @@ export default function ExamPrintFlow({
     [exam]
   );
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(key);
+  const preferences=useAccountPreference<{excluded:string[];assignments:Record<string,GroupName>;ab:boolean;position:PassagePosition;lines:number;layout:PaperLayout}>(key);
+  const selections={excluded,assignments,ab,position,lines,layout};
+  const [baseline,setBaseline]=useState("");
+  useEditExitGuard(loaded&&!!baseline&&JSON.stringify(selections)!==baseline,()=>setLoaded(false),"exams");
+  useEffect(()=>{if(!preferences.ready)return;const saved=preferences.value;
+   const excluded=Array.isArray(saved?.excluded)?saved.excluded.filter(id=>typeof id==="string"):[];
+   const assignments=saved?.assignments&&typeof saved.assignments==="object"?Object.fromEntries(Object.entries(saved.assignments).filter(([,g])=>g==="A"||g==="B")) as Record<string,GroupName>:{};
+   const ab=saved?.ab===true;const position:PassagePosition=["above","side"].includes(saved?.position||"")?saved!.position:"above";const lines=Number.isInteger(saved?.lines)&&saved!.lines>=2&&saved!.lines<=16?saved!.lines:6;
+   const layout:PaperLayout=saved?.layout&&[1,2].includes(saved.layout.columns)&&saved.layout.areas&&typeof saved.layout.areas==="object"?saved.layout:{columns:1,areas:{}};
+   setExcluded(excluded);setAssignments(assignments);setAb(ab);setPosition(position);setLines(lines);setLayout(layout);setBaseline(JSON.stringify({excluded,assignments,ab,position,lines,layout}));setLoaded(true);
+  },[preferences.ready]);
+  async function savePreferences(){if(await preferences.save(selections)){setBaseline(JSON.stringify(selections));setStorageNote("Çıktı seçimleri hesabına kaydedildi.");}}
 
-      if (raw) {
-        const saved = JSON.parse(raw);
-
-        if (Array.isArray(saved.excluded)) {
-          setExcluded(
-            saved.excluded.filter(
-              (id: unknown) => typeof id === "string"
-            )
-          );
-        }
-
-        if (
-          saved.assignments &&
-          typeof saved.assignments === "object"
-        ) {
-          setAssignments(
-            Object.fromEntries(
-              Object.entries(saved.assignments).filter(
-                ([, group]) =>
-                  group === "A" || group === "B"
-              )
-            ) as Record<string, GroupName>
-          );
-        }
-
-        setAb(saved.ab === true);
-      }
-    } catch {
-      setStorageNote(
-        "Öğrenci seçimleri okunamadı; bu oturumda yeniden seçebilirsin."
-      );
-    }
-
-    setLoaded(true);
-  }, [key]);
-
-  useEffect(() => {
-    if (!loaded) return;
-
-    try {
-      localStorage.setItem(
-        key,
-        JSON.stringify({
-          excluded,
-          assignments,
-          ab,
-        })
-      );
-    } catch {
-      setStorageNote(
-        "Seçimler bu oturumda kullanılabilir; tarayıcıya kaydedilemedi."
-      );
-    }
-  }, [key, loaded, excluded, assignments, ab]);
 
   const groupOf = (student: Student): GroupName =>
     assignments[student.id] ||
@@ -509,6 +466,7 @@ export default function ExamPrintFlow({
           </>
         )}
 
+        <div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" className="rounded-xl border px-4 py-2" disabled={!preferences.ready||preferences.busy} onClick={()=>void savePreferences()}>Çıktı düzenini ve öğrenci seçimlerini hesabıma kaydet</button><p role="status" className="text-sm">{preferences.message}</p><button type="button" className="rounded-xl border px-4 py-2" disabled={!preferences.ready||preferences.busy} onClick={()=>{try{const raw=localStorage.getItem(key);if(!raw){setStorageNote("Bu bilgisayarda eski çıktı seçimi bulunamadı.");return;}if(!confirm("Bu bilgisayardaki eski A/B dağılımı ve öğrenci seçimleri açılsın mı? Sonra hesabıma kaydet düğmesine bas."))return;const saved=JSON.parse(raw);setExcluded(Array.isArray(saved.excluded)?saved.excluded.filter((v:unknown)=>typeof v==="string"):[]);setAssignments(saved.assignments&&typeof saved.assignments==="object"?Object.fromEntries(Object.entries(saved.assignments).filter(([,g])=>g==="A"||g==="B")) as Record<string,GroupName>:{});setAb(saved.ab===true);}catch{setStorageNote("Eski seçimler açılamadı.");}}}>Eski bilgisayar seçimlerini al</button></div>
         {storageNote && (
           <p
             role="status"

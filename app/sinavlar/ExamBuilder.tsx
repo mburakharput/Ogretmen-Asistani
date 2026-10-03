@@ -1,5 +1,7 @@
 "use client";
 
+import {useEditExitGuard} from "./edit-exit-guard";
+import useLocalDraft from "./useLocalDraft";
 import PassageMediaEditor from "./PassageMediaEditor";
 import VocabularyPuzzleWizard from "./VocabularyPuzzleWizard";
 import { useEffect, useRef, useState } from "react";
@@ -152,6 +154,16 @@ useEffect(() => {
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(40);
   const [message, setMessage] = useState("");
+
+  const [initialDate]=useState(date);
+  useEditExitGuard(ids.length>0||Object.keys(questionOverrides).length>0||!!scenarioId||mode!=="scenario"||classId!==defaultClass||program!==year||term!=="1"||number!=="1"||title!=="Türkçe Yazılı Sınavı"||date!==initialDate||duration!==40,()=>{},"wizard");
+  const draft = useLocalDraft("exam-builder",{version:1,mode,classId,program,term,number,title,date,duration,scenarioId,includePending,questionOverrides,ids,review},value=>{
+    const data=value as Record<string,unknown>;if(!data||data.version!==1||!Array.isArray(data.ids)||!data.ids.every(id=>typeof id==="string")||!data.questionOverrides||typeof data.questionOverrides!=="object")throw Error("Taslak geçersiz");
+    const stringFields=["classId","program","term","number","title","date","scenarioId"];if(stringFields.some(key=>typeof data[key]!=="string"))throw Error("Taslak geçersiz");
+    if(!classes.some(item=>item.id===data.classId))throw Error("Taslağın sınıfı artık bulunamıyor");
+    setMode(data.mode==="custom"?"custom":"scenario");setClassId(data.classId as string);setProgram(data.program as string);setTerm(data.term as string);setNumber(data.number as string);setTitle(data.title as string);setDate(data.date as string);setDuration(typeof data.duration==="number"&&data.duration>=1&&data.duration<=240?data.duration:40);setScenarioId(scenarios.some(item=>item.id===data.scenarioId)?data.scenarioId as string:"");setIncludePending(data.includePending!==false);
+    const available=new Set(pool.map(q=>q.id));setIds((data.ids as string[]).filter(id=>available.has(id)));setQuestionOverrides(Object.fromEntries(Object.entries(data.questionOverrides as Record<string,Partial<Question>>).filter(([id])=>available.has(id))));setReview(data.review===true);setReviewApproved(false);
+  },!disabled);
 
   const currentClass = classes.find(
     (item) => item.id === classId
@@ -332,6 +344,7 @@ setReviewApproved(false);
 
   return (
     <section className="space-y-5 rounded-2xl border bg-white p-5">
+      {draft.status&&<p role="status" className="rounded-xl bg-blue-50 p-3 text-sm">{draft.status}</p>}
       <div>
         <h2 className="text-xl font-bold">
           Sınav hazırla

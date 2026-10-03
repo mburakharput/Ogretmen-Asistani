@@ -1,5 +1,6 @@
 "use client";
 
+import {useAccountProfile} from "./AccountProfile";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -23,6 +24,7 @@ const menuItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const profile=useAccountProfile();
 
   return (
     <aside className="hidden min-h-screen w-72 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
@@ -34,7 +36,7 @@ export default function Sidebar() {
 
           <div>
             <h1 className="font-bold">Öğretmen Asistanı</h1>
-            <p className="text-xs text-slate-500">2026–2027</p>
+            <p className="text-xs text-slate-500">{profile.academicYear}</p>
           </div>
         </Link>
       </div>
@@ -64,9 +66,9 @@ export default function Sidebar() {
       </nav>
 
       <div className="border-t border-slate-200 p-5">
-        <p className="text-sm font-semibold">Türkçe Öğretmeni</p>
+        <p className="text-sm font-semibold">{profile.branch} Öğretmeni · {profile.teacherName}</p>
         <p className="mt-1 text-xs text-slate-500">
-          Karacailyas Ortaokulu
+          {profile.schoolName}
         </p>
       </div>
     </aside>

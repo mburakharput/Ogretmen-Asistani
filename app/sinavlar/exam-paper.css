@@ -516,3 +516,34 @@
 .draft-puzzle-clues > div + div {margin-top:2mm;}
 .draft-puzzle-hide-unused .draft-puzzle-block {background:transparent;border-color:transparent;}
 .draft-puzzle-hide-unused .draft-puzzle-grid {border-collapse:separate;border-spacing:0;}
+
+/* Given words and sentences are distinct from the question instruction. */
+.draft-question-copy {min-width:0;}
+.draft-question-copy > .draft-text {text-align:justify;text-align-last:start;overflow-wrap:break-word;}
+.draft-question-givens {list-style-type:disc;margin:1mm 0 0;padding-left:5mm;white-space:normal;}
+.draft-question-givens li {margin:0.5mm 0;overflow-wrap:anywhere;}
+.draft-question-givens em {font-style:italic;}
+
+/* Mixed rows: full-width visual/long groups and pairs of short questions. */
+.draft-mixed-layout .draft-measure {width:180mm;}
+.draft-mixed-layout .draft-page-body {display:block;}
+.draft-mixed-row {display:grid;gap:5mm;align-items:start;}
+.draft-mixed-row.draft-full-row {grid-template-columns:minmax(0,1fr);}
+.draft-mixed-row.draft-short-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.draft-mixed-cell {min-width:0;}
+.draft-mixed-layout .draft-measure-block {max-width:none;}
+
+/* Teacher signature uses the existing footer space. */
+.draft-signed-footer {display:flex;align-items:flex-start;justify-content:space-between;gap:3mm;}
+.draft-footer-reference {min-width:0;overflow-wrap:anywhere;}
+.draft-teacher-signature {flex-shrink:0;white-space:nowrap;text-align:right;font-size:9pt;}
+
+/* Kimlikler cevap alanına taşmaz; ön/arka kapasitesi aynı rezervi kullanır. */
+.draft-qr-layout .draft-small-qr svg,.draft-qr-layout .draft-back-identity svg,.draft-qr-layout .draft-backup-qr svg{width:16mm;height:16mm;display:block;background:white;flex-shrink:0;}
+.draft-qr-layout .draft-small-qr{align-self:start;padding-top:1mm;}
+.draft-qr-layout .draft-footer{height:18mm;padding-top:1mm;align-items:center;gap:3mm;}
+.draft-qr-layout .draft-footer-reference{font-size:7pt;line-height:1.3;}
+.draft-qr-layout .draft-backup-qr{flex:0 0 16mm;}
+.draft-qr-layout .draft-back-identity{height:18mm;display:flex;justify-content:space-between;align-items:center;font:8pt/1.3 Arial,sans-serif;border-bottom:1px solid #aaa;}
+.draft-qr-layout .draft-page-body,.draft-qr-layout .draft-page-column,.draft-qr-layout .draft-height-ruler{height:220mm;}
+.draft-qr-layout .draft-back-face .draft-page-body,.draft-qr-layout .draft-back-face .draft-page-column,.draft-qr-layout .draft-back-ruler{height:237mm;}

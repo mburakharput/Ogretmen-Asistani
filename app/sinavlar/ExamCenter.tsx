@@ -1,4 +1,9 @@
 "use client";
+import {useAccountProfile} from "../components/AccountProfile";
+import useAccountExamStore from "./useAccountExamStore";
+import {EditScope,useEditExitGuard,requestEditExit,useBrowserExitWarning} from "./edit-exit-guard";
+import QuestionPoolList from "./QuestionPoolList";
+import QuestionPromptTemplates from "./QuestionPromptTemplates";
 
 import { useEffect, useState } from "react";
 import type { SchoolClass } from "../data/school";
@@ -20,6 +25,8 @@ import type {
   Student,
 } from "./model";
 import "./print.css";
+import ExamCloudBackup from "./ExamCloudBackup";
+import useLocalDraft from "./useLocalDraft";
 import ExamImport from "./ExamImport";
 import { MEB_SCENARIOS, randomQuestions } from "./meb-curriculum";
 import ExamPaper from "./ExamPaper";
@@ -99,8 +106,8 @@ function Field({
 
 export default function ExamCenter({
   classes,
-  school,
-  year,
+  school: fallbackSchool,
+  year: fallbackYear,
   defaultClass,
   students: initialStudents,
   studentError: initialStudentError,
@@ -113,15 +120,21 @@ export default function ExamCenter({
 
   const [studentsBusy, setStudentsBusy] =
     useState(false);
-  const [store, setStore] = useState<Store>(emptyStore);
-  const [loaded, setLoaded] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const profile=useAccountProfile();
+  const school=profile.schoolName||fallbackSchool,year=profile.academicYear||fallbackYear;
+  const account=useAccountExamStore();
+  const store=account.store,loaded=account.ready,locked=account.locked;
+  const [restoreRevision,setRestoreRevision]=useState(0);
+
+
   const [message, setMessage] = useState("");
   const [tab, setTab] = useState("home");
   const [question, setQuestion] = useState<Question>(blankQuestion);
   const [scenario, setScenario] = useState<Scenario>(blankScenario);
   const [requirements, setRequirements] = useState("");
   const [search, setSearch] = useState("");
+  const [poolEditorOpen,setPoolEditorOpen]=useState(false);
+  const [exitRevision,setExitRevision]=useState<Record<string,number>>({});
   const [step, setStep] = useState(0);
   const [classId, setClassId] = useState(defaultClass);
   const [title, setTitle] = useState("Türkçe Yazılı Sınavı");
@@ -143,6 +156,18 @@ export default function ExamCenter({
     useState<PassagePosition>("above");
   const [answerLines, setAnswerLines] = useState(6);
 
+
+  const questionDirty=JSON.stringify(question)!==JSON.stringify(store.questions.find(q=>q.id===question.id)||blankQuestion());
+  useEditExitGuard(poolEditorOpen&&questionDirty,()=>{setQuestion(blankQuestion());setPoolEditorOpen(false);},"pool");
+  useEditExitGuard(!!scenario.title.trim()||!!requirements.trim(),()=>{setScenario(blankScenario());setRequirements("");},"scenarios");
+  useEditExitGuard(gradesDirty,()=>{setGradesDirty(false);setGradingId(null);},"exams");
+  function closePoolEditor(){if(!requestEditExit("pool"))return;setQuestion(blankQuestion());setPoolEditorOpen(false);setExitRevision(r=>({...r,pool:(r.pool||0)+1}));}
+  function navigateTab(id:string){if(id===tab)return;if(!requestEditExit(tab==="grades"?"exams":tab))return;setExitRevision(r=>({...r,[tab]:(r[tab]||0)+1}));setPoolEditorOpen(false);setQuestion(blankQuestion());setScenario(blankScenario());setRequirements("");setGradesDirty(false);setGradingId(null);setPhotoExamId(null);setAnalysisId(null);setPreview(null);setTab(id);setMessage("");}
+  const formDraft=useLocalDraft("center-forms",{version:1,question,scenario,requirements,tab,poolEditorOpen},value=>{
+    const data=value as Record<string,unknown>;if(!data||data.version!==1||!data.question||!data.scenario)throw Error("Form taslağı geçersiz");
+    const q=data.question as Question,sc=data.scenario as Scenario;if(typeof q.text!=="string"||typeof sc.title!=="string")throw Error("Form taslağı geçersiz");
+    setQuestion(q);setPoolEditorOpen(data.poolEditorOpen===true);setScenario(sc);setRequirements(typeof data.requirements==="string"?data.requirements:"");if(typeof data.tab==="string"&&["home","import","pool","scenarios","wizard","exams","grades","texts","backups"].includes(data.tab))setTab(data.tab);
+  },loaded&&!locked,restoreRevision);
   const allScenarios = [
     ...store.scenarios,
     ...MEB_SCENARIOS.filter(
@@ -151,41 +176,7 @@ export default function ExamCenter({
     ),
   ];
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      try {
-        const raw = localStorage.getItem(KEY);
-        if (raw) setStore(decodeStore(raw));
-      } catch {
-        setLocked(true);
-        setMessage(
-          "Kayıt okunamadı. Mevcut verinin üzerine yazılmadı. Geçerli bir yedek yükleyebilirsin."
-        );
-      }
-
-      setLoaded(true);
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  function persist(next: Store) {
-    if (!loaded || locked) {
-      setMessage("Kayıt hazır değil.");
-      return false;
-    }
-
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next));
-      setStore(next);
-      return true;
-    } catch {
-      setMessage(
-        "Kaydetme başarısız. Tarayıcı depolamasını kontrol et; önce yedek al."
-      );
-      return false;
-    }
-  }
+  function persist(next:Store){const ok=account.persist(next);if(!ok)setMessage("Kayıt tamamlanamadı. Hesap kayıt durumunu kontrol et.");return ok;}
 function deleteQuestion(id: string) {
   if (!loaded || locked) return;
 
@@ -326,9 +317,7 @@ function deleteAllQuestions() {
         return;
       }
 
-      localStorage.setItem(KEY, JSON.stringify(next));
-      setStore(next);
-      setLocked(false);
+      if(!persist(next))throw Error("Yedek hesabına aktarılamadı. Bağlantı durumunu kontrol et.");
       setPreview(null);
       setSelected([]);
       setMessage("Yedek yüklendi.");
@@ -366,6 +355,7 @@ function deleteAllQuestions() {
       })
     ) {
       setQuestion(blankQuestion());
+      setPoolEditorOpen(false);
       setMessage("Soru kaydedildi.");
     }
   }
@@ -507,9 +497,11 @@ function deleteAllQuestions() {
   ["import", "Sınav yükle"],
   ["pool", "Soru havuzu"],
   ["texts", "Metin havuzu"],
+  ["backups", "Yedekler"],
   ["scenarios", "Senaryolar"],
   ["wizard", "Sınav hazırla"],
   ["exams", "Sınavlarım"],
+  ["grades", "Puan ve analizler"],
 ];
 
   return (
@@ -532,7 +524,7 @@ function deleteAllQuestions() {
           <button
             className="mt-5 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-800"
             onClick={() => {
-              setTab("wizard");
+              navigateTab("wizard");
               setStep(0);
             }}
           >
@@ -540,12 +532,7 @@ function deleteAllQuestions() {
           </button>
         </header>
 
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
-          Kayıtlar bu tarayıcıda saklanır; başka cihazla
-          eşitlenmez. Düzenli yedek al. MEB senaryolarını
-          Senaryolar bölümünden getirebilirsin. Fotoğraftan
-          puan okuma henüz eklenmedi.
-        </div>
+        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm"><p className="font-semibold" role="status">{account.message}</p><p className="mt-2">Kaydettiğin sorular, metinler, sınavlar ve puanlar hesabına aktarılır. Başka bilgisayarda aynı hesapla açabilirsin. Buluta aktarılmayı bekleyen kayıt varken tarayıcı verilerini silme.</p><div className="mt-3 flex flex-wrap gap-2">{account.legacy&&<button type="button" className={button} onClick={account.importLegacy}>Mevcut kayıtlarımı hesabıma aktar</button>}<button type="button" className={secondary} onClick={account.download} disabled={!loaded}>Koruma kopyasını indir</button><button type="button" className={secondary} onClick={account.retry}>Bağlantıyı yeniden dene</button>{account.locked&&!account.legacy&&loaded&&<button type="button" className={secondary} onClick={()=>void account.reload()}>Güncel hesap kayıtlarını aç</button>}</div></section>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">
   <p role={studentError ? "alert" : "status"}>
@@ -578,20 +565,12 @@ function deleteAllQuestions() {
           aria-label="Sınav Merkezi"
           className="flex flex-wrap gap-2"
         >
-          {tabs.map(([id, label]) => (
-            <button
-              key={id}
-              className={tab === id ? button : secondary}
-              onClick={() => {
-                if (gradesDirty && id !== tab && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden bu ekrandan çıkılsın mı?")) return;
-                if(id !== tab) {setGradesDirty(false);setGradingId(null);}
-                setTab(id);
-                setMessage("");
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          {[
+            {title:"Soru hazırlama",ids:["import","pool","texts"]},
+            {title:"Sınav",ids:["scenarios","wizard","exams"]},
+            {title:"Not ve analiz",ids:["grades"]},
+            {title:"Genel",ids:["home","backups"]},
+          ].map(group=><div key={group.title} className="rounded-2xl border border-slate-200 bg-white p-3"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{group.title}</p><div className="flex flex-wrap gap-2">{tabs.filter(([id])=>group.ids.includes(id)).map(([id,label])=><button key={id} type="button" aria-current={tab===id?"page":undefined} className={tab===id?button:secondary} onClick={()=>navigateTab(id)}>{label}</button>)}</div></div>)}
         </nav>
 
         {!loaded ? (
@@ -672,13 +651,13 @@ function deleteAllQuestions() {
     <button
       type="button"
       className={button}
-      onClick={() => setTab("pool")}
+      onClick={() => navigateTab("pool")}
     >
       Soru havuzunu aç →
     </button>
   </div>
 
-  <ExamImport
+  <EditScope scope="import"><ExamImport key={exitRevision.import||0}
     scenarios={allScenarios}
     onSave={(questions) =>
       persist({
@@ -689,11 +668,12 @@ function deleteAllQuestions() {
         ],
       })
     }
-  />
+  /></EditScope>
 </section>
 
-{tab === "pool" && (
-  <section className="space-y-5">
+<EditScope key={"pool:"+(exitRevision.pool||0)} scope="pool"><section id="question-pool-top" hidden={tab !== "pool"} className="space-y-5">
+<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"><div><h2 className="text-lg font-bold">Soru havuzu</h2><p className="mt-1 text-sm">Soruları bul, ayrıntılarını aç veya düzenle.</p></div><div className="flex flex-wrap gap-2">{poolEditorOpen?<button type="button" className={secondary} onClick={closePoolEditor}>← Soru listesine dön</button>:<><button type="button" className={button} disabled={!loaded||locked} onClick={()=>{if(!requestEditExit("pool"))return;setQuestion(blankQuestion());setPoolEditorOpen(true);setExitRevision(r=>({...r,pool:(r.pool||0)+1}));}}>+ Yeni soru</button>{(question.id||question.text.trim()||question.sharedPassage||question.images?.length)&&<button type="button" className={secondary} onClick={()=>setPoolEditorOpen(true)}>Taslağa dön</button>}</>}</div></div>
+<div hidden={poolEditorOpen}><details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">5. sınıf başlangıç soru paketi</summary><div className="mt-3">
 <Grade5BankSeed
   existing={store.questions}
   disabled={!loaded || locked}
@@ -715,10 +695,12 @@ function deleteAllQuestions() {
     });
   }}
 />
-                <div className="rounded-2xl border bg-white p-5">
+</div></details></div>
+                <div hidden={!poolEditorOpen} className="rounded-2xl border bg-white p-5">
                   <h2 className="text-lg font-bold">
                     {question.id ? "Soruyu düzenle" : "Soru ekle"}
                   </h2>
+<QuestionPromptTemplates question={question} disabled={!loaded||locked} onApply={text=>setQuestion({...question,text,layout:question.layout?{...question.layout,prompt:text}:undefined,answer:"",rubric:"",approved:false})}/>
 <QuestionMediaEditor key={question.id || "new-question"} question={question} disabled={!loaded || locked}
   onChange={patch => setQuestion(current => ({ ...current, ...patch, approved: false }))} />
 <QuestionAnswerAssistant
@@ -900,99 +882,17 @@ function deleteAllQuestions() {
                     <button
                       className={secondary}
                       onClick={() =>
-                        setQuestion(blankQuestion())
+                        {if(requestEditExit("pool")){setQuestion(blankQuestion());setExitRevision(r=>({...r,pool:(r.pool||0)+1}));}}
                       }
                     >
                       Formu temizle
                     </button>
                   </div>
                 </div>
-<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
-  <p className="font-semibold text-slate-800">
-    Havuzda {store.questions.length} soru var
-  </p>
+<div hidden={poolEditorOpen}><QuestionPoolList questions={store.questions} disabled={!loaded||locked} onDelete={deleteQuestion} onDeleteAll={deleteAllQuestions} onEdit={item=>{if(poolEditorOpen)return;if(question.text.trim()&&JSON.stringify(question)!==JSON.stringify(store.questions.find(q=>q.id===question.id))&&!window.confirm("Açık taslağı bırakıp bu soru düzenlensin mi?"))return;setQuestion(structuredClone(item));setPoolEditorOpen(true);document.getElementById("question-pool-top")?.scrollIntoView({behavior:"smooth",block:"start"});}}/></div>
+</section></EditScope>
 
-  <button
-    type="button"
-    disabled={!loaded || locked || !store.questions.length}
-    onClick={deleteAllQuestions}
-    className="rounded-xl bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700 disabled:opacity-40"
-  >
-    🗑️ Havuzun tamamını sil
-  </button>
-</div>
-                <input
-                  aria-label="Havuzda ara"
-                  placeholder="Soru veya kazanım ara…"
-                  className={input}
-                  value={search}
-                  onChange={(event) =>
-                    setSearch(event.target.value)
-                  }
-                />
-
-                {store.questions
-                  .filter((item) =>
-                    `${item.text} ${item.outcome}`
-                      .toLocaleLowerCase("tr")
-                      .includes(search.toLocaleLowerCase("tr"))
-                  )
-                  .map((item) => (
-                    <article
-                      key={item.id}
-                      className="rounded-2xl border bg-white p-5"
-                    >
-                      <div className="flex flex-wrap justify-between gap-3">
-                        <p className="text-sm text-blue-700">
-                          {item.subject} · {item.grade}. sınıf ·{" "}
-                          {item.outcome} · {item.points} puan ·{" "}
-                          {item.approved
-                            ? "Onaylı"
-                            : "İnceleme bekliyor"}
-                        </p>
-
-                        <div className="flex items-center gap-2">
-  <button
-    type="button"
-    className={secondary}
-    onClick={() => {
-      setQuestion({ ...item });
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    }}
-  >
-    Düzenle
-  </button>
-
-  <button
-    type="button"
-    disabled={!loaded || locked}
-    onClick={() => deleteQuestion(item.id)}
-    aria-label="Bu soruyu havuzdan sil"
-    className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-700 hover:bg-red-100 disabled:opacity-40"
-  >
-    🗑️ Sil
-  </button>
-</div>
-                      </div>
-
-                      <p className="mt-3 whitespace-pre-wrap">
-                        {item.text}
-                      </p>
-                    </article>
-                  ))}
-
-                {!store.questions.length && (
-                  <p className="p-8 text-center text-slate-500">
-                    Henüz soru yok. İlk sorunu yukarıdan ekle.
-                  </p>
-                )}
-              </section>
-            )}
-
-            <div hidden={tab!=="texts"}><ReadingTextBank store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div>
+            <EditScope scope="texts"><div hidden={tab!=="texts"}><ReadingTextBank key={restoreRevision+":"+(exitRevision.texts||0)} store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div></EditScope>
             {tab === "scenarios" && (
               <section className="space-y-4">
                 <MebScenarioImport
@@ -1112,8 +1012,8 @@ function deleteAllQuestions() {
             </section>
           )}
 
-            <div hidden={tab !== "wizard"}>
-  <ExamBuilder
+            <EditScope scope="wizard"><div hidden={tab !== "wizard"}>
+  <ExamBuilder key={restoreRevision+":"+(exitRevision.wizard||0)}
     classes={classes}
     pool={store.questions}
     scenarios={allScenarios}
@@ -1123,7 +1023,7 @@ function deleteAllQuestions() {
     onPreview={(exam) => {
       setPreview(exam);
       setPrintAnswers(false);
-      setTab("exams");
+      setExitRevision(r=>({...r,wizard:(r.wizard||0)+1}));setTab("exams");
 
       setMessage(
         "Taslak önizleme açıldı. Bu taslak kayıtlı sınav listesine eklenmedi."
@@ -1140,16 +1040,17 @@ function deleteAllQuestions() {
       if (saved) {
         setPreview(exam);
         setPrintAnswers(false);
-        setTab("exams");
+        setExitRevision(r=>({...r,wizard:(r.wizard||0)+1}));setTab("exams");
         setMessage("Sınav kaydedildi.");
       }
 
       return saved;
     }}
   />
-</div>
-            {tab === "exams" && (
+</div></EditScope>
+            {(tab === "exams" || tab === "grades") && (
               <section className="space-y-4">
+                {tab==="grades"&&<div className="rounded-xl bg-blue-50 p-4"><h2 className="font-bold">Puan ve analizler</h2><p className="mt-1 text-sm">Sınavı seç; puanları elle veya fotoğraftan gir, sınıfın kazanım analizini aç.</p></div>}
                 {preview && !store.exams.some(exam=>exam.id===preview.id) && <SaveExamPreview key={preview.id} exam={preview} disabled={!loaded||locked} onSave={exam=>{const saved=persist({...store,exams:[...store.exams,exam]});if(saved){setPreview(exam);setMessage("Sınav programa kaydedildi. Puanları gir düğmesini kullanabilirsin.");}return saved;}} />}
                 {!store.exams.length && (
                   <p className="p-8 text-center text-slate-500">
@@ -1174,12 +1075,16 @@ function deleteAllQuestions() {
                       </p>
                     </div>
 
-                    <button type="button" className={secondary} onClick={()=>{if(gradesDirty && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden analize geçilsin mi?"))return;setGradesDirty(false);setGradingId(null);setPreview(null);setPhotoExamId(null);setAnalysisId(analysisId===exam.id?null:exam.id);}}>Kazanım analizi</button>
-                    <button type="button" className={button} disabled={!loaded || locked} onClick={()=>{if(gradesDirty && gradingId!==exam.id && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden diğer sınava geçilsin mi?"))return; if(gradingId!==exam.id)setGradesDirty(false);setAnalysisId(null);setPhotoExamId(null);setGradingId(exam.id);setPreview(null);}}>Puanları gir</button>
+                    {tab==="grades"&&<>
+                    <button type="button" className={secondary} onClick={()=>{if(!requestEditExit("exams"))return;setGradesDirty(false);setGradingId(null);setPreview(null);setPhotoExamId(null);setAnalysisId(analysisId===exam.id?null:exam.id);}}>Kazanım analizi</button>
+                    <button type="button" className={button} disabled={!loaded || locked} onClick={()=>{if(gradingId===exam.id)return;if(!requestEditExit("exams"))return;setGradesDirty(false);setAnalysisId(null);setPhotoExamId(null);setGradingId(exam.id);setPreview(null);}}>Puanları gir</button>
+                    </>}
+                    {tab==="exams"&&<>
+<button type="button" className={button} disabled={!loaded||locked} onClick={()=>{if(!requestEditExit("exams"))return;setGradesDirty(false);setPhotoExamId(null);setAnalysisId(null);setPreview(null);setGradingId(exam.id);setTab("grades");}}>Puan ve analizler</button>
                     <button
                       className={secondary}
                       onClick={() => {
-                        if(gradesDirty && !window.confirm("Kaydedilmemiş puanlar var. Kaydetmeden önizlemeye geçilsin mi?"))return;
+                        if(!requestEditExit("exams"))return;
                         setGradesDirty(false);setGradingId(null);setAnalysisId(null);setPhotoExamId(null);
                         setPreview(exam);
                         setPrintAnswers(false);
@@ -1187,16 +1092,29 @@ function deleteAllQuestions() {
                     >
                       Çıktı önizle
                     </button>
-                    <button type="button" className={secondary} disabled={!loaded||locked} onClick={()=>{if(gradesDirty&&!window.confirm("Kaydedilmemiş puanlar var. Fotoğraf okumaya geçilsin mi?"))return;setGradesDirty(false);setGradingId(null);setAnalysisId(null);setPreview(null);setPhotoExamId(photoExamId===exam.id?null:exam.id);}}>Fotoğraftan puan oku</button>
-                    {gradingId===exam.id && <div className="w-full min-w-0 basis-full"><ExamGradeEntry key={exam.id} exam={exam} students={students.filter(student=>student.class_id===exam.classId)} disabled={!loaded||locked} onDirtyChange={setGradesDirty} onClose={()=>{setGradesDirty(false);setGradingId(null);}} onSave={grades=>persist({...store,exams:store.exams.map(item=>item.id===exam.id?{...item,grades}:item)})}/></div>}
-                    {photoExamId===exam.id && <div className="w-full min-w-0 basis-full"><ExamScorePhotoImport exam={exam} students={students.filter(student=>student.class_id===exam.classId)} disabled={!loaded||locked} onClose={()=>setPhotoExamId(null)} onSave={grades=>persist({...store,exams:store.exams.map(item=>item.id===exam.id?{...item,grades}:item)})}/></div>}
-                    {analysisId===exam.id && <div className="w-full min-w-0 basis-full"><ExamOutcomeAnalysis key={exam.id} exam={exam} onClose={()=>setAnalysisId(null)}/></div>}
+                    </>}
+                    {gradingId===exam.id && <div className="w-full min-w-0 basis-full space-y-3">
+                      <div className="flex flex-wrap gap-2 rounded-xl bg-slate-50 p-3" role="group" aria-label="Puan giriş yöntemi">
+                        <button type="button" aria-pressed={photoExamId!==exam.id} className={photoExamId!==exam.id?button:secondary} onClick={()=>{if(photoExamId!==exam.id)return;if(!requestEditExit("exams"))return;setGradingId(exam.id);setPhotoExamId(null);}}>Elle gir</button>
+                        <button type="button" aria-pressed={photoExamId===exam.id} className={photoExamId===exam.id?button:secondary} onClick={()=>{if(photoExamId===exam.id)return;if(!requestEditExit("exams"))return;setGradingId(exam.id);setPhotoExamId(exam.id);}}>Fotoğraftan puan oku</button>
+                      </div>
+                      {photoExamId===exam.id?<ExamScorePhotoImport exam={exam} className={classes.find(c=>c.id===exam.classId)?.name||""} students={students.filter(student=>student.class_id===exam.classId)} disabled={!loaded||locked} onClose={()=>{setPhotoExamId(null);setGradingId(null);}} onSave={grades=>persist({...store,exams:store.exams.map(item=>item.id===exam.id?{...item,grades}:item)})}/>:<ExamGradeEntry key={exam.id} exam={exam} className={classes.find(c=>c.id===exam.classId)?.name||""} students={students.filter(student=>student.class_id===exam.classId)} disabled={!loaded||locked} onDirtyChange={setGradesDirty} onClose={()=>{setGradesDirty(false);setGradingId(null);}} onSave={grades=>persist({...store,exams:store.exams.map(item=>item.id===exam.id?{...item,grades}:item)})}/>}
+                    </div>}
+                    {analysisId===exam.id && <div className="w-full min-w-0 basis-full"><ExamOutcomeAnalysis key={exam.id} exam={exam} allExams={store.exams} classNames={Object.fromEntries(classes.map(item=>[item.id,item.name]))} roster={students} school={school} onClose={()=>setAnalysisId(null)}/></div>}
                   </article>
                 ))}
 
               </section>
             )}
 
+            <div hidden={tab!=="backups"} className="space-y-3"><h2 className="text-xl font-bold">Yedekler</h2><p className="text-sm text-slate-600">Bulut kopyalarını veya bilgisayarına indirdiğin yedekleri buradan yönet.</p>
+            <ExamCloudBackup disabled={!loaded||locked} onRestore={next=>{
+              if(gradesDirty&&!window.confirm("Kaydedilmemiş puanlar var. Yedeği yüklemek için bu değişikliklerden vazgeçilsin mi?"))return false;
+              if(!persist(next))return false;
+              setGradesDirty(false);setGradingId(null);setPhotoExamId(null);setAnalysisId(null);setPreview(null);setPoolEditorOpen(false);setQuestion(blankQuestion());setScenario(blankScenario());localStorage.setItem(KEY+":draft-epoch",String(Date.now()));setRestoreRevision(value=>value+1);setTab("home");
+              return true;
+            }}/>
+            {formDraft.status&&<p role="status" className="my-2 text-xs text-slate-500">{formDraft.status}</p>}
             <footer className="flex flex-wrap items-center gap-3 rounded-2xl border bg-white p-4">
               <button
                 className={secondary}
@@ -1223,7 +1141,7 @@ function deleteAllQuestions() {
               <p className="text-xs text-slate-500">
                 Yedek, bu tarayıcıdaki sınav kayıtlarını korur.
               </p>
-            </footer>
+            </footer></div>
           </>
         )}
       </div>

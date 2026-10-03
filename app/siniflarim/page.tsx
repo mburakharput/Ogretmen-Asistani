@@ -1,5 +1,6 @@
 "use client";
 
+import {useAccountProfile} from "../components/AccountProfile";
 import Link from "next/link";
 import {
   useCallback,
@@ -16,6 +17,7 @@ import {
 import { createClient } from "../../utils/supabase/client";
 
 export default function SiniflarimPage() {
+  const profile=useAccountProfile();
   const [counts, setCounts] = useState<
     Record<string, number | null>
   >({});
@@ -197,7 +199,7 @@ export default function SiniflarimPage() {
 
         <header className="mb-6 rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-800 p-7 text-white">
           <p className="text-sm">
-            {school.academicYear} Eğitim Öğretim Yılı
+            {profile.academicYear} Eğitim Öğretim Yılı
           </p>
 
           <h1 className="mt-2 text-3xl font-bold">
@@ -217,7 +219,7 @@ export default function SiniflarimPage() {
                 ? "Öğrenci sayıları yükleniyor…"
                 : `Toplam ${classes.length} sınıf · ${
                     total ?? "—"
-                  } öğrenci · ${teacher.branch}`)}
+                  } öğrenci · ${profile.branch}`)}
           </p>
 
           <button

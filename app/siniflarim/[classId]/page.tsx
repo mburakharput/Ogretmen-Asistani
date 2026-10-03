@@ -1,4 +1,6 @@
 "use client";
+import SavedExamResults from "../../sinavlar/SavedExamResults";
+
 import Link from "next/link";
 import { getClassById } from "../../data/school";
 import { useParams } from "next/navigation";
@@ -128,6 +130,7 @@ export default function ClassPage() {
           />
         </section>
 
+        <SavedExamResults classId={classId} roster={students} className={currentClass.name}/>
         {/* OKUMA HIZLI ÖZET */}
         {!bookError && books.length > 0 && (
           <section className="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-5">

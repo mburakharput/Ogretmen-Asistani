@@ -1,5 +1,6 @@
 "use client";
 
+import {useEditExitGuard} from "./edit-exit-guard";
 import { useState } from "react";
 import QuestionMediaEditor from "./QuestionMediaEditor";
 import { readWordMedia, readPdfMedia } from "./read-exam-media";
@@ -45,6 +46,7 @@ export default function ExamImport({ scenarios, onSave }: Props) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
 
+  useEditExitGuard(!!raw.trim()||items.length>0||busy,()=>{setRaw("");setItems([]);setMedia({});},"import");
   const official =
     subject.trim() === "Türkçe"
       ? outcomesFor(grade, program)
@@ -348,6 +350,7 @@ text: question.sharedPassage
     }));
 
     if (onSave(pendingQuestions)) {
+      setRaw("");setSource("");setMedia({});
       setItems([]);
       setHints([]);
       setNote(

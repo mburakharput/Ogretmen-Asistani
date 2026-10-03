@@ -1,3 +1,4 @@
+import {AccountProfileProvider} from "./components/AccountProfile";
 import type { Metadata } from "next";
 import "./globals.css";
 import Sidebar from "./components/Sidebar";
@@ -14,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr">
-      <body>
+      <body><AccountProfileProvider>
         <div className="min-h-screen bg-slate-50 text-slate-900">
           <div className="flex min-h-screen">
             <Sidebar />
@@ -24,7 +25,7 @@ export default function RootLayout({
             </div>
           </div>
         </div>
-      </body>
+      </AccountProfileProvider></body>
     </html>
   );
 }

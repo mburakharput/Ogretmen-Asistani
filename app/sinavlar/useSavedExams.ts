@@ -1,0 +1,6 @@
+"use client";
+import {useEffect,useState} from "react";
+import {decodeStore,type Exam} from "./model";
+export const EXAM_STORE_KEY="ogretmen-asistani:sinav-merkezi:v1";
+export const EXAM_STORE_EVENT="exam-store-changed";
+export default function useSavedExams(){const [exams,setExams]=useState<Exam[]>([]),[ready,setReady]=useState(false),[error,setError]=useState("");useEffect(()=>{let alive=true,sequence=0;async function read(){const version=++sequence;try{const response=await fetch("/api/sinav-hesap-kayit",{cache:"no-store",signal:AbortSignal.timeout(35000)}),data=await response.json();if(!response.ok)throw Error(data.error||"Hesap kayıtları açılamadı.");if(alive&&version===sequence){setExams(data.store?decodeStore(JSON.stringify(data.store)).exams:[]);setError("");}}catch(e){if(alive&&version===sequence){setExams([]);setError(e instanceof Error?e.message:"Kayıtlar okunamadı.");}}finally{if(alive&&version===sequence)setReady(true);}}const load=()=>void read();load();window.addEventListener("focus",load);window.addEventListener(EXAM_STORE_EVENT,load);return()=>{alive=false;window.removeEventListener("focus",load);window.removeEventListener(EXAM_STORE_EVENT,load);};},[]);return {exams,ready,error};}

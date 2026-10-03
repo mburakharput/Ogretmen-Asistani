@@ -1,3 +1,4 @@
+import {paperRows} from "./paper-rows";
 export type FitItem = {
   id: string;
   minimum: number;
@@ -19,12 +20,14 @@ export function fitAnswerAreas(
 
   const clone = probe.cloneNode(true) as HTMLElement;
   clone.removeAttribute("id");
-  clone.style.width = `${probe.getBoundingClientRect().width}px`;
+  clone.style.width = "180mm";
+  if(columns===2)clone.classList.add("draft-two-columns");
   clone.setAttribute("aria-hidden", "true");
   probe.parentElement!.appendChild(clone);
 
   try {
     const blocks = Array.from(clone.querySelectorAll<HTMLElement>(".draft-measure-block"));
+    blocks.forEach(block=>{block.style.width=columns===2&&block.dataset.fullWidth!=="true"?"87.5mm":"180mm";});
     const articles = Array.from(clone.querySelectorAll<HTMLElement>("[data-question-id]"));
     const containers = new Map<string, HTMLElement[]>();
     for (const article of articles) {
@@ -43,6 +46,7 @@ export function fitAnswerAreas(
     }
 
     function fits(): boolean {
+      if(columns===2){const result=paperRows(blocks.map(block=>({height:block.getBoundingClientRect().height,full:block.dataset.fullWidth=== "true"})),frontHeight,backHeight);return !result.tooTall&&result.pages.length<=2;}
       let column = 0;
       let used = 0;
       for (const block of blocks) {

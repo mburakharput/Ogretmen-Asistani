@@ -1,3 +1,5 @@
+import {shortQuestionPrompt} from "./short-question-prompts";
+import {questionGivens} from "./question-givens";
 import {examReadingLanguage} from "./exam-reading-language";
 import type { Question } from "./model";
 import type { CSSProperties } from "react";
@@ -61,7 +63,8 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
   const entries = layout?.entries.map(v => v.trim()).filter(Boolean) || [];
   const kind = layout?.kind || "standard";
   const specialized = kind !== "standard";
-  const prompt = examReadingLanguage(cleanImageMarkers(specialized ? layout?.prompt || text : text),readingPosition);
+  const prompt = examReadingLanguage(shortQuestionPrompt(cleanImageMarkers(specialized ? layout?.prompt || text : text),kind),readingPosition);
+  const given=kind==="standard"?questionGivens(prompt):{instruction:prompt,givens:[] as string[]};
   const images = (question.images || []).filter(validQuestionImage);
   const side = images.length === 1 && !specialized && (layout?.imageLayout === "side" ||
     (layout?.imageLayout !== "below" && images[0].width/images[0].height < 1.55));
@@ -84,7 +87,7 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
   </div>;
   return <article className="draft-question" data-question-id={question.id}>
     <div className="draft-question-start">
-      <p className="draft-text"><strong className="draft-question-label">Soru {number} |</strong>{" "}{prompt}{" "}<span className="draft-question-points">({question.points} puan)</span></p>
+      <div className="draft-question-copy"><p className="draft-text"><strong className="draft-question-label">Soru {number} |</strong>{" "}{given.instruction.replace(/:\s*$/u,".")}{" "}<span className="draft-question-points">({question.points} puan)</span></p>{given.givens.length>0&&<ul className="draft-question-givens">{given.givens.map((line,index)=><li key={index}><em>{line}</em></li>)}</ul>}</div>
       {!printAnswers && <span className="draft-score" aria-label={`Soru ${number} puanı`} />}
     </div>
     {invalid && <p data-layout-error className="draft-layout-error">Soru görünümündeki yönerge ve verilenleri doldur.</p>}
