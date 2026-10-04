@@ -1,6 +1,7 @@
 "use client";
 import {useAccountProfile} from "../components/AccountProfile";
 import useAccountExamStore from "./useAccountExamStore";
+import AccountSaveStatus from "./AccountSaveStatus";
 import {EditScope,useEditExitGuard,requestEditExit,useBrowserExitWarning} from "./edit-exit-guard";
 import QuestionPoolList from "./QuestionPoolList";
 import QuestionPromptTemplates from "./QuestionPromptTemplates";
@@ -357,7 +358,7 @@ function deleteAllQuestions() {
     ) {
       setQuestion(blankQuestion());
       setPoolEditorOpen(false);
-      setMessage("Soru kaydedildi.");
+      setMessage("Soru kaydetme sırasına alındı. Bulut durumunu üstteki göstergeden takip edebilirsin.");
     }
   }
 
@@ -388,7 +389,7 @@ function deleteAllQuestions() {
     ) {
       setScenario(blankScenario());
       setRequirements("");
-      setMessage("Senaryo kaydedildi.");
+      setMessage("Senaryo kaydetme sırasına alındı. Bulut durumunu üstteki göstergeden takip edebilirsin.");
     }
   }
 
@@ -534,7 +535,7 @@ function deleteAllQuestions() {
           </button>
         </header>
 
-        <section className="rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm"><p className="font-semibold" role="status">{account.message}</p><p className="mt-2">Kaydettiğin sorular, metinler, sınavlar ve puanlar hesabına aktarılır. Başka bilgisayarda aynı hesapla açabilirsin. Buluta aktarılmayı bekleyen kayıt varken tarayıcı verilerini silme.</p><div className="mt-3 flex flex-wrap gap-2">{account.legacy&&<button type="button" className={button} onClick={account.importLegacy}>Mevcut kayıtlarımı hesabıma aktar</button>}<button type="button" className={secondary} onClick={account.download} disabled={!loaded}>Koruma kopyasını indir</button><button type="button" className={secondary} onClick={account.retry}>Bağlantıyı yeniden dene</button>{account.locked&&!account.legacy&&loaded&&<button type="button" className={secondary} onClick={()=>void account.reload()}>Güncel hesap kayıtlarını aç</button>}</div></section>
+        <AccountSaveStatus {...account} />
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">
   <p role={studentError ? "alert" : "status"}>
@@ -1044,7 +1045,7 @@ function deleteAllQuestions() {
         setPreview(exam);
         setPrintAnswers(false);
         setExitRevision(r=>({...r,wizard:(r.wizard||0)+1}));setTab("exams");
-        setMessage("Sınav kaydedildi.");
+        setMessage("Sınav kaydetme sırasına alındı. Bulut durumunu üstteki göstergeden takip edebilirsin.");
       }
 
       return saved;
