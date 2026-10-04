@@ -1,4 +1,5 @@
 "use client";
+import LocalAiNotice,{useLocalAiAvailable} from "./LocalAiNotice";
 
 import { useEffect, useRef, useState } from "react";
 import type { Question } from "./model";
@@ -17,6 +18,7 @@ export default function QuestionAnswerAssistant({
   disabled,
   onApply,
 }: Props) {
+  const localAi=useLocalAiAvailable();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const latestQuestion = useRef(question);
@@ -26,7 +28,7 @@ export default function QuestionAnswerAssistant({
   }, [question]);
 
   async function generate() {
-    if (busy || disabled) return;
+    if (!localAi || busy || disabled) return;
 
     const original = structuredClone(question);
 
@@ -107,6 +109,7 @@ export default function QuestionAnswerAssistant({
     }
   }
 
+  if(!localAi)return <LocalAiNotice feature="Cevap ve puanlama taslağı oluşturma" local={false}/>;
   return (
     <div className="my-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4">
       <p className="text-sm text-indigo-900">
@@ -144,3 +147,4 @@ export default function QuestionAnswerAssistant({
     </div>
   );
 }
+

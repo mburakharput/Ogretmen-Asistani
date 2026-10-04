@@ -1,4 +1,5 @@
 "use client";
+import LocalAiNotice,{useLocalAiAvailable} from "./LocalAiNotice";
 import {useEditExitGuard} from "./edit-exit-guard";
 import useLocalDraft from "./useLocalDraft";
 import { useEffect, useRef, useState } from "react";
@@ -14,6 +15,7 @@ function sourceText(question:Question) {
   return parts.length>1 && parts[0].length>100 ? parts.slice(0,-1).join("\n\n") : "";
 }
 export default function PassageMediaEditor({question,disabled,onApply}: {question:Question;disabled?:boolean;onApply:(patch:Partial<Question>)=>void}) {
+  const localAi=useLocalAiAvailable();
   const [open,setOpen]=useState(false);
   const [text,setText]=useState(()=>sourceText(question));
   const [image,setImage]=useState<SharedPassage["image"]>(question.sharedPassage?.image);
@@ -49,7 +51,7 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
     catch(error){setMessage(error instanceof Error?error.message:"Görsel okunamadı.");}finally{setBusy(false);}
   }
   async function connect() {
-    if(disabled||busy||connecting.current)return;connecting.current=true;
+    if(!localAi||disabled||busy||connecting.current)return;connecting.current=true;
     setBusy(true);setMessage("Yerel görsel servisi kontrol ediliyor…");
     try {
       const launch=await fetch("/api/comfy-servis",{method:"POST",signal:AbortSignal.timeout(15000)});const launchData=await launch.json();if(!launch.ok)throw Error(launchData.error);
@@ -61,7 +63,7 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
     catch(error){setModels([]);setModel("");setMessage(error instanceof Error?error.message:"Yerel servis bulunamadı.");}finally{connecting.current=false;setBusy(false);}
   }
   async function generate() {
-    if(busy||!text.trim()||!model)return;setBusy(true);setProgress(null);setGenerated(undefined);setMessage("Metinden görsel taslağı hazırlanıyor…");
+    if(!localAi||busy||!text.trim()||!model)return;setBusy(true);setProgress(null);setGenerated(undefined);setMessage("Metinden görsel taslağı hazırlanıyor…");
     controller.current=new AbortController();const signal=controller.current.signal;
     try {
       const response=await fetch("/api/metin-gorseli",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,model,prompt,style}),signal});
@@ -99,7 +101,9 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
         <label className="text-sm">Görsel genişliği (mm) <input disabled={disabled||busy} type="number" min={35} max={150} value={width} className="w-20 rounded border p-2" onChange={e=>setWidth(Math.max(35,Math.min(150,Number(e.target.value)||35)))} /></label>
       </div>
       {image && <div>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={image.src} alt="Metnin görseli" className="max-h-48 max-w-full object-contain"/><button type="button" disabled={disabled||busy} className="mt-2 text-sm text-red-700" onClick={()=>setImage(undefined)}>Görseli kaldır</button></div>}
-      <details className="rounded-lg border bg-white p-3" onToggle={event=>{if(event.currentTarget.open)void connect();}}><summary className="cursor-pointer font-semibold">Metinden yerel görsel üret</summary>
+      <details className="rounded-lg border bg-white p-3" onToggle={event=>{if(localAi&&event.currentTarget.open)void connect();}}><summary className="cursor-pointer font-semibold">Metinden görsel üret {!localAi&&"· Kişisel bilgisayar"}</summary>
+        <LocalAiNotice feature="Görsel üretme" local={localAi}/>
+        {localAi&&<>
         <p className="my-2 text-sm">Bu bölüm açılınca ComfyUI kontrol edilir; kapalıysa arka planda başlatılır. Üretilen taslak, sen seçmeden kâğıda eklenmez.</p>
         {!models.length && !busy && <button type="button" disabled={disabled} className="rounded border px-3 py-2 text-sm" onClick={()=>void connect()}>Bağlantıyı yeniden dene</button>}
         {!!models.length && <><select aria-label="Yerel görsel modeli" disabled={disabled||busy} value={model} className="mt-2 w-full rounded border p-2" onChange={e=>setModel(e.target.value)}>{models.map(name=><option key={name}>{name}</option>)}</select>
@@ -108,6 +112,7 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
           <button type="button" disabled={disabled||busy||!text.trim()} className="mt-2 rounded bg-teal-700 px-3 py-2 text-white" onClick={()=>void generate()}>Metinden görsel üret</button></>}
         {busy&&job && <button type="button" className="ml-2 rounded border px-3 py-2" onClick={()=>controller.current?.abort()}>Beklemeyi bırak</button>}
         {generated && <div className="mt-3">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={generated.src} alt="Üretilen görsel taslağı" className="max-h-64 max-w-full object-contain"/><button type="button" disabled={disabled||busy} className="mt-2 rounded bg-teal-700 px-3 py-2 text-white" onClick={()=>{setImage(generated);setGenerated(undefined);setMessage("Görsel seçildi. Yerleşimi uygulayabilirsin.");}}>Bu görseli kullan</button></div>}
+        </>}
       </details>
       <button type="button" disabled={disabled||busy||!text.trim()} className="rounded-xl bg-teal-700 px-4 py-2 font-semibold text-white disabled:opacity-40" onClick={apply}>Metin ve görsel yerleşimini uygula</button>
       {busy && progress!==null && <progress aria-label="Görsel üretim adımları" max={100} value={progress} className="h-3 w-full"/>}
@@ -115,3 +120,5 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
     </div>}
   </div>;
 }
+
+
