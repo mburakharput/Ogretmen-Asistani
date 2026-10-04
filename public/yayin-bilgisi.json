@@ -1,0 +1,5 @@
+{
+  "project": "ogretmen-asistani",
+  "release": "cloud-update-flow-2026-10-04",
+  "description": "GitHub üzerinden doğrudan kayıt ve Vercel otomatik yayın doğrulaması."
+}
