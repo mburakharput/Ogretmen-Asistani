@@ -451,7 +451,8 @@ blocks.forEach((block, index) => {
     printAnswers,
   ]);
 
-  const pageList = pages;
+  // Çift taraflı toplu baskıda sonraki öğrencinin ön yüzü öncekinin arkasına geçmez.
+  const pageList = personal && !printAnswers && pages.length === 1 ? [...pages, []] : pages;
 
   function renderQuestion(item: Item, readingPosition?:PassagePosition) {
     const area = areaFor(item);
@@ -754,6 +755,7 @@ blocks.forEach((block, index) => {
                 {!printAnswers&&page>0&&qrLayout&&<div className="draft-back-identity"><span>Arka yüz · Kâğıt kodu: {student?displayPaperCode(studentPaperCode(exam,student,props.variant||"A")):"—"}<br/>QR alanlarını boş bırakınız.</span>{student&&<QRCodeSVG value={paperQrValue(exam,student,props.variant||"A",page+1)} size={100} level="H" marginSize={4} title="Arka yüz kâğıt kimliği"/>}</div>}
 
                 <div className="draft-page-body">
+                  {!stacks.length && <p className="draft-empty-face">Bu yüz boş bırakılmıştır.</p>}
                   {columnCount===2 ? stacks.map((indices,row)=><div className={"draft-mixed-row "+(fullWidth(indices[0])?"draft-full-row":"draft-short-row")} key={row}>{indices.map(index=><div className="draft-mixed-cell" key={index}>{renderGroup(index)}</div>)}</div>) : stacks.map((indices, column) => (
                     <div
                       className="draft-page-column"
@@ -787,7 +789,7 @@ blocks.forEach((block, index) => {
                     (page === 0
                       ? " · Ön yüz"
                       : " · Arka yüz")}
-                  </span>{!printAnswers&&page===pageList.length-1&&<span className="draft-teacher-signature"><strong>{profile.teacherName}</strong><span> · Başarılar dilerim.</span></span>}
+                  </span>{!printAnswers&&page===pages.length-1&&<span className="draft-teacher-signature"><strong>{profile.teacherName}</strong><span> · Başarılar dilerim.</span></span>}
                 </footer>
               </section>
             ))}
