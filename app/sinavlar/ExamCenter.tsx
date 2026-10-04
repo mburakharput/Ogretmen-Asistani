@@ -26,6 +26,7 @@ import type {
 } from "./model";
 import "./print.css";
 import ExamCloudBackup from "./ExamCloudBackup";
+import AccountFileArchive from "./AccountFileArchive";
 import useLocalDraft from "./useLocalDraft";
 import ExamImport from "./ExamImport";
 import { MEB_SCENARIOS, randomQuestions } from "./meb-curriculum";
@@ -498,6 +499,7 @@ function deleteAllQuestions() {
   ["pool", "Soru havuzu"],
   ["texts", "Metin havuzu"],
   ["backups", "Yedekler"],
+  ["files", "Dosya arşivim"],
   ["scenarios", "Senaryolar"],
   ["wizard", "Sınav hazırla"],
   ["exams", "Sınavlarım"],
@@ -569,7 +571,7 @@ function deleteAllQuestions() {
             {title:"Soru hazırlama",ids:["import","pool","texts"]},
             {title:"Sınav",ids:["scenarios","wizard","exams"]},
             {title:"Not ve analiz",ids:["grades"]},
-            {title:"Genel",ids:["home","backups"]},
+            {title:"Genel",ids:["home","backups","files"]},
           ].map(group=><div key={group.title} className="rounded-2xl border border-slate-200 bg-white p-3"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{group.title}</p><div className="flex flex-wrap gap-2">{tabs.filter(([id])=>group.ids.includes(id)).map(([id,label])=><button key={id} type="button" aria-current={tab===id?"page":undefined} className={tab===id?button:secondary} onClick={()=>navigateTab(id)}>{label}</button>)}</div></div>)}
         </nav>
 
@@ -577,6 +579,7 @@ function deleteAllQuestions() {
           <p>Kayıtlar yükleniyor…</p>
         ) : (
           <>
+            {tab === "files" && <AccountFileArchive />}
             {tab === "home" && (
               <>
                 <div className="grid gap-4 sm:grid-cols-3">
