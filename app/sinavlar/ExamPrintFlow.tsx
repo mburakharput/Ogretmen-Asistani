@@ -1,6 +1,7 @@
 "use client";
 
 import useAccountPreference from "./useAccountPreference";
+import {printPreferenceKey,printedGroup} from "./print-preferences";
 import {useEditExitGuard} from "./edit-exit-guard";
 import { useEffect, useMemo, useState } from "react";
 import ExamPaper, {
@@ -100,9 +101,7 @@ export default function ExamPrintFlow({
   const [readyA, setReadyA] = useState(false);
   const [readyB, setReadyB] = useState(false);
 
-  const key =
-    `ogretmen-asistani:sinav-cikti:` +
-    `${exam.id}:${exam.createdAt}`;
+  const key = printPreferenceKey(exam);
 
   const examB = useMemo(
     () => ({
@@ -119,20 +118,14 @@ export default function ExamPrintFlow({
   useEffect(()=>{if(!preferences.ready)return;const saved=preferences.value;
    const excluded=Array.isArray(saved?.excluded)?saved.excluded.filter(id=>typeof id==="string"):[];
    const assignments=saved?.assignments&&typeof saved.assignments==="object"?Object.fromEntries(Object.entries(saved.assignments).filter(([,g])=>g==="A"||g==="B")) as Record<string,GroupName>:{};
-   const ab=saved?.ab===true;const position:PassagePosition=["above","side"].includes(saved?.position||"")?saved!.position:"above";const lines=Number.isInteger(saved?.lines)&&saved!.lines>=2&&saved!.lines<=16?saved!.lines:6;
+   const ab=saved?.ab===true;const position:PassagePosition=["above","below","side"].includes(saved?.position||"")?saved!.position:"above";const lines=Number.isInteger(saved?.lines)&&saved!.lines>=2&&saved!.lines<=16?saved!.lines:6;
    const layout:PaperLayout=saved?.layout&&[1,2].includes(saved.layout.columns)&&saved.layout.areas&&typeof saved.layout.areas==="object"?saved.layout:{columns:1,areas:{}};
    setExcluded(excluded);setAssignments(assignments);setAb(ab);setPosition(position);setLines(lines);setLayout(layout);setBaseline(JSON.stringify({excluded,assignments,ab,position,lines,layout}));setLoaded(true);
   },[preferences.ready]);
   async function savePreferences(){if(await preferences.save(selections)){setBaseline(JSON.stringify(selections));setStorageNote("Çıktı seçimleri hesabına kaydedildi.");}}
 
 
-  const groupOf = (student: Student): GroupName =>
-    assignments[student.id] ||
-    (students.findIndex(
-      (item) => item.id === student.id
-    ) % 2
-      ? "B"
-      : "A");
+  const groupOf = (student: Student): GroupName => printedGroup(student.id,students,{ab,assignments});
 
   const selected = students.filter(
     (student) => !excluded.includes(student.id)
