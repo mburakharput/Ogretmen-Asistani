@@ -1,4 +1,8 @@
 "use client";
+import ReturnLink from "../../components/ReturnLink";
+
+import PageHeader from "../../components/PageHeader";
+import { MenuOption } from "../../components/SectionMenu";
 import SavedExamResults from "../../sinavlar/SavedExamResults";
 
 import Link from "next/link";
@@ -29,12 +33,12 @@ export default function ClassPage() {
             Sınıf bulunamadı
           </h1>
 
-          <Link
-            href="/siniflarim"
+          <ReturnLink
+            fallbackHref="/siniflarim"
             className="mt-4 inline-block font-semibold text-blue-600"
           >
             ← Sınıflarıma dön
-          </Link>
+          </ReturnLink>
         </div>
       </main>
     );
@@ -61,43 +65,21 @@ export default function ClassPage() {
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
       <div className="mx-auto max-w-7xl">
-        <Link
-          href="/siniflarim"
+        <ReturnLink
+          fallbackHref="/siniflarim"
           className="mb-6 inline-flex text-sm font-semibold text-blue-600"
         >
           ← Sınıflarıma Dön
-        </Link>
+        </ReturnLink>
 
-        <section className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-3xl font-bold">
-                {currentClass.name} Sınıfı
-              </h1>
+        <PageHeader title={currentClass.name + " Sınıfı"} icon="classes"
+ meta={currentClass.guidance ? "Rehberlik sınıfım" : "Ders sınıfım"}
+ description={`${error ? "—" : students.length} öğrenci · ${currentClass.branch} · 2026–2027`}
+ actions={<Link href={`/siniflarim/${classId}/ekle`} className="ui-button ui-button-primary">Öğrenci ekle</Link>}/>
 
-              {currentClass.guidance && (
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
-                  🧭 Rehberlik Sınıfım
-                </span>
-              )}
-            </div>
-
-            <p className="mt-2 text-slate-500">
-              {error ? "—" : students.length} öğrenci •{" "}
-              {currentClass.branch} • 2026–2027
-            </p>
-          </div>
-
-          <Link
-            href={`/siniflarim/${classId}/ekle`}
-            className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-          >
-            + Öğrenci Ekle
-          </Link>
-        </section>
 
         {/* SINIF ARAÇLARI */}
-        <section className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mb-8 ui-menu-grid">
           <ToolCard
             icon="👨‍🎓"
             title="Öğrenciler"
@@ -182,7 +164,7 @@ export default function ClassPage() {
               </p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="ui-menu-grid">
               <MiniTool
                 icon="🪑"
                 title="Oturma Planı"
@@ -298,32 +280,7 @@ function ToolCard({
   icon: string;
   title: string;
   detail: string;
-}) {
-  return (
-    <button
-      type="button"
-      className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <span className="text-2xl">
-          {icon}
-        </span>
-
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">
-          Yakında
-        </span>
-      </div>
-
-      <p className="mt-4 font-bold">
-        {title}
-      </p>
-
-      <p className="mt-1 text-xs text-slate-500">
-        {detail}
-      </p>
-    </button>
-  );
-}
+}) { return <MenuOption title={title} description={detail} icon={icon} unavailable/>; }
 
 function ActiveToolCard({
   href,
@@ -335,36 +292,7 @@ function ActiveToolCard({
   icon: string;
   title: string;
   detail: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group rounded-2xl border border-blue-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-md"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <span className="text-2xl">
-          {icon}
-        </span>
-
-        <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-          Aktif
-        </span>
-      </div>
-
-      <p className="mt-4 font-bold text-slate-900">
-        {title}
-      </p>
-
-      <p className="mt-1 text-xs text-slate-500">
-        {detail}
-      </p>
-
-      <p className="mt-4 text-sm font-semibold text-blue-600">
-        Aç →
-      </p>
-    </Link>
-  );
-}
+}) { return <MenuOption title={title} description={detail} icon={icon} href={href}/>; }
 
 function ReadingBadge({
   label,
@@ -392,19 +320,4 @@ function MiniTool({
 }: {
   icon: string;
   title: string;
-}) {
-  return (
-    <button
-      type="button"
-      className="rounded-xl border border-emerald-200 bg-white p-4 text-left transition hover:border-emerald-400 hover:shadow-sm"
-    >
-      <span className="text-xl">
-        {icon}
-      </span>
-
-      <p className="mt-2 text-sm font-semibold">
-        {title}
-      </p>
-    </button>
-  );
-}
+}) { return <MenuOption title={title} icon={icon} unavailable/>; }

@@ -1,4 +1,6 @@
 "use client";
+import { AppDisclosure, DisclosureTitle } from "../../../../components/AppDisclosure";
+
 
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
@@ -70,14 +72,14 @@ export default function BookEditor({ book, classId }: { book: Book; classId: str
 
   return (
     <div className="text-left">
-      <details ref={detailsRef} className="group">
-        <summary
+      <AppDisclosure ref={detailsRef} className="group">
+        <DisclosureTitle
           onClick={(event) => { if (saving) event.preventDefault(); else { setMessage(""); setSuccess(false); } }}
           className="inline-flex cursor-pointer list-none rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 [&::-webkit-details-marker]:hidden"
         >
           ✏️ Düzenle
           <span className="sr-only">: {book.title}</span>
-        </summary>
+        </DisclosureTitle>
         <form ref={formRef} onSubmit={save}
           key={`${book.title}|${book.author ?? ""}|${book.page_count ?? ""}|${book.page_count_estimated ?? false}`}
           className="mt-3 min-w-56 space-y-3 rounded-xl border border-blue-100 bg-slate-50 p-4">
@@ -116,7 +118,7 @@ export default function BookEditor({ book, classId }: { book: Book; classId: str
             </div>
           </fieldset>
         </form>
-      </details>
+      </AppDisclosure>
       {message && <p role={success ? "status" : "alert"}
         className={`mt-2 max-w-sm text-sm ${success ? "text-emerald-700" : "text-red-700"}`}>{message}</p>}
     </div>

@@ -1,4 +1,6 @@
 "use client";
+import ReturnLink from "../../../components/ReturnLink";
+
 
 import Link from "next/link";
 import { useRef, useState, type ChangeEvent } from "react";
@@ -310,9 +312,9 @@ export default function OgrenciAktarPage() {
     return (
       <main className="min-h-screen bg-slate-50 p-6">
         <h1 className="text-xl font-bold">Sınıf bulunamadı</h1>
-        <Link href="/siniflarim" className="mt-4 inline-block text-blue-600">
+        <ReturnLink fallbackHref="/siniflarim" className="mt-4 inline-block text-blue-600">
           ← Sınıflarıma dön
-        </Link>
+        </ReturnLink>
       </main>
     );
   }
@@ -329,14 +331,14 @@ export default function OgrenciAktarPage() {
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
       <div className="mx-auto max-w-5xl">
-        <Link
-          href={`/siniflarim/${classId}`}
+        <ReturnLink
+          fallbackHref={`/siniflarim/${classId}`}
           className="mb-6 inline-block text-sm font-semibold text-blue-600"
         >
           ← {currentClass.name} sınıfına dön
-        </Link>
+        </ReturnLink>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ui-page-header">
           <h1 className="text-2xl font-bold">Excel’den Öğrenci Aktar</h1>
           <p className="mt-2 text-sm text-slate-500">
             Dosyayı ve içindeki öğrenci listesinin bulunduğu sayfayı seç.

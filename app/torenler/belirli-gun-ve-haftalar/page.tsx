@@ -1,0 +1,5 @@
+import ReturnLink from "../../components/ReturnLink";
+import PageHeader from "../../components/PageHeader";
+import {daysSource,sourceChecked} from "../../data/social-activities";
+import DaysTable from "./DaysTable";
+export default function Page(){return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title="Belirli Gün ve Haftalar Çizelgesi" icon="calendar" meta="MEB · EK-8" description="Resmî çizelgedeki tarihler ve hafta tanımları." actions={<><ReturnLink fallbackHref="/torenler" className="ui-button ui-button-secondary">← Tören & Etkinlikler</ReturnLink><a href={daysSource} target="_blank" rel="noopener noreferrer" className="ui-button ui-button-secondary">MEB resmî çizelgesini aç ↗</a></>}/><DaysTable/><p className="text-sm leading-6 text-slate-500">Kaynak kontrolü: {sourceChecked}. Çizelgedeki hafta tanımları korunmuştur; ayrıca belirlenen tarihler için kesin gün üretilmemiştir. Okulda anılacak ve kutlanacak günler öğretmenler kurulunda belirlenir. 15 Temmuz anma programı ders yılının başladığı ikinci hafta uygulanır.</p></main>;}

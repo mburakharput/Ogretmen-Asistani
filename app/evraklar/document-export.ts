@@ -17,3 +17,4 @@ export function wordBytes(d:TeacherDocument){
 export function exportWord(d:TeacherDocument){download(new Blob([wordBytes(d).slice().buffer],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),filename(d)+".docx");}
 export function printDocument(d:TeacherDocument){const popup=window.open("","_blank");if(!popup)return false;popup.opener=null;popup.document.write(`<!doctype html><html lang="tr"><meta charset="utf-8"><title>${escape(d.title)}</title><style>@page{size:A4;margin:20mm}body{font:11pt Arial;color:#000;line-height:1.45}h1{font-size:15pt}h2{font-size:12pt;break-after:avoid}p{white-space:pre-wrap;overflow-wrap:anywhere}button{padding:10px}@media print{button{display:none}}</style><button onclick="window.print()">Yazdır / PDF kaydet</button>${documentLines(d).map((s,i)=>`<${i?"h2":"h1"}>${escape(s.title)}</${i?"h2":"h1"}><p>${escape(s.text)}</p>`).join("")}</html>`);popup.document.close();return true;}
 
+

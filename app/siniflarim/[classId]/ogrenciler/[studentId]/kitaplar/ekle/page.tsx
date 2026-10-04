@@ -1,4 +1,6 @@
 "use client";
+import ReturnLink from "../../../../../../components/ReturnLink";
+
 
 import Link from "next/link";
 import {
@@ -288,16 +290,16 @@ export default function AddBookPage() {
       <div className="mx-auto max-w-4xl space-y-6 p-5 md:p-8">
         {/* GERİ DÖN */}
         <div>
-          <Link
-            href={booksUrl}
+          <ReturnLink
+            fallbackHref={booksUrl}
             className="text-sm font-semibold text-blue-600 transition hover:text-blue-700"
           >
             ← Kitap & Okuma sayfasına dön
-          </Link>
+          </ReturnLink>
         </div>
 
         {/* BAŞLIK */}
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-blue-50 via-white to-white p-6 md:p-7">
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-2xl text-white shadow-sm">

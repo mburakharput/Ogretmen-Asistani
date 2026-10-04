@@ -1,0 +1,7 @@
+import ReturnLink from "../../../components/ReturnLink";
+import {notFound} from "next/navigation";
+import SectionMenu from "../../../components/SectionMenu";
+import PageHeader from "../../../components/PageHeader";
+import {officialClubs} from "../../../data/social-activities";
+export function generateStaticParams(){return officialClubs.map(club=>({clubId:club.id}));}
+export default async function Page({params}:{params:Promise<{clubId:string}>}){const {clubId}=await params;const club=officialClubs.find(item=>item.id===clubId);if(!club)notFound();return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title={club.title+" Dosyası"} icon="documents" meta="Sosyal kulüp dosyası" description="Bu kulübün belgeleri kendi dosyasında hazırlanacak." actions={<ReturnLink fallbackHref="/evraklar/kulup-dosyalari" className="ui-button ui-button-secondary">← Sosyal Kulüp Dosyaları</ReturnLink>}/><SectionMenu label="Kulüp dosyası alt menüsü" groups={[{items:[{id:"reports",title:"Sosyal Kulüp Faaliyet Raporları",description:"Bu kulübün faaliyet raporu alanını aç.",href:`/evraklar/kulup-dosyalari/${club.id}/raporlar`,icon:"documents"}]}]}/><section className="ui-panel"><h2 className="font-semibold">Dosya içeriği</h2><p className="mt-2 text-sm text-slate-500">Kulübe özel evrak taslakları ve dosya ekleme araçları henüz hazırlanmadı. Bu sayfa kulübün dosya alanıdır.</p></section></main>;}

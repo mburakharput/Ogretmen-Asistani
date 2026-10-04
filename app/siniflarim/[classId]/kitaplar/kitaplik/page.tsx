@@ -1,3 +1,4 @@
+import ReturnLink from "../../../../components/ReturnLink";
 import Link from "next/link";
 import BookEditor from "./BookEditor";
 import LibraryResearch from "./LibraryResearch";
@@ -63,12 +64,12 @@ export default async function LibraryPage({
       <div className="mx-auto max-w-7xl space-y-7 p-5 md:p-8">
         {/* ÜST NAVİGASYON */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={`/siniflarim/${classId}/kitaplar`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}/kitaplar`}
             className="text-sm font-semibold text-blue-600 transition hover:text-blue-700"
           >
             ← Kitap & Okuma Merkezine dön
-          </Link>
+          </ReturnLink>
 
           <span className="text-xs font-medium text-slate-400">
             Sınıf Kitaplığı
@@ -76,7 +77,7 @@ export default async function LibraryPage({
         </div>
 
         {/* BAŞLIK */}
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-amber-50 via-white to-white p-6 md:p-7">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-4">

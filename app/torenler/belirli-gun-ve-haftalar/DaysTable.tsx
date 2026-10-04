@@ -1,0 +1,10 @@
+"use client";
+import OriginLink from "../../components/OriginLink";
+import {useState} from "react";
+import {officialDays} from "../../data/social-activities";
+const months=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+export default function DaysTable(){
+ const [query,setQuery]=useState(""),[month,setMonth]=useState("");
+ const rows=officialDays.filter(row=>(!month||row.months.includes(Number(month)))&&`${row.title} ${row.date}`.toLocaleLowerCase("tr-TR").includes(query.trim().toLocaleLowerCase("tr-TR")));
+ return <section className="ui-panel"><div className="mb-4 flex flex-wrap gap-3"><label className="flex-1 text-sm">Gün veya hafta ara<input className="mt-1 block w-full" value={query} onChange={e=>setQuery(e.target.value)} /></label><label className="text-sm">Ay<select className="mt-1 block" value={month} onChange={e=>setMonth(e.target.value)}><option value="">Tüm aylar</option>{months.map((name,index)=><option key={name} value={index+1}>{name}</option>)}<option value="0">Tarihi ayrıca belirlenenler</option></select></label></div><p role="status" className="mb-3 text-sm text-slate-500">{rows.length} / {officialDays.length} gün ve hafta</p><div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b bg-indigo-50"><th className="p-3">Sıra</th><th className="p-3">Gün / Hafta</th><th className="p-3">Tarih / Dönem</th><th className="p-3">Pano</th></tr></thead><tbody>{rows.map(row=><tr key={row.id} className="border-b border-slate-100"><td className="p-3 align-top">{row.id}</td><td className="p-3 align-top font-medium">{row.title}</td><td className="p-3 align-top text-slate-600">{row.date}</td><td className="p-3 align-top"><OriginLink href={`/torenler/panolar/${row.id}`} className="ui-button ui-button-secondary">Pano alanını aç</OriginLink></td></tr>)}</tbody></table></div>{!rows.length&&<p className="py-4">Aramana uygun gün veya hafta bulunamadı.</p>}</section>;
+}

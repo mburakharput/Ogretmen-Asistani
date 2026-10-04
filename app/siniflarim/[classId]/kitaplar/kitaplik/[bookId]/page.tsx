@@ -1,4 +1,6 @@
 "use client";
+import ReturnLink from "../../../../../components/ReturnLink";
+
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
@@ -265,15 +267,15 @@ export default function ClassBookDetailPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-3xl space-y-7 p-5 md:p-8">
-        <Link
-          href={libraryUrl}
+        <ReturnLink
+          fallbackHref={libraryUrl}
           className="inline-flex text-sm font-semibold text-blue-600 transition hover:text-blue-700"
         >
           ← Sınıf Kitaplığına dön
-        </Link>
+        </ReturnLink>
 
         {/* BAŞLIK */}
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-amber-50 via-white to-white p-6 md:p-7">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-3xl text-white shadow-sm">
@@ -318,12 +320,12 @@ export default function ClassBookDetailPage() {
               {error || "Kitap bulunamadı."}
             </p>
 
-            <Link
-              href={libraryUrl}
+            <ReturnLink
+              fallbackHref={libraryUrl}
               className="mt-5 inline-flex rounded-xl bg-white px-4 py-2 text-sm font-semibold text-red-700 shadow-sm"
             >
               ← Kitaplığa dön
-            </Link>
+            </ReturnLink>
           </section>
         ) : (
           <>

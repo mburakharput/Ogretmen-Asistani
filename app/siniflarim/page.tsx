@@ -1,7 +1,10 @@
 "use client";
+import ReturnLink from "../components/ReturnLink";
+
+import PageHeader from "../components/PageHeader";
 
 import {useAccountProfile} from "../components/AccountProfile";
-import Link from "next/link";
+import Link from "../components/OriginLink";
 import {
   useCallback,
   useEffect,
@@ -10,7 +13,6 @@ import {
 } from "react";
 import {
   classes,
-  school,
   teacher,
   type SchoolClass,
 } from "../data/school";
@@ -111,9 +113,10 @@ export default function SiniflarimPage() {
   }, []);
 
   useEffect(() => {
-    void reload();
+    const initialLoad = window.setTimeout(() => void reload(), 0);
 
     return () => {
+      window.clearTimeout(initialLoad);
       active.current?.abort();
       active.current = null;
     };
@@ -153,9 +156,9 @@ export default function SiniflarimPage() {
             {item.name}
           </span>
 
-          <span className="text-sm text-slate-500">
+          <span className={isGuidance ? "rounded-full bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-800" : "text-sm text-slate-500"}>
             {isGuidance
-              ? "🧭 Rehberlik"
+              ? "🧭 Rehberlik sınıfım"
               : item.branch}
           </span>
         </div>
@@ -173,7 +176,7 @@ export default function SiniflarimPage() {
         </p>
 
         <div className="mt-4 flex items-center justify-between border-t pt-4">
-          <span className="text-sm text-slate-500">
+          <span className={isGuidance ? "rounded-full bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-800" : "text-sm text-slate-500"}>
             {isGuidance
               ? "Sınıf yönetimi ve ders işlemleri"
               : "Öğrenciler ve ders işlemleri"}
@@ -190,27 +193,15 @@ export default function SiniflarimPage() {
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
       <div className="mx-auto max-w-7xl">
-        <Link
-          href="/"
+        <ReturnLink
+          fallbackHref="/"
           className="mb-5 inline-block font-semibold text-blue-600"
         >
           ← Ana Panele Dön
-        </Link>
+        </ReturnLink>
 
-        <header className="mb-6 rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-800 p-7 text-white">
-          <p className="text-sm">
-            {profile.academicYear} Eğitim Öğretim Yılı
-          </p>
+        <PageHeader title="Sınıflarım" icon="classes" meta={profile.academicYear + " · Öğretmen çalışma alanı"} description="Rehberlik sınıfını ve dersine girdiğin sınıfları buradan yönet."/>
 
-          <h1 className="mt-2 text-3xl font-bold">
-            👨‍🎓 Sınıflarım
-          </h1>
-
-          <p className="mt-3">
-            Rehberlik sınıfını ve dersine girdiğin
-            sınıfları buradan yönet.
-          </p>
-        </header>
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-4">
           <p role={error ? "alert" : "status"}>
@@ -234,35 +225,12 @@ export default function SiniflarimPage() {
           </button>
         </div>
 
-        <section className="mb-8">
-          <h2 className="mb-2 text-xl font-bold text-emerald-900">
-            🧭 Rehberlik sınıfım
-          </h2>
-
-          <p className="mb-4 text-sm text-slate-500">
-            Rehberlik, sınıf yönetimi ve ders işlemleri.
-          </p>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {guidance ? (
-              card(guidance, true)
-            ) : (
-              <p>Rehberlik sınıfı tanımlanmamış.</p>
-            )}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="mb-2 text-xl font-bold">
-            📚 Dersine girdiğim sınıflar
-          </h2>
-
-          <p className="mb-4 text-sm text-slate-500">
-            Rehberlik sınıfın yukarıda ayrıca gösteriliyor.
-          </p>
-
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {lessons.map((item) => card(item, false))}
+        <section className="mt-6">
+          <h2 className="mb-2 text-xl font-bold">Sınıflarım ve işlemler</h2>
+          <p className="mb-4 text-sm text-slate-500">Rehberlik sınıfın ilk sırada. İşlem yapmak istediğin sınıfı seç.</p>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {guidance && card(guidance,true)}
+            {lessons.map(item=>card(item,false))}
           </div>
         </section>
       </div>

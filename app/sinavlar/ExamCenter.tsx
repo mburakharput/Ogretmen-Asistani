@@ -1,4 +1,10 @@
 "use client";
+import {AppDisclosure,DisclosureTitle} from "../components/AppDisclosure";
+import {usePathname,useRouter} from "next/navigation";
+import ReturnLink from "../components/ReturnLink";
+import {withReturnOrigin} from "../components/return-navigation";
+import PageHeader from "../components/PageHeader";
+import SectionMenu from "../components/SectionMenu";
 import {useAccountProfile} from "../components/AccountProfile";
 import useAccountExamStore from "./useAccountExamStore";
 import AccountSaveStatus from "./AccountSaveStatus";
@@ -130,7 +136,9 @@ export default function ExamCenter({
 
 
   const [message, setMessage] = useState("");
-  const [tab, setTab] = useState("home");
+  const pathname=usePathname(),router=useRouter();
+  const tab=pathname.split("/")[2]||"home";
+  const setTab=(id:string)=>{const origin=new URLSearchParams(window.location.search).get("from") || "/sinavlar";router.push(id==="home"?"/sinavlar":withReturnOrigin(`/sinavlar/${id}`,origin));};
   const [question, setQuestion] = useState<Question>(blankQuestion);
   const [scenario, setScenario] = useState<Scenario>(blankScenario);
   const [requirements, setRequirements] = useState("");
@@ -510,30 +518,10 @@ function deleteAllQuestions() {
   return (
     <main className="min-h-screen p-5 md:p-8">
       <div className="exam-ui mx-auto max-w-6xl space-y-6">
-        <header className="rounded-3xl bg-gradient-to-br from-blue-700 to-indigo-800 p-7 text-white shadow-sm">
-          <p className="text-sm text-blue-100">
-            Öğretmen Asistanı · {year}
-          </p>
+        <PageHeader title={tab === "home" ? "Sınav Merkezi" : (tabs.find(([id])=>id===tab)?.[1] || "Sınav Merkezi")} icon="exam" meta={year + " · Öğretmen çalışma alanı"}
+ description="Sorularını biriktir, senaryo dağılımını belirle, sınıfına özel sınavını hazırla."
+ actions={<button type="button" className="ui-button ui-button-primary" onClick={() => { navigateTab("wizard"); setStep(0); }}>Yeni sınav hazırla</button>}/>
 
-          <h1 className="mt-2 text-3xl font-bold">
-            📝 Sınav Merkezi
-          </h1>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-blue-100">
-            Sorularını biriktir, senaryo dağılımını belirle,
-            sınıfına özel sınavını hazırla.
-          </p>
-
-          <button
-            className="mt-5 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-800"
-            onClick={() => {
-              navigateTab("wizard");
-              setStep(0);
-            }}
-          >
-            Yeni sınav hazırla →
-          </button>
-        </header>
 
         <AccountSaveStatus {...account} />
 
@@ -564,17 +552,15 @@ function deleteAllQuestions() {
           </p>
         )}
 
-        <nav
-          aria-label="Sınav Merkezi"
-          className="flex flex-wrap gap-2"
-        >
-          {[
-            {title:"Soru hazırlama",ids:["import","pool","texts"]},
-            {title:"Sınav",ids:["scenarios","wizard","exams"]},
-            {title:"Not ve analiz",ids:["grades"]},
-            {title:"Genel",ids:["home","backups","files"]},
-          ].map(group=><div key={group.title} className="rounded-2xl border border-slate-200 bg-white p-3"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{group.title}</p><div className="flex flex-wrap gap-2">{tabs.filter(([id])=>group.ids.includes(id)).map(([id,label])=><button key={id} type="button" aria-current={tab===id?"page":undefined} className={tab===id?button:secondary} onClick={()=>navigateTab(id)}>{label}</button>)}</div></div>)}
-        </nav>
+        <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab==="grades"?"exams":tab))event.preventDefault();}}>← Geri</ReturnLink>
+        {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
+ groups={[
+  {title: "Genel", ids: ["home", "backups", "files"]},
+  {title: "Soru hazırlama", ids: ["import", "pool", "texts"]},
+  {title: "Sınav", ids: ["scenarios", "wizard", "exams"]},
+  {title: "Not ve analiz", ids: ["grades"]},
+ ].map(group => ({title: group.title, items: tabs.filter(([id]) => group.ids.includes(id)).map(([id, title]) => ({id, title, icon: "exam"}))}))}/>}
+
 
         {!loaded ? (
           <p>Kayıtlar yükleniyor…</p>
@@ -608,29 +594,7 @@ function deleteAllQuestions() {
                   ))}
                 </div>
 
-                <section className="rounded-2xl border bg-white p-6">
-                  <h2 className="text-lg font-bold">
-                    İlk sınavını hazırlamak için
-                  </h2>
-                  <ol className="mt-3 list-inside list-decimal space-y-2 text-sm text-slate-600">
-                    <li>
-                      Soruları, cevapları ve puanlama
-                      ölçütlerini havuza ekleyip onayla.
-                    </li>
-                    <li>
-                      Senaryolar bölümünden MEB
-                      senaryolarını getir.
-                    </li>
-                    <li>
-                      Sihirbazda sınıfını ve zümrenin
-                      seçtiği senaryoyu belirle.
-                    </li>
-                    <li>
-                      Soruları kontrol et, sınavı kaydet ve
-                      çıktı önizlemesini aç.
-                    </li>
-                  </ol>
-                </section>
+
               </>
             )}
 
@@ -677,7 +641,7 @@ function deleteAllQuestions() {
 
 <EditScope key={"pool:"+(exitRevision.pool||0)} scope="pool"><section id="question-pool-top" hidden={tab !== "pool"} className="space-y-5">
 <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"><div><h2 className="text-lg font-bold">Soru havuzu</h2><p className="mt-1 text-sm">Soruları bul, ayrıntılarını aç veya düzenle.</p></div><div className="flex flex-wrap gap-2">{poolEditorOpen?<button type="button" className={secondary} onClick={closePoolEditor}>← Soru listesine dön</button>:<><button type="button" className={button} disabled={!loaded||locked} onClick={()=>{if(!requestEditExit("pool"))return;setQuestion(blankQuestion());setPoolEditorOpen(true);setExitRevision(r=>({...r,pool:(r.pool||0)+1}));}}>+ Yeni soru</button>{(question.id||question.text.trim()||question.sharedPassage||question.images?.length)&&<button type="button" className={secondary} onClick={()=>setPoolEditorOpen(true)}>Taslağa dön</button>}</>}</div></div>
-<div hidden={poolEditorOpen}><details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">5. sınıf başlangıç soru paketi</summary><div className="mt-3">
+<div hidden={poolEditorOpen}><AppDisclosure className="rounded-xl border bg-white p-4"><DisclosureTitle className="cursor-pointer font-semibold">5. sınıf başlangıç soru paketi</DisclosureTitle><div className="mt-3">
 <Grade5BankSeed
   existing={store.questions}
   disabled={!loaded || locked}
@@ -699,7 +663,7 @@ function deleteAllQuestions() {
     });
   }}
 />
-</div></details></div>
+</div></AppDisclosure></div>
                 <div hidden={!poolEditorOpen} className="rounded-2xl border bg-white p-5">
                   <h2 className="text-lg font-bold">
                     {question.id ? "Soruyu düzenle" : "Soru ekle"}
@@ -1017,6 +981,7 @@ function deleteAllQuestions() {
           )}
 
             <EditScope scope="wizard"><div hidden={tab !== "wizard"}>
+  <section className="ui-panel mb-5"><h2 className="font-semibold">Sınavını 3 adımda hazırla</h2><ol className="mt-3 list-inside list-decimal space-y-2 text-sm text-slate-600"><li>Sınıfını ve sınav bilgilerini seç.</li><li>Senaryoya göre ya da serbest seçimle sorularını belirle.</li><li>Soruları kontrol et, kaydet ve çıktını al.</li></ol></section>
   <ExamBuilder key={restoreRevision+":"+(exitRevision.wizard||0)}
     classes={classes}
     pool={store.questions}

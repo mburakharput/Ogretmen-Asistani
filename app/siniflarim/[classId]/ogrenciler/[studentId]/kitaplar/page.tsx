@@ -1,3 +1,4 @@
+import ReturnLink from "../../../../../components/ReturnLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClassById } from "../../../../../data/school";
@@ -99,12 +100,12 @@ export default async function BookPage({
       <div className="mx-auto max-w-7xl space-y-6 p-5 md:p-8">
         {/* ÜST NAVİGASYON */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={`/siniflarim/${classId}/ogrenciler/${studentId}`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}/ogrenciler/${studentId}`}
             className="text-sm font-semibold text-blue-600 transition hover:text-blue-700"
           >
             ← Öğrenci kartına dön
-          </Link>
+          </ReturnLink>
 
           <span className="text-xs font-medium text-slate-400">
             {currentClass.name}
@@ -112,7 +113,7 @@ export default async function BookPage({
         </div>
 
         {/* BAŞLIK */}
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-blue-50 via-white to-white p-6 md:p-7">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-4">
@@ -398,12 +399,12 @@ function ErrorPage({
 }) {
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
-      <Link
-        href={`/siniflarim/${classId}/ogrenciler/${studentId}`}
+      <ReturnLink
+        fallbackHref={`/siniflarim/${classId}/ogrenciler/${studentId}`}
         className="font-semibold text-blue-600 hover:text-blue-700"
       >
         ← Öğrenci kartına dön
-      </Link>
+      </ReturnLink>
 
       <div
         role="alert"

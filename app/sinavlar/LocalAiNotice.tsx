@@ -17,3 +17,4 @@ export default function LocalAiNotice({feature,local,section="sinavlar"}:{featur
   </aside>;
 }
 
+

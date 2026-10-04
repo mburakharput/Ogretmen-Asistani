@@ -1,4 +1,6 @@
 "use client";
+import ReturnLink from "../../../../../../components/ReturnLink";
+
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
@@ -316,12 +318,12 @@ export default function BookDetailPage() {
     return (
       <main className="min-h-screen bg-slate-50">
         <div className="mx-auto max-w-3xl p-5 md:p-8">
-          <Link
-            href={booksUrl}
+          <ReturnLink
+            fallbackHref={booksUrl}
             className="text-sm font-semibold text-blue-600 hover:text-blue-700"
           >
             ← Kitaplara dön
-          </Link>
+          </ReturnLink>
 
           <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-700">
             {error || "Kitap kaydı bulunamadı."}
@@ -336,12 +338,12 @@ export default function BookDetailPage() {
       <div className="mx-auto max-w-3xl space-y-6 p-5 md:p-8">
         {/* ÜST NAVİGASYON */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={booksUrl}
+          <ReturnLink
+            fallbackHref={booksUrl}
             className="text-sm font-semibold text-blue-600 transition hover:text-blue-700"
           >
             ← Kitap & Okuma sayfasına dön
-          </Link>
+          </ReturnLink>
 
           <span className="text-xs font-medium text-slate-400">
             Kitap Detayı
@@ -349,7 +351,7 @@ export default function BookDetailPage() {
         </div>
 
         {/* BAŞLIK */}
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-blue-50 via-white to-white p-6 md:p-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4">

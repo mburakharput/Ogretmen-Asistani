@@ -1,6 +1,9 @@
 "use client";
+import ReturnLink from "../../../../../components/ReturnLink";
 
-import Link from "next/link";
+import { AppDisclosure, DisclosureTitle } from "../../../../../components/AppDisclosure";
+
+
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "../../../../../../utils/supabase/client";
@@ -351,12 +354,12 @@ export default function BookPagesPage() {
     <main className="mx-auto max-w-6xl space-y-6 p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link
-            href={`/siniflarim/${classId}/kitaplar/kitaplik`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}/kitaplar/kitaplik`}
             className="text-sm font-medium text-slate-500 hover:text-slate-800"
           >
             ← Sınıf Kitaplığı
-          </Link>
+          </ReturnLink>
 
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
             📄 Sayfa Sayılarını Tamamla
@@ -489,8 +492,8 @@ export default function BookPagesPage() {
           <span className="text-red-700">Geçersiz / çakışma: {bulkInvalid.length}</span>
         </div>
         {bulkPreview.length > 0 && (
-          <details className="mt-3 rounded-xl border p-3">
-            <summary className="cursor-pointer text-sm font-semibold text-slate-700">Satır önizlemesi</summary>
+          <AppDisclosure className="mt-3 rounded-xl border p-3">
+            <DisclosureTitle className="cursor-pointer text-sm font-semibold text-slate-700">Satır önizlemesi</DisclosureTitle>
             <ul className="mt-2 max-h-64 space-y-2 overflow-auto text-sm">
               {bulkPreview.map((row) => (
                 <li key={row.lineNumber} className={row.status === "matched" ? "text-emerald-700" : row.status === "unmatched" ? "text-amber-700" : "text-red-700"}>
@@ -498,7 +501,7 @@ export default function BookPagesPage() {
                 </li>
               ))}
             </ul>
-          </details>
+          </AppDisclosure>
         )}
         {bulkUnmatched.length > 0 && (
           <p className="mt-3 break-words text-sm text-amber-700">

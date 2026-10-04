@@ -1,6 +1,9 @@
 "use client";
+import ReturnLink from "../../../../components/ReturnLink";
 
-import Link from "next/link";
+import { AppDisclosure, DisclosureTitle } from "../../../../components/AppDisclosure";
+
+
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "../../../../../utils/supabase/client";
@@ -661,12 +664,12 @@ function clearEstimatedBooks() {
     <main className={embedded ? "space-y-5 p-4 md:p-6" : "mx-auto max-w-6xl space-y-6 p-6"}>
       <div className={`${embedded ? "hidden" : "flex"} flex-wrap items-center justify-between gap-4`}>
         <div>
-          <Link
-            href={`/siniflarim/${classId}/kitaplar`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}/kitaplar`}
             className="text-sm font-medium text-slate-500 hover:text-slate-800"
           >
             ← Kitap & Okuma Merkezi
-          </Link>
+          </ReturnLink>
 
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
             🔗 e-Okul Aktarımı
@@ -780,7 +783,7 @@ function clearEstimatedBooks() {
         {preview && <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
           <p className="font-semibold">{preview.packet.class_id.toUpperCase()} → e-Okul: {preview.packet.kind === "class-library" ? `${preview.packet.books.length} kitap` : `${preview.packet.records.length} öğrenci–kitap kaydı`}</p>
           <p className="text-sm">{preview.packet.kind === "class-library" ? `${preview.packet.books.filter(b => b.sayfa_sayisi_tahmini).length} kitabın sayfa sayısı tahmini.` : "Öğrenciler okul numarasıyla, kitaplar e-Okul kitap listesindeki adlarıyla eşleştirilecek."} Seçilen hedefe yalnızca liste teslim edilecek.</p>
-          {preview.packet.kind === "student-reading" && <details><summary>Öğrenci–kitap eşleşmelerini göster</summary><ul className="max-h-60 overflow-auto text-sm">{preview.packet.records.map((r,i) => <li key={i}>{r.okul_no} · {r.ogrenci_adi} → {r.kitap_adi}</li>)}</ul></details>}
+          {preview.packet.kind === "student-reading" && <AppDisclosure><DisclosureTitle>Öğrenci–kitap eşleşmelerini göster</DisclosureTitle><ul className="max-h-60 overflow-auto text-sm">{preview.packet.records.map((r,i) => <li key={i}>{r.okul_no} · {r.ogrenci_adi} → {r.kitap_adi}</li>)}</ul></AppDisclosure>}
           <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={deliveryConfirmed} disabled={bridgeBusy}
             onChange={e => setDeliveryConfirmed(e.target.checked)} />Sınıf ve kitap seçimini kontrol ettim.</label>
           <button type="button" onClick={deliverLibrary} disabled={bridgeBusy || !deliveryConfirmed || !targetId}
@@ -807,9 +810,9 @@ function clearEstimatedBooks() {
           {transferStatus.pending && <p className="rounded-lg bg-amber-50 p-3">Doğrulama / kontrol bekleyen kitap: <strong>{transferStatus.pending}</strong>. Bu kitap henüz tamamlanan kayıtlara dahil değildir.</p>}
           {transferStatus.reviewed > 0 && <p className="text-amber-800">{transferStatus.reviewed} belirsiz sonuç kullanıcı kontrolüyle atlandı; yeni eklenen ve doğrulanan sayısına dahil değildir.</p>}
           {transferStatus.message && <p className="text-sm text-slate-600">{transferStatus.message}</p>}
-          {transferStatus.recent.length > 0 && <details><summary>Son işlemler</summary><ul className="mt-2 space-y-1 text-sm">
+          {transferStatus.recent.length > 0 && <AppDisclosure><DisclosureTitle>Son işlemler</DisclosureTitle><ul className="mt-2 space-y-1 text-sm">
             {transferStatus.recent.map((row, index) => <li key={`${row.time}:${index}`}>{row.title} — {row.result}</li>)}
-          </ul></details>}
+          </ul></AppDisclosure>}
           <p className="text-xs text-slate-500">Son durum alımı: {lastReceived || "—"}. İşlem sürerken yaklaşık 3 saniyede bir yenilenir.</p>
         </>}
         <p className="text-sm text-slate-600">Başlatma, tek kitap denemesi ve durdurma e-Okul panelinden yapılır.</p>

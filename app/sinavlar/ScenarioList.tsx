@@ -1,4 +1,6 @@
 "use client";
+import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
+
 
 import { useState, type ReactNode } from "react";
 import type { Scenario } from "./model";
@@ -118,15 +120,15 @@ export default function ScenarioList({ scenarios,manualEditor }: Props) {
           ))}
         </div>
 
-        <details className="mt-4 text-xs text-slate-500">
-          <summary className="cursor-pointer">
+        <AppDisclosure className="mt-4 text-xs text-slate-500">
+          <DisclosureTitle className="cursor-pointer">
             Kaynak bilgisi
-          </summary>
+          </DisclosureTitle>
 
           <p className="mt-2 break-words">
             {scenario.source}
           </p>
-        </details>
+        </AppDisclosure>
       </article>
     );
   }
@@ -263,16 +265,16 @@ export default function ScenarioList({ scenarios,manualEditor }: Props) {
       </div>
 
       {ungrouped.length > 0 && (
-        <details className="rounded-xl border border-slate-200 bg-white p-4">
-          <summary className="cursor-pointer text-sm font-semibold text-slate-700">
+        <AppDisclosure className="rounded-xl border border-slate-200 bg-white p-4">
+          <DisclosureTitle className="cursor-pointer text-sm font-semibold text-slate-700">
             Dönem veya sınav bilgisi belirtilmemiş senaryolar
             ({ungrouped.length})
-          </summary>
+          </DisclosureTitle>
 
           <div className="mt-4 space-y-3">
             {ungrouped.map(renderScenario)}
           </div>
-        </details>
+        </AppDisclosure>
       )}
     </section>
   );

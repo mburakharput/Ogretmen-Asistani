@@ -1,4 +1,5 @@
 "use client";
+import {AppDisclosure,DisclosureTitle} from "../components/AppDisclosure";
 
 import {useAccountProfile} from "../components/AccountProfile";
 import {
@@ -636,10 +637,10 @@ blocks.forEach((block, index) => {
           </label>
 
           {!printAnswers && (
-            <details>
-              <summary>
+            <AppDisclosure>
+              <DisclosureTitle>
                 Soruların cevap alanlarını düzenle
-              </summary>
+              </DisclosureTitle>
 
               {groups.flatMap((group) => group.items).map(
                 (item) => {
@@ -689,7 +690,7 @@ blocks.forEach((block, index) => {
                   );
                 }
               )}
-            </details>
+            </AppDisclosure>
           )}
 
           <p role="status">

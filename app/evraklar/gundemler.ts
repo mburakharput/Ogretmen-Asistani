@@ -1,0 +1,26 @@
+export const gundemler: Record<string, string[]> = {
+  zumre: [
+    "Açılış ve yoklama",
+    "Önceki toplantıda alınan kararların değerlendirilmesi",
+    "Türkçe dersi öğretim programı ve yıllık planların değerlendirilmesi",
+    "Dinleme, konuşma, okuma ve yazma becerilerine yönelik çalışmalar",
+    "Ölçme ve değerlendirme uygulamaları",
+    "Öğrenci ihtiyaçlarına göre destekleme ve zenginleştirme çalışmaları",
+    "Okuma kültürü ve okul temelli etkinlikler",
+    "Ders araçları, materyaller ve teknoloji kullanımı",
+    "Diğer zümrelerle iş birliği",
+    "Dilek, temenniler ve kapanış",
+  ],
+  sok: [
+    "Açılış ve yoklama",
+    "Önceki toplantıda alınan kararların değerlendirilmesi",
+    "Sınıfın akademik durumunun değerlendirilmesi",
+    "Öğrencilerin devam ve devamsızlık durumları",
+    "Sınıf içi iletişim ve davranışların değerlendirilmesi",
+    "Öğrencilerin sosyal ve duygusal ihtiyaçları",
+    "Öğrenme ihtiyaçlarına yönelik destek çalışmaları",
+    "Rehberlik çalışmaları ve veli iş birliği",
+    "Okuma alışkanlığı ve sosyal etkinlikler",
+    "Dilek, temenniler ve kapanış",
+  ],
+};

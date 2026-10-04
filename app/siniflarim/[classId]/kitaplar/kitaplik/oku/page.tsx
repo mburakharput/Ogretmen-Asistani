@@ -1,6 +1,7 @@
 "use client";
+import ReturnLink from "../../../../../components/ReturnLink";
 
-import Link from "next/link";
+
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "../../../../../../utils/supabase/client";
@@ -546,19 +547,19 @@ export default function ProcessBookPage() {
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-7xl space-y-6 p-5 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={`/siniflarim/${classId}/kitaplar/kitaplik`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}/kitaplar/kitaplik`}
             className="text-sm font-semibold text-blue-600 hover:text-blue-700"
           >
             ← Sınıf Kitaplığına dön
-          </Link>
+          </ReturnLink>
 
           <span className="text-xs font-medium text-slate-400">
             Öğrenciye Kitap İşle
           </span>
         </div>
 
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-emerald-50 via-white to-white p-6 md:p-8">
             <div className="flex items-start gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-3xl text-white shadow-sm">

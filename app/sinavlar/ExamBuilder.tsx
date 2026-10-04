@@ -1,4 +1,6 @@
 "use client";
+import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
+
 
 import {useEditExitGuard} from "./edit-exit-guard";
 import useLocalDraft from "./useLocalDraft";
@@ -623,13 +625,13 @@ setReviewApproved(false);
       {active?.title || "Serbest sınav"}
     </p>
 
-    <details
+    <AppDisclosure
       className="rounded-xl border p-4"
       open={mode === "custom" && !selected.length}
     >
-      <summary className="cursor-pointer font-semibold">
+      <DisclosureTitle className="cursor-pointer font-semibold">
         Havuzdan soru ekle / değiştir
-      </summary>
+      </DisclosureTitle>
 
       <div className="space-y-3">
         <h3 className="font-bold">
@@ -699,7 +701,7 @@ setReviewApproved(false);
           </button>
         )}
       </div>
-</details>
+</AppDisclosure>
       <div className="space-y-3 rounded-xl border p-4">
         <h3 className="font-bold">
           Seçilen sorular: {selected.length}

@@ -1,0 +1,5 @@
+"use client";
+import {useState} from "react";
+import SectionMenu from "../../components/SectionMenu";
+import {officialClubs} from "../../data/social-activities";
+export default function ClubCatalog({reports=false}:{reports?:boolean}){const [query,setQuery]=useState("");const rows=officialClubs.filter(club=>club.title.toLocaleLowerCase("tr-TR").includes(query.trim().toLocaleLowerCase("tr-TR")));return <><section className="ui-panel"><label className="block text-sm font-medium">Kulüp ara<input className="mt-2 w-full" value={query} onChange={e=>setQuery(e.target.value)}/></label><p role="status" className="mt-3 text-sm text-slate-500">{rows.length} / {officialClubs.length} kulüp</p></section><SectionMenu label="Sosyal kulüp dosyaları" groups={[{items:rows.map(club=>({id:club.id,title:club.title,description:reports?"Kulübe ait faaliyet raporları alanını aç.":"Kulübe ait dosya sayfasını aç.",href:`/evraklar/kulup-dosyalari/${club.id}${reports?"/raporlar":""}`,icon:"documents"}))}]}/>{!rows.length&&<p>Aramana uygun kulüp bulunamadı.</p>}</>;}

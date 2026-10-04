@@ -1,3 +1,4 @@
+import ReturnLink from "../../../components/ReturnLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClassById } from "../../../data/school";
@@ -70,12 +71,12 @@ export default async function ClassBooksPage({
     return (
       <main className="min-h-screen bg-slate-50 p-6 md:p-10">
         <div className="mx-auto max-w-7xl">
-          <Link
-            href={`/siniflarim/${classId}`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}`}
             className="text-sm font-semibold text-blue-600 hover:text-blue-700"
           >
             ← Sınıfa dön
-          </Link>
+          </ReturnLink>
 
           <div
             role="alert"
@@ -164,12 +165,12 @@ export default async function ClassBooksPage({
       <div className="mx-auto max-w-7xl space-y-7 p-5 md:p-8">
         {/* ÜST NAVİGASYON */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={`/siniflarim/${classId}`}
+          <ReturnLink
+            fallbackHref={`/siniflarim/${classId}`}
             className="text-sm font-semibold text-blue-600 transition hover:text-blue-700"
           >
             ← {currentClass.name} sınıfına dön
-          </Link>
+          </ReturnLink>
 
           <span className="text-xs font-medium text-slate-400">
             Kitap & Okuma Merkezi
@@ -177,7 +178,7 @@ export default async function ClassBooksPage({
         </div>
 
         {/* BAŞLIK */}
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ui-page-header">
           <div className="bg-gradient-to-r from-blue-50 via-white to-white p-6 md:p-7">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-4">

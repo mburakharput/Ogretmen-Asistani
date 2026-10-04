@@ -1,4 +1,5 @@
 "use client";
+import {AppDisclosure,DisclosureTitle} from "../components/AppDisclosure";
 import LocalAiNotice,{useLocalAiAvailable} from "./LocalAiNotice";
 
 import {useEditExitGuard} from "./edit-exit-guard";
@@ -502,8 +503,8 @@ text: question.sharedPassage
         </div>
       )}
 
-      {items.length > 0 && Object.keys(media).length > 0 && <details className="rounded-xl border bg-white p-4">
-        <summary className="cursor-pointer font-bold">Belgedeki görselleri kontrol et / başka soruya taşı</summary>
+      {items.length > 0 && Object.keys(media).length > 0 && <AppDisclosure className="rounded-xl border bg-white p-4">
+        <DisclosureTitle className="cursor-pointer font-bold">Belgedeki görselleri kontrol et / başka soruya taşı</DisclosureTitle>
         <p className="mt-2 text-sm">Otomatik bağlantıyı kontrol et. Bağlanmamış görselleri uygun soruya ekle.</p>
         <div className="mt-3 flex flex-wrap gap-4">{Object.values(media).map(image => <div className="rounded-lg border p-2" key={image.id}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -514,7 +515,7 @@ text: question.sharedPassage
             {items.map((q,i) => <option value={q.id} key={q.id}>Soru {i+1}</option>)}
           </select>
         </div>)}</div>
-      </details>}
+      </AppDisclosure>}
       <fieldset disabled={busy} className="space-y-4">
         {items.map((question, index) => (
           <article
@@ -560,15 +561,15 @@ text: question.sharedPassage
               <p className="text-sm text-amber-800">{hints[index]}</p>
             )}
             {question.sharedPassage && (
-              <details className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
-                <summary className="cursor-pointer text-sm font-semibold text-indigo-800">
+              <AppDisclosure className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+                <DisclosureTitle className="cursor-pointer text-sm font-semibold text-indigo-800">
                   Ortak metni görüntüle
-                </summary>
+                </DisclosureTitle>
 
                 <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">
                   {question.sharedPassage.text}
                 </p>
-              </details>
+              </AppDisclosure>
             )}
             <textarea
               aria-label={`Soru ${index + 1} metni`}
@@ -675,4 +676,5 @@ text: question.sharedPassage
     </section>
   );
 }
+
 

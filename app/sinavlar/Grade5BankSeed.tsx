@@ -1,4 +1,6 @@
 "use client";
+import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
+
 
 import { useState } from "react";
 import type { Question } from "./model";
@@ -923,10 +925,10 @@ export default function Grade5BankSeed({
         </p>
       )}
 
-      <details className="mt-4 text-sm text-slate-700">
-        <summary className="cursor-pointer font-semibold">
+      <AppDisclosure className="mt-4 text-sm text-slate-700">
+        <DisclosureTitle className="cursor-pointer font-semibold">
           T.O.5.2 — akıcı okuma görevleri
-        </summary>
+        </DisclosureTitle>
 
         <p className="mt-2">
           Bu kazanım sesli okuma performansıyla değerlendirilir;
@@ -942,7 +944,7 @@ export default function Grade5BankSeed({
             <strong>{story.title}:</strong> {story.text}
           </p>
         ))}
-      </details>
+      </AppDisclosure>
     </section>
   );
 }

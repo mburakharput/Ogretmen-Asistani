@@ -1,4 +1,6 @@
 "use client";
+import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
+
 import {useState} from "react";
 import type {Question} from "./model";
 
@@ -24,11 +26,11 @@ export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onD
     <div className="flex flex-wrap items-center justify-between gap-2 text-xs"><span className="font-semibold text-blue-800">{q.grade}. sınıf · {q.outcome} · {q.points} puan</span><span className={q.approved?"text-emerald-700":"text-amber-700"}>{q.approved?"Onaylı":"İnceleme bekliyor"}</span></div>
     <p className="my-3 line-clamp-2 break-words text-sm">{q.text}</p>
     <div className="flex flex-wrap items-center gap-2"><button type="button" className={control} disabled={disabled} onClick={()=>onEdit(q)}>Düzenle</button><button type="button" className={`${control} text-red-700`} disabled={disabled} onClick={()=>onDelete(q.id)}>Sil</button></div>
-    <details className="mt-3 text-sm"><summary className="cursor-pointer font-semibold text-slate-600">Sorunun ayrıntıları</summary><div className="mt-3 space-y-3 break-words whitespace-pre-wrap"><p>{q.text}</p>{q.sharedPassage&&<p><strong>Okuma metni:</strong>{"\n"}{q.sharedPassage.text}</p>}<p><strong>Cevap anahtarı:</strong>{"\n"}{q.answer}</p><p><strong>Puanlama:</strong>{"\n"}{q.rubric}</p></div></details>
+    <AppDisclosure className="mt-3 text-sm"><DisclosureTitle className="cursor-pointer font-semibold text-slate-600">Sorunun ayrıntıları</DisclosureTitle><div className="mt-3 space-y-3 break-words whitespace-pre-wrap"><p>{q.text}</p>{q.sharedPassage&&<p><strong>Okuma metni:</strong>{"\n"}{q.sharedPassage.text}</p>}<p><strong>Cevap anahtarı:</strong>{"\n"}{q.answer}</p><p><strong>Puanlama:</strong>{"\n"}{q.rubric}</p></div></AppDisclosure>
    </article>)}
   </div>
   {!filtered.length&&<p className="rounded-xl bg-slate-50 p-6 text-center text-slate-600">{questions.length?"Bu filtrelere uygun soru bulunamadı.":"Henüz soru yok. Yeni soru düğmesiyle ekleyebilirsin."}</p>}
   {filtered.length>0&&<nav aria-label="Soru listesi sayfaları" className="flex flex-wrap items-center justify-center gap-3"><button className={control} disabled={current===1} onClick={()=>setPage(current-1)}>← Önceki</button><span className="text-sm">{current} / {pages} · {start+1}–{Math.min(start+10,filtered.length)}. sorular</span><button className={control} disabled={current===pages} onClick={()=>setPage(current+1)}>Sonraki →</button></nav>}
-  <details className="rounded-xl border border-slate-200 p-3 text-sm"><summary className="cursor-pointer text-slate-600">Havuz yönetimi</summary><button type="button" disabled={disabled||!questions.length} onClick={onDeleteAll} className="mt-3 rounded-xl border border-red-200 px-3 py-2 text-red-700 disabled:opacity-40">Havuzun tamamını sil</button></details>
+  <AppDisclosure className="rounded-xl border border-slate-200 p-3 text-sm"><DisclosureTitle className="cursor-pointer text-slate-600">Havuz yönetimi</DisclosureTitle><button type="button" disabled={disabled||!questions.length} onClick={onDeleteAll} className="mt-3 rounded-xl border border-red-200 px-3 py-2 text-red-700 disabled:opacity-40">Havuzun tamamını sil</button></AppDisclosure>
  </div>;
 }
