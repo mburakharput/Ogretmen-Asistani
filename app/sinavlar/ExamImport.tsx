@@ -1,4 +1,5 @@
 "use client";
+import LocalAiNotice,{useLocalAiAvailable} from "./LocalAiNotice";
 
 import {useEditExitGuard} from "./edit-exit-guard";
 import { useState } from "react";
@@ -34,6 +35,7 @@ const button =
   "rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40";
 
 export default function ExamImport({ scenarios, onSave }: Props) {
+  const localAi=useLocalAiAvailable();
   const [media, setMedia] = useState<Record<string, QuestionImage>>({});
   const [raw, setRaw] = useState("");
   const [source, setSource] = useState("");
@@ -177,7 +179,7 @@ export default function ExamImport({ scenarios, onSave }: Props) {
   }
 
   async function classify() {
-    if (!items.length || busy) return;
+    if (!localAi || !items.length || busy) return;
 
     if (!official.length) {
       setNote("Bu ders ve program için kazanım kataloğu bulunamadı.");
@@ -477,14 +479,13 @@ text: question.sharedPassage
       {items.length > 0 && (
         <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
           <p className="mb-3 text-sm text-indigo-900">
-            {items.length} sorunun kazanımı, bu bilgisayardaki Ollama
-            modeliyle sırayla belirlenecek.
+            {localAi?`${items.length} sorunun kazanımı, bilgisayarındaki yerel modelle sırayla belirlenecek.`:"Dosyadan soruları ayırabilir ve kazanımları elle seçebilirsin. Otomatik kazanım önerisi kişisel bilgisayar gerektirir."}
           </p>
 
           <button
             type="button"
             className={button}
-            disabled={busy || !official.length}
+            disabled={!localAi || busy || !official.length}
             onClick={() => void classify()}
           >
             {busy
@@ -492,6 +493,7 @@ text: question.sharedPassage
               : "Kazanımları otomatik belirle"}
           </button>
 
+          <LocalAiNotice feature="Kazanımları otomatik belirleme" local={localAi}/>
           {!official.length && (
             <p className="mt-2 text-sm text-amber-800">
               Seçilen ders ve program için katalog bulunamadı.
@@ -673,3 +675,4 @@ text: question.sharedPassage
     </section>
   );
 }
+
