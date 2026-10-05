@@ -676,5 +676,4 @@ text: question.sharedPassage
     </section>
   );
 }
-
-
+

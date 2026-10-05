@@ -75,6 +75,8 @@ export default function DistributeBooksPage() {
 
   const [selectedStudentIds, setSelectedStudentIds] =
     useState<string[]>([]);
+    const [selectedBookIds, setSelectedBookIds] =
+  useState<number[]>([]);
 
   const [assignments, setAssignments] = useState<
     Assignment[]
@@ -92,6 +94,19 @@ export default function DistributeBooksPage() {
         selectedStudentIds.includes(String(student.id))
       ),
     [students, selectedStudentIds]
+  );
+  const selectedBooks = useMemo(
+  () =>
+    books.filter((book) =>
+      selectedBookIds.includes(book.id)
+    ),
+  [books, selectedBookIds]
+);
+
+const allBooksSelected =
+  books.length > 0 &&
+  books.every((book) =>
+    selectedBookIds.includes(book.id)
   );
 
   const allSelected =
@@ -224,7 +239,30 @@ export default function DistributeBooksPage() {
       )
     );
   }
+function toggleBook(bookId: number) {
+  setAssignments([]);
+  setSuccess("");
 
+  setSelectedBookIds((current) =>
+    current.includes(bookId)
+      ? current.filter((id) => id !== bookId)
+      : [...current, bookId]
+  );
+}
+
+function toggleAllBooks() {
+  setAssignments([]);
+  setSuccess("");
+
+  if (allBooksSelected) {
+    setSelectedBookIds([]);
+    return;
+  }
+
+  setSelectedBookIds(
+    books.map((book) => book.id)
+  );
+}
   function generateAssignments() {
     setError("");
     setSuccess("");
@@ -236,17 +274,17 @@ export default function DistributeBooksPage() {
       return;
     }
 
-    if (books.length === 0) {
-      setError(
-        "Sınıf kitaplığında dağıtılabilecek kitap bulunmuyor."
-      );
-      return;
-    }
+    if (selectedBooks.length === 0) {
+  setError(
+    "Dağıtım yapmak için en az bir kitap seç."
+  );
+  return;
+}
 
     const shuffledStudents =
       shuffle(selectedStudents);
 
-    const availableBooks = shuffle(books);
+    const availableBooks = shuffle(selectedBooks);
 
     const usageCount = new Map<number, number>();
 
@@ -742,15 +780,119 @@ export default function DistributeBooksPage() {
               type="button"
               onClick={generateAssignments}
               disabled={
-                selectedStudents.length === 0 ||
-                books.length === 0
-              }
+  selectedStudents.length === 0 ||
+  selectedBooks.length === 0
+}
               className="inline-flex items-center justify-center rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               🎲 Rastgele Dağıt
             </button>
           </div>
         </section>
+{/* KİTAP SEÇİMİ */}
+<section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div className="flex flex-col gap-4 border-b border-slate-200 p-5 md:flex-row md:items-center md:justify-between md:p-6">
+    <div>
+      <h2 className="text-xl font-bold text-slate-900">
+        2. Kitapları Seç
+      </h2>
+
+      <p className="mt-1 text-sm text-slate-500">
+        Rastgele dağıtımda kullanılacak kitapları seç.
+        Yalnızca seçtiğin kitaplar öğrencilere dağıtılır.
+      </p>
+    </div>
+
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="rounded-xl bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700">
+        {selectedBooks.length} / {books.length} kitap seçili
+      </span>
+
+      <button
+        type="button"
+        onClick={toggleAllBooks}
+        className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+      >
+        {allBooksSelected
+          ? "Seçimi Kaldır"
+          : "✓ Tümünü Seç"}
+      </button>
+    </div>
+  </div>
+
+  {books.length === 0 ? (
+    <div className="p-10 text-center text-sm text-slate-500">
+      Sınıf kitaplığında kitap bulunamadı.
+    </div>
+  ) : (
+    <div className="grid max-h-[520px] gap-2 overflow-y-auto p-4 sm:grid-cols-2 lg:grid-cols-3">
+      {books.map((book) => {
+        const selected = selectedBookIds.includes(book.id);
+
+        return (
+          <label
+            key={book.id}
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+              selected
+                ? "border-violet-300 bg-violet-50 ring-1 ring-violet-200"
+                : "border-slate-200 bg-white hover:border-violet-200 hover:bg-slate-50"
+            }`}
+          >
+            <input
+              type="checkbox"
+              checked={selected}
+              onChange={() => toggleBook(book.id)}
+              className="mt-1 h-5 w-5 shrink-0 accent-violet-600"
+            />
+
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-slate-800">
+                📖 {book.title}
+              </p>
+
+              <p className="mt-1 text-xs text-slate-500">
+                {book.author || "Yazar belirtilmedi"}
+              </p>
+
+              {book.page_count && (
+                <p className="mt-1 text-xs text-slate-400">
+                  {book.page_count} sayfa
+                </p>
+              )}
+            </div>
+
+            {selected && (
+              <span className="shrink-0 rounded-full bg-violet-600 px-2 py-1 text-xs font-bold text-white">
+                ✓
+              </span>
+            )}
+          </label>
+        );
+      })}
+    </div>
+  )}
+
+  <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+    <p className="text-sm text-slate-500">
+      <strong className="text-slate-700">
+        {selectedBooks.length}
+      </strong>{" "}
+      kitap rastgele dağıtım havuzunda.
+    </p>
+
+    <button
+      type="button"
+      onClick={generateAssignments}
+      disabled={
+        selectedStudents.length === 0 ||
+        selectedBooks.length === 0
+      }
+      className="inline-flex items-center justify-center rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      🎲 Seçilen Kitapları Rastgele Dağıt
+    </button>
+  </div>
+</section>
 
         {assignments.length > 0 && (
           <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">

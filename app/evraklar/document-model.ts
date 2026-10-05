@@ -14,7 +14,5 @@ export function validDocument(v:unknown):v is TeacherDocument {
  return ["zumre","sok","maarif"].includes(d.kind)&&[d.id,d.title,d.school,d.teacher,d.year,d.date,d.className,d.period,d.month,d.place,d.time,d.chair,d.principal,d.participants,d.updatedAt].every(x=>typeof x==="string"&&x.length<=10000)&&Array.isArray(d.sections)&&d.sections.length<=20&&d.sections.every(s=>typeof s.title==="string"&&s.title.length<=200&&typeof s.text==="string"&&s.text.length<=15000);
 }
 export function documentLines(d:TeacherDocument):Section[]{return [{title:d.school,text:`${d.year} eğitim öğretim yılı\n${d.title}\n${d.className} · ${d.kind==="maarif"?d.month:d.period}\nTarih: ${d.date}${d.kind!=="maarif"?`\nYer: ${d.place}  Saat: ${d.time}\nToplantı başkanı: ${d.chair}`:""}`},...(d.kind==="sok"?[{title:"Toplantı çağrısı",text:`${d.school} Müdürlüğüne\n${d.year} eğitim öğretim yılı ${d.period} Şube Öğretmenler Kurulu toplantısının ${d.className} sınıfı için ${d.date} tarihinde ${d.place} yerinde${d.time?` saat ${d.time}`:""}, aşağıdaki gündem maddelerini görüşmek üzere yapılması planlanmaktadır.\nBilgilerinize arz ederim.\n${d.teacher}\nSınıf rehber öğretmeni`}]:[]),...(d.kind!=="maarif"?[{title:"Katılımcılar",text:d.participants||"—"}]:[]),...d.sections.map(s=>({...s,text:s.text||"—"})),{title:"İmza ve onay",text:`${d.teacher}\n${d.kind==="sok"?"Sınıf rehber öğretmeni":"Türkçe öğretmeni"}${d.kind!=="maarif"&&d.participants?`\n\nKatılımcı imzaları\n${d.participants}`:""}${d.principal?`\n\n${d.principal}\nOkul müdürü`:""}`}];}
-
-
-
-
+
+

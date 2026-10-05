@@ -1,4 +1,5 @@
 "use client";
+import SectionMenu from "../../components/SectionMenu";
 import ReturnLink from "../../components/ReturnLink";
 import PageHeader from "../../components/PageHeader";
 
@@ -54,7 +55,8 @@ export default function TeslimPage() {
     <main className="mx-auto max-w-4xl p-6">
       <PageHeader actions={<ReturnLink fallbackHref="/evraklar" className="ui-button ui-button-secondary">← Geri</ReturnLink>} title="Teslim Dosyası" description="Okulunuzun istediği evrakları dönem ve öğretim yılına göre listeleyin." icon="documents"/>
 
-      <div className="mt-6 grid gap-4 rounded-2xl border bg-white p-5">
+      <div className="mt-6"><SectionMenu groups={[{title:"Hazır Teslim Evrakları",items:[{id:"ders-kesim",title:"Ders Kesim Tutanağı",href:"/evraklar/teslim/ders-kesim",icon:"documents"},{id:"sinav-teslim",title:"Yazılı Kâğıtları Teslim Tutanağı",href:"/evraklar/teslim/sinav-teslim",icon:"documents"},{id:"tasnifli-teslim",title:"Tasnifli Yazılı Teslim Tutanağı",href:"/evraklar/teslim/tasnifli-teslim",icon:"documents"},{id:"tatil-adresi",title:"Yaz Tatili Adres Dilekçesi",href:"/evraklar/teslim/tatil-adresi",icon:"documents"}]}]}/></div>
+<div className="mt-6 grid gap-4 rounded-2xl border bg-white p-5">
         <label>
           Öğretim yılı
           <select

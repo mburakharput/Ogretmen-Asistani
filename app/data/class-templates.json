@@ -1,0 +1,5260 @@
+[
+  {
+    "sourceName": "5-D Oturma Planı - Görünür Silüetli.docx",
+    "format": "docx",
+    "id": "oturma-siluet",
+    "title": "Görünür Silüetli",
+    "group": "oturma",
+    "capacity": 30,
+    "slots": [
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 0,
+        "label": "1. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 1,
+        "label": "1. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 3,
+        "label": "6. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 4,
+        "label": "6. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 6,
+        "label": "11. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 7,
+        "label": "11. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 0,
+        "label": "2. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 1,
+        "label": "2. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 3,
+        "label": "7. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 4,
+        "label": "7. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 6,
+        "label": "12. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 7,
+        "label": "12. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 0,
+        "label": "3. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 1,
+        "label": "3. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 3,
+        "label": "8. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 4,
+        "label": "8. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 6,
+        "label": "13. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 7,
+        "label": "13. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 0,
+        "label": "4. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 1,
+        "label": "4. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 3,
+        "label": "9. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 4,
+        "label": "9. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 6,
+        "label": "14. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 7,
+        "label": "14. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 0,
+        "label": "5. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 1,
+        "label": "5. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 3,
+        "label": "10. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 4,
+        "label": "10. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 6,
+        "label": "15. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 7,
+        "label": "15. sıra · Sağ"
+      }
+    ],
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classTitle",
+        "label": "Sınıf",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": " Sınıfı Oturma Planı",
+        "maxLength": 100
+      },
+      {
+        "key": "year",
+        "label": "Öğretim yılı",
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Şube",
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          45
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classFooter",
+        "label": "Sınıf",
+        "indices": [
+          46
+        ],
+        "prefix": "",
+        "suffix": " Şube Rehber Öğretmeni",
+        "maxLength": 100
+      }
+    ],
+    "asset": "oturma-siluet.docx",
+    "hash": "73c0e510a3752a3d61b0124590ba11fc84fb0a036f4e7b9aa1bf4fe9a68a68f6"
+  },
+  {
+    "sourceName": "5-D Oturma Planı - Siyah Beyaz Uyumlu Silüetli.docx",
+    "format": "docx",
+    "id": "oturma-siyah-beyaz",
+    "title": "Siyah Beyaz Silüetli",
+    "group": "oturma",
+    "capacity": 30,
+    "slots": [
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 0,
+        "label": "1. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 1,
+        "label": "1. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 3,
+        "label": "6. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 4,
+        "label": "6. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 6,
+        "label": "11. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 7,
+        "label": "11. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 0,
+        "label": "2. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 1,
+        "label": "2. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 3,
+        "label": "7. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 4,
+        "label": "7. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 6,
+        "label": "12. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 5,
+        "cell": 7,
+        "label": "12. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 0,
+        "label": "3. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 1,
+        "label": "3. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 3,
+        "label": "8. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 4,
+        "label": "8. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 6,
+        "label": "13. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 7,
+        "label": "13. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 0,
+        "label": "4. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 1,
+        "label": "4. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 3,
+        "label": "9. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 4,
+        "label": "9. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 6,
+        "label": "14. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 11,
+        "cell": 7,
+        "label": "14. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 0,
+        "label": "5. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 1,
+        "label": "5. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 3,
+        "label": "10. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 4,
+        "label": "10. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 6,
+        "label": "15. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 14,
+        "cell": 7,
+        "label": "15. sıra · Sağ"
+      }
+    ],
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classTitle",
+        "label": "Sınıf",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": " Sınıfı Oturma Planı",
+        "maxLength": 100
+      },
+      {
+        "key": "year",
+        "label": "Öğretim yılı",
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Şube",
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          45
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classFooter",
+        "label": "Sınıf",
+        "indices": [
+          46
+        ],
+        "prefix": "",
+        "suffix": " Şube Rehber Öğretmeni",
+        "maxLength": 100
+      }
+    ],
+    "asset": "oturma-siyah-beyaz.docx",
+    "hash": "2727ae4661010cf48bdbefa3b0025233bebcf7aa39d461a8b30fa525e2775c57"
+  },
+  {
+    "sourceName": "5-D Oturma Planı.docx",
+    "format": "docx",
+    "id": "oturma-mevcut",
+    "title": "Mevcut Oturma Düzeni",
+    "group": "oturma",
+    "capacity": 30,
+    "slots": [
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 0,
+        "label": "1. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 1,
+        "label": "1. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 3,
+        "label": "6. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 4,
+        "label": "6. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 6,
+        "label": "11. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 7,
+        "label": "11. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 0,
+        "label": "2. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 1,
+        "label": "2. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 3,
+        "label": "7. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 4,
+        "label": "7. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 6,
+        "label": "12. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 7,
+        "label": "12. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 0,
+        "label": "3. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 1,
+        "label": "3. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 3,
+        "label": "8. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 4,
+        "label": "8. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 6,
+        "label": "13. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 7,
+        "label": "13. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 0,
+        "label": "4. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 1,
+        "label": "4. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 3,
+        "label": "9. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 4,
+        "label": "9. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 6,
+        "label": "14. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 7,
+        "label": "14. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 0,
+        "label": "5. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 1,
+        "label": "5. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 3,
+        "label": "10. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 4,
+        "label": "10. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 6,
+        "label": "15. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 7,
+        "label": "15. sıra · Sağ"
+      }
+    ],
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classTitle",
+        "label": "Sınıf",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": " Sınıfı Oturma Planı",
+        "maxLength": 100
+      },
+      {
+        "key": "year",
+        "label": "Öğretim yılı",
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Şube",
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          115
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classFooter",
+        "label": "Sınıf",
+        "indices": [
+          116
+        ],
+        "prefix": "",
+        "suffix": " Şube Rehber Öğretmeni",
+        "maxLength": 100
+      }
+    ],
+    "asset": "oturma-mevcut.docx",
+    "hash": "7800efd201c944422aa9794c24468af37b13cc6b6d153b9ce186b26a81764ab1"
+  },
+  {
+    "sourceName": "Oturma Planı 5li - Başlıklı Kutular Boş.docx",
+    "format": "docx",
+    "id": "oturma-5li-baslikli",
+    "title": "5’li Başlıklı Kutular",
+    "group": "oturma",
+    "capacity": 30,
+    "slots": [
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 0,
+        "label": "1. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 1,
+        "label": "1. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 3,
+        "label": "6. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 4,
+        "label": "6. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 6,
+        "label": "11. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 1,
+        "cell": 7,
+        "label": "11. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 0,
+        "label": "2. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 1,
+        "label": "2. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 3,
+        "label": "7. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 4,
+        "label": "7. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 6,
+        "label": "12. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 7,
+        "label": "12. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 0,
+        "label": "3. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 1,
+        "label": "3. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 3,
+        "label": "8. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 4,
+        "label": "8. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 6,
+        "label": "13. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 7,
+        "cell": 7,
+        "label": "13. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 0,
+        "label": "4. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 1,
+        "label": "4. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 3,
+        "label": "9. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 4,
+        "label": "9. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 6,
+        "label": "14. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 7,
+        "label": "14. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 0,
+        "label": "5. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 1,
+        "label": "5. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 3,
+        "label": "10. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 4,
+        "label": "10. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 6,
+        "label": "15. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 13,
+        "cell": 7,
+        "label": "15. sıra · Sağ"
+      }
+    ],
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classTitle",
+        "label": "Sınıf",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": " Sınıfı Oturma Planı",
+        "maxLength": 100
+      },
+      {
+        "key": "year",
+        "label": "Öğretim yılı",
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Şube",
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          45
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classFooter",
+        "label": "Sınıf",
+        "indices": [
+          46
+        ],
+        "prefix": "",
+        "suffix": " Şube Rehber Öğretmeni",
+        "maxLength": 100
+      }
+    ],
+    "asset": "oturma-5li-baslikli.docx",
+    "hash": "7691200565e0a1a3e7a390ce352f3ea81754bf59528ceccd07227117434e6404"
+  },
+  {
+    "sourceName": "Oturma Planı 5li - Başlıksız İkili Kutular.docx",
+    "format": "docx",
+    "id": "oturma-5li",
+    "title": "5’li Başlıksız İkili Kutular",
+    "group": "oturma",
+    "capacity": 30,
+    "slots": [
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 0,
+        "label": "1. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 1,
+        "label": "1. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 3,
+        "label": "6. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 4,
+        "label": "6. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 6,
+        "label": "11. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 7,
+        "label": "11. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 0,
+        "label": "2. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 1,
+        "label": "2. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 3,
+        "label": "7. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 4,
+        "label": "7. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 6,
+        "label": "12. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 7,
+        "label": "12. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 0,
+        "label": "3. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 1,
+        "label": "3. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 3,
+        "label": "8. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 4,
+        "label": "8. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 6,
+        "label": "13. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 7,
+        "label": "13. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 0,
+        "label": "4. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 1,
+        "label": "4. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 3,
+        "label": "9. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 4,
+        "label": "9. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 6,
+        "label": "14. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 7,
+        "label": "14. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 0,
+        "label": "5. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 1,
+        "label": "5. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 3,
+        "label": "10. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 4,
+        "label": "10. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 6,
+        "label": "15. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 7,
+        "label": "15. sıra · Sağ"
+      }
+    ],
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classTitle",
+        "label": "Sınıf",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": " Sınıfı Oturma Planı",
+        "maxLength": 100
+      },
+      {
+        "key": "year",
+        "label": "Öğretim yılı",
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Şube",
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          17
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classFooter",
+        "label": "Sınıf",
+        "indices": [
+          18
+        ],
+        "prefix": "",
+        "suffix": " Şube Rehber Öğretmeni",
+        "maxLength": 100
+      }
+    ],
+    "asset": "oturma-5li.docx",
+    "hash": "1ba46b3b2e5200bf90ffbf7fe8e7c326b1701c0b9c9fab628f86ceb3a105015f"
+  },
+  {
+    "sourceName": "Oturma Planı 6lı - Başlıksız İkili Kutular.docx",
+    "format": "docx",
+    "id": "oturma-6li",
+    "title": "6’lı Başlıksız İkili Kutular",
+    "group": "oturma",
+    "capacity": 36,
+    "slots": [
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 0,
+        "label": "1. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 1,
+        "label": "1. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 3,
+        "label": "7. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 4,
+        "label": "7. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 6,
+        "label": "13. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 0,
+        "cell": 7,
+        "label": "13. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 0,
+        "label": "2. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 1,
+        "label": "2. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 3,
+        "label": "8. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 4,
+        "label": "8. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 6,
+        "label": "14. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 2,
+        "cell": 7,
+        "label": "14. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 0,
+        "label": "3. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 1,
+        "label": "3. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 3,
+        "label": "9. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 4,
+        "label": "9. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 6,
+        "label": "15. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 4,
+        "cell": 7,
+        "label": "15. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 0,
+        "label": "4. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 1,
+        "label": "4. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 3,
+        "label": "10. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 4,
+        "label": "10. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 6,
+        "label": "16. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 6,
+        "cell": 7,
+        "label": "16. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 0,
+        "label": "5. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 1,
+        "label": "5. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 3,
+        "label": "11. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 4,
+        "label": "11. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 6,
+        "label": "17. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 8,
+        "cell": 7,
+        "label": "17. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 0,
+        "label": "6. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 1,
+        "label": "6. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 3,
+        "label": "12. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 4,
+        "label": "12. sıra · Sağ"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 6,
+        "label": "18. sıra · Sol"
+      },
+      {
+        "table": 1,
+        "row": 10,
+        "cell": 7,
+        "label": "18. sıra · Sağ"
+      }
+    ],
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classTitle",
+        "label": "Sınıf",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": " Sınıfı Oturma Planı",
+        "maxLength": 100
+      },
+      {
+        "key": "year",
+        "label": "Öğretim yılı",
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Şube",
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          16
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classFooter",
+        "label": "Sınıf",
+        "indices": [
+          17
+        ],
+        "prefix": "",
+        "suffix": " Şube Rehber Öğretmeni",
+        "maxLength": 100
+      }
+    ],
+    "asset": "oturma-6li.docx",
+    "hash": "0512cda0c3223a1f4ae808b4f828bfda776e0a059eb843cab396eb502fbbf1f2"
+  },
+  {
+    "sourceName": "5-D Veli Bilgileri Düzenlenmiş.docx",
+    "format": "docx",
+    "id": "veli-duzenlenmis",
+    "title": "Düzenlenmiş Veli Çizelgesi",
+    "group": "veli",
+    "capacity": 26,
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "parentTitle",
+        "label": "Başlık",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          2
+        ],
+        "prefix": "Sınıf Rehber Öğretmeni: ",
+        "suffix": "",
+        "maxLength": 100
+      }
+    ],
+    "columns": [
+      "order",
+      "studentName",
+      "motherName",
+      "fatherName",
+      "familyStatus",
+      "motherJob",
+      "fatherJob",
+      "economicStatus",
+      "motherPhone",
+      "fatherPhone"
+    ],
+    "asset": "veli-duzenlenmis.docx",
+    "hash": "cd5f889dbd7f3655e80e6f8bd60ed2f95fe34cef04d04ea2719a271da7dfe1bf"
+  },
+  {
+    "sourceName": "5-D Veli Bilgileri.docx",
+    "format": "docx",
+    "id": "veli-bos",
+    "title": "Veli Bilgileri Çizelgesi",
+    "group": "veli",
+    "capacity": 28,
+    "fields": [
+      {
+        "key": "school",
+        "label": "Okul",
+        "indices": [
+          0
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "parentTitle",
+        "label": "Başlık",
+        "indices": [
+          1
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          2
+        ],
+        "prefix": "Sınıf Rehber Öğretmeni: ",
+        "suffix": "",
+        "maxLength": 100
+      }
+    ],
+    "columns": [
+      "order",
+      "studentName",
+      "motherName",
+      "fatherName",
+      "familyStatus",
+      "motherJob",
+      "fatherJob",
+      "economicStatus",
+      "motherPhone",
+      "fatherPhone"
+    ],
+    "asset": "veli-bos.docx",
+    "hash": "8bc4bcf6a598b004b2995433b86037c958aaef79f52dfe76eedc7a59ae8c6279"
+  },
+  {
+    "sourceName": "5.Sınıflar Ödev Kontrol Çizelgesi.xlsx",
+    "format": "xlsx",
+    "group": "odev",
+    "id": "odev-kontrol",
+    "title": "Ödev Kontrol Çizelgesi",
+    "sheets": [
+      {
+        "path": "xl/worksheets/sheet1.xml",
+        "label": "5/A",
+        "classId": "5-a",
+        "capacity": 30,
+        "footer": "T35"
+      },
+      {
+        "path": "xl/worksheets/sheet2.xml",
+        "label": "5/B",
+        "classId": "5-b",
+        "capacity": 27,
+        "footer": "T32"
+      },
+      {
+        "path": "xl/worksheets/sheet3.xml",
+        "label": "5/C",
+        "classId": "5-c",
+        "capacity": 33,
+        "footer": "T38"
+      },
+      {
+        "path": "xl/worksheets/sheet4.xml",
+        "label": "5/D",
+        "classId": "5-d",
+        "capacity": 29,
+        "footer": "T34"
+      }
+    ],
+    "asset": "odev-kontrol.xlsx",
+    "hash": "535737c747e3a405430f8e5865341c29dfabc951241e52720893d03d4c3bb50d"
+  },
+  {
+    "sourceName": "Nöbetçi Öğrenci Çizelgesi - Boş.xlsx",
+    "format": "xlsx",
+    "group": "nobet",
+    "id": "nobet-bos",
+    "title": "Tek Öğrencili Nöbet Çizelgesi",
+    "sheets": [
+      {
+        "path": "xl/worksheets/sheet1.xml",
+        "label": "1. Dönem",
+        "classId": "5-d",
+        "days": [
+          {
+            "label": "14 Eylül",
+            "row": 6,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A6",
+            "dayCell": "B6",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "15 Eylül",
+            "row": 7,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A7",
+            "dayCell": "B7",
+            "weekday": "Salı"
+          },
+          {
+            "label": "16 Eylül",
+            "row": 8,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A8",
+            "dayCell": "B8",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "17 Eylül",
+            "row": 9,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A9",
+            "dayCell": "B9",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "18 Eylül",
+            "row": 10,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A10",
+            "dayCell": "B10",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "21 Eylül",
+            "row": 11,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A11",
+            "dayCell": "B11",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "22 Eylül",
+            "row": 12,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A12",
+            "dayCell": "B12",
+            "weekday": "Salı"
+          },
+          {
+            "label": "23 Eylül",
+            "row": 13,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A13",
+            "dayCell": "B13",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "24 Eylül",
+            "row": 14,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A14",
+            "dayCell": "B14",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "25 Eylül",
+            "row": 15,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A15",
+            "dayCell": "B15",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "28 Eylül",
+            "row": 16,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A16",
+            "dayCell": "B16",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "29 Eylül",
+            "row": 17,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A17",
+            "dayCell": "B17",
+            "weekday": "Salı"
+          },
+          {
+            "label": "30 Eylül",
+            "row": 18,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A18",
+            "dayCell": "B18",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "01 Ekim",
+            "row": 19,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A19",
+            "dayCell": "B19",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "02 Ekim",
+            "row": 20,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A20",
+            "dayCell": "B20",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "05 Ekim",
+            "row": 21,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A21",
+            "dayCell": "B21",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "06 Ekim",
+            "row": 22,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A22",
+            "dayCell": "B22",
+            "weekday": "Salı"
+          },
+          {
+            "label": "07 Ekim",
+            "row": 23,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A23",
+            "dayCell": "B23",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "08 Ekim",
+            "row": 24,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A24",
+            "dayCell": "B24",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "09 Ekim",
+            "row": 25,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A25",
+            "dayCell": "B25",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "12 Ekim",
+            "row": 26,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A26",
+            "dayCell": "B26",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "13 Ekim",
+            "row": 27,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A27",
+            "dayCell": "B27",
+            "weekday": "Salı"
+          },
+          {
+            "label": "14 Ekim",
+            "row": 28,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A28",
+            "dayCell": "B28",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "15 Ekim",
+            "row": 29,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A29",
+            "dayCell": "B29",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "16 Ekim",
+            "row": 30,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A30",
+            "dayCell": "B30",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "19 Ekim",
+            "row": 31,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A31",
+            "dayCell": "B31",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "20 Ekim",
+            "row": 32,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A32",
+            "dayCell": "B32",
+            "weekday": "Salı"
+          },
+          {
+            "label": "21 Ekim",
+            "row": 33,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A33",
+            "dayCell": "B33",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "22 Ekim",
+            "row": 34,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A34",
+            "dayCell": "B34",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "23 Ekim",
+            "row": 35,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A35",
+            "dayCell": "B35",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "26 Ekim",
+            "row": 36,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A36",
+            "dayCell": "B36",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "27 Ekim",
+            "row": 37,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A37",
+            "dayCell": "B37",
+            "weekday": "Salı"
+          },
+          {
+            "label": "28 Ekim",
+            "row": 38,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A38",
+            "dayCell": "B38",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "30 Ekim",
+            "row": 39,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A39",
+            "dayCell": "B39",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "02 Kasım",
+            "row": 40,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A40",
+            "dayCell": "B40",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "03 Kasım",
+            "row": 41,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A41",
+            "dayCell": "B41",
+            "weekday": "Salı"
+          },
+          {
+            "label": "04 Kasım",
+            "row": 42,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A42",
+            "dayCell": "B42",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "05 Kasım",
+            "row": 43,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A43",
+            "dayCell": "B43",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "06 Kasım",
+            "row": 44,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A44",
+            "dayCell": "B44",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "09 Kasım",
+            "row": 45,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A45",
+            "dayCell": "B45",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "10 Kasım",
+            "row": 46,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A46",
+            "dayCell": "B46",
+            "weekday": "Salı"
+          },
+          {
+            "label": "11 Kasım",
+            "row": 47,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A47",
+            "dayCell": "B47",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "12 Kasım",
+            "row": 48,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A48",
+            "dayCell": "B48",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "13 Kasım",
+            "row": 49,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A49",
+            "dayCell": "B49",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "23 Kasım",
+            "row": 6,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E6",
+            "dayCell": "F6",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "24 Kasım",
+            "row": 7,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E7",
+            "dayCell": "F7",
+            "weekday": "Salı"
+          },
+          {
+            "label": "25 Kasım",
+            "row": 8,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E8",
+            "dayCell": "F8",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "26 Kasım",
+            "row": 9,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E9",
+            "dayCell": "F9",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "27 Kasım",
+            "row": 10,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E10",
+            "dayCell": "F10",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "30 Kasım",
+            "row": 11,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E11",
+            "dayCell": "F11",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "01 Aralık",
+            "row": 12,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E12",
+            "dayCell": "F12",
+            "weekday": "Salı"
+          },
+          {
+            "label": "02 Aralık",
+            "row": 13,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E13",
+            "dayCell": "F13",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "03 Aralık",
+            "row": 14,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E14",
+            "dayCell": "F14",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "04 Aralık",
+            "row": 15,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E15",
+            "dayCell": "F15",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "07 Aralık",
+            "row": 16,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E16",
+            "dayCell": "F16",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "08 Aralık",
+            "row": 17,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E17",
+            "dayCell": "F17",
+            "weekday": "Salı"
+          },
+          {
+            "label": "09 Aralık",
+            "row": 18,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E18",
+            "dayCell": "F18",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "10 Aralık",
+            "row": 19,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E19",
+            "dayCell": "F19",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "11 Aralık",
+            "row": 20,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E20",
+            "dayCell": "F20",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "14 Aralık",
+            "row": 21,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E21",
+            "dayCell": "F21",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "15 Aralık",
+            "row": 22,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E22",
+            "dayCell": "F22",
+            "weekday": "Salı"
+          },
+          {
+            "label": "16 Aralık",
+            "row": 23,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E23",
+            "dayCell": "F23",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "17 Aralık",
+            "row": 24,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E24",
+            "dayCell": "F24",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "18 Aralık",
+            "row": 25,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E25",
+            "dayCell": "F25",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "21 Aralık",
+            "row": 26,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E26",
+            "dayCell": "F26",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "22 Aralık",
+            "row": 27,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E27",
+            "dayCell": "F27",
+            "weekday": "Salı"
+          },
+          {
+            "label": "23 Aralık",
+            "row": 28,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E28",
+            "dayCell": "F28",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "24 Aralık",
+            "row": 29,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E29",
+            "dayCell": "F29",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "25 Aralık",
+            "row": 30,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E30",
+            "dayCell": "F30",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "28 Aralık",
+            "row": 31,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E31",
+            "dayCell": "F31",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "29 Aralık",
+            "row": 32,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E32",
+            "dayCell": "F32",
+            "weekday": "Salı"
+          },
+          {
+            "label": "30 Aralık",
+            "row": 33,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E33",
+            "dayCell": "F33",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "31 Aralık",
+            "row": 34,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E34",
+            "dayCell": "F34",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "04 Ocak",
+            "row": 35,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E35",
+            "dayCell": "F35",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "05 Ocak",
+            "row": 36,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E36",
+            "dayCell": "F36",
+            "weekday": "Salı"
+          },
+          {
+            "label": "06 Ocak",
+            "row": 37,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E37",
+            "dayCell": "F37",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "07 Ocak",
+            "row": 38,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E38",
+            "dayCell": "F38",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "08 Ocak",
+            "row": 39,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E39",
+            "dayCell": "F39",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "11 Ocak",
+            "row": 40,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E40",
+            "dayCell": "F40",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "12 Ocak",
+            "row": 41,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E41",
+            "dayCell": "F41",
+            "weekday": "Salı"
+          },
+          {
+            "label": "13 Ocak",
+            "row": 42,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E42",
+            "dayCell": "F42",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "14 Ocak",
+            "row": 43,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E43",
+            "dayCell": "F43",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "15 Ocak",
+            "row": 44,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E44",
+            "dayCell": "F44",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "18 Ocak",
+            "row": 45,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E45",
+            "dayCell": "F45",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "19 Ocak",
+            "row": 46,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E46",
+            "dayCell": "F46",
+            "weekday": "Salı"
+          },
+          {
+            "label": "20 Ocak",
+            "row": 47,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E47",
+            "dayCell": "F47",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "21 Ocak",
+            "row": 48,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E48",
+            "dayCell": "F48",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "22 Ocak",
+            "row": 49,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E49",
+            "dayCell": "F49",
+            "weekday": "Cuma"
+          }
+        ]
+      },
+      {
+        "path": "xl/worksheets/sheet2.xml",
+        "label": "2. Dönem",
+        "classId": "5-d",
+        "days": [
+          {
+            "label": "08 Şubat",
+            "row": 6,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A6",
+            "dayCell": "B6",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "09 Şubat",
+            "row": 7,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A7",
+            "dayCell": "B7",
+            "weekday": "Salı"
+          },
+          {
+            "label": "10 Şubat",
+            "row": 8,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A8",
+            "dayCell": "B8",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "11 Şubat",
+            "row": 9,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A9",
+            "dayCell": "B9",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "12 Şubat",
+            "row": 10,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A10",
+            "dayCell": "B10",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "15 Şubat",
+            "row": 11,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A11",
+            "dayCell": "B11",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "16 Şubat",
+            "row": 12,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A12",
+            "dayCell": "B12",
+            "weekday": "Salı"
+          },
+          {
+            "label": "17 Şubat",
+            "row": 13,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A13",
+            "dayCell": "B13",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "18 Şubat",
+            "row": 14,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A14",
+            "dayCell": "B14",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "19 Şubat",
+            "row": 15,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A15",
+            "dayCell": "B15",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "22 Şubat",
+            "row": 16,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A16",
+            "dayCell": "B16",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "23 Şubat",
+            "row": 17,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A17",
+            "dayCell": "B17",
+            "weekday": "Salı"
+          },
+          {
+            "label": "24 Şubat",
+            "row": 18,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A18",
+            "dayCell": "B18",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "25 Şubat",
+            "row": 19,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A19",
+            "dayCell": "B19",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "26 Şubat",
+            "row": 20,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A20",
+            "dayCell": "B20",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "01 Mart",
+            "row": 21,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A21",
+            "dayCell": "B21",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "02 Mart",
+            "row": 22,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A22",
+            "dayCell": "B22",
+            "weekday": "Salı"
+          },
+          {
+            "label": "03 Mart",
+            "row": 23,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A23",
+            "dayCell": "B23",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "04 Mart",
+            "row": 24,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A24",
+            "dayCell": "B24",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "05 Mart",
+            "row": 25,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A25",
+            "dayCell": "B25",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "15 Mart",
+            "row": 26,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A26",
+            "dayCell": "B26",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "16 Mart",
+            "row": 27,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A27",
+            "dayCell": "B27",
+            "weekday": "Salı"
+          },
+          {
+            "label": "17 Mart",
+            "row": 28,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A28",
+            "dayCell": "B28",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "18 Mart",
+            "row": 29,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A29",
+            "dayCell": "B29",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "19 Mart",
+            "row": 30,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A30",
+            "dayCell": "B30",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "22 Mart",
+            "row": 31,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A31",
+            "dayCell": "B31",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "23 Mart",
+            "row": 32,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A32",
+            "dayCell": "B32",
+            "weekday": "Salı"
+          },
+          {
+            "label": "24 Mart",
+            "row": 33,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A33",
+            "dayCell": "B33",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "25 Mart",
+            "row": 34,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A34",
+            "dayCell": "B34",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "26 Mart",
+            "row": 35,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A35",
+            "dayCell": "B35",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "29 Mart",
+            "row": 36,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A36",
+            "dayCell": "B36",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "30 Mart",
+            "row": 37,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A37",
+            "dayCell": "B37",
+            "weekday": "Salı"
+          },
+          {
+            "label": "31 Mart",
+            "row": 38,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A38",
+            "dayCell": "B38",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "01 Nisan",
+            "row": 39,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A39",
+            "dayCell": "B39",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "02 Nisan",
+            "row": 40,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A40",
+            "dayCell": "B40",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "05 Nisan",
+            "row": 41,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A41",
+            "dayCell": "B41",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "06 Nisan",
+            "row": 42,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A42",
+            "dayCell": "B42",
+            "weekday": "Salı"
+          },
+          {
+            "label": "07 Nisan",
+            "row": 43,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A43",
+            "dayCell": "B43",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "08 Nisan",
+            "row": 44,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A44",
+            "dayCell": "B44",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "09 Nisan",
+            "row": 45,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A45",
+            "dayCell": "B45",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "12 Nisan",
+            "row": 46,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A46",
+            "dayCell": "B46",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "13 Nisan",
+            "row": 47,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A47",
+            "dayCell": "B47",
+            "weekday": "Salı"
+          },
+          {
+            "label": "14 Nisan",
+            "row": 48,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A48",
+            "dayCell": "B48",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "15 Nisan",
+            "row": 49,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A49",
+            "dayCell": "B49",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "16 Nisan",
+            "row": 50,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A50",
+            "dayCell": "B50",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "19 Nisan",
+            "row": 51,
+            "columns": [
+              "C"
+            ],
+            "dateCell": "A51",
+            "dayCell": "B51",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "20 Nisan",
+            "row": 6,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E6",
+            "dayCell": "F6",
+            "weekday": "Salı"
+          },
+          {
+            "label": "21 Nisan",
+            "row": 7,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E7",
+            "dayCell": "F7",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "22 Nisan",
+            "row": 8,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E8",
+            "dayCell": "F8",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "26 Nisan",
+            "row": 9,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E9",
+            "dayCell": "F9",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "27 Nisan",
+            "row": 10,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E10",
+            "dayCell": "F10",
+            "weekday": "Salı"
+          },
+          {
+            "label": "28 Nisan",
+            "row": 11,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E11",
+            "dayCell": "F11",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "29 Nisan",
+            "row": 12,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E12",
+            "dayCell": "F12",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "30 Nisan",
+            "row": 13,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E13",
+            "dayCell": "F13",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "03 Mayıs",
+            "row": 14,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E14",
+            "dayCell": "F14",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "04 Mayıs",
+            "row": 15,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E15",
+            "dayCell": "F15",
+            "weekday": "Salı"
+          },
+          {
+            "label": "05 Mayıs",
+            "row": 16,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E16",
+            "dayCell": "F16",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "06 Mayıs",
+            "row": 17,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E17",
+            "dayCell": "F17",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "07 Mayıs",
+            "row": 18,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E18",
+            "dayCell": "F18",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "10 Mayıs",
+            "row": 19,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E19",
+            "dayCell": "F19",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "11 Mayıs",
+            "row": 20,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E20",
+            "dayCell": "F20",
+            "weekday": "Salı"
+          },
+          {
+            "label": "12 Mayıs",
+            "row": 21,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E21",
+            "dayCell": "F21",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "13 Mayıs",
+            "row": 22,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E22",
+            "dayCell": "F22",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "14 Mayıs",
+            "row": 23,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E23",
+            "dayCell": "F23",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "20 Mayıs",
+            "row": 24,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E24",
+            "dayCell": "F24",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "21 Mayıs",
+            "row": 25,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E25",
+            "dayCell": "F25",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "24 Mayıs",
+            "row": 26,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E26",
+            "dayCell": "F26",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "25 Mayıs",
+            "row": 27,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E27",
+            "dayCell": "F27",
+            "weekday": "Salı"
+          },
+          {
+            "label": "26 Mayıs",
+            "row": 28,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E28",
+            "dayCell": "F28",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "27 Mayıs",
+            "row": 29,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E29",
+            "dayCell": "F29",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "28 Mayıs",
+            "row": 30,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E30",
+            "dayCell": "F30",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "31 Mayıs",
+            "row": 31,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E31",
+            "dayCell": "F31",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "01 Haziran",
+            "row": 32,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E32",
+            "dayCell": "F32",
+            "weekday": "Salı"
+          },
+          {
+            "label": "02 Haziran",
+            "row": 33,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E33",
+            "dayCell": "F33",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "03 Haziran",
+            "row": 34,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E34",
+            "dayCell": "F34",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "04 Haziran",
+            "row": 35,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E35",
+            "dayCell": "F35",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "07 Haziran",
+            "row": 36,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E36",
+            "dayCell": "F36",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "08 Haziran",
+            "row": 37,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E37",
+            "dayCell": "F37",
+            "weekday": "Salı"
+          },
+          {
+            "label": "09 Haziran",
+            "row": 38,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E38",
+            "dayCell": "F38",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "10 Haziran",
+            "row": 39,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E39",
+            "dayCell": "F39",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "11 Haziran",
+            "row": 40,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E40",
+            "dayCell": "F40",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "14 Haziran",
+            "row": 41,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E41",
+            "dayCell": "F41",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "15 Haziran",
+            "row": 42,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E42",
+            "dayCell": "F42",
+            "weekday": "Salı"
+          },
+          {
+            "label": "16 Haziran",
+            "row": 43,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E43",
+            "dayCell": "F43",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "17 Haziran",
+            "row": 44,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E44",
+            "dayCell": "F44",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "18 Haziran",
+            "row": 45,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E45",
+            "dayCell": "F45",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "21 Haziran",
+            "row": 46,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E46",
+            "dayCell": "F46",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "22 Haziran",
+            "row": 47,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E47",
+            "dayCell": "F47",
+            "weekday": "Salı"
+          },
+          {
+            "label": "23 Haziran",
+            "row": 48,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E48",
+            "dayCell": "F48",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "24 Haziran",
+            "row": 49,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E49",
+            "dayCell": "F49",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "25 Haziran",
+            "row": 50,
+            "columns": [
+              "G"
+            ],
+            "dateCell": "E50",
+            "dayCell": "F50",
+            "weekday": "Cuma"
+          }
+        ]
+      }
+    ],
+    "asset": "nobet-bos.xlsx",
+    "hash": "20130fe1a523d5d5154b77403ff9d75a50ba45f7be7890fb9c3d4fa05678edf5"
+  },
+  {
+    "sourceName": "Nöbetçi Öğrenci Çizelgesi - Güncel 28 Öğrenci.xlsx",
+    "format": "xlsx",
+    "group": "nobet",
+    "id": "nobet-ikili",
+    "title": "İki Öğrencili Nöbet Çizelgesi",
+    "sheets": [
+      {
+        "path": "xl/worksheets/sheet1.xml",
+        "label": "1. Dönem",
+        "classId": "5-d",
+        "days": [
+          {
+            "label": "14 Eylül",
+            "row": 6,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A6",
+            "dayCell": "B6",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "15 Eylül",
+            "row": 7,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A7",
+            "dayCell": "B7",
+            "weekday": "Salı"
+          },
+          {
+            "label": "16 Eylül",
+            "row": 8,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A8",
+            "dayCell": "B8",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "17 Eylül",
+            "row": 9,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A9",
+            "dayCell": "B9",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "18 Eylül",
+            "row": 10,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A10",
+            "dayCell": "B10",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "21 Eylül",
+            "row": 11,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A11",
+            "dayCell": "B11",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "22 Eylül",
+            "row": 12,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A12",
+            "dayCell": "B12",
+            "weekday": "Salı"
+          },
+          {
+            "label": "23 Eylül",
+            "row": 13,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A13",
+            "dayCell": "B13",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "24 Eylül",
+            "row": 14,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A14",
+            "dayCell": "B14",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "25 Eylül",
+            "row": 15,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A15",
+            "dayCell": "B15",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "28 Eylül",
+            "row": 16,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A16",
+            "dayCell": "B16",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "29 Eylül",
+            "row": 17,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A17",
+            "dayCell": "B17",
+            "weekday": "Salı"
+          },
+          {
+            "label": "30 Eylül",
+            "row": 18,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A18",
+            "dayCell": "B18",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "01 Ekim",
+            "row": 19,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A19",
+            "dayCell": "B19",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "02 Ekim",
+            "row": 20,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A20",
+            "dayCell": "B20",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "05 Ekim",
+            "row": 21,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A21",
+            "dayCell": "B21",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "06 Ekim",
+            "row": 22,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A22",
+            "dayCell": "B22",
+            "weekday": "Salı"
+          },
+          {
+            "label": "07 Ekim",
+            "row": 23,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A23",
+            "dayCell": "B23",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "08 Ekim",
+            "row": 24,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A24",
+            "dayCell": "B24",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "09 Ekim",
+            "row": 25,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A25",
+            "dayCell": "B25",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "12 Ekim",
+            "row": 26,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A26",
+            "dayCell": "B26",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "13 Ekim",
+            "row": 27,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A27",
+            "dayCell": "B27",
+            "weekday": "Salı"
+          },
+          {
+            "label": "14 Ekim",
+            "row": 28,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A28",
+            "dayCell": "B28",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "15 Ekim",
+            "row": 29,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A29",
+            "dayCell": "B29",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "16 Ekim",
+            "row": 30,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A30",
+            "dayCell": "B30",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "19 Ekim",
+            "row": 31,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A31",
+            "dayCell": "B31",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "20 Ekim",
+            "row": 32,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A32",
+            "dayCell": "B32",
+            "weekday": "Salı"
+          },
+          {
+            "label": "21 Ekim",
+            "row": 33,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A33",
+            "dayCell": "B33",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "22 Ekim",
+            "row": 34,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A34",
+            "dayCell": "B34",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "23 Ekim",
+            "row": 35,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A35",
+            "dayCell": "B35",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "26 Ekim",
+            "row": 36,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A36",
+            "dayCell": "B36",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "27 Ekim",
+            "row": 37,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A37",
+            "dayCell": "B37",
+            "weekday": "Salı"
+          },
+          {
+            "label": "28 Ekim",
+            "row": 38,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A38",
+            "dayCell": "B38",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "30 Ekim",
+            "row": 39,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A39",
+            "dayCell": "B39",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "02 Kasım",
+            "row": 40,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A40",
+            "dayCell": "B40",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "03 Kasım",
+            "row": 41,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A41",
+            "dayCell": "B41",
+            "weekday": "Salı"
+          },
+          {
+            "label": "04 Kasım",
+            "row": 42,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A42",
+            "dayCell": "B42",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "05 Kasım",
+            "row": 43,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A43",
+            "dayCell": "B43",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "06 Kasım",
+            "row": 44,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A44",
+            "dayCell": "B44",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "09 Kasım",
+            "row": 45,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A45",
+            "dayCell": "B45",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "10 Kasım",
+            "row": 46,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A46",
+            "dayCell": "B46",
+            "weekday": "Salı"
+          },
+          {
+            "label": "11 Kasım",
+            "row": 47,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A47",
+            "dayCell": "B47",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "12 Kasım",
+            "row": 48,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A48",
+            "dayCell": "B48",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "13 Kasım",
+            "row": 49,
+            "columns": [
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "dateCell": "A49",
+            "dayCell": "B49",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "23 Kasım",
+            "row": 6,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H6",
+            "dayCell": "I6",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "24 Kasım",
+            "row": 7,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H7",
+            "dayCell": "I7",
+            "weekday": "Salı"
+          },
+          {
+            "label": "25 Kasım",
+            "row": 8,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H8",
+            "dayCell": "I8",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "26 Kasım",
+            "row": 9,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H9",
+            "dayCell": "I9",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "27 Kasım",
+            "row": 10,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H10",
+            "dayCell": "I10",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "30 Kasım",
+            "row": 11,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H11",
+            "dayCell": "I11",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "01 Aralık",
+            "row": 12,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H12",
+            "dayCell": "I12",
+            "weekday": "Salı"
+          },
+          {
+            "label": "02 Aralık",
+            "row": 13,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H13",
+            "dayCell": "I13",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "03 Aralık",
+            "row": 14,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H14",
+            "dayCell": "I14",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "04 Aralık",
+            "row": 15,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H15",
+            "dayCell": "I15",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "07 Aralık",
+            "row": 16,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H16",
+            "dayCell": "I16",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "08 Aralık",
+            "row": 17,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H17",
+            "dayCell": "I17",
+            "weekday": "Salı"
+          },
+          {
+            "label": "09 Aralık",
+            "row": 18,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H18",
+            "dayCell": "I18",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "10 Aralık",
+            "row": 19,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H19",
+            "dayCell": "I19",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "11 Aralık",
+            "row": 20,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H20",
+            "dayCell": "I20",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "14 Aralık",
+            "row": 21,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H21",
+            "dayCell": "I21",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "15 Aralık",
+            "row": 22,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H22",
+            "dayCell": "I22",
+            "weekday": "Salı"
+          },
+          {
+            "label": "16 Aralık",
+            "row": 23,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H23",
+            "dayCell": "I23",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "17 Aralık",
+            "row": 24,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H24",
+            "dayCell": "I24",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "18 Aralık",
+            "row": 25,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H25",
+            "dayCell": "I25",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "21 Aralık",
+            "row": 26,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H26",
+            "dayCell": "I26",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "22 Aralık",
+            "row": 27,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H27",
+            "dayCell": "I27",
+            "weekday": "Salı"
+          },
+          {
+            "label": "23 Aralık",
+            "row": 28,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H28",
+            "dayCell": "I28",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "24 Aralık",
+            "row": 29,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H29",
+            "dayCell": "I29",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "25 Aralık",
+            "row": 30,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H30",
+            "dayCell": "I30",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "28 Aralık",
+            "row": 31,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H31",
+            "dayCell": "I31",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "29 Aralık",
+            "row": 32,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H32",
+            "dayCell": "I32",
+            "weekday": "Salı"
+          },
+          {
+            "label": "30 Aralık",
+            "row": 33,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H33",
+            "dayCell": "I33",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "31 Aralık",
+            "row": 34,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H34",
+            "dayCell": "I34",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "04 Ocak",
+            "row": 35,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H35",
+            "dayCell": "I35",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "05 Ocak",
+            "row": 36,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H36",
+            "dayCell": "I36",
+            "weekday": "Salı"
+          },
+          {
+            "label": "06 Ocak",
+            "row": 37,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H37",
+            "dayCell": "I37",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "07 Ocak",
+            "row": 38,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H38",
+            "dayCell": "I38",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "08 Ocak",
+            "row": 39,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H39",
+            "dayCell": "I39",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "11 Ocak",
+            "row": 40,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H40",
+            "dayCell": "I40",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "12 Ocak",
+            "row": 41,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H41",
+            "dayCell": "I41",
+            "weekday": "Salı"
+          },
+          {
+            "label": "13 Ocak",
+            "row": 42,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H42",
+            "dayCell": "I42",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "14 Ocak",
+            "row": 43,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H43",
+            "dayCell": "I43",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "15 Ocak",
+            "row": 44,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H44",
+            "dayCell": "I44",
+            "weekday": "Cuma"
+          },
+          {
+            "label": "18 Ocak",
+            "row": 45,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H45",
+            "dayCell": "I45",
+            "weekday": "Pazartesi"
+          },
+          {
+            "label": "19 Ocak",
+            "row": 46,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H46",
+            "dayCell": "I46",
+            "weekday": "Salı"
+          },
+          {
+            "label": "20 Ocak",
+            "row": 47,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H47",
+            "dayCell": "I47",
+            "weekday": "Çarşamba"
+          },
+          {
+            "label": "21 Ocak",
+            "row": 48,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H48",
+            "dayCell": "I48",
+            "weekday": "Perşembe"
+          },
+          {
+            "label": "22 Ocak",
+            "row": 49,
+            "columns": [
+              "J",
+              "K",
+              "L",
+              "M"
+            ],
+            "dateCell": "H49",
+            "dayCell": "I49",
+            "weekday": "Cuma"
+          }
+        ]
+      }
+    ],
+    "asset": "nobet-ikili.xlsx",
+    "hash": "c61c2e581055bf6b34ad89bae2fb995eab3e48f044a5b2cdbc90e36287a2b356"
+  },
+  {
+    "sourceName": "Aklımda Kalan Olay Formu.docx",
+    "format": "docx",
+    "id": "kitap-olay",
+    "title": "Aklımda Kalan Olay Formu",
+    "group": "kitap",
+    "capacity": 1,
+    "fields": [
+      {
+        "key": "studentName",
+        "label": "Öğrenci",
+        "indices": [
+          10
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Sınıf",
+        "indices": [
+          14,
+          15
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "studentNo",
+        "label": "Okul numarası",
+        "indices": [
+          19,
+          20
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "book",
+        "label": "Kitap",
+        "indices": [
+          21
+        ],
+        "prefix": "Kitabın Adı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "event",
+        "label": "Çizdiğim olay",
+        "indices": [
+          29,
+          30
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 800
+      },
+      {
+        "key": "feeling",
+        "label": "Bıraktığı duygu",
+        "indices": [
+          32
+        ],
+        "prefix": "Bu olayın bende bıraktığı duygu: ",
+        "suffix": "",
+        "maxLength": 90
+      }
+    ],
+    "asset": "kitap-olay.docx",
+    "hash": "f86caa9c2117c03efd163a0dfc5af12d2b3a677b7d798d91e3961c5a60230f98"
+  },
+  {
+    "sourceName": "Kitap Okuma Dosyası.docx",
+    "format": "docx",
+    "id": "kitap-dosya",
+    "title": "Kitap Okuma Dosyası",
+    "group": "kitap",
+    "capacity": 1,
+    "tracking": {
+      "table": 1,
+      "capacity": 10
+    },
+    "fields": [
+      {
+        "key": "studentName",
+        "label": "Öğrenci",
+        "indices": [
+          2,
+          3
+        ],
+        "prefix": "Adı Soyadı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Sınıf",
+        "indices": [
+          4
+        ],
+        "prefix": "Sınıfı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "studentNo",
+        "label": "Okul numarası",
+        "indices": [
+          6,
+          7
+        ],
+        "prefix": "No: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "bookCount",
+        "label": "Okuduğum kitap sayısı",
+        "indices": [
+          35
+        ],
+        "prefix": "Bu dönem okuduğum kitap sayısı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "difficulty",
+        "label": "Zorlandığım şey",
+        "indices": [
+          36
+        ],
+        "prefix": "Okurken en çok zorlandığım şey: ",
+        "suffix": "",
+        "maxLength": 140
+      },
+      {
+        "key": "favoriteBook",
+        "label": "En sevdiğim kitap",
+        "indices": [
+          37
+        ],
+        "prefix": "En sevdiğim kitap: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "gain",
+        "label": "Bana kattığı şey",
+        "indices": [
+          38
+        ],
+        "prefix": "Bana kattığı şey: ",
+        "suffix": "",
+        "maxLength": 140
+      }
+    ],
+    "asset": "kitap-dosya.docx",
+    "hash": "6e084bd4978cb6c6bed9ae05af6033b48b83983437f3568001b41d2e250fe34f"
+  },
+  {
+    "sourceName": "Kitap Okuma Formu.docx",
+    "format": "docx",
+    "id": "kitap-okuma",
+    "title": "Kitap Okuma Formu",
+    "group": "kitap",
+    "capacity": 1,
+    "fields": [
+      {
+        "key": "studentName",
+        "label": "Öğrenci",
+        "indices": [
+          2
+        ],
+        "prefix": "Adı Soyadı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "className",
+        "label": "Sınıf",
+        "indices": [
+          3
+        ],
+        "prefix": "Sınıfı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "studentNo",
+        "label": "Okul numarası",
+        "indices": [
+          4
+        ],
+        "prefix": "No: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "book",
+        "label": "Kitap",
+        "indices": [
+          6
+        ],
+        "prefix": "Kitabın adı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "author",
+        "label": "Yazar",
+        "indices": [
+          8
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "publisherDates",
+        "label": "Yayınevi ve okuma tarihleri",
+        "indices": [
+          10
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "shortSummary",
+        "label": "Kısa özet",
+        "indices": [
+          13,
+          14
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 350
+      },
+      {
+        "key": "character",
+        "label": "Ana karakter",
+        "indices": [
+          17,
+          18
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 250
+      },
+      {
+        "key": "event1",
+        "label": "1. önemli olay",
+        "indices": [
+          20
+        ],
+        "prefix": "1. ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "event2",
+        "label": "2. önemli olay",
+        "indices": [
+          21
+        ],
+        "prefix": "2. ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "event3",
+        "label": "3. önemli olay",
+        "indices": [
+          22
+        ],
+        "prefix": "3. ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "placeTime",
+        "label": "Yer ve zaman",
+        "indices": [
+          25
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 130
+      },
+      {
+        "key": "detail",
+        "label": "Okuma kontrolü ayrıntısı",
+        "indices": [
+          28,
+          29
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 250
+      },
+      {
+        "key": "message",
+        "label": "En sevdiğim bölüm ve mesaj",
+        "indices": [
+          32,
+          33
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 250
+      }
+    ],
+    "asset": "kitap-okuma.docx",
+    "hash": "5390cc50aaebf09ba140a4b2ace7597eaca2d6805967f4f3bc36612b4f08db60"
+  },
+  {
+    "sourceName": "Kitap Özet Formu.docx",
+    "format": "docx",
+    "id": "kitap-ozet",
+    "title": "Kitap Özet Formu",
+    "group": "kitap",
+    "capacity": 1,
+    "fields": [
+      {
+        "key": "book",
+        "label": "Kitap",
+        "indices": [
+          8,
+          9
+        ],
+        "prefix": "Kitabın adı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "author",
+        "label": "Yazar",
+        "indices": [
+          13,
+          14
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "studentName",
+        "label": "Öğrenci",
+        "indices": [
+          15,
+          16
+        ],
+        "prefix": "Adı Soyadı: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classNo",
+        "label": "Sınıf / okul numarası",
+        "indices": [
+          21,
+          22
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "readingDates",
+        "label": "Okuma tarihleri",
+        "indices": [
+          23,
+          24
+        ],
+        "prefix": "Okumaya başlama ve bitirme tarihi: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "summary",
+        "label": "Geniş özet",
+        "indices": [
+          33,
+          34
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 1500
+      }
+    ],
+    "asset": "kitap-ozet.docx",
+    "hash": "441d3a1824703ac0407c2dc3472279966bca73a70eb721bdda156b2aeb5d8ec5"
+  },
+  {
+    "sourceName": "Öğretmen Değerlendirme Formu.docx",
+    "format": "docx",
+    "id": "kitap-ogretmen",
+    "title": "Öğretmen Değerlendirme Formu",
+    "group": "kitap",
+    "capacity": 1,
+    "fields": [
+      {
+        "key": "studentName",
+        "label": "Öğrenci",
+        "indices": [
+          9,
+          10
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "classNo",
+        "label": "Sınıf / okul numarası",
+        "indices": [
+          11
+        ],
+        "prefix": "Sınıfı / No: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "book",
+        "label": "Kitap",
+        "indices": [
+          12
+        ],
+        "prefix": "Değerlendirilen kitap: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "date",
+        "label": "Tarih",
+        "indices": [
+          13,
+          14
+        ],
+        "prefix": "Tarih: ",
+        "suffix": "",
+        "maxLength": 100
+      },
+      {
+        "key": "score1",
+        "label": "Künye ve form (15)",
+        "indices": [
+          24
+        ],
+        "prefix": "",
+        "suffix": " / 15",
+        "maxLength": 2
+      },
+      {
+        "key": "score2",
+        "label": "Özet (25)",
+        "indices": [
+          33
+        ],
+        "prefix": "",
+        "suffix": " / 25",
+        "maxLength": 2
+      },
+      {
+        "key": "score3",
+        "label": "Karakter ve olaylar (20)",
+        "indices": [
+          38
+        ],
+        "prefix": "",
+        "suffix": " / 20",
+        "maxLength": 2
+      },
+      {
+        "key": "score4",
+        "label": "Okuma kontrolü (20)",
+        "indices": [
+          43
+        ],
+        "prefix": "",
+        "suffix": " / 20",
+        "maxLength": 2
+      },
+      {
+        "key": "score5",
+        "label": "Çizim (10)",
+        "indices": [
+          48
+        ],
+        "prefix": "",
+        "suffix": " / 10",
+        "maxLength": 2
+      },
+      {
+        "key": "score6",
+        "label": "Düzen ve özen (10)",
+        "indices": [
+          55
+        ],
+        "prefix": "",
+        "suffix": " / 10",
+        "maxLength": 2
+      },
+      {
+        "key": "total",
+        "label": "Toplam puan",
+        "indices": [
+          57
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 3
+      },
+      {
+        "key": "feedback",
+        "label": "Geri bildirim ve yeni hedef",
+        "indices": [
+          71,
+          72,
+          73
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 400
+      },
+      {
+        "key": "teacher",
+        "label": "Öğretmen",
+        "indices": [
+          79,
+          80
+        ],
+        "prefix": "",
+        "suffix": "",
+        "maxLength": 100
+      }
+    ],
+    "asset": "kitap-ogretmen.docx",
+    "hash": "e764744aa1ff2bf2bf1032a28a2d351e2ce01c5d0adbeb353c72395636daf4a7"
+  }
+]

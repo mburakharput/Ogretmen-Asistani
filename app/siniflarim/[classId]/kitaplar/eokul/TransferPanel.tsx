@@ -1,4 +1,5 @@
 "use client";
+import {sendToEokul} from "../../../../e-okul/extension-transport";
 import ReturnLink from "../../../../components/ReturnLink";
 
 import { AppDisclosure, DisclosureTitle } from "../../../../components/AppDisclosure";
@@ -101,29 +102,7 @@ type BridgeReply = {
   count?: number; classKey?: string;
   status?: TransferStatus;
 };
-type ChromeWebRuntime = {
-  lastError?: { message?: string };
-  sendMessage: (extensionId: string, message: unknown, callback: (reply: BridgeReply | undefined) => void) => void;
-};
-function sendToExtension(extensionId: string, message: unknown): Promise<BridgeReply> {
-  return new Promise((resolve, reject) => {
-    if (!/^[a-p]{32}$/.test(extensionId)) {
-      reject(new Error("Chrome eklenti kimliğini girin (chrome://extensions sayfasındaki 32 harfli kimlik).")); return;
-    }
-    const runtime = (window as Window & { chrome?: { runtime?: ChromeWebRuntime } }).chrome?.runtime;
-    if (!runtime?.sendMessage) { reject(new Error("Bu sayfayı Chrome'da localhost:3000 üzerinden açın ve güncel eklentiyi yükleyin.")); return; }
-    const timer = setTimeout(() => reject(new Error("Eklenti yanıt vermedi. Teslim denemesi yaptıysanız önce e-Okul panelini kontrol edin; kayıt otomatik başlamaz.")), 12000);
-    try {
-      runtime.sendMessage(extensionId, message, reply => {
-        clearTimeout(timer);
-        const error = runtime.lastError;
-        if (error) { reject(new Error(error.message || "Eklentiye ulaşılamadı. Eklentiyi yeniden yükleyip sayfaları yenileyin.")); return; }
-        if (!reply?.ok) { reject(new Error(reply?.error || "Eklenti yanıtı doğrulanamadı.")); return; }
-        resolve(reply);
-      });
-    } catch (error) { clearTimeout(timer); reject(error); }
-  });
-}
+function sendToExtension(extensionId:string,message:unknown):Promise<BridgeReply>{return sendToEokul<BridgeReply>(extensionId,message);}
 
 export default function TransferPanel({classId, initialType = "library", embedded = false}: {classId: string; initialType?: TransferType; embedded?: boolean}) {
 
@@ -535,7 +514,7 @@ function clearEstimatedBooks() {
     setTransferStatus(null); setTrackingError(""); setLastReceived(null); setWatch(next);
   }
   useEffect(() => {
-    if (!watch || !extensionId) return;
+    if (!watch) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     async function poll() {
@@ -580,7 +559,7 @@ function clearEstimatedBooks() {
       const suitable = candidates.filter(t => t.ready && t.matches);
       if (suitable.length === 1) setTargetId(targetKey(suitable[0]));
       setBridgeStatus(`Eklenti bağlı (${response.version}). ${response.tabCount || 0} e-Okul sekmesi, ${candidates.length} uygun ekran bulundu. ` +
-        (!response.tabCount ? "e-Okul'u aynı Chrome profilinde açın." : !candidates.length ? "İlgili e-Okul kitaplık / öğrenci kitap bilgileri ekranını açıp sınıfı seçin ve sayfayı yenileyin." :
+        (!response.tabCount ? "e-Okul'u aynı tarayıcı profilinde açın." : !candidates.length ? "İlgili e-Okul kitaplık / öğrenci kitap bilgileri ekranını açıp sınıfı seçin ve sayfayı yenileyin." :
           !suitable.length ? `${response.sourceClass} için hazır ve eşleşen ekran yok. Aşağıdaki açıklamayı kontrol edin.` :
             suitable.length > 1 ? "Birden fazla uygun ekran var; hedefi aşağıdan seçin." : "Sınıf eşleşti. Kayıt başlatılmadı."));
       if (packet && suitable.length) setPreview({packet, requestId: crypto.randomUUID()});
@@ -757,7 +736,7 @@ function clearEstimatedBooks() {
 
       <section className="space-y-3 rounded-2xl border bg-white p-5 shadow-sm">
         <label className="block text-sm font-medium">
-          Chrome eklenti kimliği
+          Eklenti kimliği (eski bağlantı için isteğe bağlı)
           <input value={extensionId} disabled={bridgeBusy} onChange={e => setExtensionId(e.target.value.trim())}
             placeholder="chrome://extensions sayfasındaki kimlik" autoComplete="off" spellCheck={false}
             className="mt-1 w-full rounded-lg border px-3 py-2" />

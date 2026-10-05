@@ -20,5 +20,4 @@ export function suggestDocument(d:TeacherDocument,action:DraftAction):{sections:
  }
  return {sections};
 }
-
-
+

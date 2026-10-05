@@ -122,5 +122,4 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
   </div>;
 }
 
-
-
+

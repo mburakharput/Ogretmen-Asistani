@@ -44,8 +44,8 @@ export default function ProcessBookPage() {
   const [books, setBooks] = useState<ClassBook[]>([]);
   const [history, setHistory] = useState<StudentBook[]>([]);
 
-  const [selectedBookId, setSelectedBookId] =
-    useState("");
+  const [selectedBookIds, setSelectedBookIds] =
+  useState<number[]>([]);
 
   const [selectedStudentIds, setSelectedStudentIds] =
     useState<string[]>([]);
@@ -80,10 +80,13 @@ export default function ProcessBookPage() {
   const [success, setSuccess] =
     useState("");
 
-  const selectedBook = books.find(
-    (book) =>
-      String(book.id) === selectedBookId
-  );
+  const selectedBooks = useMemo(
+  () =>
+    books.filter((book) =>
+      selectedBookIds.includes(book.id)
+    ),
+  [books, selectedBookIds]
+);
 
   const filteredBooks = useMemo(() => {
     const query = searchBook
@@ -108,6 +111,50 @@ export default function ProcessBookPage() {
       );
     });
   }, [books, searchBook]);
+
+  const allFilteredBooksSelected =
+  filteredBooks.length > 0 &&
+  filteredBooks.every((book) =>
+    selectedBookIds.includes(book.id)
+  );
+
+function toggleBook(bookId: number) {
+  setSuccess("");
+
+  setSelectedBookIds((current) =>
+    current.includes(bookId)
+      ? current.filter((id) => id !== bookId)
+      : [...current, bookId]
+  );
+}
+
+function toggleAllFilteredBooks() {
+  setSuccess("");
+
+  if (allFilteredBooksSelected) {
+    setSelectedBookIds((current) =>
+      current.filter(
+        (id) =>
+          !filteredBooks.some(
+            (book) => book.id === id
+          )
+      )
+    );
+    return;
+  }
+
+  setSelectedBookIds((current) => [
+    ...new Set([
+      ...current,
+      ...filteredBooks.map((book) => book.id),
+    ]),
+  ]);
+}
+
+function clearBookSelection() {
+  setSelectedBookIds([]);
+  setSuccess("");
+}
 
   const filteredStudents = useMemo(() => {
     const query = searchStudent
@@ -150,50 +197,6 @@ export default function ProcessBookPage() {
       )
     );
 
-  const duplicateStudents = useMemo(() => {
-    if (!selectedBook) {
-      return [];
-    }
-
-    const title =
-      normalize(selectedBook.title);
-
-    const author =
-      normalize(selectedBook.author);
-
-    return students.filter((student) => {
-      if (
-        !selectedStudentIds.includes(
-          String(student.id)
-        )
-      ) {
-        return false;
-      }
-
-      return history.some((item) => {
-        if (
-          String(item.student_id) !==
-          String(student.id)
-        ) {
-          return false;
-        }
-
-        return (
-          normalize(item.title) === title &&
-          normalize(item.author) === author
-        );
-      });
-    });
-  }, [
-    selectedBook,
-    students,
-    selectedStudentIds,
-    history,
-  ]);
-
-  const newStudentCount =
-    selectedStudentIds.length -
-    duplicateStudents.length;
 
   useEffect(() => {
     async function loadData() {
@@ -277,11 +280,6 @@ export default function ProcessBookPage() {
         setBooks(loadedBooks);
         setHistory(loadedHistory);
 
-        if (loadedBooks.length > 0) {
-          setSelectedBookId(
-            String(loadedBooks[0].id)
-          );
-        }
       } catch (loadError) {
         console.error(
           "Kitap okuma verileri yüklenemedi:",
@@ -354,12 +352,12 @@ export default function ProcessBookPage() {
     setError("");
     setSuccess("");
 
-    if (!selectedBook) {
-      setError(
-        "Önce bir kitap seç."
-      );
-      return;
-    }
+    if (selectedBooks.length === 0) {
+  setError(
+    "En az bir kitap seç."
+  );
+  return;
+}
 
     if (
       selectedStudentIds.length === 0
@@ -380,46 +378,62 @@ export default function ProcessBookPage() {
       return;
     }
 
-    const studentsToSave =
-      allowDuplicate
-        ? selectedStudentIds
-        : selectedStudentIds.filter(
-            (id) =>
-              !duplicateStudents.some(
-                (student) =>
-                  String(student.id) === id
-              )
-          );
+    const recordsToSave = selectedStudentIds.flatMap(
+  (studentId) =>
+    selectedBooks
+      .filter((book) => {
+        if (allowDuplicate) {
+          return true;
+        }
 
-    if (studentsToSave.length === 0) {
-      setError(
-        "Seçilen öğrencilerin tamamında bu kitap zaten kayıtlı."
-      );
-      return;
-    }
+        return !history.some(
+          (item) =>
+            String(item.student_id) ===
+              String(studentId) &&
+            normalize(item.title) ===
+              normalize(book.title) &&
+            normalize(item.author) ===
+              normalize(book.author)
+        );
+      })
+      .map((book) => ({
+        studentId,
+        book,
+      }))
+);
 
-    const duplicateCount =
-      selectedStudentIds.length -
-      studentsToSave.length;
+const totalPossibleRecords =
+  selectedStudentIds.length *
+  selectedBooks.length;
+
+const duplicateCount =
+  totalPossibleRecords -
+  recordsToSave.length;
+
+if (recordsToSave.length === 0) {
+  setError(
+    "Seçilen kitapların tamamı seçilen öğrencilerde zaten kayıtlı."
+  );
+  return;
+}
 
     let confirmationText =
-      `${studentsToSave.length} öğrenciye "${selectedBook.title}" kitabı`;
+  `${selectedBooks.length} kitap, ` +
+  `${selectedStudentIds.length} öğrenci için ` +
+  `${recordsToSave.length} yeni okuma kaydı oluşturulacak.`;
 
-    confirmationText +=
-      status === "reading"
-        ? ' "Okuyor" durumunda'
-        : ' "Okudu" durumunda';
+confirmationText +=
+  status === "reading"
+    ? '\n\nDurum: "Okuyor"'
+    : '\n\nDurum: "Okudu / Bitirdi"';
 
-    confirmationText +=
-      " kaydedilecek.";
-
-    if (
-      duplicateCount > 0 &&
-      !allowDuplicate
-    ) {
-      confirmationText +=
-        `\n\n${duplicateCount} öğrenci zaten bu kitabı kayıtlarında bulunduruyor ve atlanacak.`;
-    }
+if (
+  duplicateCount > 0 &&
+  !allowDuplicate
+) {
+  confirmationText +=
+    `\n\n${duplicateCount} kayıt zaten mevcut olduğu için atlanacak.`;
+}
 
     const confirmed =
       window.confirm(
@@ -449,27 +463,22 @@ export default function ProcessBookPage() {
         return;
       }
 
-      const rows =
-        studentsToSave.map(
-          (studentId) => ({
-            student_id: Number(
-              studentId
-            ),
-            class_id: classId,
-            title: selectedBook.title,
-            author:
-              selectedBook.author?.trim() ||
-              null,
-            page_count:
-              selectedBook.page_count,
-            status,
-            started_at: startDate,
-            finished_at:
-              status === "completed"
-                ? finishDate
-                : null,
-          })
-        );
+      const rows = recordsToSave.map(
+  ({ studentId, book }) => ({
+    student_id: Number(studentId),
+    class_id: classId,
+    title: book.title,
+    author:
+      book.author?.trim() || null,
+    page_count: book.page_count,
+    status,
+    started_at: startDate,
+    finished_at:
+      status === "completed"
+        ? finishDate
+        : null,
+  })
+);
 
       const { error: insertError } =
         await supabase
@@ -606,12 +615,12 @@ export default function ProcessBookPage() {
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 p-5 md:p-6">
             <h2 className="text-xl font-bold text-slate-900">
-              1. Kitap Seç
+              1. Kitapları Seç
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              Sınıf kitaplığından kayıt yapılacak
-              kitabı seç.
+              Sınıf kitaplığından öğrencilere işlenecek
+bir veya birden fazla kitabı seç.
             </p>
 
             <div className="mt-4">
@@ -628,7 +637,33 @@ export default function ProcessBookPage() {
               />
             </div>
           </div>
+<div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+  <p className="text-sm font-semibold text-emerald-700">
+    📚 {selectedBookIds.length} kitap seçildi
+  </p>
 
+  <div className="flex flex-wrap gap-2">
+    <button
+      type="button"
+      onClick={toggleAllFilteredBooks}
+      className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+    >
+      {allFilteredBooksSelected
+        ? "Seçimi Kaldır"
+        : "✓ Tümünü Seç"}
+    </button>
+
+    {selectedBookIds.length > 0 && (
+      <button
+        type="button"
+        onClick={clearBookSelection}
+        className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+      >
+        Temizle
+      </button>
+    )}
+  </div>
+</div>
           {filteredBooks.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-500">
               Kitap bulunamadı.
@@ -638,18 +673,13 @@ export default function ProcessBookPage() {
               {filteredBooks.map(
                 (book) => {
                   const selected =
-                    selectedBookId ===
-                    String(book.id);
+  selectedBookIds.includes(book.id);
 
                   return (
                     <button
                       key={book.id}
                       type="button"
-                      onClick={() =>
-                        setSelectedBookId(
-                          String(book.id)
-                        )
-                      }
+                      onClick={() => toggleBook(book.id)}
                       className={`rounded-2xl border p-4 text-left transition ${
                         selected
                           ? "border-emerald-300 bg-emerald-50 ring-2 ring-emerald-100"
@@ -753,26 +783,17 @@ export default function ProcessBookPage() {
                     id
                   );
 
-                const duplicate =
-                  selectedBook &&
-                  history.some(
-                    (item) =>
-                      String(
-                        item.student_id
-                      ) === id &&
-                      normalize(
-                        item.title
-                      ) ===
-                        normalize(
-                          selectedBook.title
-                        ) &&
-                      normalize(
-                        item.author
-                      ) ===
-                        normalize(
-                          selectedBook.author
-                        )
-                  );
+                const duplicateBookCount =
+  selectedBooks.filter((book) =>
+    history.some(
+      (item) =>
+        String(item.student_id) === id &&
+        normalize(item.title) ===
+          normalize(book.title) &&
+        normalize(item.author) ===
+          normalize(book.author)
+    )
+  ).length;
 
                 return (
                   <label
@@ -813,11 +834,11 @@ export default function ProcessBookPage() {
                         {student.student_no}
                       </p>
 
-                      {duplicate && (
-                        <p className="mt-1 text-xs font-semibold text-amber-600">
-                          ⚠️ Bu kitap zaten kayıtlı
-                        </p>
-                      )}
+                      {duplicateBookCount > 0 && (
+  <p className="mt-1 text-xs font-semibold text-amber-600">
+    ⚠️ Seçili kitaplardan {duplicateBookCount} tanesi zaten kayıtlı
+  </p>
+)}
                     </div>
                   </label>
                 );
@@ -949,89 +970,77 @@ export default function ProcessBookPage() {
           </div>
         </section>
 
-        {selectedBook &&
-          selectedStudentIds.length >
-            0 && (
-            <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 md:p-6">
-              <div className="flex gap-4">
-                <div className="text-2xl">
-                  ⚠️
-                </div>
+        {selectedBooks.length > 0 &&
+  selectedStudentIds.length > 0 && (
+    <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 md:p-6">
+      <div className="flex gap-4">
+        <div className="text-2xl">
+          ⚠️
+        </div>
 
-                <div className="flex-1">
-                  <h2 className="font-bold text-amber-950">
-                    Tekrar kontrolü
-                  </h2>
+        <div className="flex-1">
+          <h2 className="font-bold text-amber-950">
+            Tekrar kontrolü
+          </h2>
 
-                  <p className="mt-1 text-sm leading-6 text-amber-800">
-                    Seçili öğrencilerden{" "}
-                    <strong>
-                      {
-                        duplicateStudents.length
-                      }
-                    </strong>{" "}
-                    kişinin bu kitapla daha
-                    önce kaydı bulunuyor.
-                  </p>
+          <p className="mt-1 text-sm leading-6 text-amber-800">
+            Sistem, seçilen kitapları her öğrenci için ayrı ayrı
+            kontrol eder. Öğrencide daha önce kayıtlı olan kitaplar
+            varsayılan olarak yeniden eklenmez.
+          </p>
 
-                  {duplicateStudents.length >
-                    0 && (
-                    <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm font-semibold text-amber-900">
-                      <input
-                        type="checkbox"
-                        checked={allowDuplicate}
-                        onChange={(event) =>
-                          setAllowDuplicate(
-                            event.target
-                              .checked
-                          )
-                        }
-                        className="h-4 w-4 accent-amber-600"
-                      />
+          <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm font-semibold text-amber-900">
+            <input
+              type="checkbox"
+              checked={allowDuplicate}
+              onChange={(event) =>
+                setAllowDuplicate(
+                  event.target.checked
+                )
+              }
+              className="h-4 w-4 accent-amber-600"
+            />
 
-                      Zaten kayıtlı olsa da
-                      tekrar ekle
-                    </label>
-                  )}
-                </div>
-              </div>
-            </section>
-          )}
+            Zaten kayıtlı kitapları da tekrar ekle
+          </label>
+        </div>
+      </div>
+    </section>
+  )}
 
         <section className="sticky bottom-4 z-10 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              {selectedBook ? (
-                <>
-                  <p className="text-xs font-medium text-slate-400">
-                    Seçilen kitap
-                  </p>
+              {selectedBooks.length > 0 ? (
+  <>
+    <p className="text-xs font-medium text-slate-400">
+      Seçim özeti
+    </p>
 
-                  <p className="font-bold text-slate-900">
-                    📖 {selectedBook.title}
-                  </p>
+    <p className="font-bold text-slate-900">
+      📚 {selectedBooks.length} kitap •{" "}
+      {selectedStudentIds.length} öğrenci
+    </p>
 
-                  <p className="text-xs text-slate-500">
-                    {newStudentCount} yeni kayıt
-                    oluşturulacak
-                  </p>
-                </>
-              ) : (
-                <p className="text-sm text-slate-500">
-                  Önce kitap seç.
-                </p>
-              )}
+    <p className="text-xs text-slate-500">
+      {selectedBooks.length * selectedStudentIds.length} olası kayıt
+    </p>
+  </>
+) : (
+  <p className="text-sm text-slate-500">
+    Önce en az bir kitap seç.
+  </p>
+)}
             </div>
 
             <button
               type="button"
               onClick={saveBookRecords}
               disabled={
-                saving ||
-                !selectedBook ||
-                selectedStudentIds.length ===
-                  0
-              }
+  saving ||
+  selectedBooks.length === 0 ||
+  selectedStudentIds.length === 0
+}
               className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving

@@ -33,9 +33,6 @@ export default function DocumentsPage(){
  <section className="card"><h2>Kaydedilmiş evraklar</h2><div className="actions"><label>Evrak türü<select value={filter} onChange={e=>setFilter(e.target.value as Kind|"all")}><option value="all">Tümü</option>{(Object.keys(labels) as Kind[]).map(k=><option key={k} value={k}>{labels[k]}</option>)}</select></label><button disabled={!account.ready||invalid} onClick={()=>download(new Blob([JSON.stringify({version:1,documents:archive},null,2)],{type:"application/json"}),"evrak-koruma-kopyasi.json")}>Evrak koruma kopyasını indir</button></div>
  {archive.length===0&&account.ready&&!invalid&&<p>Henüz kaydedilmiş evrak yok. Yukarıdan bir evrak türü seç.</p>}{archive.filter(d=>filter==="all"||d.kind===filter).map(d=><div className="saved" key={d.id}><div><strong>{d.title}</strong><p>{d.className} · {d.kind==="maarif"?d.month:d.period} · {d.date}</p><small>Son kayıt: {new Date(d.updatedAt).toLocaleString("tr-TR")}</small></div><div className="actions"><button disabled={account.busy} onClick={()=>switchDraft(d)}>Aç / düzenle</button><button onClick={()=>exportWord(d)}>Word indir</button><button onClick={()=>{if(!printDocument(d))setNotice("Çıktı penceresi açılamadı.");}}>Çıktı al / PDF</button></div></div>)}</section></main>;
 }
-
-
-
-
-
-
+
+
+

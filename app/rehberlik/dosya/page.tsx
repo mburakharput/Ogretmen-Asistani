@@ -1,11 +1,8 @@
 import ReturnLink from "../../components/ReturnLink";
-import BelgeMenusu from "../../components/BelgeMenusu";
-
-export default function Page(){return <>
- <div className="px-5 pt-5 md:px-8"><ReturnLink fallbackHref="/rehberlik" className="ui-button ui-button-secondary">← Rehberlik & Sınıf Yönetimi</ReturnLink></div>
- <BelgeMenusu title="Rehberlik Dosyası" description="Rehberlik planlarını ve faaliyet raporlarını bu bölümden takip et." items={[
-  {title:"Aylık rehberlik faaliyet raporu",description:"Aya göre faaliyet raporu hazırlama alanı."},
-  {title:"Kayıtlı rehberlik raporları",description:"Hesabına kaydedilmiş raporların listesi."},
-  {title:"Yıllık rehberlik planı",description:"Aylık faaliyet raporlarında kullanılacak rehberlik planı."},
- ]}/>
- </>;}
+import PageHeader from "../../components/PageHeader";
+import SectionMenu from "../../components/SectionMenu";
+export default function Page(){return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title="Rehberlik Dosyası" icon="guidance" description="Dosya içeriği, sınıf evrakları, rehberlik planları ve resmî mevzuat." actions={<ReturnLink fallbackHref="/rehberlik" className="ui-button ui-button-secondary">← Rehberlik & Sınıf Yönetimi</ReturnLink>}/><SectionMenu groups={[
+{title:"Dosya Başlangıcı",items:[{id:"cover",title:"Rehberlik Dosyası Kapağı",href:"/evraklar/tutanak-dilekce/dosya-kapak",icon:"documents"},{id:"materials",title:"Atatürk Portresi & İstiklal Marşı",href:"/rehberlik/dosya/dosya-icerigi",icon:"documents"},{id:"law",title:"Resmî Mevzuat & Öğretmen Görevleri",href:"/rehberlik/dosya/mevzuat",icon:"documents"}]},
+{title:"Sınıf Evrakları",items:[{id:"contract",title:"Sınıf Sözleşmesi",href:"/evraklar/tutanak-dilekce/sinif-sozlesmesi",icon:"documents"},{id:"seating",title:"Sınıf Oturma Planı",href:"/evraklar/tutanak-dilekce/oturma-plani",icon:"classes"},{id:"election",title:"Sınıf Başkanı Seçim Tutanağı",href:"/evraklar/tutanak-dilekce/baskan-secimi",icon:"documents"},{id:"roles",title:"Sınıf Öğrenci Görev Dağılımı",href:"/rehberlik/sinif-yonetimi/gorev-dagilimi",icon:"documents"},{id:"clubs",title:"Sosyal Kulüp Öğrenci Dağılımı",href:"/rehberlik/dosya/sosyal-kulup",icon:"documents"},{id:"absence",title:"Devamsızlık & Veli Görüşme Evrakları",href:"/rehberlik/sinif-yonetimi/devamsizlik",icon:"guidance"},{id:"bep",title:"BEP Devamsızlık Tutanağı",href:"/evraklar/tutanak-dilekce/bep-devamsizlik",icon:"documents"}]},
+{title:"Planlar & Raporlar",items:[{id:"monthly",title:"Aylık Rehberlik Faaliyet Raporu",description:"Güncel sınıf rehberlik planı eklendiğinde hazırlanacak.",unavailable:true,icon:"documents"},{id:"saved",title:"Kayıtlı Rehberlik Raporları",unavailable:true,icon:"documents"},{id:"annual",title:"Yıllık Rehberlik Planı",description:"Güncel sınıf rehberlik planı henüz eklenmedi.",unavailable:true,icon:"planning"}]}
+]}/></main>;}

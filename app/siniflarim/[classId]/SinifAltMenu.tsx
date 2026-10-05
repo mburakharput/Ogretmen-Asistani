@@ -1,0 +1,45 @@
+"use client";
+import {useParams} from "next/navigation";
+import PageHeader from "../../components/PageHeader";
+import ReturnLink from "../../components/ReturnLink";
+import SectionMenu,{type SectionMenuGroup} from "../../components/SectionMenu";
+import {getClassById} from "../../data/school";
+export default function SinifAltMenu({section}:{section:"students"|"analysis"|"books"|"exams"}){
+ const {classId}=useParams<{classId:string}>(),schoolClass=getClassById(classId),base=`/siniflarim/${classId}`;
+ if(!schoolClass)return <main className="p-8">Sınıf bulunamadı.</main>;
+ const titles={students:"Öğrenciler",analysis:"Başarı Analizi",books:"Kitap & Okuma",exams:"Sınavlar"};
+ let groups:SectionMenuGroup[]=[];
+ if(section==="students"){
+  groups=[{title:"Öğrenci işlemleri",items:[
+   {id:"list",title:"Öğrenci listesi",description:"Öğrenci bilgilerini aç, düzenle ve yönet.",href:base+"/ogrenciler/liste",icon:"classes"},
+   {id:"add",title:"Öğrenci ekle",description:"Sınıfa yeni öğrenci kaydet.",href:base+"/ekle",icon:"classes"},
+   {id:"import",title:"Excel’den öğrenci aktar",description:"Öğrenci listesini dosyadan yükle.",href:base+"/aktar",icon:"transfer"},
+  ]}];
+  groups[0].items.push({id:"homework-class",title:"Ödev Kontrolü",href:"/sinif-taslaklar/odev-kontrol?sinif="+classId,icon:"documents"});if(schoolClass.guidance)groups.push({title:"Rehberlik ve sınıf yönetimi",items:[
+   {id:"guidance",title:"Sınıf yönetimi",description:"Rehberlik sınıfına ait çalışma alanını aç.",href:"/rehberlik/sinif-yonetimi",icon:"guidance"},
+   {id:"file",title:"Rehberlik dosyası",description:"Plan ve rapor menüsünü aç.",href:"/rehberlik/dosya",icon:"documents"},
+   {id:"seating",title:"Oturma Planı",href:"/rehberlik/sinif-yonetimi/oturma-plani",icon:"classes"},{id:"duty",title:"Nöbet Listesi",href:"/rehberlik/sinif-yonetimi/nobet-cizelgesi",icon:"guidance"},{id:"homework",title:"Ödev Kontrolü",href:"/rehberlik/sinif-yonetimi/odev-kontrol",icon:"documents"},{id:"parents-table",title:"Veli Bilgileri Çizelgesi",href:"/rehberlik/sinif-yonetimi/veli-cizelgesi",icon:"guidance"},...["Karne Görüşleri","Veli Görüşmeleri","Kura & Grup"].map((title,i)=>({id:"future-"+i,title,unavailable:true,icon:"guidance"})),
+  ]});
+ }
+ if(section==="analysis")groups=[{items:[
+  {id:"results",title:"Sınıf ve kazanım analizi",description:"Bu sınıfın kayıtlı sınavlarını ve kazanım sonuçlarını incele.",href:base+"/basari-analizi/sonuclar",icon:"exam"},
+  {id:"student",title:"Öğrenci bazında sonuçlar",description:"Listeden öğrenciyi seçerek bireysel sonuçlarını aç.",href:base+"/ogrenciler/liste",icon:"classes"},
+ ]}];
+ if(section==="books")groups=[{title:"Kitaplık ve okuma",items:[
+  {id:"library",title:"Sınıf kitaplığı",description:"Kitapları, kayıtları ve sınıf kitaplığını yönet.",href:base+"/kitaplar/kitaplik",icon:"book"},
+  {id:"reading",title:"Okuma özeti ve öğrenci takibi",description:"Okunan kitapları, sayfaları ve öğrenci durumlarını gör.",href:base+"/kitaplar/okuma-ozeti",icon:"book"},
+  {id:"distribute",title:"Kitap dağıtımı",description:"Öğrencilere kitap dağıtımını yönet.",href:base+"/kitaplar/kitaplik/dagit",icon:"classes"},
+  {id:"book-forms",title:"Kitap Değerlendirme Formları",description:"Okuma dosyası, özet, olay ve öğretmen değerlendirme formları.",href:base+"/kitaplar/degerlendirme",icon:"book"},{id:"tracking",title:"Okuma durumlarını güncelle",description:"Dağıtılan kitapların okuma durumlarını takip et.",href:base+"/kitaplar/kitaplik/oku",icon:"book"},
+{id:"book-period",title:"Dönem Kitap Dosyaları ve Değerlendirme",description:"Öğrencilerin dönem boyunca okudukları kitapları, doldurdukları formları ve öğretmen değerlendirmelerini yönet.",href:base+"/kitaplar/degerlendirme/donem",icon:"book"}, 
+]},{title:"e-Okul aktarımı",items:[
+  {id:"library-export",title:"Kitaplığı e-Okul’a aktar",href:base+"/kitaplar/eokul?bolum=library",icon:"transfer"},
+  {id:"reading-export",title:"Okunan kitapları e-Okul’a aktar",href:base+"/kitaplar/eokul?bolum=reading",icon:"transfer"},
+ ]}];
+ if(section==="exams")groups=[{title:"Sınav merkezi",items:[
+  {id:"prepare",title:"Sınav hazırla",description:"Sınav merkezini aç; hazırlama ekranında bu sınıfı seç.",href:"/sinavlar/wizard",icon:"exam"},
+  {id:"saved",title:"Kayıtlı sınavlar",description:"Sınav merkezindeki kayıtlı sınavlarını aç.",href:"/sinavlar/exams",icon:"documents"},
+  {id:"grades",title:"Puan girişi ve analiz",description:"İşlem yapacağın sınıfın sınavını seçerek puan gir.",href:"/sinavlar/grades",icon:"exam"},
+  {id:"class-results",title:"Bu sınıfın sınav sonuçları",description:"Yalnız bu sınıfa ait sonuçları incele.",href:base+"/basari-analizi/sonuclar",icon:"exam"},
+ ]}];
+ return <main className="mx-auto max-w-7xl space-y-6 p-5 md:p-8"><PageHeader title={`${schoolClass.name} · ${titles[section]}`} icon={section==="books"?"book":section==="students"?"classes":"exam"} description="Yapmak istediğin işlemi seç." actions={<ReturnLink fallbackHref={base} className="ui-button ui-button-secondary">← Sınıfa dön</ReturnLink>}/><SectionMenu groups={groups} label={titles[section]+" alt menüsü"}/></main>;
+}

@@ -1,0 +1,3 @@
+import PageHeader from "../../components/PageHeader";
+import ReturnLink from "../../components/ReturnLink";
+export default function Page(){return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title="Sosyal Etkinlikler" icon="book" description="Türkçe dersi Maarif modeli çalışmaları." actions={<ReturnLink fallbackHref="/maarif" className="ui-button ui-button-secondary">← Maarif Modeli</ReturnLink>}/><section className="ui-panel">Bu bölümün plan ve etkinlik taslaklarını sonraki adımda birlikte genişleteceğiz.</section></main>;}

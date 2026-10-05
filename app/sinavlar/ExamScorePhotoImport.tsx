@@ -59,5 +59,4 @@ export default function ExamScorePhotoImport({exam,students,disabled,onSave,onCl
  <label className="block my-3"><input type="checkbox" checked={replace} disabled={busy} onChange={e=>setReplace(e.target.checked)}/> Kontrol ettiğim yeni değerlerle mevcut farklı puanları değiştir</label><div className="flex flex-wrap items-center gap-3"><button className="rounded bg-green-700 p-3 text-white" disabled={busy||disabled||!pages.some(p=>p.checked)} onClick={save}>Onaylanan puanları kaydet</button><GradeExportActions exam={exam} students={students} className={className} dirty={pages.length>0&&JSON.stringify(pages)!==savedPages} disabled={disabled||busy}/></div></section>;
 }
 
-
-
+

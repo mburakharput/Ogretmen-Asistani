@@ -6,6 +6,7 @@ export default function EvraklarPage() {
       title="Evrak Merkezi"
       description="Toplantı evraklarını ve dönem sonu teslim dosyalarını hazırlayın."
       items={[
+{title:"Tutanak & Dilekçe",description:"Öğrenci seçerek dilekçe, tutanak, yardım ve takip formu hazırlayın.",href:"/evraklar/tutanak-dilekce"},
         { title: "Kayıtlı evraklar", description: "Daha önce hesabınıza kaydettiğiniz evrakları açın ve düzenleyin.", href: "/evraklar/arsiv" },
         {
           title: "Kulüp Dosyaları",

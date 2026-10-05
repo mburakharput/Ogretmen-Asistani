@@ -16,5 +16,4 @@ export default function LocalAiNotice({feature,local,section="sinavlar"}:{featur
       <div className="mt-3 flex flex-wrap items-center gap-3"><a href="ogretmen-asistani://open" className="inline-block rounded-lg border border-amber-300 bg-white px-3 py-2 font-semibold">Kişisel uygulamayı başlat ve aç</a><a href={`http://127.0.0.1:3000/${section}`} target="_blank" rel="noopener noreferrer" className="underline">Uygulama zaten açıksa buradan aç ↗</a></div></>}
   </aside>;
 }
-
-
+

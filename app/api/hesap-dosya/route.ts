@@ -44,3 +44,88 @@ export async function POST(request:Request){
   return json({file:record},201);
  }catch{return json({error:"Dosya yüklenemedi. Seçtiğin dosya bilgisayarında duruyor; yeniden dene."},503);}
 }
+export async function DELETE(request:Request){
+  try{
+    const origin=request.headers.get("origin");
+
+    if(
+      !origin ||
+      new URL(origin).origin!==new URL(request.url).origin
+    ){
+      return json({error:"Geçersiz istek."},403);
+    }
+
+    const db=await createClient();
+
+    const {
+      data:auth,
+      error:authError
+    }=await db.auth.getUser();
+
+    if(authError||!auth.user){
+      return json(
+        {error:"Dosyayı silmek için hesabına yeniden giriş yap."},
+        401
+      );
+    }
+
+    const id=new URL(request.url).searchParams.get("id");
+
+    if(!id||!uuid.test(id)){
+      return json({error:"Dosya bulunamadı."},404);
+    }
+
+    const {
+      data:record,
+      error:findError
+    }=await db
+      .from("account_files")
+      .select("id,path")
+      .eq("user_id",auth.user.id)
+      .eq("id",id)
+      .abortSignal(AbortSignal.timeout(15000))
+      .maybeSingle();
+
+    if(findError){
+      return json({error:unavailable},503);
+    }
+
+    if(
+      !record ||
+      !record.path.startsWith(auth.user.id+"/")
+    ){
+      return json({error:"Dosya bulunamadı."},404);
+    }
+
+    const {error:storageError}=await db.storage
+      .from(FILE_BUCKET)
+      .remove([record.path]);
+
+    if(storageError){
+      return json(
+        {error:"Dosya buluttan silinemedi. Yeniden dene."},
+        503
+      );
+    }
+
+    const {error:deleteError}=await db
+      .from("account_files")
+      .delete()
+      .eq("user_id",auth.user.id)
+      .eq("id",id);
+
+    if(deleteError){
+      return json(
+        {error:"Dosya kaydı silinemedi. Yeniden dene."},
+        503
+      );
+    }
+
+    return json({ok:true});
+  }catch{
+    return json(
+      {error:"Dosya silinemedi. Yeniden dene."},
+      503
+    );
+  }
+}
