@@ -76,7 +76,29 @@ function BookWorkEditor({entry,classId}:{entry:BookEntry;classId:string}){const 
 useEditExitGuard(!!local,()=>setLocal(null),'book-work');
 async function upload(files:FileList|null){if(!files||!ready)return;setBusy(true);const sources=[...work.sources],notes:string[]=[];try{if(sources.length+files.length>10)throw Error('Bir kitaba en çok 10 form dosyası ekleyin.');for(const file of Array.from(files)){if(file.size>4*1024*1024)throw Error('Dosya en çok 4 MB olabilir.');let text='';try{text=await readText(file,localAi);if(text.length>12000)throw Error('Metin çok uzun; formu parçalara ayırın.');}catch(e){notes.push(file.name+': '+(e instanceof Error?e.message:'Metin okunamadı.'));}const data=new FormData();data.append('file',file);const response=await fetch('/api/hesap-dosya',{method:'POST',body:data,signal:AbortSignal.timeout(60000)}),body=await response.json();if(!response.ok)throw Error(body.error);sources.push({id:crypto.randomUUID(),fileId:body.file.id,name:file.name,text:text.length<=12000?text:'',kind:formId});}
 const next={...work,sources,approvedAt:'',reviewed:false};setLocal(next);if(await account.save(next))setLocal(null);setMessage('Özgün dosyalar özel hesabınıza yüklendi. Öğrenci / kitap eşleşmesini ve okunan cevapları kontrol edin. '+notes.join(' '));}catch(e){setLocal({...work,sources,approvedAt:'',reviewed:false});setMessage(e instanceof Error?e.message:'Dosya okunamadı.');}finally{setBusy(false);}}
-async function mapSource(id:string){setBusy(true);try{const source=work.sources.find(s=>s.id===id)!;const r=await fetch('/api/kitap-degerlendirme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'fields',templateId:source.kind,text:source.text}),signal:AbortSignal.timeout(175000)}),j=await r.json();if(!r.ok)throw Error(j.error);change({forms:{...work.forms,[source.kind]:{...work.forms[source.kind],...j.fields}}});setFormId(source.kind);setMessage('Cevaplar taslağa aktarıldı; alanları kontrol edin. '+(j.omitted?.length?'Sığmayan / doğrulanamayan alanlar: '+j.omitted.join(', '):''));}catch(e){setMessage(e instanceof Error?e.message:'Aktarılamadı.');}finally{setBusy(false);}}
+async function mapSource(id:string){setBusy(true);try{const source=work.sources.find(s=>s.id===id)!;const r=await fetch('/api/kitap-degerlendirme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'fields',templateId:source.kind,text:source.text}),signal:AbortSignal.timeout(175000)}),j=await r.json();if(!r.ok)throw Error(j.error);
+
+console.log(
+  'MAPSOURCE GELEN FIELDS:',
+  j.fields
+);
+const nextForms={
+  ...work.forms,
+  [source.kind]:{
+    ...work.forms[source.kind],
+    ...j.fields
+  }
+};
+
+console.log(
+  'MAPSOURCE KAYDEDILECEK FORMS:',
+  nextForms[source.kind]
+);
+
+change({
+  forms:nextForms
+});
+change({forms:{...work.forms,[source.kind]:{...work.forms[source.kind],...j.fields}}});setFormId(source.kind);setMessage('Cevaplar taslağa aktarıldı; alanları kontrol edin. '+(j.omitted?.length?'Sığmayan / doğrulanamayan alanlar: '+j.omitted.join(', '):''));}catch(e){setMessage(e instanceof Error?e.message:'Aktarılamadı.');}finally{setBusy(false);}}
 async function reread(id:string){
   setBusy(true);
 
@@ -209,37 +231,62 @@ async function deleteSource(id:string){
   'event2',
   'event3',
   'detail'
-];
+] as const;
 
-const text=Object.entries(work.forms)
-  .filter(([id])=>id!=='kitap-ogretmen')
-  .map(([,values])=>
-    scoringFields
-      .map(key=>{
-        const value=values[key]?.trim();
+const answers:Record<string,string>={};
 
-        return value
-          ? `${key}: ${value}`
-          : '';
-      })
-      .filter(Boolean)
-      .join('\n')
-  )
-  .filter(Boolean)
-  .join('\n\n');
+console.log(
+  'PUANLAMA WORK.FORMS:',
+  work.forms
+);
 
-    if(text.trim().length<30){
-      throw Error(
-        'Değerlendirilecek öğrenci cevapları bulunamadı. Önce cevapları taslağa aktarın.'
-      );
+for(const values of Object.values(work.forms)){
+  for(const key of scoringFields){
+    const value=values[key]?.trim();
+
+    if(!value){
+      continue;
     }
 
-    if(text.length>12000){
-      throw Error(
-        'Değerlendirme metni çok uzun. Gereksiz veya tekrarlanan cevapları kontrol edin.'
-      );
+    const fieldLabels=[
+      'Kısa özet',
+      'Ana karakter',
+      '1. önemli olay',
+      '2. önemli olay',
+      '3. önemli olay',
+      'Okuma kontrolü ayrıntısı'
+    ];
+
+    if(
+      fieldLabels.some(
+        label=>value.toLocaleLowerCase('tr-TR')===
+          label.toLocaleLowerCase('tr-TR')
+      )
+    ){
+      continue;
     }
 
+    if(!answers[key]){
+      answers[key]=value;
+    }
+  }
+}
+
+console.log('PUANLAMA ANSWERS:',answers);
+const completedCount=scoringFields.filter(
+  key=>Boolean(answers[key])
+).length;
+
+if(completedCount===0){
+  throw Error(
+    'Değerlendirilecek öğrenci cevapları bulunamadı. Önce cevapları taslağa aktarın.'
+  );
+}
+
+const text=scoringFields
+  .filter(key=>answers[key])
+  .map(key=>`${key}: ${answers[key]}`)
+  .join('\n');
     const r=await fetch(
       '/api/kitap-degerlendirme',
       {
@@ -248,10 +295,11 @@ const text=Object.entries(work.forms)
           'Content-Type':'application/json'
         },
         body:JSON.stringify({
-          action:'score',
-          text,
-          reference:work.reference
-        }),
+  action:'score',
+  text,
+  answers,
+  reference:work.reference
+}),
         signal:AbortSignal.timeout(175000)
       }
     );
