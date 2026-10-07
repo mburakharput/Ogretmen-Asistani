@@ -1,6 +1,8 @@
 import {createServerClient} from "@supabase/ssr";
 import {NextResponse,type NextRequest} from "next/server";
 export async function proxy(request:NextRequest){
+ // Public extension privacy notice; other routes retain authentication.
+ if(request.nextUrl.pathname === "/eklenti-gizlilik.html") return NextResponse.next();
  let response=NextResponse.next({request});
  const db=createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,{cookies:{getAll:()=>request.cookies.getAll(),setAll(values){values.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});values.forEach(({name,value,options})=>response.cookies.set(name,value,options));}}});
  const {data,error}=await db.auth.getUser();
