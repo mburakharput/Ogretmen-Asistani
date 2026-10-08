@@ -1,3 +1,4 @@
+import type { PlanAssessment } from "../planlama/plan-scope";
 import {readingTextError,type ReadingText} from "./reading-bank";
 import { gradeErrors, type ExamGrades } from "./exam-grades";
 import type { QuestionImage, QuestionLayout } from "./question-layout";
@@ -17,6 +18,10 @@ export type Question = {
   grade: number;
   program: string;
   outcome: string;
+  skillIds?: string[];
+  questionType?: string;
+  expectedAnswerFormat?: string;
+  readingTextId?: string;
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
   text: string;
@@ -37,7 +42,7 @@ export type Question = {
   layout?: QuestionLayout;
 };export type Requirement = { outcome: string; count: number };
 export type Scenario = { id: string; title: string; source: string; subject: string; grade: number; program: string; requirements: Requirement[] };
-export type Exam = { grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
+export type Exam = { planAssessment?: PlanAssessment; grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
 export type Store = { passages?:ReadingText[]; version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
 export type Student = { id: string; first_name: string; last_name: string; student_no: string; class_id: string };
 export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [], passages:[] });

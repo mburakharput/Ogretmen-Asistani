@@ -14,6 +14,7 @@ export type QuestionLayout = {
   imageWidth?: number;
   puzzle?: PuzzleEntry[];
   hideUnusedPuzzleCells?: boolean;
+  puzzleClueSide?: "left" | "right";
 };
 
 export type PuzzleEntry = { clue: string; answer: string; revealed: number[] };

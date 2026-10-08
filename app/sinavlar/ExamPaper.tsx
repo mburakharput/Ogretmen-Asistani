@@ -18,8 +18,10 @@ import QuestionBody from "./QuestionBody";
 import {paperRows} from "./paper-rows";
 import { fitAnswerAreas } from "./fit-answer-areas";
 import { answerUnits } from "./exam-scoring";
-import { resolveQuestionLayout } from "./question-layout";
+import { resolveQuestionLayout, validQuestionImage } from "./question-layout";
 import { crossword, puzzleError } from "./question-puzzle";
+import { planExamLayout } from "./exam-layout-planner";
+import type { QuestionPlacement } from "./exam-layout-planner";
 
 export type PassagePosition = "above" | "below" | "side";
 
@@ -47,6 +49,8 @@ type Props = {
   onLayoutChange?: (layout: PaperLayout) => void;
   controls?: boolean;
   onReady?: (ready: boolean) => void;
+  smartLayout?: boolean;
+  onSmartLayoutFailure?: (message: string) => void;
 };
 
 type Item = {
@@ -169,6 +173,8 @@ export default function ExamPaper(props: Props) {
     printAnswers,
     passagePosition,
     answerLines,
+    onReady,
+    variant,
   } = props;
 
   const groups = useMemo(
@@ -182,6 +188,33 @@ export default function ExamPaper(props: Props) {
   >({});
 
   const areas = props.layout?.areas || localAreas;
+
+  const manualQuestionLayouts = useMemo(() => {
+    const manual: Record<string, { answerLines: number }> = {};
+    for (const question of exam.questions) {
+      const area = areas[`${exam.id}:${question.id}`];
+      if (area) manual[question.id] = { answerLines: area.lines };
+    }
+    return manual;
+  }, [exam.id, exam.questions, areas]);
+  const smartPlan = useMemo(
+    () => planExamLayout(exam.questions, { preference: "balanced", manual: manualQuestionLayouts }),
+    [exam.questions, manualQuestionLayouts]
+  );
+  const placementByQuestionId = useMemo(
+    () => new Map(smartPlan.placements.map((placement) => [placement.questionId, placement])),
+    [smartPlan]
+  );
+  const itemByQuestionId = useMemo(
+    () => new Map(groups.flatMap((group) => group.items.map((item) => [item.question.id, item] as const))),
+    [groups]
+  );
+  const passageStartingBeforeQuestion = useMemo(
+    () => new Map(smartPlan.passageGroups.map((group) => [group.displayBeforeQuestionId, group])),
+    [smartPlan]
+  );
+  const smartLayout = props.smartLayout === true;
+  const onSmartLayoutFailure = props.onSmartLayoutFailure;
 
   const [localColumns, setLocalColumns] = useState(1);
   const columns = props.layout?.columns || localColumns;
@@ -213,6 +246,11 @@ export default function ExamPaper(props: Props) {
   const [pages, setPages] = useState<number[][][]>([]);
   const [tooTall, setTooTall] = useState(false);
   const [actualOverflow, setActualOverflow] = useState(false);
+  const [measuredSmartLayout, setMeasuredSmartLayout] = useState<boolean | null>(null);
+  const [measurementRevision, setMeasurementRevision] = useState(0);
+  const smartFailureReported = useRef(false);
+  const autoBalancedExam = useRef("");
+  const autoBalanceRevision = useRef(-1);
 
   const probe = useRef<HTMLDivElement>(null);
   const papers = useRef<HTMLDivElement>(null);
@@ -236,11 +274,16 @@ export default function ExamPaper(props: Props) {
       ? students
       : [null];
 
-  const areaFor = (item: Item): AnswerArea =>
-    areas[`${exam.id}:${item.question.id}`] || {
-      lines: suggestedLines(item.text, maximum),
+  const areaFor = (item: Item): AnswerArea => {
+    const saved = areas[`${exam.id}:${item.question.id}`];
+    if (saved) return saved;
+    return {
+      lines: smartLayout
+        ? placementByQuestionId.get(item.question.id)?.answerArea.lines || suggestedLines(item.text, maximum)
+        : suggestedLines(item.text, maximum),
       blank: false,
     };
+  };
 
   const [fitWarning, setFitWarning] = useState("");
   const overflowFitKey = useRef("");
@@ -255,10 +298,14 @@ export default function ExamPaper(props: Props) {
         const puzzle = layout?.kind.startsWith("puzzle-");
         const entries = layout?.entries.filter(v => v.trim()).length || 0;
         const specialized = layout && layout.kind !== "standard" && !puzzle;
+        const layoutMinimum = puzzle ? 0 : specialized ? Math.max(1, entries) : unit.writing ? 4 : Math.min(4, Math.max(2, unit.count));
+        const plannerMinimum = smartLayout ? placementByQuestionId.get(item.question.id)?.answerArea.minimumLines || 0 : 0;
+        const minimum = puzzle ? 0 : Math.max(layoutMinimum, plannerMinimum);
+        const maximum = puzzle ? 0 : Math.max(minimum, specialized ? Math.max(1, entries) * (layout.kind === "word-meanings" ? 2 : 1) : unit.writing ? 32 : Math.min(10, Math.max(4, unit.count + 2)));
         return {
           id: item.question.id,
-          minimum: puzzle ? 0 : specialized ? Math.max(1, entries) : unit.writing ? 4 : Math.min(4, Math.max(2, unit.count)),
-          maximum: puzzle ? 0 : specialized ? Math.max(1, entries) * (layout.kind === "word-meanings" ? 2 : 1) : unit.writing ? 32 : Math.min(10, Math.max(4, unit.count + 2)),
+          minimum,
+          maximum,
           weight: unit.writing ? 4 : Math.max(1, unit.count),
         };
       });
@@ -266,6 +313,11 @@ export default function ExamPaper(props: Props) {
     const fitted=fitAnswerAreas(probe.current,fitItems,nextColumns);
 
     if (!fitted) {
+      if (smartLayout) {
+        smartFailureReported.current = true;
+        props.onSmartLayoutFailure?.("Akıllı yerleşim, önerilen en az cevap alanlarıyla A4 ölçümünden geçemedi. Mevcut yerleşime güvenli biçimde dönüldü.");
+        return;
+      }
       setFitWarning("Sorular, ortak metinler ve en az cevap alanları tek A4 kâğıdın iki yüzüne sığmıyor. Otomatik yerleşim denendi. Metni kısaltmak veya soru sayısını azaltmak gerekiyor.");
       return;
     }
@@ -313,6 +365,26 @@ const blocks = Array.from(
     ".draft-measure-block"
   )
 );
+
+setMeasurementRevision((revision) => revision + 1);
+setMeasuredSmartLayout(smartLayout);
+
+if (smartLayout) {
+ const smartPages:number[][]=[[]];let used=0;let oversize=false;
+ blocks.forEach((block,index)=>{
+  const row=smartPlan.rows[index];
+  if(row?.pageBreakBefore&&smartPages[smartPages.length-1].length){smartPages.push([]);used=0;}
+  const height=block.getBoundingClientRect().height;
+  if(height>Math.max(frontLimit,backLimit))oversize=true;
+  let limit=smartPages.length===1?frontLimit:backLimit;
+  if(used+height>limit&&used>0){smartPages.push([]);used=0;limit=backLimit;}
+  smartPages[smartPages.length-1].push(index);used+=height;
+ });
+ setTooTall(oversize);
+ const next=smartPages.map(rows=>[rows]);
+ setPages(current=>JSON.stringify(current)===JSON.stringify(next)?current:next);
+ return;
+}
 
 if(columnCount===2){
  const result=paperRows(blocks.map((block,index)=>({height:block.getBoundingClientRect().height,full:fullWidth(index)})),frontLimit,backLimit);
@@ -376,6 +448,8 @@ blocks.forEach((block, index) => {
     };
   }, [
     groups,
+    smartLayout,
+    smartPlan,
     areas,
     maximum,
     printAnswers,
@@ -408,10 +482,13 @@ blocks.forEach((block, index) => {
     personal,
     exam,
     columnCount,
+    smartLayout,
+    smartPlan,
+    measurementRevision,
   ]);
 
   useEffect(()=>{
-    if(printAnswers||props.controls===false||(!tooTall&&!actualOverflow&&pages.length<=2))return;
+    if(smartLayout||smartFailureReported.current||printAnswers||props.controls===false||(!tooTall&&!actualOverflow&&pages.length<=2))return;
     const key=JSON.stringify([exam.id,groups,columnCount,areas,passagePosition,maximum,personal]);
     if(overflowFitKey.current===key)return;
     let disposed=false;
@@ -421,7 +498,23 @@ blocks.forEach((block, index) => {
       if(disposed||overflowFitKey.current===key)return;
       overflowFitKey.current=key;balanceAnswers();
     });return()=>{disposed=true;};
-  },[tooTall,actualOverflow,pages.length,groups,areas,columnCount,passagePosition,maximum,printAnswers,props.controls,exam.id]);
+  },[smartLayout,tooTall,actualOverflow,pages.length,groups,areas,columnCount,passagePosition,maximum,printAnswers,props.controls,exam.id]);
+
+  useEffect(() => {
+    if (!smartLayout) {
+      smartFailureReported.current = false;
+      return;
+    }
+    if (measuredSmartLayout === true && !printAnswers && props.controls !== false && autoBalancedExam.current !== exam.id) {
+      autoBalancedExam.current = exam.id;
+      const hasSavedAreas = exam.questions.some(q => areas[`${exam.id}:${q.id}`]);
+      if (!hasSavedAreas) { autoBalanceRevision.current = measurementRevision; balanceAnswers(); return; }
+    }
+    if (autoBalanceRevision.current === measurementRevision) return;
+    if (measuredSmartLayout !== true || (!tooTall && !actualOverflow && pages.length <= 2) || smartFailureReported.current) return;
+    smartFailureReported.current = true;
+    onSmartLayoutFailure?.("Akıllı yerleşim A4 ölçümünde taşma oluşturdu. Mevcut sınav düzenine güvenli biçimde dönüldü; soru ve görseller korunuyor.");
+  }, [smartLayout, measuredSmartLayout, tooTall, actualOverflow, pages.length, onSmartLayoutFailure, measurementRevision]);
 
   const invalid =
     !pages.length ||
@@ -429,7 +522,7 @@ blocks.forEach((block, index) => {
     actualOverflow ||
     (!printAnswers && pages.length > 2) ||
     !copies.length ||
-    (!printAnswers && !!fitWarning) ||
+    (!printAnswers && !smartLayout && !!fitWarning) ||
     groups.some(group => group.items.some(item => {
       if (!item.question.images?.length && !item.question.sharedPassage?.image && /(?:aşağıdaki|yandaki|verilen)\s+(?:görsel|karikatür|resim|fotoğraf)/iu.test(item.text)) return true;
       const layout = resolveQuestionLayout(item.question.layout, item.text);
@@ -439,26 +532,84 @@ blocks.forEach((block, index) => {
     }));
 
   useEffect(() => {
-    props.onReady?.(!invalid);
+    onReady?.(!invalid && (!smartLayout || measuredSmartLayout === true));
   }, [
     invalid,
-    props.onReady,
+    onReady,
     groups,
+    smartLayout,
+    smartPlan,
+    measuredSmartLayout,
+    measurementRevision,
     areas,
     maximum,
     passagePosition,
     columnCount,
-    props.variant,
+    variant,
     printAnswers,
   ]);
 
   // Çift taraflı toplu baskıda sonraki öğrencinin ön yüzü öncekinin arkasına geçmez.
   const pageList = personal && !printAnswers && pages.length === 1 ? [...pages, []] : pages;
 
-  function renderQuestion(item: Item, readingPosition?:PassagePosition) {
+  function renderQuestion(item: Item, readingPosition?:PassagePosition, placement?: QuestionPlacement) {
     const area = areaFor(item);
+    const plannedImage = placement?.images[0];
     return <QuestionBody key={item.question.id} question={item.question} text={item.text}
-      readingPosition={readingPosition} number={item.number} lines={area.lines} blank={area.blank} printAnswers={printAnswers} />;
+      readingPosition={readingPosition} number={placement?.questionNumber || item.number} lines={area.lines} blank={area.blank} printAnswers={printAnswers}
+      imagePlacement={smartLayout && plannedImage ? {side:plannedImage.side,imageColumnRatio:plannedImage.imageColumnRatio,questionColumnRatio:plannedImage.questionColumnRatio} : undefined} />;
+  }
+
+  function renderSmartRow(rowIndex: number) {
+    const row = smartPlan.rows[rowIndex];
+    if (!row) return null;
+    const items = row.questionIds
+      .map((id) => itemByQuestionId.get(id))
+      .filter((item): item is Item => !!item);
+    const passageGroup = row.questionIds
+      .map((id) => passageStartingBeforeQuestion.get(id))
+      .find((group) => !!group && !!group.text);
+    const passageItems = passageGroup
+      ? passageGroup.questionIds
+          .map((id) => {
+            const item = itemByQuestionId.get(id);
+            const placement = placementByQuestionId.get(id);
+            return item && placement ? { ...item, number: placement.questionNumber } : undefined;
+          })
+          .filter((item): item is Item => !!item)
+      : [];
+    const sourcePassage = passageGroup?.questionIds
+      .map((id) => itemByQuestionId.get(id)?.question.sharedPassage)
+      .find((passage) => !!passage);
+    const illustratedReading = !!sourcePassage?.image && validQuestionImage(sourcePassage.image) && passageItems.length === 1;
+    const passage = passageGroup ? <div className="draft-smart-passage">
+      <PassageIllustration text={passageGroup.text} passage={sourcePassage ? { ...sourcePassage, text: passageGroup.text } : undefined} />
+      {passageItems.length > 1 && <p className="draft-instruction">{instruction(passageItems, passagePosition)}</p>}
+    </div> : null;
+    const questions = <div className={`draft-smart-question-row ${row.columns === 2 ? "draft-smart-question-row-two" : ""}`}>
+      {items.map((item) => <div className="draft-smart-question-cell" key={item.question.id}>
+        {renderQuestion(item, item.question.sharedPassage || item.text.startsWith("Ortak okuma metni:") ? illustratedReading ? "above" : passagePosition : undefined, placementByQuestionId.get(item.question.id))}
+      </div>)}
+    </div>;
+
+    if (!passage) return <div className="draft-smart-plan-block" data-layout-reason={row.reason}>{questions}</div>;
+    if (illustratedReading && passageGroup && sourcePassage) {
+      return <div className="draft-smart-plan-block draft-smart-passage-side-layout" data-layout-reason={row.reason}>
+        <PassageIllustration text={passageGroup.text} passage={sourcePassage} imageOnly />
+        <div className="draft-smart-question-column">
+          <div className="draft-smart-passage"><PassageIllustration text={passageGroup.text} /></div>
+          {questions}
+        </div>
+      </div>;
+    }
+    if (passagePosition === "side") {
+      return <div className="draft-smart-plan-block draft-smart-passage-side-layout" data-layout-reason={row.reason}>
+        {passage}{questions}
+      </div>;
+    }
+    return <div className="draft-smart-plan-block" data-layout-reason={row.reason}>
+      {passagePosition === "above" ? <>{passage}{questions}</> : <>{questions}{passage}</>}
+    </div>;
   }
 
   function renderGroup(index: number) {
@@ -604,7 +755,7 @@ blocks.forEach((block, index) => {
       className={`exam-print draft-print ${personal&&!printAnswers?"draft-qr-layout":""} ${
         invalid ? "draft-invalid" : "draft-ready"
       } ${
-        columnCount === 2 ? "draft-two-columns draft-mixed-layout" : ""
+        smartLayout ? "draft-smart-plan-layout" : columnCount === 2 ? "draft-two-columns draft-mixed-layout" : ""
       }`}
     >
       {props.controls !== false && (
@@ -618,15 +769,15 @@ blocks.forEach((block, index) => {
 
           {!printAnswers && <>
             <button type="button" onClick={balanceAnswers}>Cevap alanlarını iki yüze dengele</button>
-            {fitWarning && <p role="alert">{fitWarning}</p>}
-            {!fitWarning&&autoFitNotice&&<p role="status">{autoFitNotice}</p>}
+            {!smartLayout && fitWarning && <p role="alert">{fitWarning}</p>}
+            {!smartLayout&&!fitWarning&&autoFitNotice&&<p role="status">{autoFitNotice}</p>}
           </>}
           <label>
             Sayfa düzeni
             <select
               aria-label="Sayfa düzeni"
-              value={columnCount}
-              disabled={passagePosition === "side"}
+              value={smartLayout ? 2 : columnCount}
+              disabled={smartLayout || passagePosition === "side"}
               onChange={(event) =>
                 updateColumns(Number(event.target.value))
               }
@@ -697,7 +848,9 @@ blocks.forEach((block, index) => {
             {invalid
               ? !copies.length
                 ? "Öğrenci listesi boş."
-                : !pages.length
+                : smartLayout && (tooTall || actualOverflow || pages.length > 2)
+                  ? "Akıllı yerleşim ölçümde taşma oluşturdu; mevcut düzene dönülüyor."
+                  : !pages.length
                   ? "Sayfalar hazırlanıyor."
                   : `${pages.length} yüz gerekiyor veya bir bölüm taşıyor. Cevap alanlarını azaltabilir ya da iki sütun seçebilirsin.`
               : printAnswers
@@ -727,7 +880,16 @@ blocks.forEach((block, index) => {
       >
         <div className="draft-height-ruler" />
 <div className="draft-height-ruler draft-back-ruler" />
-        {groups.map((_, index) => (
+        {smartLayout ? smartPlan.rows.map((_, index) => (
+          <div
+            className="draft-measure-block"
+            data-full-width="true"
+            style={{ width: "180mm" }}
+            key={`smart-row-${index}`}
+          >
+            {renderSmartRow(index)}
+          </div>
+        )) : groups.map((_, index) => (
           <div
             className="draft-measure-block"
             data-full-width={fullWidth(index)?"true":"false"}
@@ -757,7 +919,13 @@ blocks.forEach((block, index) => {
 
                 <div className="draft-page-body">
                   {!stacks.length && <p className="draft-empty-face">Bu yüz boş bırakılmıştır.</p>}
-                  {columnCount===2 ? stacks.map((indices,row)=><div className={"draft-mixed-row "+(fullWidth(indices[0])?"draft-full-row":"draft-short-row")} key={row}>{indices.map(index=><div className="draft-mixed-cell" key={index}>{renderGroup(index)}</div>)}</div>) : stacks.map((indices, column) => (
+                  {smartLayout ? stacks.map((indices, column) => (
+                    <div className="draft-page-column" key={column}>
+                      {indices.length ? indices.map((rowIndex) => (
+                        <div key={rowIndex}>{renderSmartRow(rowIndex)}</div>
+                      )) : <p className="draft-empty-face">Bu yüz boş bırakılmıştır.</p>}
+                    </div>
+                  )) : columnCount===2 ? stacks.map((indices,row)=><div className={"draft-mixed-row "+(fullWidth(indices[0])?"draft-full-row":"draft-short-row")} key={row}>{indices.map(index=><div className="draft-mixed-cell" key={index}>{renderGroup(index)}</div>)}</div>) : stacks.map((indices, column) => (
                     <div
                       className="draft-page-column"
                       key={column}

@@ -46,7 +46,7 @@ export default function QuestionMediaEditor({ question, onChange, disabled }: Pr
         <option value="text-types">Birden fazla metin — türlerini yaz</option>
         <option value="puzzle-rows">Bulmaca — soldan sağa</option>
         <option value="puzzle-columns">Bulmaca — yukarıdan aşağıya</option>
-        <option value="puzzle-crossword">Bulmaca — kesişen sözcükler</option>
+        <option value="puzzle-crossword">Çengel bulmaca — kesişen sözcükler</option>
       </select>
     </label>
     {layout.kind !== "standard" && <>
@@ -58,6 +58,12 @@ export default function QuestionMediaEditor({ question, onChange, disabled }: Pr
         <textarea className="mt-1 w-full rounded-lg border bg-white p-2" rows={5}
           value={layout.entries.join(layout.kind === "text-types" ? "\n---\n" : "\n")}
           onChange={e => update({ entries: e.target.value.split(layout.kind === "text-types" ? /\n\s*---\s*\n/ : /\n/ ) })} />
+      </label>}
+      {layout.kind.startsWith("puzzle-") && <label className="block text-sm">Anlamların konumu
+        <select className="ml-2 rounded border bg-white p-2" value={layout.puzzleClueSide || "right"} onChange={e=>update({puzzleClueSide:e.target.value as "left" | "right"})}>
+          <option value="left">Anlamlar solda, bulmaca sağda</option>
+          <option value="right">Anlamlar sağda, bulmaca solda</option>
+        </select>
       </label>}
       {layout.kind.startsWith("puzzle-") && <label className="block text-sm"><input type="checkbox" checked={!!layout.hideUnusedPuzzleCells} onChange={e=>update({hideUnusedPuzzleCells:e.target.checked})} /> Kullanılmayan kareleri gizle</label>}
       {layout.kind.startsWith("puzzle-") && <label className="block text-sm">

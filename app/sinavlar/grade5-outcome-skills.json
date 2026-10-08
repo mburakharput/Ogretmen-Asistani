@@ -1,0 +1,1111 @@
+[
+  {
+    "outcomeCode": "T.O.5.1",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 38,
+    "officialSummary": "Amaca ve koşullara göre materyali inceleme; incelemeye göre materyal seçme",
+    "skills": [
+      {
+        "id": "T.O.5.1.purpose",
+        "name": "Amaca uygun kaynak seçme",
+        "measurableBehavior": "Okuma amacı için uygun materyali gerekçesiyle seçer.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Üç kaynak ve açık bir araştırma amacı verilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Bitkilerin büyümesini araştırmak için hangi kaynağı seçersiniz? Bir gerekçe yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.1.access",
+        "name": "Süre ve erişim olanaklarını değerlendirme",
+        "measurableBehavior": "Süre ve erişim koşullarına göre materyal seçer.",
+        "questionTypeIds": [
+          "short-answer"
+        ],
+        "suitableTextFeatures": [
+          "Süre ve kaynaklara erişim durumu belirtilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "On dakikanız ve yalnızca sınıf kitaplığı var. Hangi materyali seçersiniz?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.2",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 38,
+    "officialSummary": "Doğru seslendirme, uygun hız, vurgu, tonlama ve duraklama; performansla izleme",
+    "skills": [
+      {
+        "id": "T.O.5.2.accuracy",
+        "name": "Sözcükleri doğru okuma",
+        "measurableBehavior": "Sesli okumada sözcükleri doğru seslendirir.",
+        "questionTypeIds": [
+          "reading-performance"
+        ],
+        "suitableTextFeatures": [
+          "Yazılı cevap değil öğretmen gözlemi gerekir."
+        ],
+        "sourceTemplateExamples": [
+          "Metni sesli okuyunuz; sözcük doğruluğu öğretmen tarafından gözlemlenecektir."
+        ]
+      },
+      {
+        "id": "T.O.5.2.prosody",
+        "name": "Hız, vurgu ve duraklama",
+        "measurableBehavior": "Metnin anlamına uygun hız ve tonlamayla okur.",
+        "questionTypeIds": [
+          "reading-performance"
+        ],
+        "suitableTextFeatures": [
+          "Performans rubriği ve uygun kısa metin gerekir."
+        ],
+        "sourceTemplateExamples": [
+          "Diyaloğu kişilerin duygularını yansıtarak okuyunuz."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.3",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 38,
+    "officialSummary": "Okuma amacını ve koşullarını çözümleme; buna uygun strateji veya yöntem seçme",
+    "skills": [
+      {
+        "id": "T.O.5.3.strategy",
+        "name": "Okuma yöntemi seçme",
+        "measurableBehavior": "Amaca uygun okuma yöntemini gerekçesiyle seçer.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Yöntem adını ezberletmek yerine amaç verilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Önemli bilgileri daha sonra hatırlamak için nasıl okursunuz? Neden?"
+        ]
+      },
+      {
+        "id": "T.O.5.3.adapt",
+        "name": "Okuma yöntemini uyarlama",
+        "measurableBehavior": "Anlamayı güçleştiren durumda yöntemini değiştirir.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Somut bir okuma güçlüğü verilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Metni anlayamadığınızda kullandığınız yöntemi nasıl değiştirirsiniz?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.4",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 39,
+    "officialSummary": "Başlık veya görselden ipucu toplama; mantıklı tahmin ve gerekçe oluşturma",
+    "skills": [
+      {
+        "id": "T.O.5.4.clues",
+        "name": "Başlık ve görselden tahmin",
+        "measurableBehavior": "Başlık veya görsele dayanarak içerik tahmini yapar.",
+        "questionTypeIds": [
+          "short-answer"
+        ],
+        "suitableTextFeatures": [
+          "Metnin tamamı önceden verilmemeli."
+        ],
+        "sourceTemplateExamples": [
+          "Başlığı “Kayıp Tohum” olan metinde ne anlatılabilir?"
+        ]
+      },
+      {
+        "id": "T.O.5.4.justify",
+        "name": "Tahmini gerekçelendirme",
+        "measurableBehavior": "Tahminini somut bir ipucuyla destekler.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Tahmin ile ipucu birlikte sorulmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Görseldeki hangi ayrıntı tahmininizi destekliyor?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.5",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 39,
+    "officialSummary": "Bağlam ipuçlarını ön bilgilerle ilişkilendirme; anlam tahmini; tahmini kaynakla kontrol etme",
+    "skills": [
+      {
+        "id": "T.O.5.5.context",
+        "name": "Bağlamdan anlam tahmini",
+        "measurableBehavior": "Sözcüğün anlamını metindeki kullanımdan tahmin eder.",
+        "questionTypeIds": [
+          "short-answer",
+          "puzzle-crossword"
+        ],
+        "suitableTextFeatures": [
+          "Sözcük mutlaka bağlam içinde verilmeli; bulmaca tek başına tüm süreci ölçmez."
+        ],
+        "sourceTemplateExamples": [
+          "Metindeki “cılız” sözcüğünün anlamını tahmin ediniz."
+        ]
+      },
+      {
+        "id": "T.O.5.5.evidence",
+        "name": "Anlamı destekleyen ipucunu bulma",
+        "measurableBehavior": "Anlam tahminine dayanak olan ifadeyi gösterir.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "İpucu taşıyan cümle bulunmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Tahmininize yardımcı olan ifadeyi metinden yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.5.verify",
+        "name": "Tahmini kaynakla kontrol etme",
+        "measurableBehavior": "Tahminini verilen sözlük açıklamasıyla karşılaştırır.",
+        "questionTypeIds": [
+          "comparison"
+        ],
+        "suitableTextFeatures": [
+          "Yazılı sınavda başvuru kaynağı da sunulmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Tahmininizi verilen sözlük anlamıyla karşılaştırınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.7",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 39,
+    "officialSummary": "Görsel ipuçlarını bulma; açık veya örtük mesajı belirleme",
+    "skills": [
+      {
+        "id": "T.O.5.7.visual-detail",
+        "name": "Görselde açık bilgi",
+        "measurableBehavior": "Grafik, tablo veya resimdeki açık bilgiyi belirler.",
+        "questionTypeIds": [
+          "short-answer",
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Okunur görsel ve birim bilgisi gerekir."
+        ],
+        "sourceTemplateExamples": [
+          "Grafikte en yüksek değeri ve ait olduğu sınıfı yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.7.visual-message",
+        "name": "Görselin mesajı",
+        "measurableBehavior": "Görselin iletisini somut ayrıntıyla açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Görsel mesajı destekleyen ayrıntı taşımalı."
+        ],
+        "sourceTemplateExamples": [
+          "Afişin mesajını yazıp görselden bir kanıt gösteriniz."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.8",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 39,
+    "officialSummary": "Metnin sınırlı bölümünden ipucu bulma; ipuçlarıyla çıkarım yapma",
+    "skills": [
+      {
+        "id": "T.O.5.8.local-inference",
+        "name": "Yerel çıkarım yapma",
+        "measurableBehavior": "Bir paragraftaki ipuçlarından açık verilmeyen nedeni veya duyguyu çıkarır.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Çıkarım için sınırlı bir bölüm yeterli olmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Kahramanın çekinmesinin nedeni ne olabilir?"
+        ]
+      },
+      {
+        "id": "T.O.5.8.local-evidence",
+        "name": "Çıkarıma kanıt gösterme",
+        "measurableBehavior": "Çıkarımını sınırlı bölümdeki bir ifadeyle destekler.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Cevap metinde doğrudan yazılı olmamalı."
+        ],
+        "sourceTemplateExamples": [
+          "Duyguya ilişkin çıkarımınızı destekleyen ifadeyi yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.9",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 39,
+    "officialSummary": "Metnin bütünündeki ipuçlarından yararlanma; bütünsel çıkarım yapma",
+    "skills": [
+      {
+        "id": "T.O.5.9.main-idea",
+        "name": "Ana fikir veya ana duygu",
+        "measurableBehavior": "Metnin bütününden ana fikir veya ana duyguyu çıkarır.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Mesaj doğrudan verilmişse yüzey anlam ölçülür."
+        ],
+        "sourceTemplateExamples": [
+          "Metnin ana fikrini yazıp iki bölümünden kanıt gösteriniz."
+        ]
+      },
+      {
+        "id": "T.O.5.9.global-character",
+        "name": "Bütünsel karakter ve amaç çıkarımı",
+        "measurableBehavior": "Metnin farklı bölümlerinden karakter özelliği veya amaç çıkarır.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Birden fazla bölümde ilgili kanıt bulunmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Kahramanın karakterini metnin bütününe göre açıklayınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.11",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 40,
+    "officialSummary": "Ölçüt belirleme; ölçüte göre inceleme ve gruplama; grupları adlandırma",
+    "skills": [
+      {
+        "id": "T.O.5.11.criterion",
+        "name": "Sınıflandırma ölçütü",
+        "measurableBehavior": "Metindeki unsurları sınıflandırmak için ölçüt belirler.",
+        "questionTypeIds": [
+          "short-answer"
+        ],
+        "suitableTextFeatures": [
+          "Unsurlar aynı ölçütle karşılaştırılabilir olmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Bu nesneleri hangi ölçüte göre gruplandırırsınız?"
+        ]
+      },
+      {
+        "id": "T.O.5.11.groups",
+        "name": "Gruplama ve adlandırma",
+        "measurableBehavior": "Unsurları ölçüte göre gruplandırır ve grupları adlandırır.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Ölçüt verilebilir veya öğrenci belirleyebilir."
+        ],
+        "sourceTemplateExamples": [
+          "Nesneleri iki gruba ayırınız; gruplara başlık koyunuz."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.13",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 40,
+    "officialSummary": "Kişi, mekân, zaman ve olay örgüsünü bulma; aralarındaki ilişkiyi belirleme",
+    "skills": [
+      {
+        "id": "T.O.5.13.elements",
+        "name": "Hikâye unsurlarını bulma",
+        "measurableBehavior": "Kişileri, yeri, zamanı ve olay örgüsünü belirler.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Unsurları belirlenebilen öykü gerekir."
+        ],
+        "sourceTemplateExamples": [
+          "Öykünün kişi, yer, zaman ve olayını yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.13.relations",
+        "name": "Hikâye unsurları arasındaki ilişki",
+        "measurableBehavior": "Kişinin veya mekânın olayın gelişimine etkisini açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Salt unsur listesi ilişkiyi ölçmez."
+        ],
+        "sourceTemplateExamples": [
+          "Kahramanın kararı olayın gelişimini nasıl etkiledi?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.15",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 41,
+    "officialSummary": "İçeriği yansıtan anahtar sözcükleri bulma; metinle ilişkilerini açıklama",
+    "skills": [
+      {
+        "id": "T.O.5.15.keywords",
+        "name": "Anahtar sözcük seçme",
+        "measurableBehavior": "İçeriği yansıtan anahtar sözcükleri belirler.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Sık geçen her sözcük anahtar değildir."
+        ],
+        "sourceTemplateExamples": [
+          "Metnin içeriğini yansıtan üç anahtar sözcük yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.15.keyword-relation",
+        "name": "Anahtar sözcüğü gerekçelendirme",
+        "measurableBehavior": "Seçtiği sözcüğün metnin içeriğiyle ilişkisini açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Sözcük metinde bire bir geçmek zorunda değildir."
+        ],
+        "sourceTemplateExamples": [
+          "Seçtiğiniz bir sözcüğün neden anahtar olduğunu açıklayınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.16",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 41,
+    "officialSummary": "Türe uygun bölümleri belirleme; bölümler arasındaki bağlantıyı çözümleme",
+    "skills": [
+      {
+        "id": "T.O.5.16.sections",
+        "name": "Metnin bölümlerini bulma",
+        "measurableBehavior": "Giriş-gelişme-sonuç veya serim-düğüm-çözümü belirler.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Metin türüne uygun bölüm adları kullanılmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Öykünün serim, düğüm ve çözüm bölümlerini belirtiniz."
+        ]
+      },
+      {
+        "id": "T.O.5.16.section-links",
+        "name": "Bölümler arasındaki akış",
+        "measurableBehavior": "Bölümler arasındaki olay veya düşünce bağlantısını açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Birden fazla bölüm sunulmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Düğümdeki sorun çözüm bölümüne nasıl bağlanıyor?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.17",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 41,
+    "officialSummary": "Şiirin biçimini belirleme; biçim ve şiirsel söyleyiş ilişkisi; 5. sınıfta dize-dörtlük ve düzyazıdan ayrılma",
+    "skills": [
+      {
+        "id": "T.O.5.17.verse",
+        "name": "Dize ve dörtlük",
+        "measurableBehavior": "Şiirin dize ve dörtlük yapısını belirler.",
+        "questionTypeIds": [
+          "short-answer",
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıfta hece ölçüsü ayrıntısı istenmez."
+        ],
+        "sourceTemplateExamples": [
+          "Şiirin dize ve dörtlük sayılarını yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.17.poem-prose",
+        "name": "Şiir ile düzyazı biçimini ayırt etme",
+        "measurableBehavior": "Dize düzeninden hareketle şiirin düzyazıdan ayrılan yönünü açıklar.",
+        "questionTypeIds": [
+          "comparison"
+        ],
+        "suitableTextFeatures": [
+          "Dizeler özgün satır düzeniyle gösterilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Bu şiirin düzyazıdan bir biçim farkını açıklayınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.18",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 41,
+    "officialSummary": "Düşünceyi geliştirme yollarını bulma ve içeriğe katkısını açıklama; tanımlama, karşılaştırma, benzetme, örneklendirme",
+    "skills": [
+      {
+        "id": "T.O.5.18.development",
+        "name": "Düşünceyi geliştirme yolunu bulma",
+        "measurableBehavior": "Tanımlama, karşılaştırma, benzetme veya örneklendirmeyi metinden belirler.",
+        "questionTypeIds": [
+          "short-answer",
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıfa ait dört yol esas alınmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Metindeki tanımlama ve örneklendirmeyi gösteriniz."
+        ]
+      },
+      {
+        "id": "T.O.5.18.development-effect",
+        "name": "Anlatıma katkıyı açıklama",
+        "measurableBehavior": "Kullanılan yolun düşünceyi nasıl geliştirdiğini açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Yöntem adı tek başına yeterli değildir."
+        ],
+        "sourceTemplateExamples": [
+          "Verilen örnek düşüncenin anlaşılmasına nasıl yardımcı oluyor?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.19",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 42,
+    "officialSummary": "Söz sanatını belirleme ve anlatımla ilişkilendirme; kişileştirme, konuşturma, benzetme",
+    "skills": [
+      {
+        "id": "T.O.5.19.figures",
+        "name": "Söz sanatını bulma",
+        "measurableBehavior": "Kişileştirme, konuşturma veya benzetmeyi belirler.",
+        "questionTypeIds": [
+          "short-answer",
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıfta abartma ve karşıtlık bu eşleştirmeye alınmaz."
+        ],
+        "sourceTemplateExamples": [
+          "“Ağaç bana el salladı.” ifadesindeki söz sanatını yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.19.figure-effect",
+        "name": "Söz sanatının katkısı",
+        "measurableBehavior": "Sanatın anlatıma kattığı anlamı açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Cümleden somut kanıt istenmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Bu söz sanatı ağacın anlatımını nasıl etkiliyor?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.20",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 42,
+    "officialSummary": "Temaya ilişkin söz varlığını bulma ve anlam ilişkilerini inceleme; 5. sınıfa ait söz varlığı açıklamaları",
+    "skills": [
+      {
+        "id": "T.O.5.20.synonym-antonym",
+        "name": "Eş, yakın ve zıt anlam",
+        "measurableBehavior": "Metindeki sözcüklerin eş, yakın veya zıt anlam ilişkisini belirler.",
+        "questionTypeIds": [
+          "short-answer",
+          "puzzle-crossword"
+        ],
+        "suitableTextFeatures": [
+          "İlişkiler bağlamda kontrol edilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Metindeki “küçük” sözcüğünün zıt anlamlısını bulmacaya yazınız."
+        ]
+      },
+      {
+        "id": "T.O.5.20.homonym",
+        "name": "Eş sesli sözcük",
+        "measurableBehavior": "Eş sesli sözcüğün iki kullanımındaki anlam farkını açıklar.",
+        "questionTypeIds": [
+          "comparison"
+        ],
+        "suitableTextFeatures": [
+          "İki ayrı bağlam verilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "“Yüz” sözcüğünün iki cümledeki anlamını açıklayınız."
+        ]
+      },
+      {
+        "id": "T.O.5.20.idiom",
+        "name": "Deyim ve atasözü",
+        "measurableBehavior": "Deyim, atasözü veya kalıp sözün bağlamdaki anlamını açıklar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıf söz varlığı kapsamına uygun örnek seçilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Metindeki deyimin anlamını olayla ilişkilendiriniz."
+        ]
+      },
+      {
+        "id": "T.O.5.20.word-groups",
+        "name": "İkileme ve pekiştirme",
+        "measurableBehavior": "İkileme veya pekiştirmenin anlam katkısını belirler.",
+        "questionTypeIds": [
+          "short-answer",
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Gerçek-mecaz-terim ayrımı bu düzey için otomatik önerilmez."
+        ],
+        "sourceTemplateExamples": [
+          "“Yavaş yavaş” ifadesinin anlatıma katkısını yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.22",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 44,
+    "officialSummary": "Okuma sürecinin güçlü ve gelişmeye açık yönlerini belirleme; sonraki okumalar için önlem alma",
+    "skills": [
+      {
+        "id": "T.O.5.22.reflect",
+        "name": "Okuma sürecini gözden geçirme",
+        "measurableBehavior": "Kendi okuma deneyimindeki güçlü ve gelişmeye açık yönünü gerekçelendirir.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Öğrencinin gerçekleştirdiği okuma esas alınmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Bu metni okurken sizi zorlayan noktayı açıklayınız."
+        ]
+      },
+      {
+        "id": "T.O.5.22.improve",
+        "name": "Okumayı geliştirme planı",
+        "measurableBehavior": "Gelişmeye açık yönüne uygun önlem önerir.",
+        "questionTypeIds": [
+          "item-list",
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Öneri belirtilen güçlükle ilişkili olmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Sonraki okumanızda bu güçlüğü azaltmak için ne yapacaksınız?"
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.1",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 52,
+    "officialSummary": "Yazma amacı, bağlamı, hedef kitle ve araçları belirleme; yazışmada hitap ve iletişimi sürdürme",
+    "skills": [
+      {
+        "id": "T.Y.5.1.audience",
+        "name": "Amaç ve hedef kitle",
+        "measurableBehavior": "Yazının amacı ve okuyucusuna uygun seçimler yapar.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Yazma görevinin muhatabı ve amacı belirtilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Okul dergisine yazacağınız metnin amacı ve okuyucusu kimdir?"
+        ]
+      },
+      {
+        "id": "T.Y.5.1.interaction",
+        "name": "Yazılı etkileşim",
+        "measurableBehavior": "Hitap, selam ve bitiriş içeren uygun bir yazışma oluşturur.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Muhatap ve yazışma amacı verilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Öğretmeninize kitap önerisi isteyen kısa bir mesaj yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.2",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 52,
+    "officialSummary": "Yazma koşullarını analiz etme; uygun strateji, yöntem veya teknik seçme",
+    "skills": [
+      {
+        "id": "T.Y.5.2.writing-strategy",
+        "name": "Yazma stratejisi seçme",
+        "measurableBehavior": "Amaca uygun planlama veya gözden geçirme stratejisini seçer.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Strateji seçiminin gerekçesi ölçülmeli."
+        ],
+        "sourceTemplateExamples": [
+          "Yazınızın taslağını geliştirmek için hangi stratejiyi seçersiniz?"
+        ]
+      },
+      {
+        "id": "T.Y.5.2.writing-method",
+        "name": "Yazma yöntemi uygulama",
+        "measurableBehavior": "Seçtiği yöntemi yazma görevinde uygular ve nedenini açıklar.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Yöntem ile paragraf türü birbirine karıştırılmamalı."
+        ],
+        "sourceTemplateExamples": [
+          "Kavram havuzundan seçerek kısa bir yazı oluşturunuz; seçiminizi açıklayınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.3",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 52,
+    "officialSummary": "Amaca uygun paragraf türü veya metin yapısı seçme ve kullanma; betimleme, tanıtma, öyküleme ve sıralı-kronolojik yapı",
+    "skills": [
+      {
+        "id": "T.Y.5.3.description",
+        "name": "Betimleme paragrafı",
+        "measurableBehavior": "Bir varlığı duyusal ayrıntılarla betimler.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıfa uygun paragraf türleri esas alınmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Okul bahçesini renk ve ses ayrıntılarıyla betimleyiniz."
+        ]
+      },
+      {
+        "id": "T.Y.5.3.introduction",
+        "name": "Tanıtma paragrafı",
+        "measurableBehavior": "Bir nesne veya yeri belirgin özellikleriyle tanıtır.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Tanıtılan unsura ait yeterli bilgi gerekir."
+        ],
+        "sourceTemplateExamples": [
+          "Okul kitaplığını yeni gelen bir arkadaşınıza tanıtınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.3.narrative",
+        "name": "Öyküleme ve kronolojik yapı",
+        "measurableBehavior": "Olayları zaman sırasıyla tutarlı bir yazıda anlatır.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Amaç ve seçilen yapı uyumlu olmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Bir etkinliğin hazırlık ve uygulama aşamalarını sırasıyla yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.4",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 52,
+    "officialSummary": "Çoklu ortam öğesini seçme; işlevini belirleme; yazı içeriğiyle ilişkilendirerek kullanma",
+    "skills": [
+      {
+        "id": "T.Y.5.4.media-choice",
+        "name": "Görsel veya tablo seçme",
+        "measurableBehavior": "Yazının amacı için uygun çoklu ortam öğesini seçer.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Görsel yalnız süsleme olarak kullanılmamalı."
+        ],
+        "sourceTemplateExamples": [
+          "Duyurunuzu desteklemek için hangi görseli seçersiniz?"
+        ]
+      },
+      {
+        "id": "T.Y.5.4.media-use",
+        "name": "Görsel ile yazı üretme",
+        "measurableBehavior": "Seçtiği öğeyi yazıyla anlamlı biçimde birleştirir.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Yazının yanında öğe üretme veya kullanma görevi bulunmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Bir afiş için görsel ve onu destekleyen açıklama oluşturunuz."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.5",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 53,
+    "officialSummary": "Alışılmışın dışında unsurlar kurgulama; ilişkilendirme; özgün metin üretme",
+    "skills": [
+      {
+        "id": "T.Y.5.5.creative-plan",
+        "name": "Özgün kurgu oluşturma",
+        "measurableBehavior": "Alışılmışın dışında kişi veya olayları ilişkilendirir.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Yalnız olay listesi tüm yazma çıktısını ölçmez."
+        ],
+        "sourceTemplateExamples": [
+          "Konuşan bir çanta için kahraman, sorun ve çözüm tasarlayınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.5.creative-text",
+        "name": "Yaratıcı metin yazma",
+        "measurableBehavior": "Kurgusunu hayal gücü ve deneyimleriyle özgün yazıya dönüştürür.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Üründe özgünlük ve tutarlılık puanlanmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Konuşan çantanızın bir gününü özgün bir öyküyle anlatınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.6",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 53,
+    "officialSummary": "Ön bilgiyle ilişkilendirme; mantıklı tahmin; tahmini yazıda kullanma",
+    "skills": [
+      {
+        "id": "T.Y.5.6.prediction-plan",
+        "name": "Yazıda tahmini planlama",
+        "measurableBehavior": "Verilen başlangıcın devamına ilişkin ipucu temelli tahmin yapar.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Başlangıç açık uçlu ve ipucu içeren nitelikte olmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Zarfın üzerindeki addan hareketle içinde ne olabileceğini tahmin ediniz."
+        ]
+      },
+      {
+        "id": "T.Y.5.6.continue",
+        "name": "Metni tahminle tamamlama",
+        "measurableBehavior": "Tahminini metnin devamında tutarlı biçimde kullanır.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Devam başlangıçla çelişmemeli."
+        ],
+        "sourceTemplateExamples": [
+          "Verilen öykü başlangıcını tahmininize göre tamamlayınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.8",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 53,
+    "officialSummary": "Ölçüt seçme; unsurları ayırıp gruplama; grupları adlandırarak yazıya katma",
+    "skills": [
+      {
+        "id": "T.Y.5.8.classify-plan",
+        "name": "Yazıda sınıflandırmayı planlama",
+        "measurableBehavior": "İçeriği için ölçüt ve grup başlıkları belirler.",
+        "questionTypeIds": [
+          "item-list"
+        ],
+        "suitableTextFeatures": [
+          "Sınıflandırma ölçütü açıklanmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Atıkları hangi ölçüte göre gruplandıracaksınız?"
+        ]
+      },
+      {
+        "id": "T.Y.5.8.classify-write",
+        "name": "Sınıflandırmalı yazı üretme",
+        "measurableBehavior": "Grupları adlandırarak sınıflandırmayı yazısında kullanır.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Salt liste yerine yazıya bütünleştirme de gerekir."
+        ],
+        "sourceTemplateExamples": [
+          "İki atık grubunu özellikleriyle açıklayan paragraf yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.13",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 55,
+    "officialSummary": "Söz varlığı seçme ve bağlamda kullanma; gereksiz veya çelişen sözcüklerden kaçınma",
+    "skills": [
+      {
+        "id": "T.Y.5.13.vocabulary-write",
+        "name": "Söz varlığını yazıda kullanma",
+        "measurableBehavior": "Deyim veya seçilen söz varlığını bağlamına uygun kullanır.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "Anlamını yazmak yerine yazıda kullanmak ölçülmeli."
+        ],
+        "sourceTemplateExamples": [
+          "“El ele vermek” deyimini anlamına uygun paragrafta kullanınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.13.clear-sentence",
+        "name": "Gereksiz ve çelişen sözcükleri düzeltme",
+        "measurableBehavior": "Gereksiz ya da anlamca çelişen sözcükleri düzelterek cümle kurar.",
+        "questionTypeIds": [
+          "sentence-edit"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıf kapsamındaki iki anlatım sorunu kullanılmalı."
+        ],
+        "sourceTemplateExamples": [
+          "“Sessizce bağırarak konuştu.” cümlesindeki çelişkiyi gideriniz."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.15",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 55,
+    "officialSummary": "Bağlantı ifadelerini işlevine uygun kullanma; 5. sınıfta ekleme, örnek, zaman ve duygu",
+    "skills": [
+      {
+        "id": "T.Y.5.15.addition-example",
+        "name": "Ekleme ve örnek bağlantısı",
+        "measurableBehavior": "Ekleme ve örnek ifadeleriyle tutarlı yazı kurar.",
+        "questionTypeIds": [
+          "paragraph"
+        ],
+        "suitableTextFeatures": [
+          "İşlev ölçülmeli, ifade ezberletilmemeli."
+        ],
+        "sourceTemplateExamples": [
+          "“Ayrıca” ve “örneğin” ifadelerini uygun işlevlerle kullanarak yazınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.15.time-feeling",
+        "name": "Zaman ve duygu bağlantısı",
+        "measurableBehavior": "Zaman veya duygu ifade eden bağlantıları yerinde kullanır.",
+        "questionTypeIds": [
+          "paragraph",
+          "sentence-edit"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıfın zaman ve duygu işlevleri esas alınmalı."
+        ],
+        "sourceTemplateExamples": [
+          "“Önce”, “sonra” ve “ne yazık ki” ile olayları anlatınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.16",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 56,
+    "officialSummary": "Noktalama ve yazım kurallarını uygulama; sınıf ve tema kapsamını dikkate alma",
+    "skills": [
+      {
+        "id": "T.Y.5.16.capitals",
+        "name": "Büyük harfleri uygulama",
+        "measurableBehavior": "Büyük harf kurallarına uygun yazı oluşturur.",
+        "questionTypeIds": [
+          "sentence-edit"
+        ],
+        "suitableTextFeatures": [
+          "Kuralın adı yerine uygulaması ölçülmeli."
+        ],
+        "sourceTemplateExamples": [
+          "“ela mersinde yaşıyor.” cümlesini doğru yazınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.16.numbers",
+        "name": "Sayıların yazımı",
+        "measurableBehavior": "Sayıları verilen bağlama uygun yazar.",
+        "questionTypeIds": [
+          "sentence-edit"
+        ],
+        "suitableTextFeatures": [
+          "İşlenmiş sayı yazımı kuralları kullanılmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Sayıların yazımını düzelterek duyuruyu yeniden yazınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.16.syllable",
+        "name": "Hece ve satır sonu",
+        "measurableBehavior": "Sözcüğü hece yapısına uygun satır sonunda böler.",
+        "questionTypeIds": [
+          "short-answer"
+        ],
+        "suitableTextFeatures": [
+          "Temada işlenme durumu kontrol edilmeli."
+        ],
+        "sourceTemplateExamples": [
+          "“Öğretmen” sözcüğünü satır sonunda nasıl bölersiniz?"
+        ]
+      },
+      {
+        "id": "T.Y.5.16.punctuation",
+        "name": "Noktalama uygulama",
+        "measurableBehavior": "Nokta, virgül, soru, ünlem, çizgiler, kesme, üç nokta ve tırnağı uygun kullanır.",
+        "questionTypeIds": [
+          "sentence-edit"
+        ],
+        "suitableTextFeatures": [
+          "5. sınıf listesi dışındaki işaretler otomatik önerilmez."
+        ],
+        "sourceTemplateExamples": [
+          "Konuşma cümlesini tırnak ve cümle sonu işaretleriyle yeniden yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.Y.5.17",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 56,
+    "officialSummary": "Yazma sürecinin güçlü ve gelişmeye açık yönlerini belirleme; iyileştirip sonraki yazılara aktarma",
+    "skills": [
+      {
+        "id": "T.Y.5.17.writing-reflect",
+        "name": "Yazma sürecini değerlendirme",
+        "measurableBehavior": "Kendi yazısındaki güçlü ve gelişmeye açık yönünü belirler.",
+        "questionTypeIds": [
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Öğrencinin kendi ürünü veya yazma deneyimi kullanılmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Yazınızın güçlü bir yönünü ve geliştireceğiniz bir yönünü açıklayınız."
+        ]
+      },
+      {
+        "id": "T.Y.5.17.writing-improve",
+        "name": "Yazmayı geliştirme adımı",
+        "measurableBehavior": "Gelişmeye açık yönünü destekleyen adım planlar.",
+        "questionTypeIds": [
+          "item-list",
+          "explanation"
+        ],
+        "suitableTextFeatures": [
+          "Öneri belirlenen eksiklikle ilişkili olmalı."
+        ],
+        "sourceTemplateExamples": [
+          "Sonraki yazınızda uygulayacağınız iki geliştirme adımını yazınız."
+        ]
+      }
+    ]
+  },
+  {
+    "outcomeCode": "T.O.5.6",
+    "sourceUrl": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf",
+    "sourcePage": 39,
+    "officialSummary": "Metin veya görselden bağlam ipuçlarını bulma; metinde doğrudan verilen bilgiyi belirleme",
+    "skills": []
+  }
+]

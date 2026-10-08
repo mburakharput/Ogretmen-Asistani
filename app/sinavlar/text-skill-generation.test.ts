@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {textSkills,unavailableReason,validateSkillResult} from "./text-skill-generation";
+import type {ReadingText} from "./reading-bank";
+const passage:ReadingText={id:"p",title:"Deneme",source:"Test",author:"",tags:"",createdAt:"2026-10-09",grade:5,genre:"story",text:"Ela okul kütüphanesine gitti. Kitapları arkadaşlarıyla birlikte raflara yerleştirdi."};
+const result={skillId:"T.O.5.6.explicit-detail",supported:true,reason:"",questionType:"short-answer",prompt:"Ela nereye gitmiştir?",answer:"Okul kütüphanesine.",criteria:["Yer bilgisini doğru belirtme"],evidence:"Ela okul kütüphanesine gitti."};
+test("registered grade five scope is complete and other grades do not borrow it",()=>{assert.equal(textSkills(5).length,65);assert.equal(textSkills(6).length,0);assert.equal(new Set(textSkills(5).map(s=>s.outcomeCode)).size,29);});
+test("accepted result retains source evidence and skill",()=>{assert.equal(validateSkillResult(result,result.skillId,passage).answer,result.answer);});
+test("invented evidence, wrong skill and incompatible type are rejected",()=>{for(const change of [{evidence:"Ela bahçeye gitti."},{skillId:"fake"},{questionType:"paragraph"}])assert.throws(()=>validateSkillResult({...result,...change},result.skillId,passage));});
+test("unsupported result must explain why and never becomes a question",()=>{assert.throws(()=>validateSkillResult({...result,supported:false,reason:""},result.skillId,passage));assert.equal(validateSkillResult({...result,supported:false,reason:"Metinde olay bulunmuyor."},result.skillId,passage).prompt,"");});
+test("performance, visual evidence and poetry conditions are explicit",()=>{for(const prefix of ["T.O.5.2.","T.O.5.7.","T.O.5.17."]){const skill=textSkills(5).find(s=>s.id.startsWith(prefix))!;assert.ok(unavailableReason(skill.id,passage),skill.id);}});

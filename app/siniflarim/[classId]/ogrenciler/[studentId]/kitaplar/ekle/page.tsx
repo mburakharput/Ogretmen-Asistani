@@ -1,4 +1,5 @@
 "use client";
+import DateInput from "../../../../../../components/DateInput";
 import ReturnLink from "../../../../../../components/ReturnLink";
 
 
@@ -656,7 +657,7 @@ export default function AddBookPage() {
                 Başlangıç Tarihi
               </label>
 
-              <input
+              <DateInput
                 id="startedAt"
                 type="date"
                 value={startedAt}
@@ -676,7 +677,7 @@ export default function AddBookPage() {
                 Bitiş Tarihi
               </label>
 
-              <input
+              <DateInput
                 id="finishedAt"
                 type="date"
                 value={finishedAt}

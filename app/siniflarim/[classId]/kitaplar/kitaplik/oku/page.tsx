@@ -1,4 +1,5 @@
 "use client";
+import DateInput from "../../../../../components/DateInput";
 import ReturnLink from "../../../../../components/ReturnLink";
 
 
@@ -935,7 +936,7 @@ bir veya birden fazla kitabı seç.
                   Başlangıç tarihi
                 </span>
 
-                <input
+                <DateInput
                   type="date"
                   value={startDate}
                   onChange={(event) =>
@@ -953,7 +954,7 @@ bir veya birden fazla kitabı seç.
                     Bitirme tarihi
                   </span>
 
-                  <input
+                  <DateInput
                     type="date"
                     value={finishDate}
                     min={startDate}

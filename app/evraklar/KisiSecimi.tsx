@@ -1,4 +1,6 @@
 "use client";
+import YearInput from "../components/YearInput";
+import DateInput from "../components/DateInput";
 import ReturnLink from "../components/ReturnLink";
 import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 
@@ -559,7 +561,7 @@ const speakerIds = isAttendance ? groups[index] : existing
           >
             <label>
               Öğretim yılı
-              <input
+              <YearInput
                 required
                 value={academicYear}
                 onChange={(event) => setAcademicYear(event.target.value)}
@@ -591,7 +593,7 @@ const speakerIds = isAttendance ? groups[index] : existing
 
             <label>
               Toplantı tarihi
-              <input
+              <DateInput
                 required
                 type="date"
                 value={meetingDate}

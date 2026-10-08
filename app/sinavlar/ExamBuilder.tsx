@@ -1,4 +1,7 @@
 "use client";
+import YearInput from "../components/YearInput";
+import DateInput from "../components/DateInput";
+import ScenarioRecommendations from "./ScenarioRecommendations";
 import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 
 
@@ -6,13 +9,15 @@ import {useEditExitGuard} from "./edit-exit-guard";
 import useLocalDraft from "./useLocalDraft";
 import PassageMediaEditor from "./PassageMediaEditor";
 import VocabularyPuzzleWizard from "./VocabularyPuzzleWizard";
-import { useEffect, useRef, useState } from "react";
+import type { PlanAssessment } from "../planlama/plan-scope";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { SchoolClass } from "../data/school";
 import { outcomesFor } from "./meb-curriculum";
 import { examErrors } from "./model";
 import type { Exam, Question, Scenario } from "./model";
 import { scoreExamQuestions } from "./exam-scoring";
 import { writingLast, scenarioOrder } from "./question-order";
+import { randomScenarioQuestions } from "./random-question-selection";
 
 type Props = {
   classes: SchoolClass[];
@@ -47,23 +52,13 @@ export function previewCandidates(
   );
 }
 
-function shuffle<T>(items: T[]) {
-  const next = [...items];
-
-  for (let i = next.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [next[i], next[j]] = [next[j], next[i]];
-  }
-
-  return next;
-}
-
 export function draftQuestions(
   pool: Question[],
   scenario: Scenario,
   random: boolean
 ) {
-  const available = random ? shuffle(pool) : pool;
+  if (random) return randomScenarioQuestions(pool, scenario);
+  const available = pool;
   const used = new Set<string>();
 
   return scenario.requirements.flatMap((requirement) => {
@@ -147,6 +142,8 @@ useEffect(() => {
   const [date, setDate] = useState(() => new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));
   const [duration, setDuration] = useState(40);
   const [scenarioId, setScenarioId] = useState("");
+  const planAssessment=useRef<PlanAssessment|null>(null);
+  const receiveAssessment=useCallback((value:PlanAssessment|null)=>{planAssessment.current=value;},[]);
   const [includePending, setIncludePending] = useState(true);
   const [questionOverrides, setQuestionOverrides] = useState<Record<string, Partial<Question>>>({});
   const [ids, setIds] = useState<string[]>([]);
@@ -335,6 +332,7 @@ setReviewApproved(false);
       scenario: structuredClone(effectiveScenario),
       questions: draft ? snapshot : reviewedSnapshot,
       createdAt: new Date().toISOString(),
+      ...(planAssessment.current?.scenarioId===effectiveScenario.id&&planAssessment.current.classId===classId?{planAssessment:structuredClone(planAssessment.current)}:{}),
     };
 
     if (draft) {
@@ -404,7 +402,7 @@ setReviewApproved(false);
 
         <label>
           Program / eğitim yılı
-          <input
+          <YearInput
             className={field}
             value={program}
             onChange={(e) => {
@@ -425,7 +423,7 @@ setReviewApproved(false);
 
         <label>
           Tarih
-          <input
+          <DateInput
             className={field}
             type="date"
             value={date}
@@ -492,6 +490,7 @@ setReviewApproved(false);
 
       {mode === "scenario" ? (
         <div className="space-y-3">
+          <ScenarioRecommendations classId={classId} grade={currentClass?.grade||0} year={program} date={date} scenarios={suitable} selectedId={scenarioId} disabled={disabled} onAssessment={receiveAssessment} onSelect={id=>{setScenarioId(id);setIds([]);}}/>
           <label className="block">
             Senaryo
             <select

@@ -78,6 +78,8 @@ export default function ExamPrintFlow({
   const [ab, setAb] = useState(false);
   const [variant, setVariant] = useState<GroupName>("A");
   const [answers, setAnswers] = useState(false);
+  const [smartLayout, setSmartLayout] = useState(true);
+  const [smartFallbackMessage, setSmartFallbackMessage] = useState("");
 
   const [position, setPosition] =
     useState<PassagePosition>("above");
@@ -155,6 +157,13 @@ export default function ExamPrintFlow({
 
   const baseReady = readyA && (!ab || readyB);
 
+  function fallbackSmartLayout(message: string) {
+    setSmartLayout(false);
+    setSmartFallbackMessage(message);
+    setReadyA(false);
+    setReadyB(false);
+  }
+
   const common = {
     school,
     className,
@@ -162,6 +171,8 @@ export default function ExamPrintFlow({
     answerLines: lines,
     layout,
     onLayoutChange: setLayout,
+    smartLayout,
+    onSmartLayoutFailure: fallbackSmartLayout,
   };
 
   return (
@@ -178,6 +189,22 @@ export default function ExamPrintFlow({
               ? "2. Öğrencileri seç"
               : "1. Boş sınav şablonu"}
         </h2>
+
+        {!personal && <label className="my-3 flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={smartLayout}
+            onChange={(event) => {
+              setSmartLayout(event.target.checked);
+              setSmartFallbackMessage("");
+              setReadyA(false);
+              setReadyB(false);
+            }}
+          />
+          Akıllı A4 yerleşimi
+        </label>}
+
+        {smartFallbackMessage && <p role="alert" className="my-3 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{smartFallbackMessage}</p>}
 
         {stage === "blank" && (
           <>

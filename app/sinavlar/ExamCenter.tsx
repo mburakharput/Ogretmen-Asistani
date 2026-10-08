@@ -11,6 +11,12 @@ import AccountSaveStatus from "./AccountSaveStatus";
 import {EditScope,useEditExitGuard,requestEditExit,useBrowserExitWarning} from "./edit-exit-guard";
 import QuestionPoolList from "./QuestionPoolList";
 import QuestionPromptTemplates from "./QuestionPromptTemplates";
+import {
+  outcomeSkillsFor,
+  questionTypeCatalog,
+  questionTypesForSkill,
+  officialReferenceFor,
+} from "./outcome-skill-catalog";
 
 import { useEffect, useState } from "react";
 import type { SchoolClass } from "../data/school";
@@ -340,6 +346,17 @@ function deleteAllQuestions() {
     }
   }
 
+  function updateQuestionContext(patch: Partial<Question>) {
+    setQuestion((current) => ({
+      ...current,
+      ...patch,
+      skillIds: undefined,
+      questionType: undefined,
+      expectedAnswerFormat: undefined,
+      approved: false,
+    }));
+  }
+
   function saveQuestion() {
     const item = {
       ...question,
@@ -514,6 +531,45 @@ function deleteAllQuestions() {
   ["exams", "Sınavlarım"],
   ["grades", "Puan ve analizler"],
 ];
+
+  const classificationSkills =
+    question.grade === 5 &&
+    question.subject.trim().toLocaleLowerCase("tr-TR") === "türkçe"
+      ? outcomeSkillsFor(question.outcome.trim())
+      : [];
+  const selectedSkillIds = new Set(question.skillIds || []);
+  const outcomeQuestionTypes = Array.from(
+    new Map(
+      classificationSkills
+        .flatMap((skill) => questionTypesForSkill(skill.id))
+        .map((type) => [type.id, type])
+    ).values()
+  );
+  const recommendedQuestionTypes = outcomeQuestionTypes.filter((type) =>
+    classificationSkills.some(
+      (skill) =>
+        selectedSkillIds.has(skill.id) &&
+        skill.questionTypeIds.includes(type.id)
+    )
+  );
+  const alternativeQuestionTypes = outcomeQuestionTypes.filter(
+    (type) => !recommendedQuestionTypes.some((recommended) => recommended.id === type.id)
+  );
+  const answerFormats = [
+    ...new Set(outcomeQuestionTypes.map((type) => type.expectedAnswerFormat)),
+  ];
+  if (
+    question.expectedAnswerFormat &&
+    !answerFormats.includes(question.expectedAnswerFormat)
+  ) {
+    answerFormats.unshift(question.expectedAnswerFormat);
+  }
+  const knownQuestionType = questionTypeCatalog.find(
+    (type) => type.id === question.questionType
+  );
+  const questionTypeIsAvailable = outcomeQuestionTypes.some(
+    (type) => type.id === question.questionType
+  );
 
   return (
     <main className="min-h-screen p-5 md:p-8">
@@ -692,11 +748,7 @@ function deleteAllQuestions() {
                         className={input}
                         value={question.subject}
                         onChange={(event) =>
-                          setQuestion({
-                            ...question,
-                            subject: event.target.value,
-                            approved: false,
-                          })
+                          updateQuestionContext({ subject: event.target.value })
                         }
                       />
                     </Field>
@@ -706,11 +758,7 @@ function deleteAllQuestions() {
                         className={input}
                         value={question.grade}
                         onChange={(event) =>
-                          setQuestion({
-                            ...question,
-                            grade: Number(event.target.value),
-                            approved: false,
-                          })
+                          updateQuestionContext({ grade: Number(event.target.value) })
                         }
                       >
                         {[5, 6, 7, 8].map((value) => (
@@ -724,11 +772,7 @@ function deleteAllQuestions() {
                         className={input}
                         value={question.program}
                         onChange={(event) =>
-                          setQuestion({
-                            ...question,
-                            program: event.target.value,
-                            approved: false,
-                          })
+                          updateQuestionContext({ program: event.target.value })
                         }
                       />
                     </Field>
@@ -738,13 +782,115 @@ function deleteAllQuestions() {
                         className={input}
                         value={question.outcome}
                         onChange={(event) =>
-                          setQuestion({
-                            ...question,
-                            outcome: event.target.value,
-                            approved: false,
-                          })
+                          updateQuestionContext({ outcome: event.target.value })
                         }
                       />
+                    </Field>
+
+                    {classificationSkills.length > 0 ? (
+                      <div className="space-y-2 sm:col-span-2">
+                        <p className="text-sm font-medium text-slate-700">
+                          Alt beceriler
+                        </p>
+                        {officialReferenceFor(question.outcome) && <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
+                          <strong>Resmî programdaki süreç ve kapsam — özet</strong>
+                          <p>{officialReferenceFor(question.outcome)!.officialSummary}</p>
+                          <a className="underline" href={`${officialReferenceFor(question.outcome)!.sourceUrl}#page=${officialReferenceFor(question.outcome)!.sourcePage}`} target="_blank" rel="noreferrer">MEB programı · sayfa {officialReferenceFor(question.outcome)!.sourcePage}</a>
+                        </div>}
+                        <div className="flex flex-wrap gap-3">
+                          {classificationSkills.map((skill) => (
+                            <label key={skill.id} className="flex items-start gap-2 text-sm">
+                              <input
+                                type="checkbox"
+                                checked={question.skillIds?.includes(skill.id) || false}
+                                onChange={(event) =>
+                                  setQuestion((current) => {
+                                    const currentIds = current.skillIds || [];
+                                    const nextIds = event.target.checked
+                                      ? [...new Set([...currentIds, skill.id])]
+                                      : currentIds.filter((id) => id !== skill.id);
+                                    return {
+                                      ...current,
+                                      skillIds: nextIds.length ? nextIds : undefined,
+                                      approved: false,
+                                    };
+                                  })
+                                }
+                              />
+                              <span>{skill.name}<small className="block text-xs text-slate-500">{skill.measurableBehavior}</small><small className="block text-xs text-slate-500">{skill.suitableTextFeatures.join(" ")}</small></span>
+                            </label>
+                          ))}
+                        </div>
+                        <p className="text-xs text-slate-500">
+                          Bu sınıflandırmalar öğretmen taslağıdır; MEB&apos;in resmî süreç bileşenleri değildir.
+                        </p>
+                      </div>
+                    ) : question.outcome.trim() ? (
+                      <p className="text-sm text-slate-500 sm:col-span-2">
+                        Bu öğrenme çıktısı için henüz alt beceri tanımlanmadı.
+                      </p>
+                    ) : null}
+
+                    <Field title="Soru türü">
+                      <select
+                        className={input}
+                        value={question.questionType || ""}
+                        disabled={!outcomeQuestionTypes.length && !question.questionType}
+                        onChange={(event) => {
+                          const type = outcomeQuestionTypes.find(
+                            (item) => item.id === event.target.value
+                          );
+                          setQuestion((current) => ({
+                            ...current,
+                            questionType: type?.id,
+                            expectedAnswerFormat: type?.expectedAnswerFormat,
+                            approved: false,
+                          }));
+                        }}
+                      >
+                        <option value="">
+                          {outcomeQuestionTypes.length ? "Soru türü seç…" : "Tanımlı soru türü yok"}
+                        </option>
+                        {!questionTypeIsAvailable && question.questionType && (
+                          <option value={question.questionType}>
+                            {knownQuestionType?.name || question.questionType} · mevcut seçim
+                          </option>
+                        )}
+                        {recommendedQuestionTypes.length > 0 && (
+                          <optgroup label="Seçili alt becerilere göre önerilen · öğretmen taslağı">
+                            {recommendedQuestionTypes.map((type) => (
+                              <option key={type.id} value={type.id}>{type.name}</option>
+                            ))}
+                          </optgroup>
+                        )}
+                        {alternativeQuestionTypes.length > 0 && (
+                          <optgroup label={recommendedQuestionTypes.length ? "Diğer türler · öğretmen taslağı" : "Tanımlı türler · öğretmen taslağı"}>
+                            {alternativeQuestionTypes.map((type) => (
+                              <option key={type.id} value={type.id}>{type.name}</option>
+                            ))}
+                          </optgroup>
+                        )}
+                      </select>
+                    </Field>
+
+                    <Field title="Beklenen cevap biçimi">
+                      <select
+                        className={input}
+                        value={question.expectedAnswerFormat || ""}
+                        disabled={!answerFormats.length}
+                        onChange={(event) =>
+                          setQuestion((current) => ({
+                            ...current,
+                            expectedAnswerFormat: event.target.value || undefined,
+                            approved: false,
+                          }))
+                        }
+                      >
+                        <option value="">Cevap biçimi seç…</option>
+                        {answerFormats.map((format) => (
+                          <option key={format} value={format}>{format}</option>
+                        ))}
+                      </select>
                     </Field>
 
                     <Field title="Soru metni">

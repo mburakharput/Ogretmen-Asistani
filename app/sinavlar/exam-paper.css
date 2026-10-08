@@ -511,7 +511,9 @@
 .draft-puzzle-grid {flex:0 0 auto;margin:0;border-collapse:collapse;}
 .draft-puzzle-grid td,.draft-puzzle-grid th {width:var(--puzzle-cell,6mm);min-width:var(--puzzle-cell,6mm);height:var(--puzzle-cell,6mm);font-size:10.5pt;box-sizing:border-box;}
 .draft-puzzle-grid small {font-size:7.5pt;line-height:1;top:0.2mm;left:0.2mm;}
-.draft-puzzle-clues {flex:1 1 50mm;min-width:50mm;}
+.draft-puzzle-clues {flex:0 1 85mm;min-width:50mm;}
+.draft-puzzle-clues-left .draft-puzzle-clues {order:0;}
+.draft-puzzle-clues-left .draft-puzzle-grid {order:1;}
 .draft-puzzle-clues p {margin:0;padding:0.7mm 0;text-align:left;}
 .draft-puzzle-clues > div + div {margin-top:2mm;}
 .draft-puzzle-hide-unused .draft-puzzle-block {background:transparent;border-color:transparent;}
@@ -532,6 +534,18 @@
 .draft-mixed-row.draft-short-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .draft-mixed-cell {min-width:0;}
 .draft-mixed-layout .draft-measure-block {max-width:none;}
+
+.draft-smart-plan-layout .draft-page-body,
+.draft-smart-plan-layout .draft-page-column {display:block;}
+.draft-smart-plan-layout .draft-measure-block {max-width:none;}
+.draft-smart-question-row {display:grid;grid-template-columns:minmax(0,1fr);gap:5mm;align-items:start;}
+.draft-smart-question-row-two {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.draft-smart-question-cell {min-width:0;}
+.draft-smart-passage {width:100%;}
+.draft-smart-passage-side-layout {display:grid;grid-template-columns:minmax(0,0.38fr) minmax(0,1fr);gap:5mm;align-items:start;}
+.draft-smart-image-split {display:grid;gap:5mm;align-items:start;}
+.draft-smart-image-column,.draft-smart-question-column {min-width:0;}
+.draft-smart-image-column .draft-question-images img {width:100%;max-width:100%;height:auto;object-fit:contain;}
 
 /* Teacher signature uses the existing footer space. */
 .draft-signed-footer {display:flex;align-items:flex-start;justify-content:space-between;gap:3mm;}

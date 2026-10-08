@@ -1,4 +1,5 @@
 "use client";
+import YearInput from "../components/YearInput";
 import {exportBookForms} from './book-exports';
 import TemplatePreview from './TemplatePreview';
 import {useState} from 'react';
@@ -46,7 +47,7 @@ export default function TemplateEditor({template:t,initialClass,embedded=false}:
  const groupLinks={oturma:'/rehberlik/sinif-yonetimi/oturma-plani',nobet:'/rehberlik/sinif-yonetimi/nobet-cizelgesi',veli:'/rehberlik/sinif-yonetimi/veli-cizelgesi',odev:'/rehberlik/sinif-yonetimi/odev-kontrol',kitap:`/siniflarim/${classId}/kitaplar/degerlendirme`};
  const Wrapper=embedded?'div':'main';
  return <Wrapper className="mx-auto max-w-7xl space-y-5 p-5 md:p-8">{!embedded&&<PageHeader title={t.title} icon={t.group==='kitap'?'book':'guidance'} description="Gönderdiğiniz taslağın sayfa düzeni, görselleri ve çizelgesi korunur." actions={<ReturnLink fallbackHref={groupLinks[t.group]} className="ui-button ui-button-secondary">← Geri</ReturnLink>}/>}
- <section className="ui-card grid gap-4 p-5 md:grid-cols-3"><label>Sınıf<select className="mt-1 w-full" value={classId} disabled={t.group==='veli'||t.group==='nobet'} onChange={e=>{if(local&&!confirm('Kaydedilmemiş taslak değişiklikleri bırakılıp sınıf değiştirilsin mi?'))return;setClassId(e.target.value);setLocal(null);}}>{classes.map(cl=><option key={cl.id} value={cl.id}>{cl.name}{cl.guidance?' · Rehberlik sınıfım':''}</option>)}</select></label>{common.map(key=><label key={key}>{{school:'Okul',teacher:'Öğretmen',year:'Öğretim yılı'}[key]}<input className="mt-1 w-full" maxLength={100} value={data.fields[key]||''} onChange={e=>editField(key,e.target.value)}/></label>)}</section>
+ <section className="ui-card grid gap-4 p-5 md:grid-cols-3"><label>Sınıf<select className="mt-1 w-full" value={classId} disabled={t.group==='veli'||t.group==='nobet'} onChange={e=>{if(local&&!confirm('Kaydedilmemiş taslak değişiklikleri bırakılıp sınıf değiştirilsin mi?'))return;setClassId(e.target.value);setLocal(null);}}>{classes.map(cl=><option key={cl.id} value={cl.id}>{cl.name}{cl.guidance?' · Rehberlik sınıfım':''}</option>)}</select></label>{common.map(key=><label key={key}>{{school:'Okul',teacher:'Öğretmen',year:'Öğretim yılı'}[key]}<YearInput yearField={key==="year"} className="mt-1 w-full" maxLength={100} value={data.fields[key]||''} onChange={e=>editField(key,e.target.value)}/></label>)}</section>
  {t.group==='nobet'&&<p className="ui-card p-4">Bu dosyanın tarih çizelgesi 2026–2027 yılına aittir. Tarih ve günleri aşağıdaki listede düzenleyebilirsiniz.</p>}
  {(loading||rosterError||!account.ready)&&<p role="status">{loading?'Öğrenci listesi yükleniyor…':rosterError||account.message||'Hesap kayıtları yükleniyor…'}</p>}
  {account.value!==null&&!saved&&account.ready&&<p role="alert">Kayıtlı taslak biçimi okunamadı. Üzerine yazılmadı.</p>}

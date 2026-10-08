@@ -1,0 +1,22 @@
+import {outcomeSkillCatalog,questionTypeCatalog} from "./outcome-skill-catalog";
+import type {ReadingText} from "./reading-bank";
+export type SkillResult={skillId:string; supported:boolean; reason:string; questionType:string; prompt:string; answer:string; criteria:string[]; evidence:string};
+export function textSkills(grade:number){return outcomeSkillCatalog.filter(s=>s.outcomeCode.startsWith(`T.O.${grade}.`)||s.outcomeCode.startsWith(`T.Y.${grade}.`));}
+export function generationTypes(skillId:string){return questionTypeCatalog.filter(t=>outcomeSkillCatalog.find(s=>s.id===skillId)?.questionTypeIds.includes(t.id)&&t.assessmentMode!=="performance"&&t.id!=="puzzle-crossword");}
+export function unavailableReason(skillId:string,passage:ReadingText){
+ if(!generationTypes(skillId).length)return "Bu beceri uygulama/gözlem gerektirir; yazılı metin sorusu olarak üretilemez.";
+ if(skillId.startsWith("T.O.5.7."))return "Görsel okuma için görselin içeriği ayrıca doğrulanmalıdır; yalnız metinden üretilemez.";
+ if(skillId.startsWith("T.O.5.17.")&&passage.genre!=="poem")return "Şiir yapısını ölçmek için şiir türünde metin gerekir.";
+ return "";
+}
+export function validateSkillResult(raw:unknown,skillId:string,passage:ReadingText):SkillResult{
+ const item=raw as Partial<SkillResult>;
+ if(!item||item.skillId!==skillId||typeof item.supported!=="boolean")throw Error("Model alt beceri eşleştirmesini doldurmadı.");
+ if(!item.supported){if(typeof item.reason!=="string"||!item.reason.trim()||item.reason.length>500)throw Error("Uygun olmayan becerinin gerekçesi eksik.");return {skillId,supported:false,reason:item.reason.trim(),questionType:"",prompt:"",answer:"",criteria:[],evidence:""};}
+ if(!generationTypes(skillId).some(t=>t.id===item.questionType))throw Error("Soru türü seçilen alt beceriye uygun değil.");
+ for(const [key,max] of [["prompt",1500],["answer",2500],["evidence",1500]] as const){if(typeof item[key]!=="string"||!item[key]!.trim()||item[key]!.length>max)throw Error("Soru, cevap veya metin dayanağı eksik.");}
+ if(!Array.isArray(item.criteria)||!item.criteria.length||item.criteria.length>4||item.criteria.some(c=>typeof c!=="string"||!c.trim()||c.length>500))throw Error("Puanlama ölçütleri geçersiz.");
+ const normalize=(s:string)=>s.replace(/\s+/g," ").trim();
+ if(item.evidence!.trim().length<8||!normalize(passage.text).includes(normalize(item.evidence!)))throw Error("Üretilen dayanak kaynak metinde bulunamadı.");
+ return {...item,skillId,supported:true,reason:""} as SkillResult;
+}

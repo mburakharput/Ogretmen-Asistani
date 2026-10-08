@@ -5149,110 +5149,82 @@
         "suffix": "",
         "maxLength": 100
       },
+    {
+  "key": "date",
+  "label": "Tarih",
+  "indices": [
+    13
+  ],
+  "prefix": "Tarih: ",
+  "suffix": "",
+  "maxLength": 100
+},
       {
-        "key": "date",
-        "label": "Tarih",
-        "indices": [
-          13,
-          14
-        ],
-        "prefix": "Tarih: ",
-        "suffix": "",
-        "maxLength": 100
-      },
+  "key": "score1",
+  "label": "Kitap Okuma Formu (40)",
+  "indices": [
+    31,
+    32
+  ],
+  "prefix": "",
+  "suffix": " / 40",
+  "maxLength": 2
+},
+{
+  "key": "score2",
+  "label": "Kitap Özet Formu (35)",
+  "indices": [
+    52,
+    53
+  ],
+  "prefix": "",
+  "suffix": " / 35",
+  "maxLength": 2
+},
+{
+  "key": "score3",
+  "label": "Aklımda Kalan Olay Formu (25)",
+  "indices": [
+    72,
+    73
+  ],
+  "prefix": "",
+  "suffix": " / 25",
+  "maxLength": 2
+},
+{
+  "key": "total",
+  "label": "Toplam puan",
+  "indices": [
+    75,
+    76
+  ],
+  "prefix": "",
+  "suffix": " / 100",
+  "maxLength": 3
+},
       {
-        "key": "score1",
-        "label": "Künye ve form (15)",
-        "indices": [
-          24
-        ],
-        "prefix": "",
-        "suffix": " / 15",
-        "maxLength": 2
-      },
-      {
-        "key": "score2",
-        "label": "Özet (25)",
-        "indices": [
-          33
-        ],
-        "prefix": "",
-        "suffix": " / 25",
-        "maxLength": 2
-      },
-      {
-        "key": "score3",
-        "label": "Karakter ve olaylar (20)",
-        "indices": [
-          38
-        ],
-        "prefix": "",
-        "suffix": " / 20",
-        "maxLength": 2
-      },
-      {
-        "key": "score4",
-        "label": "Okuma kontrolü (20)",
-        "indices": [
-          43
-        ],
-        "prefix": "",
-        "suffix": " / 20",
-        "maxLength": 2
-      },
-      {
-        "key": "score5",
-        "label": "Çizim (10)",
-        "indices": [
-          48
-        ],
-        "prefix": "",
-        "suffix": " / 10",
-        "maxLength": 2
-      },
-      {
-        "key": "score6",
-        "label": "Düzen ve özen (10)",
-        "indices": [
-          55
-        ],
-        "prefix": "",
-        "suffix": " / 10",
-        "maxLength": 2
-      },
-      {
-        "key": "total",
-        "label": "Toplam puan",
-        "indices": [
-          57
-        ],
-        "prefix": "",
-        "suffix": "",
-        "maxLength": 3
-      },
-      {
-        "key": "feedback",
-        "label": "Geri bildirim ve yeni hedef",
-        "indices": [
-          71,
-          72,
-          73
-        ],
-        "prefix": "",
-        "suffix": "",
-        "maxLength": 400
-      },
-      {
-        "key": "teacher",
-        "label": "Öğretmen",
-        "indices": [
-          79,
-          80
-        ],
-        "prefix": "",
-        "suffix": "",
-        "maxLength": 100
-      }
+  "key": "feedback",
+  "label": "Geri bildirim ve yeni hedef",
+  "indices": [
+    89,
+    90,
+    91
+  ],
+  "prefix": "",
+  "suffix": "",
+  "maxLength": 400
+},
+{
+  "key": "teacher",
+  "label": "Öğretmen",
+  "indices": [
+    92
+  ],
+  "prefix": "",
+  "suffix": "",
+  "maxLength": 100
+}
     ],
     "asset": "kitap-ogretmen.docx",
     "hash": "e764744aa1ff2bf2bf1032a28a2d351e2ce01c5d0adbeb353c72395636daf4a7"

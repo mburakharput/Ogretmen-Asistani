@@ -65,10 +65,10 @@ export async function POST(request:Request){
           stream:false,
           format:'json',
           options:{
-            temperature:0,
-            num_ctx:8192,
-            num_predict:4000
-          },
+  temperature:0,
+  num_ctx:8192,
+  num_predict:1800
+},
           messages:[
             {
   role:'system',
@@ -112,20 +112,59 @@ export async function POST(request:Request){
       });
 
       if(!r.ok){
-        throw Error('Yerel görsel modeli yanıt vermedi.');
-      }
+  const errorText=await r.text();
 
-      const parsed=JSON.parse(
-        (await r.json()).message?.content||'{}'
-      );
+  console.error(
+    'OLLAMA GÖRSEL HATASI:',
+    r.status,
+    errorText
+  );
 
-      if(
-        typeof parsed.text!=='string' ||
-        !parsed.text.trim()
-      ){
-        throw Error('Okunabilir metin bulunamadı.');
-      }
+  throw Error(
+    `Yerel görsel modeli hata verdi (${r.status}): ${
+      errorText.slice(0,500) || 'Ayrıntı yok.'
+    }`
+  );
+}
 
+      const ollamaResponse=await r.json();
+
+const rawContent=
+  ollamaResponse.message?.content||'';
+
+console.log(
+  'OLLAMA GÖRSEL HAM CEVAP:',
+  rawContent
+);
+
+let parsed;
+
+try{
+  parsed=JSON.parse(rawContent||'{}');
+}catch{
+  console.error(
+    'OLLAMA JSON OLARAK OKUNAMADI:',
+    rawContent
+  );
+
+  throw Error(
+    'Görsel modeli geçerli JSON döndürmedi.'
+  );
+}
+
+if(
+  typeof parsed.text!=='string' ||
+  !parsed.text.trim()
+){
+  console.error(
+    'OLLAMA METİN BULAMADI:',
+    parsed
+  );
+
+  throw Error(
+    'Okunabilir metin bulunamadı.'
+  );
+}
       return Response.json(
         {
           text:(

@@ -15,6 +15,7 @@ export default function VocabularyPuzzleWizard({ question, disabled, onApply, on
   );
   const [prompt, setPrompt] = useState(() => question.layout?.kind.startsWith("puzzle-") ? question.layout.prompt : puzzlePrompt(question));
   const [hideUnused, setHideUnused] = useState(question.layout?.hideUnusedPuzzleCells || false);
+  const [clueSide, setClueSide] = useState<"left" | "right">(question.layout?.puzzleClueSide || "right");
   const [confirmed, setConfirmed] = useState(false);
   const [message, setMessage] = useState("");
   const [dictionary, setDictionary] = useState<Record<string,string[]>>({});
@@ -44,7 +45,7 @@ export default function VocabularyPuzzleWizard({ question, disabled, onApply, on
   }
   function apply() {
     if (error || !confirmed || disabled) return;
-    const layout: QuestionLayout = { ...question.layout, kind: direction, prompt, entries: [], hideUnusedPuzzleCells: hideUnused,
+    const layout: QuestionLayout = { ...question.layout, kind: direction, prompt, entries: [], hideUnusedPuzzleCells: hideUnused, puzzleClueSide: clueSide,
       imageLayout: question.layout?.imageLayout || "auto", puzzle: structuredClone(entries) };
     onApply({ layout, ...puzzleKey(entries,question.points), approved: question.approved });
     setMessage("Bulmaca bu sorunun cevap alanına yerleştirildi. Taslağı ön izleyebilirsin.");
@@ -59,7 +60,13 @@ export default function VocabularyPuzzleWizard({ question, disabled, onApply, on
         <select className="ml-2 rounded border bg-white p-2" value={direction} onChange={e=>{setDirection(e.target.value as typeof direction);setConfirmed(false);}}>
           <option value="puzzle-rows">Soldan sağa</option>
           <option value="puzzle-columns">Yukarıdan aşağıya</option>
-          <option value="puzzle-crossword">Kesişen sözcükler</option>
+          <option value="puzzle-crossword">Çengel bulmaca — kesişen sözcükler</option>
+        </select>
+      </label>
+      <label className="block text-sm">Anlamların konumu
+        <select className="ml-2 rounded border bg-white p-2" value={clueSide} onChange={e=>{setClueSide(e.target.value as "left" | "right");setConfirmed(false);}}>
+          <option value="left">Anlamlar solda, bulmaca sağda</option>
+          <option value="right">Anlamlar sağda, bulmaca solda</option>
         </select>
       </label>
       <label className="block text-sm">Kâğıtta gösterilecek yönerge / okuma metni
@@ -84,6 +91,8 @@ export default function VocabularyPuzzleWizard({ question, disabled, onApply, on
         <label className="text-sm">Verilecek harf konumları (örnek: 1,3)
           <input className="mt-1 w-full rounded border p-2" value={entry.revealed.join(",")} onChange={e=>update(index,{revealed:e.target.value.split(",").map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=18)})} />
         </label>
+        <label className="text-sm"><input type="checkbox" checked={entry.revealed.length === 1}
+          onChange={e=>{setEntries(previous=>previous.map((item,i)=>({...item, revealed:e.target.checked ? i===index ? [1] : [] : i===index ? [] : item.revealed})));setConfirmed(false);}} /> Bu sözcükte bir harf ipucu ver</label>
         <button type="button" className="text-sm text-red-700" onClick={()=>{setEntries(entries.filter((_,i)=>i!==index));setConfirmed(false);}}>Bu sözcüğü çıkar</button>
       </div>)}
       <button type="button" disabled={entries.length>=10} className="rounded border bg-white px-3 py-2 text-sm" onClick={()=>{setEntries([...entries,{clue:"",answer:"",revealed:[]}]);setConfirmed(false);}}>Sözcük ekle</button>

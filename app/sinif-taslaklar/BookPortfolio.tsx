@@ -1,4 +1,5 @@
 "use client";
+import YearInput from "../components/YearInput";
 import {useEffect,useState} from 'react';
 import {createClient} from '../../utils/supabase/client';
 import {useAccountProfile} from '../components/AccountProfile';
@@ -16,6 +17,67 @@ import {useEditExitGuard} from '../sinavlar/edit-exit-guard';
 import {useLocalAiAvailable} from '../sinavlar/LocalAiNotice';
 type ReadBook={id:string;student_id:string;title:string;author:string|null;started_at:string|null;finished_at:string|null;status:string};
 const forms=catalog.filter(t=>t.group==='kitap') as Template[];
+async function prepareFormImage(
+  file:File
+):Promise<string>{
+  const url=URL.createObjectURL(file);
+
+  try{
+    const img=await new Promise<HTMLImageElement>(
+      (resolve,reject)=>{
+        const image=new Image();
+
+        image.onload=()=>resolve(image);
+        image.onerror=()=>reject(
+          Error('Görsel açılamadı.')
+        );
+
+        image.src=url;
+      }
+    );
+
+    const maxSide=2000;
+
+    const scale=Math.min(
+      1,
+      maxSide/Math.max(
+        img.naturalWidth,
+        img.naturalHeight
+      )
+    );
+
+    const canvas=document.createElement('canvas');
+
+    canvas.width=Math.round(
+      img.naturalWidth*scale
+    );
+
+    canvas.height=Math.round(
+      img.naturalHeight*scale
+    );
+
+    const ctx=canvas.getContext('2d');
+
+    if(!ctx){
+      throw Error('Görsel hazırlanamadı.');
+    }
+
+    ctx.drawImage(
+      img,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    return canvas.toDataURL(
+      'image/jpeg',
+      0.9
+    );
+  }finally{
+    URL.revokeObjectURL(url);
+  }
+}
 async function imageText(image:string){
   const r=await fetch(
     '/api/kitap-degerlendirme',
@@ -202,30 +264,61 @@ async function readText(
       );
     }
 
-    const image=await new Promise<string>(
-      (resolve,reject)=>{
-        const reader=new FileReader();
+    const image=await prepareFormImage(file);
 
-        reader.onload=()=>
-          resolve(String(reader.result));
+const imageResult=await imageText(image);
 
-        reader.onerror=()=>
-          reject(Error('Görsel okunamadı.'));
-
-        reader.readAsDataURL(file);
-      }
-    );
-
-    const result=await imageText(image);
-
-    return result.text;
+    return imageResult.text;
   }
 
   throw Error(
     'DOCX, PDF, TXT, JPG, PNG veya WebP yükleyin.'
   );
 }
-export default function BookPortfolio({classId}:{classId:string}){const profile=useAccountProfile(),[year,setYear]=useState(profile.academicYear),[term,setTerm]=useState('1'),[studentId,setStudentId]=useState(''),[selected,setSelected]=useState('');return <main className="mx-auto max-w-7xl space-y-5 p-5 md:p-8"><PageHeader title="Dönem Kitap Dosyaları ve Değerlendirme" icon="book" description="Öğrenci ve kitap formlarını hazırla, yükle ve ölçütlerle değerlendir." actions={<ReturnLink fallbackHref={`/siniflarim/${classId}/kitaplar/degerlendirme`} className="ui-button ui-button-secondary">← Kitap Formları</ReturnLink>}/><section className="ui-panel flex flex-wrap gap-4"><label>Öğretim yılı<input aria-label="Öğretim yılı" value={year} onChange={e=>{setYear(e.target.value);setSelected('');}} maxLength={9}/></label><label>Dönem<select value={term} onChange={e=>{if(!confirm('Dönem değiştirilsin mi? Kaydedilmemiş hazırlıkları önce kaydedin.'))return;setTerm(e.target.value);setSelected('');}}><option value="1">1. Dönem</option><option value="2">2. Dönem</option></select></label></section>{/^\d{4}[–-]\d{4}$/.test(year)?<PeriodPortfolio key={classId+year+term} classId={classId} year={year} term={term} studentId={studentId} setStudentId={setStudentId} selected={selected} setSelected={setSelected}/>:<p>Öğretim yılını 2026–2027 biçiminde girin.</p>}</main>;}
+export default function BookPortfolio({classId}:{classId:string}){const profile=useAccountProfile(),[year,setYear]=useState(profile.academicYear),[term,setTerm]=useState('1'),[studentId,setStudentId]=useState(''),[selected,setSelected]=useState('');return <main className="mx-auto max-w-7xl space-y-5 p-5 md:p-8"><PageHeader title="Dönem Kitap Dosyaları ve Değerlendirme" icon="book" description="Öğrenci ve kitap formlarını hazırla, yükle ve ölçütlerle değerlendir." actions={<ReturnLink fallbackHref={`/siniflarim/${classId}/kitaplar/degerlendirme`} className="ui-button ui-button-secondary">← Kitap Formları</ReturnLink>}/><section className="ui-panel flex flex-wrap gap-4">
+  <label className="min-w-52">
+    <span className="mb-1 block text-sm font-medium">
+      Öğretim yılı
+    </span>
+
+    <YearInput
+      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+      aria-label="Öğretim yılı"
+      value={year}
+      onChange={e=>{
+        setYear(e.target.value);
+        setSelected('');
+      }}
+      maxLength={9}
+    />
+  </label>
+
+  <label className="min-w-52">
+    <span className="mb-1 block text-sm font-medium">
+      Dönem
+    </span>
+
+    <select
+      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+      value={term}
+      onChange={e=>{
+        if(
+          !confirm(
+            'Dönem değiştirilsin mi? Kaydedilmemiş hazırlıkları önce kaydedin.'
+          )
+        ){
+          return;
+        }
+
+        setTerm(e.target.value);
+        setSelected('');
+      }}
+    >
+      <option value="1">1. Dönem</option>
+      <option value="2">2. Dönem</option>
+    </select>
+  </label>
+</section>{/^\d{4}[–-]\d{4}$/.test(year)?<PeriodPortfolio key={classId+year+term} classId={classId} year={year} term={term} studentId={studentId} setStudentId={setStudentId} selected={selected} setSelected={setSelected}/>:<p>Öğretim yılını 2026–2027 biçiminde girin.</p>}</main>;}
 function PeriodPortfolio({classId,year,term,studentId,setStudentId,selected,setSelected}:{classId:string;year:string;term:string;studentId:string;setStudentId:(s:string)=>void;selected:string;setSelected:(s:string)=>void}){const roster=useClassData(classId),profile=useAccountProfile(),account=useAccountPreference<BookIndex>(`book-portfolio:${classId}:${year.replace('–','-')}:${term}:v1`),[entries,setEntries]=useState<BookEntry[]|null>(null),[books,setBooks]=useState<ReadBook[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false),[title,setTitle]=useState(''),[author,setAuthor]=useState(''),[undated,setUndated]=useState(false);const list=entries||(validIndex(account.value)?account.value.entries:[]),shown=list.filter(e=>!studentId||e.studentId===studentId);const ready=account.ready&&(account.value===null||validIndex(account.value));
 useEffect(()=>{let alive=true;const db=createClient();void db.from('student_books').select('id,student_id,title,author,started_at,finished_at,status').eq('class_id',classId).eq('status','completed').then(({data,error})=>{if(!alive)return;if(error)setError('Okuma kayıtları alınamadı; kitabı elle ekleyebilirsiniz.');else setBooks((data||[]).map(b=>({...b,id:String(b.id),student_id:String(b.student_id)})));});return()=>{alive=false;};},[classId]);
 async function saveList(next:BookEntry[]){if(next.length>500){setError('Bir dönemde en çok 500 kitap dosyası saklanabilir.');return false;}setEntries(next);const ok=await account.save({version:1,entries:next});if(ok)setEntries(null);return ok;}
@@ -255,7 +348,7 @@ useEffect(() => {
   term,
 ]);
 async function batch(format:'docx'|'pdf'|'xlsx'){setBusy(true);setError('Formlar hazırlanıyor…');try{const drafts:TemplateDraft[]=[];for(const entry of shown){const key=`book-work:${entry.id}:v1`,r=await fetch('/api/hesap-ayar?key='+encodeURIComponent(key),{cache:'no-store',signal:AbortSignal.timeout(35000)}),j=await r.json();if(!r.ok)throw Error(j.error);if(j.payload!==null&&!validWork(j.payload))throw Error('Kayıtlı kitap dosyası okunamadı: '+entry.title);const work=validWork(j.payload)?{...j.payload,entry}:blankWork(entry);for(const t of forms){if(t.id==='kitap-dosya'){if(shown.find(e=>e.studentId===entry.studentId)?.id!==entry.id)continue;const studentBooks=list.filter(e=>e.studentId===entry.studentId);for(let n=0;n<studentBooks.length;n+=10)drafts.push({...bookDraft(work,t.id,getClassById(classId)!.name,profile.teacherName,studentBooks.slice(n,n+10)),classId});}else drafts.push({...bookDraft(work,t.id,getClassById(classId)!.name,profile.teacherName),classId});}}await exportBookForms(drafts,format,`${getClassById(classId)!.name.replace('/','-')} ${term}. dönem kitap dosyaları`);setError('Formlar hazırlandı. Cevabı yüklenmemiş bölümler boş bırakıldı.');}catch(e){setError(e instanceof Error?e.message:'Formlar hazırlanamadı.');}finally{setBusy(false);}}
-return <><section className="ui-panel space-y-4"><label>Öğrenci<select className="mt-1 w-full" value={studentId} onChange={e=>{setStudentId(e.target.value);setSelected('');}}><option value="">Sınıftaki tüm öğrenciler</option>{roster.students.map(s=><option key={s.id} value={s.id}>{s.student_no} · {s.first_name} {s.last_name}</option>)}</select></label><div className="flex flex-wrap gap-3"><button className="ui-button ui-button-primary" disabled={!ready||account.busy||roster.loading} onClick={()=>void addReadBooks()}>Tamamlanan kitapları dönem dosyasına al</button><label><input type="checkbox" checked={undated} onChange={e=>setUndated(e.target.checked)}/> Bitirme tarihi olmayan kayıtları da bu döneme ekle</label></div><p className="text-sm text-slate-500">1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos aralığındaki bitirme tarihleri kullanılır. Tarihsiz kayıtları seçerek ilgili döneme ekleyebilirsiniz.</p><details><summary className="cursor-pointer font-semibold">Elle kitap dosyası ekle</summary><div className="mt-3 grid gap-3 md:grid-cols-3"><input aria-label="Kitap adı" placeholder="Kitap adı" maxLength={100} value={title} onChange={e=>setTitle(e.target.value)}/><input aria-label="Yazar" placeholder="Yazar" maxLength={100} value={author} onChange={e=>setAuthor(e.target.value)}/><button className="ui-button ui-button-secondary" disabled={!ready||!studentId||!title.trim()||account.busy} onClick={async()=>{const s=roster.students.find(s=>s.id===studentId);if(!s)return;const entry:BookEntry={id:crypto.randomUUID(),studentId:s.id,studentName:s.first_name+' '+s.last_name,studentNo:String(s.student_no),bookId:'',title:title.trim(),author:author.trim(),started:'',finished:''};if(await saveList([...list,entry])){setTitle('');setAuthor('');setSelected(entry.id);}}}>Seçili öğrenciye ekle</button></div><p className="text-sm">Elle eklemek için önce bir öğrenci seçin.</p></details><p role="status">{error||account.message||roster.error}</p>{!ready&&<p>Dosya kayıtları yükleniyor veya okunamıyor; mevcut kaydın üzerine yazılmadı.</p>}</section><section className="ui-panel space-y-3"><h2 className="font-bold">Dönem dosyaları · {shown.length} kitap</h2><div className="flex flex-wrap gap-3">
+return <><section className="ui-panel space-y-4"><label>Öğrenci<select className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2" value={studentId} onChange={e=>{setStudentId(e.target.value);setSelected('');}}><option value="">Sınıftaki tüm öğrenciler</option>{roster.students.map(s=><option key={s.id} value={s.id}>{s.student_no} · {s.first_name} {s.last_name}</option>)}</select></label><div className="flex flex-wrap gap-3"><button className="ui-button ui-button-primary" disabled={!ready||account.busy||roster.loading} onClick={()=>void addReadBooks()}>Tamamlanan kitapları dönem dosyasına al</button><label><input type="checkbox" checked={undated} onChange={e=>setUndated(e.target.checked)}/> Bitirme tarihi olmayan kayıtları da bu döneme ekle</label></div><p className="text-sm text-slate-500">1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos aralığındaki bitirme tarihleri kullanılır. Tarihsiz kayıtları seçerek ilgili döneme ekleyebilirsiniz.</p><details><summary className="cursor-pointer font-semibold">Elle kitap dosyası ekle</summary><div className="mt-3 grid gap-3 md:grid-cols-3"><input aria-label="Kitap adı" placeholder="Kitap adı" maxLength={100} value={title} onChange={e=>setTitle(e.target.value)}/><input aria-label="Yazar" placeholder="Yazar" maxLength={100} value={author} onChange={e=>setAuthor(e.target.value)}/><button className="ui-button ui-button-secondary" disabled={!ready||!studentId||!title.trim()||account.busy} onClick={async()=>{const s=roster.students.find(s=>s.id===studentId);if(!s)return;const entry:BookEntry={id:crypto.randomUUID(),studentId:s.id,studentName:s.first_name+' '+s.last_name,studentNo:String(s.student_no),bookId:'',title:title.trim(),author:author.trim(),started:'',finished:''};if(await saveList([...list,entry])){setTitle('');setAuthor('');setSelected(entry.id);}}}>Seçili öğrenciye ekle</button></div><p className="text-sm">Elle eklemek için önce bir öğrenci seçin.</p></details><p role="status">{error||account.message||roster.error}</p>{!ready&&<p>Dosya kayıtları yükleniyor veya okunamıyor; mevcut kaydın üzerine yazılmadı.</p>}</section><section className="ui-panel space-y-3"><h2 className="font-bold">Dönem dosyaları · {shown.length} kitap</h2><div className="flex flex-wrap gap-3">
   <details className="relative">
     <summary
       className={`ui-button ui-button-secondary list-none ${
@@ -880,6 +973,17 @@ return <section className="ui-panel space-y-5"><fieldset disabled={busy||!ready|
           t.id==='kitap-olay'
         );
       })
+
+      .sort((a,b)=>{
+  const order=[
+    'kitap-okuma',
+    'kitap-ozet',
+    'kitap-olay',
+    'kitap-ogretmen'
+  ];
+
+  return order.indexOf(a.id)-order.indexOf(b.id);
+})
       .map(t=>
   <div
     key={t.id}
@@ -898,7 +1002,13 @@ return <section className="ui-panel space-y-5"><fieldset disabled={busy||!ready|
       }
       onClick={()=>setFormId(t.id)}
     >
-      {t.title}
+      {t.id==='kitap-okuma'
+  ? '1. Kitap Okuma Formu'
+  : t.id==='kitap-ozet'
+    ? '2. Kitap Özet Formu'
+    : t.id==='kitap-olay'
+      ? '3. Aklımda Kalan Olay Formu'
+      : t.title}
     </button>
 
     {t.id!=='kitap-ogretmen'&&(

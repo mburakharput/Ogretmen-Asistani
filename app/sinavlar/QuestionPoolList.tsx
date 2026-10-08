@@ -3,8 +3,11 @@ import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 
 import {useState} from "react";
 import type {Question} from "./model";
+import {outcomeSkillCatalog,questionTypeCatalog} from "./outcome-skill-catalog";
 
 const control="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm";
+const skillNames=new Map(outcomeSkillCatalog.map(skill=>[skill.id,skill.name]));
+const questionTypeNames=new Map(questionTypeCatalog.map(type=>[type.id,type.name]));
 export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onDeleteAll}:{questions:Question[];disabled:boolean;onEdit:(q:Question)=>void;onDelete:(id:string)=>void;onDeleteAll:()=>void}) {
  const [search,setSearch]=useState(""),[grade,setGrade]=useState(""),[outcome,setOutcome]=useState(""),[status,setStatus]=useState(""),[page,setPage]=useState(1);
  const grades=[...new Set(questions.map(q=>q.grade))].sort((a,b)=>a-b);
@@ -25,6 +28,7 @@ export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onD
    {filtered.slice(start,start+10).map(q=><article key={q.id} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
     <div className="flex flex-wrap items-center justify-between gap-2 text-xs"><span className="font-semibold text-blue-800">{q.grade}. sınıf · {q.outcome} · {q.points} puan</span><span className={q.approved?"text-emerald-700":"text-amber-700"}>{q.approved?"Onaylı":"İnceleme bekliyor"}</span></div>
     <p className="my-3 line-clamp-2 break-words text-sm">{q.text}</p>
+    {(q.skillIds?.length||q.questionType)&&<div className="mb-3 flex flex-wrap gap-1.5">{q.skillIds?.map(id=><span key={id} className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600">{skillNames.get(id)||id}{skillNames.has(id)?" · Taslak":""}</span>)}{q.questionType&&<span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] text-blue-800">{questionTypeNames.get(q.questionType)||q.questionType}{questionTypeNames.has(q.questionType)?" · Taslak":""}</span>}</div>}
     <div className="flex flex-wrap items-center gap-2"><button type="button" className={control} disabled={disabled} onClick={()=>onEdit(q)}>Düzenle</button><button type="button" className={`${control} text-red-700`} disabled={disabled} onClick={()=>onDelete(q.id)}>Sil</button></div>
     <AppDisclosure className="mt-3 text-sm"><DisclosureTitle className="cursor-pointer font-semibold text-slate-600">Sorunun ayrıntıları</DisclosureTitle><div className="mt-3 space-y-3 break-words whitespace-pre-wrap"><p>{q.text}</p>{q.sharedPassage&&<p><strong>Okuma metni:</strong>{"\n"}{q.sharedPassage.text}</p>}<p><strong>Cevap anahtarı:</strong>{"\n"}{q.answer}</p><p><strong>Puanlama:</strong>{"\n"}{q.rubric}</p></div></AppDisclosure>
    </article>)}
