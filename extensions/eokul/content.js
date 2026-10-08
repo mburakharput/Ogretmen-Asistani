@@ -21,9 +21,10 @@
     <small id="category">Kitap türü listeden otomatik seçilir.</small><p id="count"></p><progress id="progress" value="0" max="1"></progress>
     <p id="status" role="status">Ekran kontrol ediliyor…</p>
     <label><input id="classCheck" type="checkbox"> Sınıf / şubeyi seçip “Seç” düğmesine bastım; bu sınıfa kitap ekleyeceğim.</label>
-    <nav><button class="primary" id="one" type="button">Bir kitabı dene</button><button class="primary" id="all" type="button">Kalanları yükle</button><button id="stop" type="button">Durdur</button></nav>
+    <nav><button class="primary" id="all" type="button">Seçilen kitapları ekle</button><button id="stop" type="button">Durdur</button></nav>
     <details><summary>Kitap listesi ve dosya</summary><p>200 kitaplık katalog. İlk dosyadaki cildi belirsiz 5 seri ayrı tutuldu. Grup düğmesi yalnızca o grubu seçer; isterseniz sınıf filtresiyle daraltın.</p><ol id="list"></ol>
-    <label>Başka liste seç (CSV / JSON)<input id="file" type="file" accept=".csv,.json"></label><button id="reset" type="button">Hazır listeye dön</button></details>
+    <button id="reset" type="button">Hazır listeye dön</button></details>
+    <label>Dosyadan kitap listesi ekle (CSV / JSON)<input id="file" type="file" accept=".csv,.json"></label><small>CSV sütunları: Kitap Adı, Sayfa Sayısı. Kitap Türü ve Sınıf isteğe bağlıdır.</small>
     <nav><button id="report" type="button">Rapor indir</button><button id="resolve" type="button">Belirsiz kaydı kontrol ettim, atla</button></nav>
     <small>Yükleme sırasında sınıfı değiştirmeyin ve bu sekmeyi açık tutun. Durdurma, gönderilmiş kaydı geri almaz.</small>
     </main></section>`;
@@ -59,7 +60,16 @@
         }
       }
     }
-    if (candidates.length !== 1) throw Error("Kitap listesinin sütunları güvenle bulunamadı. Önce sınıfı seçin. Liste boşsa ilk kitabı e-Okul'dan elle ekleyip tekrar deneyin.");
+    if (candidates.length === 0 && /\/IOK19001\.aspx$/i.test(location.pathname)) {
+      const empty = field('lblListeSonuc');
+      const count = field('lblKayitSayisi');
+      if (empty?.getClientRects().length && C.norm(empty.textContent) === 'kayıt bulunamadı.' &&
+          (!count?.textContent.trim() || /^0(?:\s|$)/.test(count.textContent.trim()))) {
+        classIdentity();
+        return {table: empty.closest('table'), title: 0, pages: 1, rows: [], empty: true};
+      }
+    }
+    if (candidates.length !== 1) throw Error("Kitap listesi güvenle okunamadı. Sınıfı seçip Seç düğmesine basın; ekran yüklenince tekrar deneyin.");
     return candidates[0];
   }
   function saveButton() {
@@ -92,8 +102,7 @@
     ui("count").textContent = `${state.index} / ${state.books.length} kitap işlendi`;
     ui("progress").max = state.books.length; ui("progress").value = state.index;
     ui("status").textContent = notice || (state.pending ? `Kayıt sonucu bekleniyor: ${state.pending.book.kitap_adi}` : state.index >= state.books.length ? "Liste tamamlandı. Raporu indirebilirsiniz." : state.active ? "Yükleme sürüyor…" : `Sıradaki: ${state.books[state.index].kitap_adi}`);
-    ui("one").disabled = state.active || !!state.pending || state.index >= state.books.length;
-    ui("all").disabled = ui("one").disabled || !state.tested;
+    ui("all").disabled = state.active || !!state.pending || state.index >= state.books.length;
     ui("stop").disabled = !state.active;
     ui("file").disabled = state.active || !!state.pending;
     ui("reset").disabled = state.active || !!state.pending;
@@ -189,7 +198,7 @@
         assistant: {classKey, sourceId: message.packet.class_id, requestId: message.requestId, fingerprint}};
       await rpc({kind: 'write', state: next});
       state = next; halted = false; ui('classCheck').checked = false;
-      notice = `${classKey} sınıfı için ${books.length} kitap alındı. Kayıt başlamadı. Sınıfı onaylayıp Bir kitabı dene düğmesini kullanın.`;
+      notice = `${classKey} sınıfı için ${books.length} kitap alındı. Sınıfı onaylayıp Seçilen kitapları ekle düğmesini kullanın.`;
       shadow.querySelector('main').hidden = false; ui('collapse').textContent = '−'; render();
       return {bridge: BRIDGE, ok: true, prepared: true, count: books.length, classKey};
     } finally {busy = false;}
@@ -278,13 +287,12 @@
         if (detected.length && detected.some(grade => grade !== state.grade)) throw Error(`Listede ${state.grade}. sınıf seçili; e-Okul sınıf seçimiyle eşleşmiyor.`);
       }
       state.prepareSince = null;
-      if (mode === "all" && !state.tested) throw Error("Önce bir kitabı deneyin.");
       if (state.context && state.context !== context()) throw Error("Bu işlem başka sınıfta başladı. O sınıfa dönün veya raporu indirip hazır listeyi yeniden başlatın.");
       state.context = context(); state.active = true; state.mode = mode; state.beat = Date.now(); halted = false; notice = "";
       await persist(); render(); await tick();
     } catch (error) {state.active = false; notice = error.message; render();}
   }
-  ui("one").onclick = () => start("one"); ui("all").onclick = () => start("all");
+  ui("all").onclick = () => start("all");
   ui("stop").onclick = () => {halted = true; pause("Durduruldu. Gönderilmiş bir kayıt varsa sonucu e-Okul'dan kontrol edin.").catch(e => {notice = e.message; render();});};
   ui("collapse").onclick = () => {const main = shadow.querySelector("main"); main.hidden = !main.hidden; ui("collapse").textContent = main.hidden ? "+" : "−";};
   async function chooseSelection(group, grade = null) {
