@@ -1,0 +1,3489 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+    "year": 2026,
+    "pdfPath": "docs/meb-2026-turkce-programi.pdf",
+    "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+  },
+  "assessmentContexts": {
+    "written": [
+      "T.O.",
+      "T.Y."
+    ],
+    "listeningViewing": [
+      "T.D."
+    ],
+    "speaking": [
+      "T.K."
+    ],
+    "speechDistinction": [
+      "oral-production",
+      "oral-interaction",
+      "both",
+      "unclassified"
+    ]
+  },
+  "languageStructureAssessmentRule": {
+    "sourcePage": 8,
+    "officialText": "Bu sebeple \"işlev temelli dil yapıları ve söz varlığı\" ölçme ve değerlendirme süreçlerine dâhil edilmeyecektir.",
+    "independentlyAssessed": false,
+    "role": "supporting-content-only"
+  },
+  "officialLayers": {
+    "outcomes": [
+      {
+        "code": "T.D.5.1",
+        "grade": 5,
+        "title": "Dinlemede/izlemede materyal seçimini yönetebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.1/a",
+            "letter": "a",
+            "text": "Dinleme/izleme şekli (etkileşimli veya etkileşimsiz), amacı, ilgi ve ihtiyaçları, faaliyetin süresi ve bilgiye erişim olanaklarını analiz ederek görüş oluşturur."
+          },
+          {
+            "id": "T.D.5.1/b",
+            "letter": "b",
+            "text": "Analiz sonuçları doğrultusunda metin ve diğer yardımcı materyalleri (ses ve/veya video kayıtları, film, belgesel, dijital içerikler, etkileşimli sunumlar vb.) seçer."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 32,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.2",
+        "grade": 5,
+        "title": "Dinlemede/izlemede strateji, yöntem ve teknik seçimlerini yönetebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.2/a",
+            "letter": "a",
+            "text": "Dinleme/izleme şekli (etkileşimli veya etkileşimsiz), amacı, ilgi ve ihtiyaçları; materyalin özellikleri ve faaliyetin süresini analiz ederek görüş oluşturur."
+          },
+          {
+            "id": "T.D.5.2/b",
+            "letter": "b",
+            "text": "Analiz sonuçları doğrultusunda dinlerken/izlerken kullanacağı strateji ve/veya yöntemi/tekniği seçer."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; dinleme/izleme faaliyeti öncesinde dinlemenin/izlemenin şekli, amacı, ilgi ve ihtiyacı, materyalin özellikleri, faaliyeti tamamlamak için sahip olduğu süre ve ihtiyaç duyması hâlinde farklı kaynaklardan bilgiye erişim olanaklarını analiz eder. Analiz sonuçlarından hareketle dinleme/izleme sürecinde kullanacağı stratejiyi ve/veya yöntem ve tekniği seçer. Dinleme/ izlemeye başladıktan sonra herhangi bir sorunla karşılaşırsa (metni anlamama, amacına ulaşamama vb.) seçimlerinde değişikliğe gidebilir. Öğrencinin strateji seçimi yapabilmesi için öncelikle stratejileri bağımsız olarak uygulayabilecek düzeye erişmesi gerekir. Bu kapsamda “metin yapılarının analizi ve bilgileri organize etme stratejisi”nin öğretimi Kademeli Sorumluluk Devri Modeli ile yapılır. Diğer stratejilerin (ön bilgileri harekete geçirme ve kullanma, tahmin etme, görselleştirme, çıkarım yapma, özetleme ve soru sorma) ise zorunlu olmamakla birlikte Kademeli Sorumluluk Devri Modeli ile öğretilmesi önerilir. Önceden öğretilen stratejilerin ilerleyen tema ve sınıf seviyelerinde uygun olanlarının seçilip kullanılması sağlanır. Öğrencinin farklı amaçlarla farklı içerikleri dinlemesi/izlemesi gerekebilir. Ayrıca dinlediğini/izlediğini anlama düzeyi öğrenciden öğrenciye farklılık gösterebilir. Bu sebeple öğrenci düzeyi, amaç, dinleme/izleme içeriği vb.ne göre öğretmen rehberliğinde dinleme/izleme yöntem ve tekniklerinden uygun olanının seçilip kullanılması sağlanır. Katılımlı, katılımsız, not alarak, empati kurarak, seçici, yaratıcı, eleştirel, grup hâlinde dinleme/izleme vb. yöntem ve teknikler seçilip kullanılabilir. Öğretmen, seçim sürecinde öğrenciye rehberlik edebilir. İhtiyaç duyulması hâlinde bu yöntem ve tekniklerin nasıl kullanılacağı konusunda öğretmen rehberliğinde eğitim verilebilir. Bilişsel Stratejiler: Ön bilgileri harekete geçirme ve kullanma, tahmin etme, özetleme, metin yapılarının analizi ve bilgileri organize etme (öyküleyici metin yapısı, sıralı-kronolojik metin yapısı).",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 32,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.3",
+        "grade": 5,
+        "title": "Dinleyeceğinin/izleyeceğinin içeriğine yönelik tahminde bulunabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.3/a",
+            "letter": "a",
+            "text": "Dinleyeceğinin/izleyeceğinin başlık, görsel ve/veya belirli bir bölümünden hareketle içerikle ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+          },
+          {
+            "id": "T.D.5.3/b",
+            "letter": "b",
+            "text": "İçerik veya sonraki bölümlerle ilgili mantıklı tahminde bulunur."
+          },
+          {
+            "id": "T.D.5.3/c",
+            "letter": "c",
+            "text": "Tahminine yönelik gerekçelendirme yapar."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 32,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.4",
+        "grade": 5,
+        "title": "Dinlediğinde/izlediğinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.4/a",
+            "letter": "a",
+            "text": "Dinlediğinin/izlediğinin bağlamından söz varlığı unsurlarının anlamıyla ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+          },
+          {
+            "id": "T.D.5.4/b",
+            "letter": "b",
+            "text": "Söz varlığı unsurlarının anlamına ilişkin mantıklı tahminde bulunur."
+          },
+          {
+            "id": "T.D.5.4/c",
+            "letter": "c",
+            "text": "Tahminin doğruluğunu kaynaklardan (sözlük, başvuru kitapları, genel ağ vb.), ebeveyn veya öğretmenden yardım alarak kontrol edip yargıya ulaşır."
+          }
+        ],
+        "gradeSpecificExplanation": "Dinleme/izleme sürecinde gerekirse söz varlığı unsurunun geçtiği cümlenin öncesinin ve/veya sonrasının tekrar dinlenmesi/izlenmesi önerilerek öğrenciye rehberlik edilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 33,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.5",
+        "grade": 5,
+        "title": "Dinlediğinin/izlediğinin yüzey anlamını belirleyebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.5/a",
+            "letter": "a",
+            "text": "Dinlediği/izlediği ve varsa ona eşlik eden görsellerden hareketle bağlama dair ipuçlarını bulur."
+          },
+          {
+            "id": "T.D.5.5/b",
+            "letter": "b",
+            "text": "Dinlediğinde/izlediğinde doğrudan verilen bilgileri (tanımı verilen kavram, düşünce, yönerge, iletilmek istenen mesaj, açıkça ifade edilen ana fikir vb.) belirler."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 33,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.6",
+        "grade": 5,
+        "title": "Basit çıkarımlar yoluyla dinlediğinin/izlediğinin derin anlamını belirleyebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.6/a",
+            "letter": "a",
+            "text": "Dinlediğinin/izlediğinin sınırlı bir bölümünden bağlama dair ipuçlarını bulur."
+          },
+          {
+            "id": "T.D.5.6/b",
+            "letter": "b",
+            "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, basit çıkarıma dayalı anlam oluştururken dinlediğinin/izlediğinin sınırlı bir bölümünden (bir veya birkaç cümle; ses, beden dili vb.) kanıt toplar. Topladığı kanıtlar ile ön bilgilerini ilişkilendirerek bir sonuca ve/veya yargıya ulaşır. Öğrencinin çıkarımlarına yönelik dinlediğinden/izlediğinden kanıt göstermesi ve ön bilgilerinden yola çıkarak uygun gerekçe sunması beklenir. Öğrenci, basit çıkarımlar yoluyla dinlediğinin/izlediğinin yardımcı düşüncelerini, dinlediğinin/izlediğinin sınırlı bölümünde geçen bir düşünce veya olaydan hareketle doğrudan verilmeyen nedeni, koşulu, amacı, sonucu, ihtimali; kahramanın amacını, belirli bir davranışının sebebini, anlık duygu ve düşüncelerini, belirli özelliklerini vb. belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 33,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.7",
+        "grade": 5,
+        "title": "Üst düzey çıkarımlar yoluyla dinlediğinin/izlediğinin derin anlamını belirleyebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.7/a",
+            "letter": "a",
+            "text": "Dinlediğinin/izlediğinin bütününden bağlama dair ipuçlarını bulur."
+          },
+          {
+            "id": "T.D.5.7/b",
+            "letter": "b",
+            "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, üst düzey çıkarıma dayalı anlam oluştururken dinlediğinin/izlediğinin bütününden kanıt toplar. Topladığı kanıtlar ile ön bilgilerini ilişkilendirerek bir sonuca ve/veya yargıya ulaşır. Öğrencinin çıkarımlarına yönelik dinlediğinden/izlediğinden kanıt göstermesi ve ön bilgilerinden yola çıkarak uygun gerekçe sunması beklenir. Öğrenci, metinde doğrudan verilmeyen bilgiyi, ana fikri veya ana duyguyu, sonucu; kahramanların karakter özelliklerini, kahramanların veya kaynağın amacını, bir düşünce veya davranışının sebebini vb. belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 33,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.8",
+        "grade": 5,
+        "title": "Dinlediklerini/izlediklerini karşılaştırabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.8/a",
+            "letter": "a",
+            "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+          },
+          {
+            "id": "T.D.5.8/b",
+            "letter": "b",
+            "text": "Belirlediği özelliklerdeki benzerlikleri listeler."
+          },
+          {
+            "id": "T.D.5.8/c",
+            "letter": "c",
+            "text": "Belirlediği özelliklerdeki farklılıkları listeler."
+          }
+        ],
+        "gradeSpecificExplanation": "Karşılaştırma becerisine yönelik çalışmalar iki şekilde yapılabilir. Birincisinde dinlenen/izlenenin kendi içinde karşılaştırması yapılır. Öğrenci, verilen veya belirlenen bir unsurun (duygu, düşünce, görüş, kahraman, dil kullanımı vb.) dinlediğinin/izlediğinin farklı bölümlerinde ne şekilde veya hangi özellikleri gösterecek şekilde geçtiğini belirler. Daha sonra bu özellikleri; önem, doğruluk, güvenirlik, öncelik-sonralık veya belirlenen başka bir yönden benzerlik ve farklılıkları ortaya koyarak karşılaştırır. İkincisinde ise metinler arası karşılaştırma yapılır. Öğrenci dinlediği/izlediği ile daha önce dinlediği/izlediği veya okuduğu bir metni; içerik, dil, yapı veya kaynağı bakımından karşılaştırır. Öğrenci önce dinlediği/izlediği ve onunla karşılaştıracağı diğer metni belirlenen unsurun detayları açısından inceler, bu unsura ilişkin detayları her iki metin için ayrı ayrı belirler. Devamında belirlediği detaylardan hareketle benzerlikleri ve farklılıkları ortaya koyarak karşılaştırmayı yapar. Metinler arası karşılaştırmada her sınıf seviyesinde bir unsura odaklanılır ancak 6, 7 ve 8. sınıflarda gerek görülmesi hâlinde önceki sınıf seviyelerinde odaklanılan unsurlara da yer verilebilir. Metinler arası karşılaştırmada dinledikleri/ izledikleri ile diğer metinler içerik (şahıs ve/ veya varlıklar ile bunların davranışları, karakter özellikleri, olay vb.; ileri sürülen görüşler, ana düşünce ve yardımcı düşünceler, seçilen örnekler vb.) açısından karşılaştırılır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 33,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.9",
+        "grade": 5,
+        "title": "Dinlediğindeki/izlediğindeki unsurları sınıflandırabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.9/a",
+            "letter": "a",
+            "text": "Sınıflandırma ölçütüne karar verir."
+          },
+          {
+            "id": "T.D.5.9/b",
+            "letter": "b",
+            "text": "Dinlediğini/izlediğini ölçüte göre inceler."
+          },
+          {
+            "id": "T.D.5.9/c",
+            "letter": "c",
+            "text": "Dinlediğindeki/izlediğindeki unsurları ölçüte göre gruplandırır."
+          },
+          {
+            "id": "T.D.5.9/ç",
+            "letter": "ç",
+            "text": "Oluşturulan grupları adlandırır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, dinlediğindeki/izlediğindeki unsurları (metinde geçen kavram, nesne, varlık, bilgi, olay veya durumlar) çeşitli özellikleri (tür, nitelik, gerçek-hayal ürünü olma durumu, öznellik-nesnellik, öncelik-sonralık veya belirlenecek başka bir özellik) bakımından sınıflandırır. Ölçüt, verilenler arasından seçilebileceği gibi öğrenci tarafından da belirlenebilir. Sınıflandırma sonuçlarını liste, tablo, grafik veya şekillerden uygun olanıyla sunabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 34,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.10",
+        "grade": 5,
+        "title": "Dinlediğini/izlediğini yorumlayabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.10/a",
+            "letter": "a",
+            "text": "Dinlediğindeki/izlediğindeki olay, bilgi, durum vb.ni inceler."
+          },
+          {
+            "id": "T.D.5.10/b",
+            "letter": "b",
+            "text": "Dinlediğindeki/izlediğindeki olay, bilgi, durum vb.ni kaynağın, dinleyicinin/izleyicinin veya bunların dışında bir başkasının bakış açısını dikkate alıp genişleterek veya daraltarak dönüştürür."
+          },
+          {
+            "id": "T.D.5.10/c",
+            "letter": "c",
+            "text": "Dinlediğindeki/izlediğindeki olay, bilgi, durumu vb.ni seçilen bakış açısıyla kendine özgü bir biçimde yeniden ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrencinin dinlediğinde/izlediğinde yer alan olay, bilgi, durum vb.ni inceleme aşamasında metnin hem yüzey hem de derin anlamına hâkim olması gerekmektedir. Öğrenci; dinlediğindeki/ izlediğindeki olay, bilgi, durum vb.ni belirli bir bakış açısıyla (kaynağın bakış açısı, kendi öznel veya tarafsız bakış açısı ya da bunların dışında başka bir bakış açısı) detaylandırır veya genellemeler yaparak bunlara açıklık getirir. Böylece içeriği, belirlenen bakış açısıyla görerek söz konusu bakış açısına göre anlam üretmiş olur.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 34,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.11",
+        "grade": 5,
+        "title": "Öyküleyici metinde hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.11/a",
+            "letter": "a",
+            "text": "Şahıs ve/veya varlık kadrosunu, mekânı, zamanı ve olay örgüsünü belirler."
+          },
+          {
+            "id": "T.D.5.11/b",
+            "letter": "b",
+            "text": "Hikâye unsurları arasındaki ilişkiyi belirler."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 34,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.12",
+        "grade": 5,
+        "title": "Bilgilendirici metinde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.12/a",
+            "letter": "a",
+            "text": "Metin yapısından hareketle önemli bilgileri belirler."
+          },
+          {
+            "id": "T.D.5.12/b",
+            "letter": "b",
+            "text": "Bilgiler arasındaki ilişkiyi ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Dinleneni/izleneni inceleme sürecinde öğrenci, bilgilendirici metinlerde sunulan önemli bilgileri belirlemeye yönelik çözümleme yapar. Bu süreçte öğrencinin önemli bilgilerin belirlenmesini kolaylaştıran metin yapılarından yola çıkması sağlanır. Öğrenci, metin yapılarına göre organize edilerek sunulan önemli düşünce, kavram ve durumları belirler. 5, 6 ve 7. sınıf seviyelerinde belirli metin yapılarına odaklanılır. Gerek görülmesi hâlinde 6. sınıftan itibaren önceki sınıf seviyelerinde işlenilen metin yapılarının kullanımına yönelik çalışmalara da yer verilebilir. Çalışmalarda mümkün olduğunca kısa metinler tercih edilir. Sıralı-kronolojik metin yapısı",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 34,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.13",
+        "grade": 5,
+        "title": "Dinlediğinin/izlediğinin anahtar kelimelerini belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.13/a",
+            "letter": "a",
+            "text": "Dinlediğinin/izlediğinin içeriğini yansıtan anahtar kelimeleri belirler."
+          },
+          {
+            "id": "T.D.5.13/b",
+            "letter": "b",
+            "text": "Anahtar kelimelerin dinlediğiyle/izlediğiyle ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Anahtar kelimeler, metnin içeriğini en net yansıtan kelimelerdir. Bunlar, metinde açıkça yer alan kelimeler olabileceği gibi metinde yer almamasına rağmen içeriği yansıtan başka kelimeler de olabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 34,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.14",
+        "grade": 5,
+        "title": "Dinlediğinin/izlediğinin bölümlerini belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.14/a",
+            "letter": "a",
+            "text": "Metnin türüne uygun olarak giriş, gelişme, sonuç veya serim, düğüm, çözüm bölümlerini belirler."
+          },
+          {
+            "id": "T.D.5.14/b",
+            "letter": "b",
+            "text": "Metnin bölümlerinin birbirleriyle bağlantısını belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, dinlediğinin/izlediğinin öyküleyici veya bilgilendirici metin olma durumunu dikkate alarak metnin bölümlerini belirler. Bölümleri belirledikten sonra bölümler arasındaki geçişlerin uygun bir şekilde yapılıp yapılmadığı ve aralarında olay veya düşünce akışı bakımından tutarlılık olup olmadığı üzerinde durarak bölümlerin birbirleriyle bağlantısını ortaya koyar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 35,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.15",
+        "grade": 5,
+        "title": "Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.15/a",
+            "letter": "a",
+            "text": "Dinlediğinde/izlediğinde başvurulan düşünceyi geliştirme yollarını belirler."
+          },
+          {
+            "id": "T.D.5.15/b",
+            "letter": "b",
+            "text": "Düşünceyi geliştirme yollarının içerikle ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Kaynağın başvurduğu düşünceyi geliştirme yolları, metindeki örnekler üzerinden somutlaştırılır. Böylece öğrencinin kullanılan düşünceyi geliştirme yollarını somut olarak görmesi ve belirlemesi sağlanır. Öğrenci, belirlediği düşünceyi geliştirme yollarının metnin içeriğiyle olan ilişkisini özellikle anlatıma sağladığı katkıdan hareketle ortaya koyar. Tanımlama, karşılaştırma, benzetme ve örneklendirme.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 35,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.16",
+        "grade": 5,
+        "title": "Dinlediğindeki/izlediğindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.16/a",
+            "letter": "a",
+            "text": "Dinlediğindeki/izlediğindeki söz sanatlarını belirler."
+          },
+          {
+            "id": "T.D.5.16/b",
+            "letter": "b",
+            "text": "Söz sanatlarının metnin anlatımıyla ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Kaynağın kullandığı söz sanatları, metindeki örnekler üzerinden somutlaştırılır. Böylece öğrencinin kullanılan söz sanatlarını somut olarak görmesi ve belirlemesi sağlanır. Öğrenci, belirlediği söz sanatlarının metnin anlatımıyla olan ilişkisini özellikle anlatıma sağladığı katkıdan hareketle ortaya koyar. Kişileştirme, konuşturma ve benzetme.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 35,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.17",
+        "grade": 5,
+        "title": "Dinlediğinden/izlediğinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.17/a",
+            "letter": "a",
+            "text": "Dinlediğinin/izlediğinin temayla ilgili söz varlığı unsurlarını belirler."
+          },
+          {
+            "id": "T.D.5.17/b",
+            "letter": "b",
+            "text": "Söz varlığı unsurlarının anlam ilişkilerini inceler."
+          }
+        ],
+        "gradeSpecificExplanation": "Belirlenen söz varlığı unsurlarının metnin bağlamındaki anlamı; sözlük, ansiklopedi veya erişilebilir diğer kaynaklardaki anlamları üzerinde durulur. Kelime ve/veya kelime grubunun kavram alanına (eş, yakın, zıt, terim, gerçek, mecaz anlamlı kelimeler; eş sesli, çağrıştırdığı kelimeler, atasözü, deyim, kalıp sözler, ikileme, pekiştirme) giren kelime veya kelime grupları üzerinde durulur. Varsa kelime ve/veya kelime grubunun görsel karşılığının (resim, işaret, emoji vb.) tespit edilmesi sağlanır. Yabancı dillerden alınan ve dilimizde henüz yaygınlaşmamış kelimelerin Türkçelerini belirlemesi sağlanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 35,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.18",
+        "grade": 5,
+        "title": "Çoklu ortam ögelerine yönelik çözümleme yapabilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.18/a",
+            "letter": "a",
+            "text": "Çoklu ortam ögelerini belirler."
+          },
+          {
+            "id": "T.D.5.18/b",
+            "letter": "b",
+            "text": "Ögeler arasındaki anlam ilişkilerini (eş anlam oluşturma, anlamı destekleme veya tek başına anlam oluşturma) belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Yazı, ses ve görsel gibi ögelerin bir arada kullanıldığı ortamlar, çoklu ortamlardır. Yazıyla birlikte kullanılan ses ve/veya görseller, bazen yazının ilettiği mesajı desteklerken (anlamı destekleme) bazen yazı olmadan mesaj iletir (tek başına anlam oluşturma). Bazı durumlarda ise ses ve/veya görsellerin ilettiği mesaj, yazınınkiyle aynıdır (eş anlam oluşturma).",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 36,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.19",
+        "grade": 5,
+        "title": "Dinlediğini/izlediğini özetleyebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.19/a",
+            "letter": "a",
+            "text": "Dinlediğinde/izlediğinde sunulan bilgileri çözümler."
+          },
+          {
+            "id": "T.D.5.19/b",
+            "letter": "b",
+            "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+          },
+          {
+            "id": "T.D.5.19/c",
+            "letter": "c",
+            "text": "Dinlediğindeki/izlediğindeki önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Özetleme sürecinde öğrenci, dinlediğinin/izlediğinin içeriğini oluşturan bilgileri dikkatle inceler. Bu bilgiler arasından, içeriğin özünü taşıyanları belirler; ayrıntı, örnek, açıklama gibi yardımcı unsurları eleyerek yalnızca dinlediğinin/izlediğinin ana içeriğini yansıtan bilgileri seçer. Seçtiği bilgileri kronolojik sıraya ya da düşünce akışına uygun biçimde düzenler. Son olarak bu bilgileri kendi ifadeleriyle, açık, sade ve özgün bir biçimde konuşmasına veya yazısına aktarır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 36,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.D.5.20",
+        "grade": 5,
+        "title": "Dinleme/izleme sürecini değerlendirebilme",
+        "fieldSkill": "DİNLEME/İZLEME",
+        "assessmentContext": "listening-viewing",
+        "processComponents": [
+          {
+            "id": "T.D.5.20/a",
+            "letter": "a",
+            "text": "Dinleme/izleme sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+          },
+          {
+            "id": "T.D.5.20/b",
+            "letter": "b",
+            "text": "Deneyimlediği süreçteki gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki çalışmalara aktararak dinleyici/izleyici kimliğinin gelişimine yön verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, dinleme/izleme sürecindeki güçlü ve gelişmeye açık yönlerini öğretmeninin, akranlarının görüşünü alarak veya bir değerlendirme aracı kullanarak gerekçeleriyle belirler. Deneyimlenen süreçteki güçlü yönlerini sonraki dinleme/izleme çalışmalarına yansıtır. Gelişmeye açık yönlerini ise destekleyecek tedbirler alır. Böylece etkili dinleyici/izleyici kimliğinin gelişimine yön verir. Dinleme/izleme sürecine ilişkin gelişimin izlenebilmesi için dinlediği/izlediği ürünlerden oluşan arşiv (film, müzik, fotoğraf albümü vb.) oluşturması desteklenir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 37,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.1",
+        "grade": 5,
+        "title": "Okumada materyal seçimini yönetebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.1/a",
+            "letter": "a",
+            "text": "Amacı, ilgi ve ihtiyaçları, materyalin özellikleri, faaliyetin süresi ve bilgiye erişim olanaklarını analiz ederek görüş oluşturur."
+          },
+          {
+            "id": "T.O.5.1/b",
+            "letter": "b",
+            "text": "Analiz sonuçları doğrultusunda metin ve diğer yardımcı materyalleri (sözlük, genel ağ, çalışma kâğıdı, grafik organize edici vb.) seçer."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 38,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.2",
+        "grade": 5,
+        "title": "Akıcı okuyabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [],
+        "gradeSpecificExplanation": "Akıcı okumanın ilk boyutu, okuyucunun kelimeleri doğru (kelimeyi ayırt etme, tanıma, seslendirme, anlamını bilme) okumasıdır. Akıcı okumanın sonraki boyutu ise okuma hızıdır. Akıcı okuyan bir öğrencinin okuma hızının normal konuşma hızına yakın olması beklenir. Bunların yanı sıra okuyucudan sesli okurken vurgu, tonlama ve duraklamaları okuduğu metnin türüne ve kullanılan noktalama işaretlerine göre düzenleyebilmesi beklenir. Öğretmenin özellikle sesli okumalarda bunu kontrol etmesi gerekir.Öğrenci sessiz okurken ise okuma hızı ve duraklamaları, anlamı yansıtacak biçimde düzenleyerek okumalıdır. Öğrencinin akıcı okuma düzeyi 5 ve 6. sınıflarda eğitim öğretim yılı başında yapılacak tanılama ölçümleri ile değerlendirilmeli, devam eden süreçte izleme amaçlı değerlendirmeler ile takip edilmelidir. Bunun için mevcut akıcı okuma rubrik ya da ölçeklerinden faydalanılabilir. Tanılama sonrasında akıcı okuma problemi olan öğrencilerin gelişimine yönelik adımlar atılarak takip edilmelidir. Özellikle yöntem ve teknik seçimleri bu öğrenciler dikkate alınarak yapılmalıdır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 38,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.3",
+        "grade": 5,
+        "title": "Okumada strateji, yöntem ve teknik seçimlerini yönetebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.3/a",
+            "letter": "a",
+            "text": "Amacı, ilgi ve ihtiyaçları, materyalin özellikleri, faaliyetin süresi ve bilgiye erişim olanaklarını analiz ederek görüş oluşturur."
+          },
+          {
+            "id": "T.O.5.3/b",
+            "letter": "b",
+            "text": "Analiz sonuçları doğrultusunda okurken kullanacağı strateji ve/veya yöntemi/tekniği seçer."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; okuma öncesinde amacı, ilgi ve ihtiyacı, metnin özellikleri, süre ve ihtiyaç duyması hâlinde farklı kaynaklardan bilgiye erişim olanaklarını analiz eder. Analiz sonuçlarından hareketle okuma sürecinde kullanacağı stratejiyi ve/veya yöntem ve tekniği seçer. Okumaya başladıktan sonra herhangi bir sorunla karşılaşırsa (metni anlamama, amacına ulaşamama vb.) seçimlerinde değişikliğe gidebilir. Öğrencinin strateji seçimi yapabilmesi için öncelikle stratejileri bağımsız olarak uygulayabilecek düzeye erişmesi gerekir. Bu kapsamda “metin yapılarının analizi ve bilgileri organize etme stratejisi”nin öğretimi Kademeli Sorumluluk Devri Modeli ile yapılır. Diğer stratejilerin (ön bilgileri harekete geçirme ve kullanma, tahmin etme, görselleştirme, çıkarım yapma, özetleme ve soru sorma) ise zorunlu olmamakla birlikte Kademeli Sorumluluk Devri Modeli ile öğretilmesi önerilir. Önceden öğretilen stratejilerin ilerleyen tema ve sınıf seviyelerinde uygun olanlarının seçilip kullanılması sağlanır. Öğrencinin farklı amaçlarla farklı materyalleri okuması gerekebilir. Ayrıca okuma becerisi düzeyi, öğrenciden öğrenciye farklılık gösterebilir. Bu sebeple öğrenci düzeyi, okunacak metin, okuma amacı vb.ne göre yöntem ve tekniklerden uygun olanının seçilip kullanılması sağlanır. Sesli, sessiz, koro hâlinde, grup hâlinde, tekrarlı, eşli, ezberleyerek, göz atarak, tahmin ederek, not alarak, işaretleyerek, özetleyerek, soru sorarak, tartışarak, eleştirel, hızlı, okuma tiyatrosu, vb. yöntem ve tekniklerinden uygun olanının seçilip kullanılması sağlanır. Öğretmen, seçim sürecinde öğrenciye rehberlik edebilir. İhtiyaç duyulması hâlinde bu yöntem ve tekniklerin nasıl kullanılacağı konusunda öğretmen rehberliğinde eğitim verilebilir. Akıcı okuma problemi olan öğrenci sayısının çok olduğu sınıflarda koro hâlinde okuma, okuma tiyatrosu, tekrarlı okuma, eşli okuma, arkadaşla okuma, ezberleme gibi akıcı okumayı geliştirmeye yönelik yöntem ve tekniklere ağırlık verilmeli; tüm okumalar, olabildiğince sesli olarak yapılmalıdır. Bu yöntem ve teknikler, öğrencinin seçeceği yöntem ve teknikler olmayıp öğretmen tarafından seçilip uygulanmalıdır. Okunan metindeki yüzey anlamı belirlemeye veya okuma öncesi, sırası ve sonrasında metindeki bilgileri organize etmeye imkân sağlayan göz atarak okuma, tahmin ederek okuma, not alarak okuma, işaretleyerek okuma, özetleyerek okuma vb. yöntem ve teknikler öğrencinin faaliyet analizi sonrasında seçim yapabileceği yöntem ve tekniklerdir. Metni daha detaylı ele almaya imkân sağlayan soru sorarak okuma, tartışarak okuma ve eleştirel okuma yöntem ve teknikleri derin anlamı belirleme amacıyla faaliyet analizi sonrasında öğrenci tarafından seçilebileceği gibi öğretmen tarafından da tercih edebilir. Bu yöntem ve tekniklerin nasıl kullanılacağı konusunda ihtiyaç duyulması hâlinde 6. sınıftan itibaren öğretmen rehberliğinde eğitim verilebilir. Ayrıca 7 ve 8. sınıflarda daha sık kullanılmaları sağlanmalıdır. Bilişsel Stratejiler: Ön bilgileri harekete geçirme ve kullanma, tahmin etme, özetleme, metin yapılarının analizi ve bilgileri organize etme (öyküleyici metin yapısı, sıralı-kronolojik metin yapısı).",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 38,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.4",
+        "grade": 5,
+        "title": "Okuyacağı metnin içeriğine yönelik tahminde bulunabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.4/a",
+            "letter": "a",
+            "text": "Okuyacağı metnin başlık, görsel ve/veya belirli bir bölümünden hareketle içerikle ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+          },
+          {
+            "id": "T.O.5.4/b",
+            "letter": "b",
+            "text": "Metnin içeriği veya sonraki bölümleriyle ilgili mantıklı tahminde bulunur."
+          },
+          {
+            "id": "T.O.5.4/c",
+            "letter": "c",
+            "text": "Tahminine yönelik gerekçelendirme yapar."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 39,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.5",
+        "grade": 5,
+        "title": "Metinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.5/a",
+            "letter": "a",
+            "text": "Metnin bağlamından söz varlığı unsurlarının anlamıyla ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+          },
+          {
+            "id": "T.O.5.5/b",
+            "letter": "b",
+            "text": "Söz varlığı unsurlarının anlamına ilişkin mantıklı tahminde bulunur."
+          },
+          {
+            "id": "T.O.5.5/c",
+            "letter": "c",
+            "text": "Tahminin doğruluğunu kaynaklardan (sözlük, başvuru kitapları, genel ağ vb.), ebeveyn veya öğretmenden yardım alarak kontrol edip yargıya ulaşır."
+          }
+        ],
+        "gradeSpecificExplanation": "Okuma sürecinde gerekirse söz varlığı unsurunun geçtiği cümlenin öncesinin ve/veya sonrasının tekrar okunması önerilerek öğrenciye rehberlik edilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 39,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.6",
+        "grade": 5,
+        "title": "Metnin yüzey anlamını belirleyebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.6/a",
+            "letter": "a",
+            "text": "Metin ve varsa ona eşlik eden görsellerden hareketle bağlama dair ipuçlarını bulur."
+          },
+          {
+            "id": "T.O.5.6/b",
+            "letter": "b",
+            "text": "Metinde doğrudan verilen bilgileri (tanımı verilen kavram, düşünce, yönerge, iletilmek istenen mesaj, açıkça ifade edilen ana fikir vb.) belirler."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 39,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.7",
+        "grade": 5,
+        "title": "Görselle iletilen anlamı belirleyebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.7/a",
+            "letter": "a",
+            "text": "Görseldeki unsurlardan hareketle anlama ilişkin ipuçlarını bulur."
+          },
+          {
+            "id": "T.O.5.7/b",
+            "letter": "b",
+            "text": "Ön bilgileri ve ipuçlarından hareketle açık ve/veya örtük olarak iletilen mesajı belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, metne eşlik eden veya bağımsız olarak sunulan görsellerdeki unsurları inceler ve anlama ulaşmak için ipuçlarını bulur. Ön bilgileri ve ipuçlarından hareketle (varsa metinden de yararlanarak) görselde yer alan açık ve örtük iletileri belirler. Tüm sınıf seviyelerinde resim, fotoğraf, tablo, grafik (pasta, sütun, çizgi vb.), harita ve kroki, grafik simge, karikatürden yararlanılır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 39,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.8",
+        "grade": 5,
+        "title": "Basit çıkarımlar yoluyla metnin derin anlamını belirleyebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.8/a",
+            "letter": "a",
+            "text": "Metnin sınırlı bir bölümünden ve varsa görselden yararlanarak bağlama dair ipuçlarını bulur."
+          },
+          {
+            "id": "T.O.5.8/b",
+            "letter": "b",
+            "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, basit çıkarıma dayalı anlam oluştururken metnin sınırlı bir bölümünden [bir veya birkaç cümle, bir paragraf, vurgulama şekilleri (italik, koyu, renkli, altı çizili vb.)] veya o sınırlı bölüme eşlik eden bir görselden kanıt toplar. Topladığı kanıtlar ile ön bilgilerini ilişkilendirerek bir sonuca ve/veya yargıya ulaşır. Öğrencinin çıkarımlarına yönelik metinden kanıt göstermesi ve ön bilgilerinden yola çıkarak uygun gerekçe sunması beklenir. Öğrenci, basit çıkarımlar yoluyla metnin yardımcı düşüncelerini, metnin sınırlı bölümünde geçen bir düşünce veya olaydan hareketle doğrudan verilmeyen nedeni, koşulu, amacı, sonucu, ihtimali; kahramanın amacını, belirli bir davranışının sebebini, anlık duygu ve düşüncelerini, belirli özelliklerini vb. belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 39,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.9",
+        "grade": 5,
+        "title": "Üst düzey çıkarımlar yoluyla metnin derin anlamını belirleyebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.9/a",
+            "letter": "a",
+            "text": "Metnin bütününden ve varsa görselden yararlanarak bağlama dair ipuçlarını bulur."
+          },
+          {
+            "id": "T.O.5.9/b",
+            "letter": "b",
+            "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, üst düzey çıkarıma dayalı anlam oluştururken metnin bütününden kanıt toplar. Topladığı kanıtlar ile ön bilgilerini ilişkilendirerek bir sonuca ve/veya yargıya ulaşır. Öğrencinin çıkarımlarına yönelik metinden kanıt göstermesi ve ön bilgilerinden yola çıkarak uygun gerekçe sunması beklenir. Öğrenci, metinde doğrudan verilmeyen konuyu, ana fikri veya ana duyguyu, sonucu; kahramanların karakter özelliklerini, kahramanların veya kaynağın amacını, bir düşünce ve davranışının sebebini vb. belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 39,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.10",
+        "grade": 5,
+        "title": "Okuduklarını karşılaştırabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.10/a",
+            "letter": "a",
+            "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+          },
+          {
+            "id": "T.O.5.10/b",
+            "letter": "b",
+            "text": "Belirlediği özelliklerdeki benzerlikleri listeler."
+          },
+          {
+            "id": "T.O.5.10/c",
+            "letter": "c",
+            "text": "Belirlediği özelliklerdeki farklılıkları listeler."
+          }
+        ],
+        "gradeSpecificExplanation": "Karşılaştırma becerisine yönelik çalışmalar iki şekilde yapılabilir. Birincisinde metnin kendi içinde karşılaştırma yapılır. Öğrenci, verilen veya belirlenen bir unsurun (duygu, düşünce, görüş, kahraman, dil kullanımı vb.) metnin farklı bölümlerinde ne şekilde veya hangi özellikleri gösterecek şekilde geçtiğini belirler. Daha sonra bu özellikleri; önem, doğruluk, güvenirlik, öncelik-sonralık veya belirlenen başka bir yönden benzerlik ve farklılıkları ortaya koyarak karşılaştırır. İkincisinde ise metinler arası karşılaştırma yapılır. Öğrenci okuduğu metin ile daha önce okuduğu veya dinlediği/izlediği bir metni; içerik, dil, yapı veya kaynağı bakımından karşılaştırır. Öğrenci önce okuduğu metni ve onunla karşılaştıracağı diğer metni belirlenen unsurun detayları açısından inceler, bu unsura ilişkin detayları her iki metin için ayrı ayrı belirler. Devamında belirlediği detaylardan hareketle benzerlikleri ve farklılıkları ortaya koyarak karşılaştırmayı yapar. Metinler arası karşılaştırmada her sınıf seviyesinde bir unsura odaklanılır ancak 6, 7 ve 8. sınıflarda gerek görülmesi hâlinde önceki sınıf seviyelerinde odaklanılan unsurlara da yer verilebilir. Metinler arası karşılaştırmada, okunan metinler ile diğer metinler içerik (şahıs ve/veya varlıklar ile bunların davranışları, karakter özellikleri, olay vb.; ileri sürülen görüşler, ana düşünce ve yardımcı düşünceler, seçilen örnekler vb.) açısından karşılaştırılır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 40,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.11",
+        "grade": 5,
+        "title": "Metindeki unsurları sınıflandırabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.11/a",
+            "letter": "a",
+            "text": "Sınıflandırma ölçütüne karar verir."
+          },
+          {
+            "id": "T.O.5.11/b",
+            "letter": "b",
+            "text": "Metni ölçüte göre inceler."
+          },
+          {
+            "id": "T.O.5.11/c",
+            "letter": "c",
+            "text": "Metindeki unsurları ölçüte göre gruplandırır."
+          },
+          {
+            "id": "T.O.5.11/ç",
+            "letter": "ç",
+            "text": "Oluşturulan grupları adlandırır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, metnin unsurlarını (metinde geçen kavram, nesne, varlık, bilgi, olay veya durumlar) çeşitli özellikleri (tür, nitelik, gerçek-hayal ürünü olma durumu, öznellik-nesnellik, öncelik-sonralık veya belirlenecek başka bir özellik) bakımından sınıflandırır. Ölçüt, verilenler arasından seçilebileceği gibi öğrenci tarafından da belirlenebilir. Sınıflandırma sonuçlarını liste, tablo, grafik veya şekillerden uygun olanıyla sunabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 40,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.12",
+        "grade": 5,
+        "title": "Metni yorumlayabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.12/a",
+            "letter": "a",
+            "text": "Metindeki olay, bilgi, durum vb.ni inceler."
+          },
+          {
+            "id": "T.O.5.12/b",
+            "letter": "b",
+            "text": "Metindeki olay, bilgi, durum vb.ni yazarın, okurun veya bunların dışında bir başkasının bakış açısını dikkate alıp genişleterek veya daraltarak dönüştürür."
+          },
+          {
+            "id": "T.O.5.12/c",
+            "letter": "c",
+            "text": "Metindeki olay, bilgi, durum vb.ni seçilen bakış açısıyla kendine özgü bir biçimde yeniden ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrencinin okuduğu metinde yer alan olay, bilgi, durum vb.ni inceleme aşamasında metnin hem yüzey hem de derin anlamına hâkim olması gerekmektedir. Öğrenci; metindeki olay, bilgi, durum vb.ni belirli bir bakış açısıyla (yazarın bakış açısı, okur olarak kendi öznel veya tarafsız bakış açısı ya da bunların dışında başka bir bakış açısı) detaylandırır veya genellemeler yaparak bunlara açıklık getirir. Böylece içeriği, belirlenen bakış açısıyla görerek söz konusu bakış açısına göre anlam üretmiş olur.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 40,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.13",
+        "grade": 5,
+        "title": "Öyküleyici metinde hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.13/a",
+            "letter": "a",
+            "text": "Şahıs ve/veya varlık kadrosunu, mekânı, zamanı ve olay örgüsünü belirler."
+          },
+          {
+            "id": "T.O.5.13/b",
+            "letter": "b",
+            "text": "Hikâye unsurları arasındaki ilişkiyi belirler."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 40,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.14",
+        "grade": 5,
+        "title": "Bilgilendirici metinde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.14/a",
+            "letter": "a",
+            "text": "Metin yapısından hareketle önemli bilgileri belirler."
+          },
+          {
+            "id": "T.O.5.14/b",
+            "letter": "b",
+            "text": "Bilgiler arasındaki ilişkiyi ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Metni okuma sürecinde öğrenci; bilgilendirici metinlerde sunulan önemli bilgileri belirlemeye yönelik çözümleme yapar. Bu süreçte öğrencinin, önemli bilgilerin belirlenmesini kolaylaştıran metin yapılarından yola çıkması sağlanır. Öğrenci, metin yapılarına göre organize edilerek sunulan önemli düşünce, kavram ve durumları belirler. 5, 6 ve 7. sınıf seviyelerinde belirli metin yapılarına odaklanılır. Gerek görülmesi hâlinde 6. sınıftan itibaren önceki sınıf seviyelerinde işlenilen metin yapılarının kullanımına yönelik çalışmalara da yer verilebilir. Çalışmalar paragraf düzeyinde değil metin düzeyinde yapılacak olup bu çalışmalarda mümkün olduğunca kısa metinler tercih edilir. Sıralı-kronolojik metin yapısı",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 41,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.15",
+        "grade": 5,
+        "title": "Metnin anahtar kelimelerini belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.15/a",
+            "letter": "a",
+            "text": "Metnin içeriğini yansıtan anahtar kelimeleri belirler."
+          },
+          {
+            "id": "T.O.5.15/b",
+            "letter": "b",
+            "text": "Anahtar kelimelerin metinle ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Anahtar kelimeler, metnin içeriğini en net yansıtan kelimelerdir. Bunlar, metinde açıkça yer alan kelimeler olabileceği gibi metinde yer almamasına rağmen içeriği yansıtan başka kelimeler de olabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 41,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.16",
+        "grade": 5,
+        "title": "Metnin bölümlerini belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.16/a",
+            "letter": "a",
+            "text": "Metnin türüne uygun olarak giriş, gelişme, sonuç veya serim, düğüm, çözüm bölümlerini belirler."
+          },
+          {
+            "id": "T.O.5.16/b",
+            "letter": "b",
+            "text": "Metnin bölümlerinin birbirleriyle bağlantısını belirler."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, metnin öyküleyici veya bilgilendirici metin olma durumunu dikkate alarak metnin bölümlerini belirler. Bölümleri belirledikten sonra bölümler arasındaki geçişlerin uygun bir şekilde yapılıp yapılmadığı ve aralarında olay veya düşünce akışı bakımından tutarlılık olup olmadığı üzerinde durarak bölümlerin birbirleriyle bağlantısını ortaya koyar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 41,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.17",
+        "grade": 5,
+        "title": "Şiirin biçim özelliklerini belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.17/a",
+            "letter": "a",
+            "text": "Okuduğu şiirin biçim özelliklerini belirler."
+          },
+          {
+            "id": "T.O.5.17/b",
+            "letter": "b",
+            "text": "Şiirin biçim özelliklerinin birbirleriyle ve şiirsel söyleyişle ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Şiirin dış yapı özellikleri ve ahenk unsurları üzerinde durulur. Sınıf seviyesine bağlı olarak öğrenci; şiirin mısra ve dörtlük gibi düzyazıdan ayrılan yönlerini ve ahenk unsurlarını belirler. Belirlediği dış yapı özelliklerinin veya ahenk unsurlarının birbirleriyle ve şiirsel söyleyişle ilişkisini ortaya koyar. Mısra, dörtlük gibi şiire ait dış yapı özelliklerinden yola çıkılarak şiirin düzyazıdan ayrılan yönleri üzerinde durulur.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 41,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.18",
+        "grade": 5,
+        "title": "Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.18/a",
+            "letter": "a",
+            "text": "Yazarın başvurduğu düşünceyi geliştirme yollarını belirler."
+          },
+          {
+            "id": "T.O.5.18/b",
+            "letter": "b",
+            "text": "Düşünceyi geliştirme yollarının içerikle ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Yazarın başvurduğu düşünceyi geliştirme yolları, metindeki örnekler üzerinden somutlaştırılır. Böylece öğrencinin kullanılan düşünceyi geliştirme yollarını somut olarak görmesi ve belirlemesi sağlanır. Öğrenci, belirlediği düşünceyi geliştirme yollarının metnin içeriğiyle olan ilişkisini özellikle anlatıma sağladığı katkıdan hareketle ortaya koyar. Tanımlama, karşılaştırma, benzetme ve örneklendirme.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 41,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.19",
+        "grade": 5,
+        "title": "Metindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.19/a",
+            "letter": "a",
+            "text": "Okuduğundaki söz sanatlarını belirler."
+          },
+          {
+            "id": "T.O.5.19/b",
+            "letter": "b",
+            "text": "Söz sanatlarının metnin anlatımıyla ilişkisini ortaya koyar."
+          }
+        ],
+        "gradeSpecificExplanation": "Yazarın kullandığı söz sanatları, metindeki örnekler üzerinden somutlaştırılır. Böylece öğrencinin kullanılan söz sanatlarını somut olarak görmesi ve belirlemesi sağlanır. Öğrenci, belirlediği söz sanatlarının metnin anlatımıyla olan ilişkisini özellikle anlatıma sağladığı katkıdan hareketle ortaya koyar. Kişileştirme, konuşturma ve benzetme.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 42,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.20",
+        "grade": 5,
+        "title": "Metinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.20/a",
+            "letter": "a",
+            "text": "Metnin temayla ilgili söz varlığı unsurlarını belirler."
+          },
+          {
+            "id": "T.O.5.20/b",
+            "letter": "b",
+            "text": "Söz varlığı unsurlarının anlam ilişkilerini inceler."
+          }
+        ],
+        "gradeSpecificExplanation": "Belirlenen söz varlığı unsurlarının metnin bağlamındaki anlamı; sözlük, ansiklopedi veya erişilebilir diğer kaynaklardaki anlamları üzerinde durulur. Kelime ve/veya kelime grubunun kavram alanına (eş, yakın, zıt, terim, gerçek, mecaz anlamlı kelimeler; eş sesli, çağrıştırdığı kelimeler, atasözü, deyim, kalıp sözler, ikileme, pekiştirme) giren kelime veya kelime grupları üzerinde durulur. Varsa kelime ve/veya kelime grubunun görsel karşılığının (resim, işaret, emoji vb.) tespit edilmesi sağlanır. Yabancı dillerden alınan ve dilimizde henüz yaygınlaşmamış kelimelerin Türkçelerini belirlemesi sağlanır.\nEş, yakın, zıt anlamlı ve eş sesli kelimeler; çağrıştırdığı kelimeler, atasözü, deyim, kalıp sözler, ikileme, pekiştirme.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 42,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.21",
+        "grade": 5,
+        "title": "Okuduğunu özetleyebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.21/a",
+            "letter": "a",
+            "text": "Metinde sunulan bilgileri çözümler."
+          },
+          {
+            "id": "T.O.5.21/b",
+            "letter": "b",
+            "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+          },
+          {
+            "id": "T.O.5.21/c",
+            "letter": "c",
+            "text": "Metindeki önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Özetleme sürecinde öğrenci, metnin içeriğini oluşturan bilgileri dikkatle inceler. Bu bilgiler arasından, içeriğin özünü taşıyanları belirler; ayrıntı, örnek, açıklama gibi yardımcı unsurları eleyerek yalnızca metnin ana içeriğini yansıtan bilgileri seçer. Seçtiği bilgileri kronolojik sıraya ya da düşünce akışına uygun biçimde düzenler. Son olarak bu bilgileri kendi ifadeleriyle, açık, sade ve özgün bir biçimde konuşmasına veya yazısına aktarır. Böylece içerik, anlam bütünlüğü korunarak kısaltılır ve yeniden ifade edilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 42,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.O.5.22",
+        "grade": 5,
+        "title": "Okuma sürecini değerlendirebilme",
+        "fieldSkill": "OKUMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.O.5.22/a",
+            "letter": "a",
+            "text": "Okuma sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+          },
+          {
+            "id": "T.O.5.22/b",
+            "letter": "b",
+            "text": "Deneyimlediği süreçteki gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki çalışmalara aktararak okur kimliğinin gelişimine yön verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, okuma sürecindeki güçlü ve gelişmeye açık yönlerini öğretmeninin, akranlarının görüşünü alarak veya bir değerlendirme aracı kullanarak gerekçeleriyle belirler. Deneyimlenen süreçteki güçlü yönlerini sonraki okuma çalışmalarına yansıtır. Gelişmeye açık yönlerini ise destekleyecek tedbirler alır. Böylece etkili okur kimliğinin gelişimine yön verir. Okuma sürecine ilişkin gelişimin izlenebilmesi için okuduğu ürünlerden oluşan arşiv (kitaplık, kütüphane vb.) oluşturması desteklenir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 44,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.1",
+        "grade": 5,
+        "title": "Konuşma sürecini yönetebilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.1/a",
+            "letter": "a",
+            "text": "Konuşmayı başlatma, sürdürme, sonlandırmayla ilgili selam, hitap vb. kalıp ifadeleri kullanır."
+          },
+          {
+            "id": "T.K.5.1/b",
+            "letter": "b",
+            "text": "Söz sırası alır ve/veya verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci konuşma sürecinde bağlama uygun olarak hedef kitleye, ortama vb. değişkenlere uygun selamlaşma ve hitap ifadelerini kullanarak konuşmayı başlatma, sürdürme ve sonlandırma ifadelerine yer verir. Söz sırası ve bağlama uygun şekilde tepki vererek (soru sorma, uygun beden dilini kullanma, sesle anlam üretme, duygu ve düşüncesini dile getirme, anlamadığı noktaların açıklanmasını isteme vb.) iletişimi sürdürür.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 45,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.2",
+        "grade": 5,
+        "title": "Konuşmada yöntem ve teknik seçimlerini yönetebilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.2/a",
+            "letter": "a",
+            "text": "Konuşma türü (sözlü üretim veya sözlü etkileşim), amacı, süresi, ilgi ve ihtiyaçlarını analiz ederek görüş oluşturur."
+          },
+          {
+            "id": "T.K.5.2/b",
+            "letter": "b",
+            "text": "Analiz sonuçları doğrultusunda konuşurken kullanacağı yöntemi ve/veya tekniği seçer."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; konuşma türü, amacı, ilgi ve ihtiyacı, süre vb.ne göre hangi yöntem ve tekniği kullanacağına karar verir. Konuşma sırasında gerektiğinde seçimleri üzerinde değişiklik yapar. Öğrencinin farklı amaçlarla farklı bağlamlarda konuşması gerekebilir. Ayrıca konuşma becerisi düzeyi, öğrenciden öğrenciye farklılık gösterebilir. Bu sebeple öğrenci düzeyi, konuşma türü, konuşma amacı vb.ne göre yöntem ve tekniklerden uygun olanının seçilip kullanılması sağlanır. Temel yöntem ve teknikler arasında; soru-cevap, katılımlı konuşma, empati kurarak konuşma, tartışma, güdümlü konuşma, eleştirel konuşma, kelime ve kavram havuzundan seçerek konuşma, serbest konuşma vb. yer almaktadır. Öğretmen, seçim sürecinde öğrenciye rehberlik edebilir. İhtiyaç duyulması hâlinde bu yöntem ve tekniklerin nasıl kullanılacağı konusunda öğretmen rehberliğinde eğitim verilebilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 45,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.3",
+        "grade": 5,
+        "title": "Konuşmasında amaç ve içeriğe yönelik seçimlerini yönetebilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.3/a",
+            "letter": "a",
+            "text": "Konuşma amacını, konusunu, türünü ve anlatım biçimini belirler."
+          },
+          {
+            "id": "T.K.5.3/b",
+            "letter": "b",
+            "text": "Amaç, konu, tür ve anlatım biçimi tercihleri doğrultusunda konuşmasını sürdürür."
+          }
+        ],
+        "gradeSpecificExplanation": "Konuşma sürecinde öğrencinin amaç, konu, tür ve anlatım biçimini belirlemede özgür olması, bireysel gelişimini ve kendini ifade becerisini destekleyen bir eylemdir. Bu doğrultuda kendi yaşantılarından, ilgi alanlarından ve duygularından yola çıkarak öğrenciye konu seçme fırsatı sunulmalıdır. Öğrencinin okuduğu bir kitap, izlediği bir film ya da tiyatro oyununu kendi alımlaması doğrultusunda anlatması; tanık olduğu bir olayı paylaşması; ruh hâlini, duygu ve düşüncelerini ifade etmesi; eğlence ve mizah içeren konuşmalar yapması; amaçlı, özgün ve bağlama uygun konuşma becerileri geliştirmesi desteklenmelidir. Tür seçimi aşamasında bireysel çalışmalarda sözlü üretime, grup çalışmalarında ise sözlü etkileşime yer verilmelidir. Anlatım biçimlerinin öğretimi 3. Tabloda belirtilen sınıflandırmaya göre yapılandırılmalıdır. Konuşma amacını (bilgilendirme, olaya dayalı anlatım, mizahi) göz önüne alarak içeriğe yönelik seçim yapar. Olaya dayalı, betimleyici, tanıtma, sıralı-kronolojik anlatım biçimlerinden seçerek kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 45,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.4",
+        "grade": 5,
+        "title": "İletişimi sürdürmek amacıyla soru sorabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.4/a",
+            "letter": "a",
+            "text": "Bağlamdaki olay, bilgi, durumu belirler."
+          },
+          {
+            "id": "T.K.5.4/b",
+            "letter": "b",
+            "text": "Bağlamı ve karşısındakini dikkate alarak soru sorar."
+          }
+        ],
+        "gradeSpecificExplanation": "Konuşma sürecinde öğrenci; anlaşılmayan noktaları açıklığa kavuşturmak, araştırmak, keşfetmek vb. amaçlarıyla bağlama uygun soru sorar. Soru sorabilme becerisi çalışmalarında 6, 7 ve 8. sınıflarda gerekli görülmesi hâlinde önceki sınıf seviyelerinde odaklanılan soru ifadelerine yer verilir. Temel soru ifadelerini (ne, nerede, ne zaman, nasıl, neden, kim, mi vb.) kullanarak soru sorar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 46,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.5",
+        "grade": 5,
+        "title": "Konuşmasında çoklu ortam ögeleriyle içerik oluşturabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.5/a",
+            "letter": "a",
+            "text": "Konuşmasında kullanacağı çoklu ortam ögelerini (fotoğraf, resim, tablo, grafik, harita, ses, müzik, video vb.) belirler."
+          },
+          {
+            "id": "T.K.5.5/b",
+            "letter": "b",
+            "text": "Ögelerin işlevlerini (eş anlam oluşturma, destekleme, tek başına anlam verme) belirler."
+          },
+          {
+            "id": "T.K.5.5/c",
+            "letter": "c",
+            "text": "Çoklu ortam ögelerini içerikle ilişkilendirerek konuşmasında kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, kullanacağı çoklu ortam ögelerini ve bu ögelerin işlevlerini belirler. Bu işlevler; eş anlam oluşturma (konuşmacının söylediğini farklı göstergelerle tekrarlama), anlamı destekleme (tek başına anlam oluşturmasa da konuşma içeriğini destekleme veya pekiştirme), tek başına anlam oluşturma (konuşmayla ifade edilmeyen bir mesajı sunarak ifadeye yeni bir anlam katmanı ekleme) şeklinde sınıflandırılır. İşleve karar verme aşaması sayesinde sadece gerekli ve amaca hizmet eden çoklu ortam ögelerinin kullanılması amaçlanır. Son aşamada öğrenci, seçtiği çoklu ortam ögelerini konuşma içeriğiyle ilişkilendirerek sunar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 46,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.6",
+        "grade": 5,
+        "title": "Yaratıcı konuşma yapabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.6/a",
+            "letter": "a",
+            "text": "Alışılmışın dışında konu, varlık vb. unsurları belirler."
+          },
+          {
+            "id": "T.K.5.6/b",
+            "letter": "b",
+            "text": "Kurguladığı unsurları birbirleriyle ilişilendirir."
+          },
+          {
+            "id": "T.K.5.6/c",
+            "letter": "c",
+            "text": "Bunları gözlem, deneyim, hayal gücüyle vb. zenginleştirerek özgün bir anlatım oluşturur."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci konuşmasında kullanmak üzere konu, olay örgüsü/düşünce akışı, şahıs/varlık kadrosu, mekân ve zamanı alışılmışın dışında nitelikler taşıyacak şekilde kurgular. Kurguladığı unsuları olay veya düşünce akışına uygun şekilde birbirleriyle ilişkilendirir. Kurgusunu zenginleştirmek için gözlemlerinden, deneyimlerinden veya hayal gücünden yararlanır ve özgün anlatımlar oluşturur. Alışılmış kalıpların dışında geriye dönüş, zaman sıçraması, beklenmedik son, metafor vb.ni kullanır. Yaratıcı konuşma becerisini geliştirmede nesne üzerinden konuşma yapma, doğaçlama, rol oynama gibi yaratıcı drama teknikleriyle konuşmayı yapılandırma, yaratıcı anlatı motifleriyle hikâye kurgulama, yabancılaştırma (aynı olaya farklı bakış açılarından bakma), tarihselleştirme (güncel bir olayı geçmişte yaşanmış gibi anlatma) gibi stratejilerden yararlanılabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 46,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.7",
+        "grade": 5,
+        "title": "Hazırlıksız konuşma yapabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.7/a",
+            "letter": "a",
+            "text": "Çıkış noktasından ve ön bilgilerinden hareketle kısa süreli zihinsel planlama yapar."
+          },
+          {
+            "id": "T.K.5.7/b",
+            "letter": "b",
+            "text": "Doğaçlama yoluyla bağlama uygun ve doğal bir biçimde konuşur."
+          }
+        ],
+        "gradeSpecificExplanation": "Hazırlıksız konuşma yapabilme, anlık iletişim durumlarında esneklik, açık fikirlilik ve sosyal farkındalığı geliştirmeyi amaçlayan bir beceri şeklinde yapılandırılmıştır. Öğrenci, kendi ürettiği veya kendisine sunulan bir çıkış noktasından (cümle, görsel, rol kartı, örnek olay, nesne, şarkı vb.) ve ön bilgilerinden hareketle kısa süre içinde zihinsel planlama yapar. Bu planlama süreciyle konuşmasına bir yön vererek içeriğini tutarlı (konudan sapmadan, gereksiz ifadelere yer vermeden, eksiksiz vb.) bir şekilde ifade eder.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 46,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.8",
+        "grade": 5,
+        "title": "Konuşmasında sesini uygun şekilde kullanabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [],
+        "gradeSpecificExplanation": "Öğrencinin sesini bilinçli ve etkili biçimde kullanma becerisini geliştirmesi beklenir. Bu doğrultuda öğrenci; nefes kontrolü, doğru telaffuz, sesin şiddetini ayarlama ve doğru vurgu-tonlama gibi temel alt becerileri yapılandırır.\nNefes kontrolünü diyafram aracılığıyla sağlar. Sesleri doğru boğumlayarak anlaşılır konuşma çalışmaları yapar. Kelimeleri doğru telaffuz eder. İşitilebilir bir ses düzeyinde, dinleyici kitlesinin büyüklüğüne ve mekâna göre sesini alçaltıp, yükselterek konuşur. Duraklayarak veya ses tonuna duygu katarak konuşma alıştırmaları yapar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 47,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.9",
+        "grade": 5,
+        "title": "Konuşmasında tahminlerinden yararlanabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.9/a",
+            "letter": "a",
+            "text": "Konuşmasında ele alacağı olay, bilgi ya da durumu ön bilgileriyle ilişkilendirir."
+          },
+          {
+            "id": "T.K.5.9/b",
+            "letter": "b",
+            "text": "İlişkilendirmelerden hareketle olay, bilgi ya da duruma yönelik mantıklı tahminde bulunur."
+          },
+          {
+            "id": "T.K.5.9/c",
+            "letter": "c",
+            "text": "Konuşmasında tahminlerine yer verir."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 47,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.10",
+        "grade": 5,
+        "title": "Konuşmasında karşılaştırma yapabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.10/a",
+            "letter": "a",
+            "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+          },
+          {
+            "id": "T.K.5.10/b",
+            "letter": "b",
+            "text": "Özellikler arasındaki benzerlikleri tespit ederek konuşmasında kullanır."
+          },
+          {
+            "id": "T.K.5.10/c",
+            "letter": "c",
+            "text": "Özellikler arasındaki farklılıkları tespit ederek konuşmasında kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; dinlediği/izlediği içerikler, okuduğu metinler veya günlük yaşantısından yola çıkarak karşılaştırma yapar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 47,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.11",
+        "grade": 5,
+        "title": "Konuşmasında sınıflandırma yapabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.11/a",
+            "letter": "a",
+            "text": "Sınıflandırma ölçütüne karar verir."
+          },
+          {
+            "id": "T.K.5.11/b",
+            "letter": "b",
+            "text": "Konuşma içeriğindeki unsurları ölçüte göre ayırır."
+          },
+          {
+            "id": "T.K.5.11/c",
+            "letter": "c",
+            "text": "Unsurları ayırt edici özelliklerinden hareketle gruplandırır."
+          },
+          {
+            "id": "T.K.5.11/ç",
+            "letter": "ç",
+            "text": "Gruplamaları adlandırarak konuşmasında sınıflandırmaya yer verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci konuşma sürecinde içeriğe bağlı olarak kullanacağı kavram, nesne, olay, bilgi, durum gibi unsurları; tür, nitelik, gerçek-hayal ürünü olma, öznellik-nesnellik, öncelik-sonralık gibi ölçütlere göre sınıflandırır. Sınıflandırma sonuçlarını uygun durumda liste, tablo, grafik veya şekillerle görsel olarak destekleyerek konuşmasına dâhil eder. Bu yapıları konuşmanın bütünlüğü içinde anlamlı bir yer tutacak biçimde kullanarak konuşmasının hem içeriksel hem de biçimsel derinliğini artırır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 48,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.12",
+        "grade": 5,
+        "title": "Yorumunu sözlü olarak ifade edebilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.12/a",
+            "letter": "a",
+            "text": "Yorumlayacağı olay, bilgi, durum vb.ni inceler."
+          },
+          {
+            "id": "T.K.5.12/b",
+            "letter": "b",
+            "text": "Olay, bilgi, durum vb.ni bağlamdan kopmadan, farklı bakış açısıyla, genişleterek veya daraltarak dönüştürür."
+          },
+          {
+            "id": "T.K.5.12/c",
+            "letter": "c",
+            "text": "Olay, bilgi, durum vb.ni belirlenen bakış açısıyla kendine özgü biçimde konuşmasında yeniden ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; yorumlayacağı olay, bilgi, durum vb.ni dikkatle inceler. Dönüştürme aşamasında olay, bilgi, durum vb.ni farklı kişi ve/veya karakterlerin bakış açısıyla metni genişletme, sadeleştirme vb. yollarla dönüştürür.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 48,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.13",
+        "grade": 5,
+        "title": "Sözlü olarak özetleyebilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.13/a",
+            "letter": "a",
+            "text": "Olay, bilgi, durum vb.ni çözümler."
+          },
+          {
+            "id": "T.K.5.13/b",
+            "letter": "b",
+            "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+          },
+          {
+            "id": "T.K.5.13/c",
+            "letter": "c",
+            "text": "Önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, özetleme sürecinde anı, deneyim, olay, bilgi, durum vb.ni dikkatle inceler. İnceledikleri arasından, içeriğin özünü taşıyanları belirler; ayrıntı, örnek, açıklama gibi yardımcı unsurları eleyerek yalnızca ana içeriği yansıtan bilgileri seçer. Seçtiği bilgileri kronolojik sıraya ya da düşünce akışına uygun biçimde düzenler. Son olarak bu bilgileri kendi ifadeleriyle, açık, sade ve özgün bir biçimde konuşmasına aktarır. Özetleme çalışmalarında öğrencinin anı ve deneyimleri; içinde bulunduğu durum ve olaylar; dinledikleri/izledikleri ve okudukları konu edinilir. Sözlü olarak özetleme; anlama, düşünceyi yapılandırma ve bilgiyi etkili biçimde aktarma becerilerini geliştirir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 48,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.14",
+        "grade": 5,
+        "title": "Sözlü olarak tartışabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.14/a",
+            "letter": "a",
+            "text": "Düşüncelerini savunurken önermelerine yönelik mantıklı temellendirme yapar."
+          },
+          {
+            "id": "T.K.5.14/b",
+            "letter": "b",
+            "text": "Varsa söylenenlerdeki tutarsız, geçersiz görüş ve bilgiyi tespit eder."
+          },
+          {
+            "id": "T.K.5.14/c",
+            "letter": "c",
+            "text": "Doğru görüş ve bilgiyi kabul eder; tutarsız, geçersiz görüş ve bilgiyi çürütür."
+          }
+        ],
+        "gradeSpecificExplanation": "Tartışma sürecinde öğrenci, görüşlerini açık ve tutarlı bir şekilde ifade eder, düşüncelerini gerekçelere dayandırarak savunur. Karşıt görüşlerle karşılaştığında ise bunları ön yargısız biçimde değerlendirerek tutarsız, temelsiz veya geçerli görüş ve bilgiyi belirler. Bu beceri hem sözlü üretimde bir düşünceyi savunma ve geliştirme aracı olarak hem de sözlü etkileşimde yapıcı tartışma ve fikir alışverişi için kullanılır. Tartışmalar yüz yüze veya çevrim içi ortamlarda yapılabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 49,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.15",
+        "grade": 5,
+        "title": "Hazırlıklı konuşmasını yapılandırabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.15/a",
+            "letter": "a",
+            "text": "Konuşma sürecini planlar."
+          },
+          {
+            "id": "T.K.5.15/b",
+            "letter": "b",
+            "text": "Plana uygun hazırlık yapar."
+          },
+          {
+            "id": "T.K.5.15/c",
+            "letter": "c",
+            "text": "Konuşma içeriğine yönelik metin veya taslak hazırlar."
+          },
+          {
+            "id": "T.K.5.15/ç",
+            "letter": "ç",
+            "text": "Dinleyici/izleyici kitlesinden gelebilecek sorulara yönelik tahminde bulunur."
+          },
+          {
+            "id": "T.K.5.15/d",
+            "letter": "d",
+            "text": "Konuşmasını yapar."
+          }
+        ],
+        "gradeSpecificExplanation": "Hazırlıklı konuşmasını yapılandırabilmede öğrenci, konuşma planı yapar. Hazırlıklı konuşmanın planlama aşamasında amacı belirleme, hedef kitleyi analiz etme, zaman planlaması yapma, konuşmasının çatısını oluşturacak olan anahtar kelime ve/veya kelime gruplarını tespit etme ve varsa çoklu ortam araçlarının kullanım aşamalarını belirleme bileşenlerini tamamlar. Plana uygun hazırlık yapma aşamasında bir önceki aşamada yer alan bileşenleri hazırlar. Öğrenci, etkileşimli bir konuşma için konuşma sırasında karşılaşabileceği sorulara yönelik önceden tahminde bulunur ve bu sorulara vereceği cevaplar için kısa notlar hazırlar. Konuşma içeriğine yönelik hazırlanma sürecinde bileşenlerden hareketle bir taslak oluşturur. Bu taslaktan hareketle konuşmasını yapar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 49,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.16",
+        "grade": 5,
+        "title": "Düşünceyi geliştirme yollarını kullanarak konuşmasını yapılandırabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.16/a",
+            "letter": "a",
+            "text": "Kullanacağı düşünceyi geliştirme yollarını belirler."
+          },
+          {
+            "id": "T.K.5.16/b",
+            "letter": "b",
+            "text": "Düşünceyi geliştirme yollarını konuşma içeriğiyle uyumlu şekilde kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Düşünceyi geliştirme yollarından tanımlama, karşılaştırma, benzetme ve örneklemeyi kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 50,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.17",
+        "grade": 5,
+        "title": "Konuşmasını zenginleştirecek biçimde söz varlığını kullanabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.17/a",
+            "letter": "a",
+            "text": "Kullanacağı söz varlığı unsurlarını belirler."
+          },
+          {
+            "id": "T.K.5.17/b",
+            "letter": "b",
+            "text": "Söz varlığı unsurlarına bağlama uygun şekilde konuşmasında yer verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Türkçeyi doğru, güzel ve etkili kullandığı cümleler kurar. Konuşmasında yabancı dillerden alınan ve dilimizde henüz yaygınlaşmamış kelimelerin Türkçelerini kullanır. Söz varlığı unsurlarını (eş, yakın, zıt, terim, gerçek, mecaz anlamlı kelimeler; eş sesli, çağrıştırdığı kelimeler, atasözü, deyim, kalıp sözler, ikileme, pekiştirme) kullanmaya yönelik çalışmalar yapılır. Türkçeyi doğru, güzel ve etkili kullandığı cümleler kurar: Gereksiz sözcük kullanılmaması. Anlamca çelişen sözcüklerin bir arada kullanılmaması.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 50,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.18",
+        "grade": 5,
+        "title": "Konuşmasında açık ve örtük ifadeleri kullanabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.18/a",
+            "letter": "a",
+            "text": "Kullanacağı örtük ileti unsurlarını (söz sanatları, mecaz, deyim, atasözü ve diğer söz varlığı unsurları) belirler."
+          },
+          {
+            "id": "T.K.5.18/b",
+            "letter": "b",
+            "text": "Konuşmasında açık ve örtük iletilere bağlama uygun şekilde yer verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Söz sanatlarından kişileştirme, konuşturma ve benzetmenin yanı sıra örtük ileti unsurlarını kullanma ve iletileri açık ifade etmeye yönelik çalışmalar yapılır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 50,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.19",
+        "grade": 5,
+        "title": "Uygun bağlantı ifadelerini kullanabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [],
+        "gradeSpecificExplanation": "Öğrenci, bağlantı ifadelerini (ekleme ifade etme, sınırlandırma ifade etme, sonuca geldiğini ifade etme vb.) işlevlerine uygun biçimde kullanarak tutarlı içerikler oluşturur. Bağlantı ifadeleri ezberletilmez, ifadelerin cümleye kattığı anlam üzerinde durulur. Ekleme ifade etme Örnek ifade etme Zaman (öncelik-sonralık, eş zamanlılık) ifade etme Duygu ifade etme",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 51,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.20",
+        "grade": 5,
+        "title": "Konuşmasında beden dilini kullanabilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.20/a",
+            "letter": "a",
+            "text": "Dinleyicilerle/izleyicilerle göz teması kurar."
+          },
+          {
+            "id": "T.K.5.20/b",
+            "letter": "b",
+            "text": "Baş, el, kol, bacak ve bedenin genel duruşunu içeriğe uygun kullanır."
+          },
+          {
+            "id": "T.K.5.20/c",
+            "letter": "c",
+            "text": "İçeriğe uygun olarak yaygın yüz ifadelerini (şaşırma, kızgınlık, mutluluk vb.) kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci konuşma yapacağı mekânın özelliklerine uygun olarak kendi konumu, ışık, ses vb. unsurlara karar verir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 51,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.K.5.21",
+        "grade": 5,
+        "title": "Konuşma sürecini değerlendirebilme",
+        "fieldSkill": "KONUŞMA",
+        "assessmentContext": "speaking",
+        "communicationModes": [
+          "oral-production",
+          "oral-interaction"
+        ],
+        "processComponents": [
+          {
+            "id": "T.K.5.21/a",
+            "letter": "a",
+            "text": "Konuşma sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+          },
+          {
+            "id": "T.K.5.21/b",
+            "letter": "b",
+            "text": "Deneyimlediği süreçteki gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki çalışmalara aktararak konuşan kimliğinin gelişimine yön verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Konuşma sürecine yönelik öz yansıtma yapabilme ve kendini uyarlayabilme becerisi, bireyin konuşurken gösterdiği yeterlikleri gözden geçirmesini ve bu doğrultuda gelişim hedefleri belirlemesini kapsar. Öğrenci, konuşma sürecindeki güçlü ve gelişmeye açık yönlerini öğretmeninin, akranlarının görüşünü alarak veya bir değerlendirme aracı kullanarak gerekçeleriyle belirler. Deneyimlenen süreçteki güçlü yönlerini sonraki konuşmalarına yansıtır. Gelişmeye açık yönlerini ise destekleyecek tedbirler alır. Böylece konuşan kimliğinin gelişimine yön verir. Öğrencinin konuşma sürecine ilişkin gelişiminin izlenebilmesi için konuşmalarından oluşan arşiv (ses kaydı, konuşma metni, sunum videosu vb.) oluşturması desteklenir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 51,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.1",
+        "grade": 5,
+        "title": "Yazma sürecini yönetebilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.1/a",
+            "letter": "a",
+            "text": "Yazma şekli (yazılı üretim ve yazılı etkileşim), amacı, bağlamı ve olanakları doğrultusunda yazma içeriğini, hedef kitlesini, yazma ortamını ve araçlarını belirler."
+          },
+          {
+            "id": "T.Y.5.1/b",
+            "letter": "b",
+            "text": "Yazılı etkileşiminde yazışmayı başlatma, sürdürme, sonlandırmayla ilgili selam, hitap vb. kalıp ifadeleri kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, yazılı etkileşimde bağlama uygun olarak hedef kitleye, ortama vb. değişkenlere uygun selam ve hitap ifadelerini kullanarak yazışmayı başlatma, sürdürme ve sonlandırma ifadelerine yer verir. Söz sırası ve bağlama uygun şekilde tepki vererek (soru sorma, uygun grafik simgeyi kullanma, duygu ve düşüncesini dile getirme, anlamadığı noktaların açıklanmasını isteme vb.) iletişimi sürdürür.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 52,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.2",
+        "grade": 5,
+        "title": "Yazmada strateji, yöntem ve teknik seçimlerini yönetebilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.2/a",
+            "letter": "a",
+            "text": "Yazma şekli (yazılı üretim ve yazılı etkileşim), amacı, bağlamı ve olanaklarını analiz ederek görüş oluşturur."
+          },
+          {
+            "id": "T.Y.5.2/b",
+            "letter": "b",
+            "text": "Analiz sonuçları doğrultusunda yazarken kullanacağı strateji ve/veya yöntemi/tekniği seçer."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; yazma şekli, amacı, ilgi ve ihtiyacı, süre, bağlam ve olanakları vb.ne göre kullanacağı strateji ve/veya yöntem ve tekniğe karar verir. Yazma sırasında gerektiğinde seçimleri üzerinde değişiklik yapar. Yazma stratejileri; plan yapma, metin oluşturma (taslak yazma), gözden geçirme (değerlendirme ve düzenleme) ve paylaşma adımlarını içerir. Bu stratejiler, amaca ve koşullara göre birlikte ya da ayrı ayrı kullanılabilir. Stratejilerin öğretimi, öğretmen tarafından Kademeli Sorumluluk Devri Modeli ile yapılır. Öğretimi yapılan stratejiler, sonraki uygun yazma çalışmalarında öğrenci tarafından seçilip kullanılır. Öğrencinin farklı amaçlarla farklı bağlamlarda yazması gerekebilir. Ayrıca yazma becerisi düzeyi, öğrenciden öğrenciye farklılık gösterebilir. Bu sebeple öğrenci düzeyi, metin yapısı, yazma amacı vb.ne göre yöntem ve tekniklerden uygun olanının seçilip kullanılması sağlanır. Not alma, özet çıkarma, eleştirel yazma, yaratıcı yazma, serbest yazma, metin tamamlama, kelime ve/veya kavram havuzundan seçerek yazma, duyulardan veya metinden hareketle yazma, grupla yazma, kontrollü ve güdümlü yazma vb. yöntem ve teknikler seçilip kullanılabilir. Öğretmen, seçim sürecinde öğrenciye rehberlik edebilir. İhtiyaç duyulması hâlinde bu yöntem ve tekniklerin nasıl kullanılacağı konusunda öğretmen rehberliğinde eğitim verilebilir. Yazma sürecinde öğretimi yapılacak bilişsel stratejiler; planlama, metin oluşturma (taslak yazma), gözden geçirme (değerlendirme ve düzenleme) ve paylaşmadır. Bu stratejiler, yazma sürecinin amacına ve bağlamına göre bir arada ya da ayrı ayrı kullanılabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 52,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.3",
+        "grade": 5,
+        "title": "Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.3/a",
+            "letter": "a",
+            "text": "Yazma amacına uygun paragraf türü ve/veya metin yapısını belirler."
+          },
+          {
+            "id": "T.Y.5.3/b",
+            "letter": "b",
+            "text": "Seçtiği paragraf türünü ve/veya metin yapısını yazısında uygun biçimde kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Yazma becerisinin gelişimi için ilk aşamada paragraf düzeyinde çalışmalar yapılır. Ardından öğrencilerin önceki öğrenmeleri temel alınarak daha karmaşık metin yapılarına geçilir. Her sınıf seviyesinde bir önceki düzeyde edinilen beceriler üzerine yeni paragraf türleri ve metin yapıları eklenerek yazma süreci kademeli biçimde ilerletilir. Paragraf türleri ve metin yapılarının öğretimi 3. Tabloda belirtilen sınıflandırmaya göre yapılandırılmalıdır. Söz konusu yapıların öğretiminde zorunlu olmamakla birlikte Kademeli Sorumluluk Devri Modeli kullanılması önerilmektedir. Betimleme, tanıtma ve öyküleme paragraf türlerinden; öyküleyici ve bilgilendirici (sıralı-kronolojik) metin yapılarından uygun olanları seçerek kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 52,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.4",
+        "grade": 5,
+        "title": "Yazısında çoklu ortam ögeleriyle içerik oluşturabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.4/a",
+            "letter": "a",
+            "text": "Yazısında kullanacağı çoklu ortam ögelerini (fotoğraf, resim, tablo, grafik, harita, ses, müzik, video vb.) belirler."
+          },
+          {
+            "id": "T.Y.5.4/b",
+            "letter": "b",
+            "text": "Ögelerin işlevlerini (eş anlam oluşturma, destekleme, tek başına anlam verme) belirler."
+          },
+          {
+            "id": "T.Y.5.4/c",
+            "letter": "c",
+            "text": "Çoklu ortam ögelerini içerikle ilişkilendirerek yazısında kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, kullanacağı çoklu ortam ögelerini ve bu ögelerin işlevlerini belirler. Bu işlevler; eş anlam oluşturma (yazdığını farklı göstergelerle tekrarlama), anlamı destekleme (tek başına anlam oluşturmasa da yazısının içeriğini destekleme veya pekiştirme), tek başına anlam oluşturma (yazıda ifade edilenler dışında bir mesaj ortaya koyarak metne yeni bir anlam katmanı ekleme) şeklinde sınıflandırılır. İşleve karar verme aşaması sayesinde sadece gerekli ve amaca hizmet eden çoklu ortam ögelerinin kullanılması amaçlanır. Son aşamada öğrenci, seçtiği çoklu ortam ögelerini metninin içeriğiyle ilişkilendirerek yazısında kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 52,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.5",
+        "grade": 5,
+        "title": "Yaratıcı yazı yazabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.5/a",
+            "letter": "a",
+            "text": "Alışılmışın dışında konu, varlık vb. unsurları belirler."
+          },
+          {
+            "id": "T.Y.5.5/b",
+            "letter": "b",
+            "text": "Kurguladığı unsurları birbirleriyle ilişilendirir."
+          },
+          {
+            "id": "T.Y.5.5/c",
+            "letter": "c",
+            "text": "Bunları gözlem, deneyim, hayal gücüyle vb. zenginleştirerek özgün bir metin oluşturur."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci metinde kullanmak üzere konu, olay örgüsü/düşünce akışı, şahıs/varlık kadrosu, mekân ve zamanı alışılmışın dışında nitelikler taşıyacak şekilde kurgular. Kurguladığı unsuları olay veya düşünce akışına uygun şekilde birbirleriyle ilişkilendirir. Kurgusunu zenginleştirmek için gözlemlerinden, deneyimlerinden veya hayal gücünden yararlanır ve özgün bir metin oluşturur. Alışılmış kalıpların dışında geriye dönüş, zaman sıçraması, beklenmedik son, metafor vb.ni kullanır. Öğrencinin duygu, düşünce ve hayallerini düzyazı veya şiir ile ifade etmesi sağlanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 53,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.6",
+        "grade": 5,
+        "title": "Yazılı üretim ve yazılı etkileşiminde tahminlerinden yararlanabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.6/a",
+            "letter": "a",
+            "text": "Yazısında ele alacağı olay, bilgi ya da durumu ön bilgileriyle ilişkilendirir."
+          },
+          {
+            "id": "T.Y.5.6/b",
+            "letter": "b",
+            "text": "İlişkilendirmelerden hareketle olay, bilgi ya da duruma yönelik mantıklı tahminde bulunur."
+          },
+          {
+            "id": "T.Y.5.6/c",
+            "letter": "c",
+            "text": "Yazısında tahminlerine yer verir."
+          }
+        ],
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 53,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.7",
+        "grade": 5,
+        "title": "Yazısında karşılaştırma yapabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.7/a",
+            "letter": "a",
+            "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+          },
+          {
+            "id": "T.Y.5.7/b",
+            "letter": "b",
+            "text": "Özellikler arasındaki benzerlikleri tespit ederek yazısında kullanır."
+          },
+          {
+            "id": "T.Y.5.7/c",
+            "letter": "c",
+            "text": "Özellikler arasındaki farklılıkları tespit ederek yazısında kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; dinlediği/izlediği içerikler, okuduğu metinler veya günlük yaşantısından yola çıkarak karşılaştırma yapar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 53,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.8",
+        "grade": 5,
+        "title": "Yazısında sınıflandırma yapabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.8/a",
+            "letter": "a",
+            "text": "Sınıflandırma ölçütüne karar verir."
+          },
+          {
+            "id": "T.Y.5.8/b",
+            "letter": "b",
+            "text": "Yazısının içeriğindeki unsurları ölçüte göre ayırır."
+          },
+          {
+            "id": "T.Y.5.8/c",
+            "letter": "c",
+            "text": "Unsurları ayırt edici özelliklerinden hareketle gruplandırır."
+          },
+          {
+            "id": "T.Y.5.8/ç",
+            "letter": "ç",
+            "text": "Gruplamaları adlandırarak yazısında sınıflandırmaya yer verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci yazma sürecinde içeriğe bağlı olarak kullanacağı kavram, nesne, olay, bilgi, durum gibi unsurları; tür, nitelik, gerçek-hayal ürünü olma, öznellik-nesnellik, öncelik-sonralık gibi ölçütlere göre sınıflandırır. Sınıflandırma sonuçlarını, uygun durumda liste, tablo, grafik veya şekillerle görsel olarak destekleyerek yazısına dâhil eder. Bu yapıları yazının bütünlüğü içinde anlamlı bir yer tutacak biçimde kullanarak yazısının hem içeriksel hem de biçimsel derinliğini artırır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 53,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.9",
+        "grade": 5,
+        "title": "Yorumunu yazılı olarak ifade edebilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.9/a",
+            "letter": "a",
+            "text": "Yorumlayacağı olay, bilgi, durum vb.ni inceler."
+          },
+          {
+            "id": "T.Y.5.9/b",
+            "letter": "b",
+            "text": "Olay, bilgi, durum vb.ni bağlamdan kopmadan, farklı bakış açısıyla, genişleterek veya daraltarak dönüştürür."
+          },
+          {
+            "id": "T.Y.5.9/c",
+            "letter": "c",
+            "text": "Olay, bilgi, durum vb.ni belirlenen bakış açısıyla kendine özgü biçimde yazısında yeniden ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci; yorumlayacağı olay, bilgi, durum vb.ni dikkatle inceler. Dönüştürme aşamasında olay, bilgi, durum vb.ni farklı kişi ve/veya karakterlerin bakış açısıyla metni genişletme, sadeleştirme vb. yollarla dönüştürür.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 53,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.10",
+        "grade": 5,
+        "title": "Yazılı olarak özetleyebilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.10/a",
+            "letter": "a",
+            "text": "Olay, bilgi, durum vb.ni çözümler."
+          },
+          {
+            "id": "T.Y.5.10/b",
+            "letter": "b",
+            "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+          },
+          {
+            "id": "T.Y.5.10/c",
+            "letter": "c",
+            "text": "Önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+          }
+        ],
+        "gradeSpecificExplanation": "Öğrenci, özetleme sürecinde anı, deneyim, olay, bilgi, durum vb.ni dikkatle inceler. İnceledikleri arasından, içeriğin özünü taşıyanları belirler; ayrıntı, örnek, açıklama gibi yardımcı unsurları eleyerek yalnızca ana içeriği yansıtan bilgileri seçer. Seçtiği bilgileri kronolojik sıraya ya da düşünce akışına uygun biçimde düzenler. Son olarak bu bilgileri kendi ifadeleriyle, açık, sade ve özgün bir biçimde yazısına aktarır. Özetleme çalışmalarında öğrencinin anı ve deneyimleri; içinde bulunduğu durum ve olaylar; dinledikleri/izledikleri ve okudukları konu edinilir. Yazılı olarak özetleme; anlama, düşünceyi yapılandırma ve bilgiyi etkili biçimde aktarma becerilerini geliştirir. Bu beceri, hem yazılı üretimde hem de yazılı etkileşimde kullanılabilir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 53,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.11",
+        "grade": 5,
+        "title": "Yazılı üretiminde ve yazılı etkileşiminde tartışabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.11/a",
+            "letter": "a",
+            "text": "Düşüncelerini savunurken önermelerine yönelik mantıklı temellendirme yapar."
+          },
+          {
+            "id": "T.Y.5.11/b",
+            "letter": "b",
+            "text": "Varsa içerikteki tutarsız, geçersiz görüş ve bilgiyi tespit eder."
+          },
+          {
+            "id": "T.Y.5.11/c",
+            "letter": "c",
+            "text": "Doğru görüş ve bilgiyi kabul eder; tutarsız, geçersiz görüş ve bilgiyi çürütür."
+          }
+        ],
+        "gradeSpecificExplanation": "Tartışma sürecinde öğrenci, görüşlerini açık ve tutarlı bir şekilde ifade eder, düşüncelerini gerekçelere dayandırarak savunur. Karşıt görüşlerle karşılaştığında ise bunları ön yargısız biçimde değerlendirerek tutarsız ya da temelsiz olanları eleştirir, geçerli olanları ise kabul eder. Bu beceri hem yazılı üretimde bir düşünceyi savunma ve geliştirme aracı olarak hem de yazılı etkileşimde yapıcı tartışma ve fikir alışverişi için kullanılır. Başlangıç düzeyinde paragraf yazma ya da metin tamamlama gibi yapılandırılmış etkinliklerle desteklenmesi beceri geliştirme sürecini kolaylaştırır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 54,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.12",
+        "grade": 5,
+        "title": "Düşünceyi geliştirme yollarını kullanarak metni yapılandırabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.12/a",
+            "letter": "a",
+            "text": "Kullanacağı düşünceyi geliştirme yollarını belirler."
+          },
+          {
+            "id": "T.Y.5.12/b",
+            "letter": "b",
+            "text": "Düşünceyi geliştirme yollarını yazısının içeriğiyle uyumlu şekilde kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Düşünceyi geliştirme yollarından tanımlama, karşılaştırma, benzetme ve örneklemeyi kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 54,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.13",
+        "grade": 5,
+        "title": "Yazısını zenginleştirecek biçimde söz varlığını kullanabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.13/a",
+            "letter": "a",
+            "text": "Kullanacağı söz varlığı unsurlarını belirler."
+          },
+          {
+            "id": "T.Y.5.13/b",
+            "letter": "b",
+            "text": "Söz varlığı unsurlarını bağlama uygun şekilde yazısında kullanır."
+          }
+        ],
+        "gradeSpecificExplanation": "Türkçeyi doğru, güzel ve etkili kullandığı cümleler kurar. Yazısında yabancı dillerden alınan ve dilimizde henüz yaygınlaşmamış kelimelerin Türkçelerini kullanır. Söz varlığı unsurlarını (eş, yakın, zıt, terim, gerçek, mecaz anlamlı kelimeler; eş sesli, çağrıştırdığı kelimeler, atasözü, deyim, kalıp sözler, ikileme, pekiştirme) kullanmaya yönelik çalışmalar yapılır. Türkçeyi doğru, güzel ve etkili kullandığı cümleler kurar: Gereksiz sözcük kullanılmaması. Anlamca çelişen sözcüklerin bir arada kullanılmaması.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 55,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.14",
+        "grade": 5,
+        "title": "Yazısında açık ve örtük ifadeleri kullanabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.14/a",
+            "letter": "a",
+            "text": "Kullanacağı örtük ileti unsurlarını (söz sanatları, mecaz, deyim, atasözü ve diğer söz varlığı unsurları) belirler."
+          },
+          {
+            "id": "T.Y.5.14/b",
+            "letter": "b",
+            "text": "Yazısında açık ve örtük iletilere bağlama uygun şekilde yer verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Aynı anlamı farklı söz varlığı unsurlarıyla (söz sanatları, mecaz, eş, yakın ve zıt anlamlı kelimeler, atasözü, deyim, kalıp sözler, ikileme, pekiştirme vb.) ifade etme çalışmaları yapılır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 55,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.15",
+        "grade": 5,
+        "title": "Uygun bağlantı ifadelerini kullanabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [],
+        "gradeSpecificExplanation": "Öğrenci, bağlantı ifadelerini (ekleme ifade etme, sınırlandırma ifade etme, sonuca geldiğini ifade etme vb.) işlevlerine uygun biçimde kullanarak tutarlı içerikler oluşturur. Bağlantı ifadeleri ezberletilmez, ifadelerin cümleye kattığı anlam üzerinde durulur. Ekleme ifade etme Örnek ifade etme Zaman (öncelik-sonralık, eş zamanlılık) ifade etme Duygu ifade etme",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 55,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.16",
+        "grade": 5,
+        "title": "Yazım ve noktalama işaretleriyle ilgili kuralları uygulayabilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [],
+        "gradeSpecificExplanation": "Noktalama işaretlerini kurallarına uygun kullanır. Yazım kurallarını uygular. Noktalama işaretleri ve yazım kurallarının sınıf seviyelerine göre dağılımının detaylarına temalara yönelik süreç detaylı öğretim programı yapısında yer verilmiştir. Nokta, virgül, soru işareti, ünlem, kısa çizgi, uzun çizgi, kesme işareti, üç nokta, tırnak işareti. Hece yapısı ve satır sonunda kelimelerin bölünmesi, büyük harflerin kullanımı, sayıların yazımı.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 56,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      },
+      {
+        "code": "T.Y.5.17",
+        "grade": 5,
+        "title": "Yazma sürecini değerlendirebilme",
+        "fieldSkill": "YAZMA",
+        "assessmentContext": "written",
+        "processComponents": [
+          {
+            "id": "T.Y.5.17/a",
+            "letter": "a",
+            "text": "Yazma sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+          },
+          {
+            "id": "T.Y.5.17/b",
+            "letter": "b",
+            "text": "Gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki yazma çalışmalarına aktararak yazar kimliğinin gelişimine yön verir."
+          }
+        ],
+        "gradeSpecificExplanation": "Yazma sürecine yönelik öz yansıtma yapabilme ve kendini uyarlayabilme becerisi, bireyin yazarken gösterdiği yeterlikleri gözden geçirmesini ve bu doğrultuda gelişim hedefleri belirlemesini kapsar. Öğrenci, yazma sürecindeki güçlü ve gelişmeye açık yönlerini öğretmeninin, akranlarının görüşünü alarak veya bir değerlendirme aracı kullanarak gerekçeleriyle belirler. Deneyimlenen süreçteki güçlü yönlerini sonraki yazılarına yansıtır. Böylece yazar kimliğinin gelişimine yön verir. Yazma sürecine ilişkin gelişimin izlenebilmesi için yazılı ürünlerden oluşan bir seçki dosyası (günlük, şiir, gezi yazısı, alıntı defteri vb.) oluşturması desteklenir.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 56,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        }
+      }
+    ],
+    "processComponents": [
+      {
+        "id": "T.D.5.1/a",
+        "letter": "a",
+        "text": "Dinleme/izleme şekli (etkileşimli veya etkileşimsiz), amacı, ilgi ve ihtiyaçları, faaliyetin süresi ve bilgiye erişim olanaklarını analiz ederek görüş oluşturur."
+      },
+      {
+        "id": "T.D.5.1/b",
+        "letter": "b",
+        "text": "Analiz sonuçları doğrultusunda metin ve diğer yardımcı materyalleri (ses ve/veya video kayıtları, film, belgesel, dijital içerikler, etkileşimli sunumlar vb.) seçer."
+      },
+      {
+        "id": "T.D.5.2/a",
+        "letter": "a",
+        "text": "Dinleme/izleme şekli (etkileşimli veya etkileşimsiz), amacı, ilgi ve ihtiyaçları; materyalin özellikleri ve faaliyetin süresini analiz ederek görüş oluşturur."
+      },
+      {
+        "id": "T.D.5.2/b",
+        "letter": "b",
+        "text": "Analiz sonuçları doğrultusunda dinlerken/izlerken kullanacağı strateji ve/veya yöntemi/tekniği seçer."
+      },
+      {
+        "id": "T.D.5.3/a",
+        "letter": "a",
+        "text": "Dinleyeceğinin/izleyeceğinin başlık, görsel ve/veya belirli bir bölümünden hareketle içerikle ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+      },
+      {
+        "id": "T.D.5.3/b",
+        "letter": "b",
+        "text": "İçerik veya sonraki bölümlerle ilgili mantıklı tahminde bulunur."
+      },
+      {
+        "id": "T.D.5.3/c",
+        "letter": "c",
+        "text": "Tahminine yönelik gerekçelendirme yapar."
+      },
+      {
+        "id": "T.D.5.4/a",
+        "letter": "a",
+        "text": "Dinlediğinin/izlediğinin bağlamından söz varlığı unsurlarının anlamıyla ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+      },
+      {
+        "id": "T.D.5.4/b",
+        "letter": "b",
+        "text": "Söz varlığı unsurlarının anlamına ilişkin mantıklı tahminde bulunur."
+      },
+      {
+        "id": "T.D.5.4/c",
+        "letter": "c",
+        "text": "Tahminin doğruluğunu kaynaklardan (sözlük, başvuru kitapları, genel ağ vb.), ebeveyn veya öğretmenden yardım alarak kontrol edip yargıya ulaşır."
+      },
+      {
+        "id": "T.D.5.5/a",
+        "letter": "a",
+        "text": "Dinlediği/izlediği ve varsa ona eşlik eden görsellerden hareketle bağlama dair ipuçlarını bulur."
+      },
+      {
+        "id": "T.D.5.5/b",
+        "letter": "b",
+        "text": "Dinlediğinde/izlediğinde doğrudan verilen bilgileri (tanımı verilen kavram, düşünce, yönerge, iletilmek istenen mesaj, açıkça ifade edilen ana fikir vb.) belirler."
+      },
+      {
+        "id": "T.D.5.6/a",
+        "letter": "a",
+        "text": "Dinlediğinin/izlediğinin sınırlı bir bölümünden bağlama dair ipuçlarını bulur."
+      },
+      {
+        "id": "T.D.5.6/b",
+        "letter": "b",
+        "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+      },
+      {
+        "id": "T.D.5.7/a",
+        "letter": "a",
+        "text": "Dinlediğinin/izlediğinin bütününden bağlama dair ipuçlarını bulur."
+      },
+      {
+        "id": "T.D.5.7/b",
+        "letter": "b",
+        "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+      },
+      {
+        "id": "T.D.5.8/a",
+        "letter": "a",
+        "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+      },
+      {
+        "id": "T.D.5.8/b",
+        "letter": "b",
+        "text": "Belirlediği özelliklerdeki benzerlikleri listeler."
+      },
+      {
+        "id": "T.D.5.8/c",
+        "letter": "c",
+        "text": "Belirlediği özelliklerdeki farklılıkları listeler."
+      },
+      {
+        "id": "T.D.5.9/a",
+        "letter": "a",
+        "text": "Sınıflandırma ölçütüne karar verir."
+      },
+      {
+        "id": "T.D.5.9/b",
+        "letter": "b",
+        "text": "Dinlediğini/izlediğini ölçüte göre inceler."
+      },
+      {
+        "id": "T.D.5.9/c",
+        "letter": "c",
+        "text": "Dinlediğindeki/izlediğindeki unsurları ölçüte göre gruplandırır."
+      },
+      {
+        "id": "T.D.5.9/ç",
+        "letter": "ç",
+        "text": "Oluşturulan grupları adlandırır."
+      },
+      {
+        "id": "T.D.5.10/a",
+        "letter": "a",
+        "text": "Dinlediğindeki/izlediğindeki olay, bilgi, durum vb.ni inceler."
+      },
+      {
+        "id": "T.D.5.10/b",
+        "letter": "b",
+        "text": "Dinlediğindeki/izlediğindeki olay, bilgi, durum vb.ni kaynağın, dinleyicinin/izleyicinin veya bunların dışında bir başkasının bakış açısını dikkate alıp genişleterek veya daraltarak dönüştürür."
+      },
+      {
+        "id": "T.D.5.10/c",
+        "letter": "c",
+        "text": "Dinlediğindeki/izlediğindeki olay, bilgi, durumu vb.ni seçilen bakış açısıyla kendine özgü bir biçimde yeniden ifade eder."
+      },
+      {
+        "id": "T.D.5.11/a",
+        "letter": "a",
+        "text": "Şahıs ve/veya varlık kadrosunu, mekânı, zamanı ve olay örgüsünü belirler."
+      },
+      {
+        "id": "T.D.5.11/b",
+        "letter": "b",
+        "text": "Hikâye unsurları arasındaki ilişkiyi belirler."
+      },
+      {
+        "id": "T.D.5.12/a",
+        "letter": "a",
+        "text": "Metin yapısından hareketle önemli bilgileri belirler."
+      },
+      {
+        "id": "T.D.5.12/b",
+        "letter": "b",
+        "text": "Bilgiler arasındaki ilişkiyi ortaya koyar."
+      },
+      {
+        "id": "T.D.5.13/a",
+        "letter": "a",
+        "text": "Dinlediğinin/izlediğinin içeriğini yansıtan anahtar kelimeleri belirler."
+      },
+      {
+        "id": "T.D.5.13/b",
+        "letter": "b",
+        "text": "Anahtar kelimelerin dinlediğiyle/izlediğiyle ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.D.5.14/a",
+        "letter": "a",
+        "text": "Metnin türüne uygun olarak giriş, gelişme, sonuç veya serim, düğüm, çözüm bölümlerini belirler."
+      },
+      {
+        "id": "T.D.5.14/b",
+        "letter": "b",
+        "text": "Metnin bölümlerinin birbirleriyle bağlantısını belirler."
+      },
+      {
+        "id": "T.D.5.15/a",
+        "letter": "a",
+        "text": "Dinlediğinde/izlediğinde başvurulan düşünceyi geliştirme yollarını belirler."
+      },
+      {
+        "id": "T.D.5.15/b",
+        "letter": "b",
+        "text": "Düşünceyi geliştirme yollarının içerikle ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.D.5.16/a",
+        "letter": "a",
+        "text": "Dinlediğindeki/izlediğindeki söz sanatlarını belirler."
+      },
+      {
+        "id": "T.D.5.16/b",
+        "letter": "b",
+        "text": "Söz sanatlarının metnin anlatımıyla ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.D.5.17/a",
+        "letter": "a",
+        "text": "Dinlediğinin/izlediğinin temayla ilgili söz varlığı unsurlarını belirler."
+      },
+      {
+        "id": "T.D.5.17/b",
+        "letter": "b",
+        "text": "Söz varlığı unsurlarının anlam ilişkilerini inceler."
+      },
+      {
+        "id": "T.D.5.18/a",
+        "letter": "a",
+        "text": "Çoklu ortam ögelerini belirler."
+      },
+      {
+        "id": "T.D.5.18/b",
+        "letter": "b",
+        "text": "Ögeler arasındaki anlam ilişkilerini (eş anlam oluşturma, anlamı destekleme veya tek başına anlam oluşturma) belirler."
+      },
+      {
+        "id": "T.D.5.19/a",
+        "letter": "a",
+        "text": "Dinlediğinde/izlediğinde sunulan bilgileri çözümler."
+      },
+      {
+        "id": "T.D.5.19/b",
+        "letter": "b",
+        "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+      },
+      {
+        "id": "T.D.5.19/c",
+        "letter": "c",
+        "text": "Dinlediğindeki/izlediğindeki önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+      },
+      {
+        "id": "T.D.5.20/a",
+        "letter": "a",
+        "text": "Dinleme/izleme sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+      },
+      {
+        "id": "T.D.5.20/b",
+        "letter": "b",
+        "text": "Deneyimlediği süreçteki gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki çalışmalara aktararak dinleyici/izleyici kimliğinin gelişimine yön verir."
+      },
+      {
+        "id": "T.O.5.1/a",
+        "letter": "a",
+        "text": "Amacı, ilgi ve ihtiyaçları, materyalin özellikleri, faaliyetin süresi ve bilgiye erişim olanaklarını analiz ederek görüş oluşturur."
+      },
+      {
+        "id": "T.O.5.1/b",
+        "letter": "b",
+        "text": "Analiz sonuçları doğrultusunda metin ve diğer yardımcı materyalleri (sözlük, genel ağ, çalışma kâğıdı, grafik organize edici vb.) seçer."
+      },
+      {
+        "id": "T.O.5.3/a",
+        "letter": "a",
+        "text": "Amacı, ilgi ve ihtiyaçları, materyalin özellikleri, faaliyetin süresi ve bilgiye erişim olanaklarını analiz ederek görüş oluşturur."
+      },
+      {
+        "id": "T.O.5.3/b",
+        "letter": "b",
+        "text": "Analiz sonuçları doğrultusunda okurken kullanacağı strateji ve/veya yöntemi/tekniği seçer."
+      },
+      {
+        "id": "T.O.5.4/a",
+        "letter": "a",
+        "text": "Okuyacağı metnin başlık, görsel ve/veya belirli bir bölümünden hareketle içerikle ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+      },
+      {
+        "id": "T.O.5.4/b",
+        "letter": "b",
+        "text": "Metnin içeriği veya sonraki bölümleriyle ilgili mantıklı tahminde bulunur."
+      },
+      {
+        "id": "T.O.5.4/c",
+        "letter": "c",
+        "text": "Tahminine yönelik gerekçelendirme yapar."
+      },
+      {
+        "id": "T.O.5.5/a",
+        "letter": "a",
+        "text": "Metnin bağlamından söz varlığı unsurlarının anlamıyla ilgili ipuçlarını belirleyip ön bilgileriyle ilişkilendirir."
+      },
+      {
+        "id": "T.O.5.5/b",
+        "letter": "b",
+        "text": "Söz varlığı unsurlarının anlamına ilişkin mantıklı tahminde bulunur."
+      },
+      {
+        "id": "T.O.5.5/c",
+        "letter": "c",
+        "text": "Tahminin doğruluğunu kaynaklardan (sözlük, başvuru kitapları, genel ağ vb.), ebeveyn veya öğretmenden yardım alarak kontrol edip yargıya ulaşır."
+      },
+      {
+        "id": "T.O.5.6/a",
+        "letter": "a",
+        "text": "Metin ve varsa ona eşlik eden görsellerden hareketle bağlama dair ipuçlarını bulur."
+      },
+      {
+        "id": "T.O.5.6/b",
+        "letter": "b",
+        "text": "Metinde doğrudan verilen bilgileri (tanımı verilen kavram, düşünce, yönerge, iletilmek istenen mesaj, açıkça ifade edilen ana fikir vb.) belirler."
+      },
+      {
+        "id": "T.O.5.7/a",
+        "letter": "a",
+        "text": "Görseldeki unsurlardan hareketle anlama ilişkin ipuçlarını bulur."
+      },
+      {
+        "id": "T.O.5.7/b",
+        "letter": "b",
+        "text": "Ön bilgileri ve ipuçlarından hareketle açık ve/veya örtük olarak iletilen mesajı belirler."
+      },
+      {
+        "id": "T.O.5.8/a",
+        "letter": "a",
+        "text": "Metnin sınırlı bir bölümünden ve varsa görselden yararlanarak bağlama dair ipuçlarını bulur."
+      },
+      {
+        "id": "T.O.5.8/b",
+        "letter": "b",
+        "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+      },
+      {
+        "id": "T.O.5.9/a",
+        "letter": "a",
+        "text": "Metnin bütününden ve varsa görselden yararlanarak bağlama dair ipuçlarını bulur."
+      },
+      {
+        "id": "T.O.5.9/b",
+        "letter": "b",
+        "text": "Ön bilgileri ve ipuçlarından hareketle anlamı belirler."
+      },
+      {
+        "id": "T.O.5.10/a",
+        "letter": "a",
+        "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+      },
+      {
+        "id": "T.O.5.10/b",
+        "letter": "b",
+        "text": "Belirlediği özelliklerdeki benzerlikleri listeler."
+      },
+      {
+        "id": "T.O.5.10/c",
+        "letter": "c",
+        "text": "Belirlediği özelliklerdeki farklılıkları listeler."
+      },
+      {
+        "id": "T.O.5.11/a",
+        "letter": "a",
+        "text": "Sınıflandırma ölçütüne karar verir."
+      },
+      {
+        "id": "T.O.5.11/b",
+        "letter": "b",
+        "text": "Metni ölçüte göre inceler."
+      },
+      {
+        "id": "T.O.5.11/c",
+        "letter": "c",
+        "text": "Metindeki unsurları ölçüte göre gruplandırır."
+      },
+      {
+        "id": "T.O.5.11/ç",
+        "letter": "ç",
+        "text": "Oluşturulan grupları adlandırır."
+      },
+      {
+        "id": "T.O.5.12/a",
+        "letter": "a",
+        "text": "Metindeki olay, bilgi, durum vb.ni inceler."
+      },
+      {
+        "id": "T.O.5.12/b",
+        "letter": "b",
+        "text": "Metindeki olay, bilgi, durum vb.ni yazarın, okurun veya bunların dışında bir başkasının bakış açısını dikkate alıp genişleterek veya daraltarak dönüştürür."
+      },
+      {
+        "id": "T.O.5.12/c",
+        "letter": "c",
+        "text": "Metindeki olay, bilgi, durum vb.ni seçilen bakış açısıyla kendine özgü bir biçimde yeniden ifade eder."
+      },
+      {
+        "id": "T.O.5.13/a",
+        "letter": "a",
+        "text": "Şahıs ve/veya varlık kadrosunu, mekânı, zamanı ve olay örgüsünü belirler."
+      },
+      {
+        "id": "T.O.5.13/b",
+        "letter": "b",
+        "text": "Hikâye unsurları arasındaki ilişkiyi belirler."
+      },
+      {
+        "id": "T.O.5.14/a",
+        "letter": "a",
+        "text": "Metin yapısından hareketle önemli bilgileri belirler."
+      },
+      {
+        "id": "T.O.5.14/b",
+        "letter": "b",
+        "text": "Bilgiler arasındaki ilişkiyi ortaya koyar."
+      },
+      {
+        "id": "T.O.5.15/a",
+        "letter": "a",
+        "text": "Metnin içeriğini yansıtan anahtar kelimeleri belirler."
+      },
+      {
+        "id": "T.O.5.15/b",
+        "letter": "b",
+        "text": "Anahtar kelimelerin metinle ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.O.5.16/a",
+        "letter": "a",
+        "text": "Metnin türüne uygun olarak giriş, gelişme, sonuç veya serim, düğüm, çözüm bölümlerini belirler."
+      },
+      {
+        "id": "T.O.5.16/b",
+        "letter": "b",
+        "text": "Metnin bölümlerinin birbirleriyle bağlantısını belirler."
+      },
+      {
+        "id": "T.O.5.17/a",
+        "letter": "a",
+        "text": "Okuduğu şiirin biçim özelliklerini belirler."
+      },
+      {
+        "id": "T.O.5.17/b",
+        "letter": "b",
+        "text": "Şiirin biçim özelliklerinin birbirleriyle ve şiirsel söyleyişle ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.O.5.18/a",
+        "letter": "a",
+        "text": "Yazarın başvurduğu düşünceyi geliştirme yollarını belirler."
+      },
+      {
+        "id": "T.O.5.18/b",
+        "letter": "b",
+        "text": "Düşünceyi geliştirme yollarının içerikle ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.O.5.19/a",
+        "letter": "a",
+        "text": "Okuduğundaki söz sanatlarını belirler."
+      },
+      {
+        "id": "T.O.5.19/b",
+        "letter": "b",
+        "text": "Söz sanatlarının metnin anlatımıyla ilişkisini ortaya koyar."
+      },
+      {
+        "id": "T.O.5.20/a",
+        "letter": "a",
+        "text": "Metnin temayla ilgili söz varlığı unsurlarını belirler."
+      },
+      {
+        "id": "T.O.5.20/b",
+        "letter": "b",
+        "text": "Söz varlığı unsurlarının anlam ilişkilerini inceler."
+      },
+      {
+        "id": "T.O.5.21/a",
+        "letter": "a",
+        "text": "Metinde sunulan bilgileri çözümler."
+      },
+      {
+        "id": "T.O.5.21/b",
+        "letter": "b",
+        "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+      },
+      {
+        "id": "T.O.5.21/c",
+        "letter": "c",
+        "text": "Metindeki önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+      },
+      {
+        "id": "T.O.5.22/a",
+        "letter": "a",
+        "text": "Okuma sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+      },
+      {
+        "id": "T.O.5.22/b",
+        "letter": "b",
+        "text": "Deneyimlediği süreçteki gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki çalışmalara aktararak okur kimliğinin gelişimine yön verir."
+      },
+      {
+        "id": "T.K.5.1/a",
+        "letter": "a",
+        "text": "Konuşmayı başlatma, sürdürme, sonlandırmayla ilgili selam, hitap vb. kalıp ifadeleri kullanır."
+      },
+      {
+        "id": "T.K.5.1/b",
+        "letter": "b",
+        "text": "Söz sırası alır ve/veya verir."
+      },
+      {
+        "id": "T.K.5.2/a",
+        "letter": "a",
+        "text": "Konuşma türü (sözlü üretim veya sözlü etkileşim), amacı, süresi, ilgi ve ihtiyaçlarını analiz ederek görüş oluşturur."
+      },
+      {
+        "id": "T.K.5.2/b",
+        "letter": "b",
+        "text": "Analiz sonuçları doğrultusunda konuşurken kullanacağı yöntemi ve/veya tekniği seçer."
+      },
+      {
+        "id": "T.K.5.3/a",
+        "letter": "a",
+        "text": "Konuşma amacını, konusunu, türünü ve anlatım biçimini belirler."
+      },
+      {
+        "id": "T.K.5.3/b",
+        "letter": "b",
+        "text": "Amaç, konu, tür ve anlatım biçimi tercihleri doğrultusunda konuşmasını sürdürür."
+      },
+      {
+        "id": "T.K.5.4/a",
+        "letter": "a",
+        "text": "Bağlamdaki olay, bilgi, durumu belirler."
+      },
+      {
+        "id": "T.K.5.4/b",
+        "letter": "b",
+        "text": "Bağlamı ve karşısındakini dikkate alarak soru sorar."
+      },
+      {
+        "id": "T.K.5.5/a",
+        "letter": "a",
+        "text": "Konuşmasında kullanacağı çoklu ortam ögelerini (fotoğraf, resim, tablo, grafik, harita, ses, müzik, video vb.) belirler."
+      },
+      {
+        "id": "T.K.5.5/b",
+        "letter": "b",
+        "text": "Ögelerin işlevlerini (eş anlam oluşturma, destekleme, tek başına anlam verme) belirler."
+      },
+      {
+        "id": "T.K.5.5/c",
+        "letter": "c",
+        "text": "Çoklu ortam ögelerini içerikle ilişkilendirerek konuşmasında kullanır."
+      },
+      {
+        "id": "T.K.5.6/a",
+        "letter": "a",
+        "text": "Alışılmışın dışında konu, varlık vb. unsurları belirler."
+      },
+      {
+        "id": "T.K.5.6/b",
+        "letter": "b",
+        "text": "Kurguladığı unsurları birbirleriyle ilişilendirir."
+      },
+      {
+        "id": "T.K.5.6/c",
+        "letter": "c",
+        "text": "Bunları gözlem, deneyim, hayal gücüyle vb. zenginleştirerek özgün bir anlatım oluşturur."
+      },
+      {
+        "id": "T.K.5.7/a",
+        "letter": "a",
+        "text": "Çıkış noktasından ve ön bilgilerinden hareketle kısa süreli zihinsel planlama yapar."
+      },
+      {
+        "id": "T.K.5.7/b",
+        "letter": "b",
+        "text": "Doğaçlama yoluyla bağlama uygun ve doğal bir biçimde konuşur."
+      },
+      {
+        "id": "T.K.5.9/a",
+        "letter": "a",
+        "text": "Konuşmasında ele alacağı olay, bilgi ya da durumu ön bilgileriyle ilişkilendirir."
+      },
+      {
+        "id": "T.K.5.9/b",
+        "letter": "b",
+        "text": "İlişkilendirmelerden hareketle olay, bilgi ya da duruma yönelik mantıklı tahminde bulunur."
+      },
+      {
+        "id": "T.K.5.9/c",
+        "letter": "c",
+        "text": "Konuşmasında tahminlerine yer verir."
+      },
+      {
+        "id": "T.K.5.10/a",
+        "letter": "a",
+        "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+      },
+      {
+        "id": "T.K.5.10/b",
+        "letter": "b",
+        "text": "Özellikler arasındaki benzerlikleri tespit ederek konuşmasında kullanır."
+      },
+      {
+        "id": "T.K.5.10/c",
+        "letter": "c",
+        "text": "Özellikler arasındaki farklılıkları tespit ederek konuşmasında kullanır."
+      },
+      {
+        "id": "T.K.5.11/a",
+        "letter": "a",
+        "text": "Sınıflandırma ölçütüne karar verir."
+      },
+      {
+        "id": "T.K.5.11/b",
+        "letter": "b",
+        "text": "Konuşma içeriğindeki unsurları ölçüte göre ayırır."
+      },
+      {
+        "id": "T.K.5.11/c",
+        "letter": "c",
+        "text": "Unsurları ayırt edici özelliklerinden hareketle gruplandırır."
+      },
+      {
+        "id": "T.K.5.11/ç",
+        "letter": "ç",
+        "text": "Gruplamaları adlandırarak konuşmasında sınıflandırmaya yer verir."
+      },
+      {
+        "id": "T.K.5.12/a",
+        "letter": "a",
+        "text": "Yorumlayacağı olay, bilgi, durum vb.ni inceler."
+      },
+      {
+        "id": "T.K.5.12/b",
+        "letter": "b",
+        "text": "Olay, bilgi, durum vb.ni bağlamdan kopmadan, farklı bakış açısıyla, genişleterek veya daraltarak dönüştürür."
+      },
+      {
+        "id": "T.K.5.12/c",
+        "letter": "c",
+        "text": "Olay, bilgi, durum vb.ni belirlenen bakış açısıyla kendine özgü biçimde konuşmasında yeniden ifade eder."
+      },
+      {
+        "id": "T.K.5.13/a",
+        "letter": "a",
+        "text": "Olay, bilgi, durum vb.ni çözümler."
+      },
+      {
+        "id": "T.K.5.13/b",
+        "letter": "b",
+        "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+      },
+      {
+        "id": "T.K.5.13/c",
+        "letter": "c",
+        "text": "Önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+      },
+      {
+        "id": "T.K.5.14/a",
+        "letter": "a",
+        "text": "Düşüncelerini savunurken önermelerine yönelik mantıklı temellendirme yapar."
+      },
+      {
+        "id": "T.K.5.14/b",
+        "letter": "b",
+        "text": "Varsa söylenenlerdeki tutarsız, geçersiz görüş ve bilgiyi tespit eder."
+      },
+      {
+        "id": "T.K.5.14/c",
+        "letter": "c",
+        "text": "Doğru görüş ve bilgiyi kabul eder; tutarsız, geçersiz görüş ve bilgiyi çürütür."
+      },
+      {
+        "id": "T.K.5.15/a",
+        "letter": "a",
+        "text": "Konuşma sürecini planlar."
+      },
+      {
+        "id": "T.K.5.15/b",
+        "letter": "b",
+        "text": "Plana uygun hazırlık yapar."
+      },
+      {
+        "id": "T.K.5.15/c",
+        "letter": "c",
+        "text": "Konuşma içeriğine yönelik metin veya taslak hazırlar."
+      },
+      {
+        "id": "T.K.5.15/ç",
+        "letter": "ç",
+        "text": "Dinleyici/izleyici kitlesinden gelebilecek sorulara yönelik tahminde bulunur."
+      },
+      {
+        "id": "T.K.5.15/d",
+        "letter": "d",
+        "text": "Konuşmasını yapar."
+      },
+      {
+        "id": "T.K.5.16/a",
+        "letter": "a",
+        "text": "Kullanacağı düşünceyi geliştirme yollarını belirler."
+      },
+      {
+        "id": "T.K.5.16/b",
+        "letter": "b",
+        "text": "Düşünceyi geliştirme yollarını konuşma içeriğiyle uyumlu şekilde kullanır."
+      },
+      {
+        "id": "T.K.5.17/a",
+        "letter": "a",
+        "text": "Kullanacağı söz varlığı unsurlarını belirler."
+      },
+      {
+        "id": "T.K.5.17/b",
+        "letter": "b",
+        "text": "Söz varlığı unsurlarına bağlama uygun şekilde konuşmasında yer verir."
+      },
+      {
+        "id": "T.K.5.18/a",
+        "letter": "a",
+        "text": "Kullanacağı örtük ileti unsurlarını (söz sanatları, mecaz, deyim, atasözü ve diğer söz varlığı unsurları) belirler."
+      },
+      {
+        "id": "T.K.5.18/b",
+        "letter": "b",
+        "text": "Konuşmasında açık ve örtük iletilere bağlama uygun şekilde yer verir."
+      },
+      {
+        "id": "T.K.5.20/a",
+        "letter": "a",
+        "text": "Dinleyicilerle/izleyicilerle göz teması kurar."
+      },
+      {
+        "id": "T.K.5.20/b",
+        "letter": "b",
+        "text": "Baş, el, kol, bacak ve bedenin genel duruşunu içeriğe uygun kullanır."
+      },
+      {
+        "id": "T.K.5.20/c",
+        "letter": "c",
+        "text": "İçeriğe uygun olarak yaygın yüz ifadelerini (şaşırma, kızgınlık, mutluluk vb.) kullanır."
+      },
+      {
+        "id": "T.K.5.21/a",
+        "letter": "a",
+        "text": "Konuşma sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+      },
+      {
+        "id": "T.K.5.21/b",
+        "letter": "b",
+        "text": "Deneyimlediği süreçteki gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki çalışmalara aktararak konuşan kimliğinin gelişimine yön verir."
+      },
+      {
+        "id": "T.Y.5.1/a",
+        "letter": "a",
+        "text": "Yazma şekli (yazılı üretim ve yazılı etkileşim), amacı, bağlamı ve olanakları doğrultusunda yazma içeriğini, hedef kitlesini, yazma ortamını ve araçlarını belirler."
+      },
+      {
+        "id": "T.Y.5.1/b",
+        "letter": "b",
+        "text": "Yazılı etkileşiminde yazışmayı başlatma, sürdürme, sonlandırmayla ilgili selam, hitap vb. kalıp ifadeleri kullanır."
+      },
+      {
+        "id": "T.Y.5.2/a",
+        "letter": "a",
+        "text": "Yazma şekli (yazılı üretim ve yazılı etkileşim), amacı, bağlamı ve olanaklarını analiz ederek görüş oluşturur."
+      },
+      {
+        "id": "T.Y.5.2/b",
+        "letter": "b",
+        "text": "Analiz sonuçları doğrultusunda yazarken kullanacağı strateji ve/veya yöntemi/tekniği seçer."
+      },
+      {
+        "id": "T.Y.5.3/a",
+        "letter": "a",
+        "text": "Yazma amacına uygun paragraf türü ve/veya metin yapısını belirler."
+      },
+      {
+        "id": "T.Y.5.3/b",
+        "letter": "b",
+        "text": "Seçtiği paragraf türünü ve/veya metin yapısını yazısında uygun biçimde kullanır."
+      },
+      {
+        "id": "T.Y.5.4/a",
+        "letter": "a",
+        "text": "Yazısında kullanacağı çoklu ortam ögelerini (fotoğraf, resim, tablo, grafik, harita, ses, müzik, video vb.) belirler."
+      },
+      {
+        "id": "T.Y.5.4/b",
+        "letter": "b",
+        "text": "Ögelerin işlevlerini (eş anlam oluşturma, destekleme, tek başına anlam verme) belirler."
+      },
+      {
+        "id": "T.Y.5.4/c",
+        "letter": "c",
+        "text": "Çoklu ortam ögelerini içerikle ilişkilendirerek yazısında kullanır."
+      },
+      {
+        "id": "T.Y.5.5/a",
+        "letter": "a",
+        "text": "Alışılmışın dışında konu, varlık vb. unsurları belirler."
+      },
+      {
+        "id": "T.Y.5.5/b",
+        "letter": "b",
+        "text": "Kurguladığı unsurları birbirleriyle ilişilendirir."
+      },
+      {
+        "id": "T.Y.5.5/c",
+        "letter": "c",
+        "text": "Bunları gözlem, deneyim, hayal gücüyle vb. zenginleştirerek özgün bir metin oluşturur."
+      },
+      {
+        "id": "T.Y.5.6/a",
+        "letter": "a",
+        "text": "Yazısında ele alacağı olay, bilgi ya da durumu ön bilgileriyle ilişkilendirir."
+      },
+      {
+        "id": "T.Y.5.6/b",
+        "letter": "b",
+        "text": "İlişkilendirmelerden hareketle olay, bilgi ya da duruma yönelik mantıklı tahminde bulunur."
+      },
+      {
+        "id": "T.Y.5.6/c",
+        "letter": "c",
+        "text": "Yazısında tahminlerine yer verir."
+      },
+      {
+        "id": "T.Y.5.7/a",
+        "letter": "a",
+        "text": "Karşılaştırılabilir unsurlara ilişkin özellikleri belirler."
+      },
+      {
+        "id": "T.Y.5.7/b",
+        "letter": "b",
+        "text": "Özellikler arasındaki benzerlikleri tespit ederek yazısında kullanır."
+      },
+      {
+        "id": "T.Y.5.7/c",
+        "letter": "c",
+        "text": "Özellikler arasındaki farklılıkları tespit ederek yazısında kullanır."
+      },
+      {
+        "id": "T.Y.5.8/a",
+        "letter": "a",
+        "text": "Sınıflandırma ölçütüne karar verir."
+      },
+      {
+        "id": "T.Y.5.8/b",
+        "letter": "b",
+        "text": "Yazısının içeriğindeki unsurları ölçüte göre ayırır."
+      },
+      {
+        "id": "T.Y.5.8/c",
+        "letter": "c",
+        "text": "Unsurları ayırt edici özelliklerinden hareketle gruplandırır."
+      },
+      {
+        "id": "T.Y.5.8/ç",
+        "letter": "ç",
+        "text": "Gruplamaları adlandırarak yazısında sınıflandırmaya yer verir."
+      },
+      {
+        "id": "T.Y.5.9/a",
+        "letter": "a",
+        "text": "Yorumlayacağı olay, bilgi, durum vb.ni inceler."
+      },
+      {
+        "id": "T.Y.5.9/b",
+        "letter": "b",
+        "text": "Olay, bilgi, durum vb.ni bağlamdan kopmadan, farklı bakış açısıyla, genişleterek veya daraltarak dönüştürür."
+      },
+      {
+        "id": "T.Y.5.9/c",
+        "letter": "c",
+        "text": "Olay, bilgi, durum vb.ni belirlenen bakış açısıyla kendine özgü biçimde yazısında yeniden ifade eder."
+      },
+      {
+        "id": "T.Y.5.10/a",
+        "letter": "a",
+        "text": "Olay, bilgi, durum vb.ni çözümler."
+      },
+      {
+        "id": "T.Y.5.10/b",
+        "letter": "b",
+        "text": "Çözümlemeden hareketle önemli ve önemsiz bilgileri sınıflandırır."
+      },
+      {
+        "id": "T.Y.5.10/c",
+        "letter": "c",
+        "text": "Önemli bilgileri kronolojik akışa ve/veya düşünce akışına uygun olarak kendi cümleleriyle ifade eder."
+      },
+      {
+        "id": "T.Y.5.11/a",
+        "letter": "a",
+        "text": "Düşüncelerini savunurken önermelerine yönelik mantıklı temellendirme yapar."
+      },
+      {
+        "id": "T.Y.5.11/b",
+        "letter": "b",
+        "text": "Varsa içerikteki tutarsız, geçersiz görüş ve bilgiyi tespit eder."
+      },
+      {
+        "id": "T.Y.5.11/c",
+        "letter": "c",
+        "text": "Doğru görüş ve bilgiyi kabul eder; tutarsız, geçersiz görüş ve bilgiyi çürütür."
+      },
+      {
+        "id": "T.Y.5.12/a",
+        "letter": "a",
+        "text": "Kullanacağı düşünceyi geliştirme yollarını belirler."
+      },
+      {
+        "id": "T.Y.5.12/b",
+        "letter": "b",
+        "text": "Düşünceyi geliştirme yollarını yazısının içeriğiyle uyumlu şekilde kullanır."
+      },
+      {
+        "id": "T.Y.5.13/a",
+        "letter": "a",
+        "text": "Kullanacağı söz varlığı unsurlarını belirler."
+      },
+      {
+        "id": "T.Y.5.13/b",
+        "letter": "b",
+        "text": "Söz varlığı unsurlarını bağlama uygun şekilde yazısında kullanır."
+      },
+      {
+        "id": "T.Y.5.14/a",
+        "letter": "a",
+        "text": "Kullanacağı örtük ileti unsurlarını (söz sanatları, mecaz, deyim, atasözü ve diğer söz varlığı unsurları) belirler."
+      },
+      {
+        "id": "T.Y.5.14/b",
+        "letter": "b",
+        "text": "Yazısında açık ve örtük iletilere bağlama uygun şekilde yer verir."
+      },
+      {
+        "id": "T.Y.5.17/a",
+        "letter": "a",
+        "text": "Yazma sürecindeki güçlü ve gelişmeye açık yönlerini belirler."
+      },
+      {
+        "id": "T.Y.5.17/b",
+        "letter": "b",
+        "text": "Gelişmeye açık yönlerini destekleyecek tedbirler alıp, güçlü yönlerini sonraki yazma çalışmalarına aktararak yazar kimliğinin gelişimine yön verir."
+      }
+    ],
+    "languageStructures": [
+      {
+        "code": "DYS.DO.5.1",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "İsim ve fiili ayırt eder.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.2",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "İsmin tür özelliklerini ayırt eder.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.3",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "İsimleri çeşitli özellikleri bakımından niteleyen ve belirten dil yapıları ve söz varlığını belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.4",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "Betimleme işlevli fiilimsi dil yapılarını belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.5",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "İsmin yerine tercih edilen söz varlığını ve işlevlerini belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.6",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "Karşılaştırma ifade etme işlevli dil yapıları ve söz varlığını (-DAn çok, -DAn az, -DAn daha; ama, fakat, daha, en, kadar, ise, her ne kadar, neredeyse vb.) belirler. Benzerlik ifade etme işlevli dil yapıları ve söz varlığını (-mIş gibi, -msI; gibi, tıpkı, tıpkı … gibi, sanki, âdeta, benzer, benzer şekilde, aynı, aynı şekilde, sanki vb.); farklılık ifade etme işlevli dil yapıları ve söz varlığını (-DAn farklı, -DAn farklı olarak; farklı, vb.) belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.7",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "Amaç ifade etme işlevli dil yapıları ve söz varlığını (-mAk için, -mAk amacıyla, -mAsI için, -sIn diye; niye, amacıyla, niçin, diye, için, üzere vb.) belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.DO.5.8",
+        "grade": 5,
+        "category": "understanding",
+        "officialText": "Tahmin ifade etme işlevli dil yapıları ve söz varlığını (-Abil-, -mIştIr, -mIş olmalı; belki, belki de, sanki, galiba, tahminim, muhtemelen, bence, güya, acaba, dediğine bakılırsa, gördüğüm kadarıyla, umarım, herhâlde vb.) belirler.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.1",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "İsmi tür özelliklerine uygun kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.2",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "İsimleri çeşitli özellikleri bakımından niteleyen ve belirten dil yapıları ve söz varlığını kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.3",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "Betimleme işlevli fiilimsi dil yapılarını işlevine uygun kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.4",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "İsmin yerine tercih edilen söz varlığını anlatımı zenginleştirecek şekilde işlevine uygun olarak kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.5",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "Karşılaştırma ifade etme işlevli dil yapıları ve söz varlığını (-DAn çok, -DAn az, -DAn daha; ama, fakat, daha, en, kadar, ise, her ne kadar, neredeyse vb.) belirler. Benzerlik ifade etme işlevli dil yapıları ve söz varlığını (-mIş gibi, -msI; gibi, tıpkı, tıpkı … gibi, sanki, âdeta, benzer, benzer şekilde, aynı, aynı şekilde, sanki vb.); farklılık ifade etme işlevli dil yapıları ve söz varlığını (-DAn farklı, -DAn farklı olarak; farklı, vb.) işlevlerine uygun kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.6",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "Özet ifade etme işlevli söz varlığını (açıkçası, yani, özetle, kısacası, özet olarak, uzun lafın kısası, sonuç olarak vb.) işlevine uygun kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.7",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "Amaç ifade etme işlevli dil yapıları ve söz varlığını (-mAk için, -mAk amacıyla, -mAsI için, -sIn diye; niye, amacıyla, niçin, diye, için, üzere vb.) işlevine uygun kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.8",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "Tahmin ifade etme işlevli dil yapıları ve söz varlığını (-Abil-, -mIştIr, -mIş olmalı; belki, belki de, sanki, galiba, tahminim, muhtemelen, bence, güya, acaba, dediğine bakılırsa, gördüğüm kadarıyla, umarım, herhâlde vb.) işlevine uygun kullanır.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      },
+      {
+        "code": "DYS.KY.5.9",
+        "grade": 5,
+        "category": "expression",
+        "officialText": "Cümleleri kendi ifadeleriyle yeniden kurar.",
+        "source": {
+          "document": "2026 MEB Ortaokul Türkçe Dersi Öğretim Programı (5–8. sınıflar)",
+          "year": 2026,
+          "pdfPage": 198,
+          "url": "https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf"
+        },
+        "assessmentPolicy": "supporting-content-only",
+        "independentlyAssessed": false
+      }
+    ]
+  },
+  "teacherDesignedLayers": {
+    "outcomeSkillsFile": "grade5-outcome-skills.json",
+    "status": "separate-from-official-source"
+  }
+}
