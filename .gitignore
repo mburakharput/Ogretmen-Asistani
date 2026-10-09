@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 2026 MEB Turkce programi kaynak PDF (yerelde tutulur, bkz. docs/meb-2026-kaynak-pdf.md)
+/docs/meb-2026-turkce-programi.pdf
