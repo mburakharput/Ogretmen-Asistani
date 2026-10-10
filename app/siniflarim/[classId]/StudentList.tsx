@@ -111,6 +111,21 @@ export default function StudentList({
     setActionError("");
   }
 
+  async function addSelectedToAbsent() {
+    if (busy || !absence.ready || selectedIds.length === 0) return;
+    const selectedNumbers = students
+      .filter(student => selectedIds.includes(student.id))
+      .map(student => String(student.student_no));
+    const saved = await absence.save({
+      numbers: [...new Set([...absence.numbers, ...selectedNumbers])],
+    });
+    if (saved) {
+      setSelectedIds([]);
+      setShowMove(false);
+      setActionError("");
+    }
+  }
+
   function openMovePanel() {
     if (busy) return;
 
@@ -385,6 +400,14 @@ router.refresh();
             </div>
 
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void addSelectedToAbsent()}
+                disabled={busy || !absence.ready}
+                className="ui-button ui-button-secondary"
+              >
+                Seçilenleri devamsızlara ekle
+              </button>
               <button
                 type="button"
                 onClick={openMovePanel}
