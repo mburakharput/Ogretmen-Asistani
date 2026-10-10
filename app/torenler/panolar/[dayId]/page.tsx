@@ -1,6 +1,7 @@
 import {notFound} from "next/navigation";
-import ReturnLink from "../../../components/ReturnLink";
 import PageHeader from "../../../components/PageHeader";
+import ReturnLink from "../../../components/ReturnLink";
 import {officialDays} from "../../../data/social-activities";
+import TeacherToolEditor from "../../../evraklar/araclar/TeacherToolEditor";
 export function generateStaticParams(){return officialDays.map(day=>({dayId:String(day.id)}));}
-export default async function Page({params}:{params:Promise<{dayId:string}>}){const {dayId}=await params;const day=officialDays.find(item=>String(item.id)===dayId);if(!day)notFound();const title=day.title;return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title={title+" · Pano"} icon="documents" meta={day.date} actions={<ReturnLink fallbackHref="/torenler/panolar" className="ui-button ui-button-secondary">← Panolar</ReturnLink>}/><section className="ui-panel"><h2 className="font-semibold">Pano hazırlama alanı</h2><p className="mt-2 text-sm text-slate-500">Bu günün pano metinleri, görselleri ve yazdırılabilir düzeni henüz hazırlanmadı.</p></section></main>;}
+export default async function Page({params}:{params:Promise<{dayId:string}>}){const {dayId}=await params;const day=officialDays.find(d=>String(d.id)===dayId);if(!day)notFound();return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title={day.title+" · Pano seti"} icon="board" meta={day.date} description="Hazır pano kartları, slogan, şiir ve öğrenci etkinliği; doğrudan indir veya isteğe göre düzenle." actions={<ReturnLink className="ui-button ui-button-secondary" fallbackHref="/torenler/panolar">← Gün ve hafta listesi</ReturnLink>}/><TeacherToolEditor key={dayId} kind="pano" context={dayId} contextTitle={day.title}/></main>;}

@@ -1,0 +1,7 @@
+import type {PlanScope,PlanWeek} from "../plan-scope";
+export type AnnualNotes={version:1;notes:Record<string,string>};
+export type AnnualPlanIndex={version:1;plans:{fileId:string;title:string;year:string;grade:number}[]};
+export function validAnnualPlanIndex(v:unknown):v is AnnualPlanIndex{if(!v||typeof v!=="object")return false;const a=v as AnnualPlanIndex;return a.version===1&&Array.isArray(a.plans)&&a.plans.length<=200&&a.plans.every(p=>p&&typeof p.fileId==="string"&&/^[0-9a-f-]{36}$/i.test(p.fileId)&&typeof p.title==="string"&&p.title.length<=150&&typeof p.year==="string"&&p.year.length<=30&&[5,6,7,8].includes(p.grade));}
+export function validAnnualNotes(v:unknown):v is AnnualNotes{if(!v||typeof v!=="object")return false;const n=v as AnnualNotes;return n.version===1&&!!n.notes&&typeof n.notes==="object"&&!Array.isArray(n.notes)&&Object.entries(n.notes).length<=60&&Object.entries(n.notes).every(([k,v])=>/^[a-zA-Z0-9_-]{1,100}$/.test(k)&&typeof v==="string"&&v.length<=2000)&&new TextEncoder().encode(JSON.stringify(n)).length<=180000;}
+export function weekOutcomes(plan:PlanScope,week:PlanWeek){return [...new Set(week.explicit?week.outcomes:plan.themes.filter(t=>week.themeIds.includes(t.id)).flatMap(t=>t.outcomes))];}
+export function weekAtDate(plan:PlanScope,date:string){const sorted=[...plan.weeks].sort((a,b)=>a.start.localeCompare(b.start));return sorted.find(w=>w.start<=date&&w.end>=date)||sorted.filter(w=>w.start<=date).at(-1)||sorted[0];}

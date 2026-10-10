@@ -1,10 +1,19 @@
 "use client";
 import {useState} from "react";
-import SectionMenu from "../components/SectionMenu";
+import OriginLink from "../components/OriginLink";
+import AppIcon from "../components/AppIcon";
 import {officialDays} from "../data/social-activities";
-const ceremonyIds=[3,6,15,19,25,39,41,53,63,69];
+import {categoryLabels,categoryOf,categoryOrder,hasProfile} from "../evraklar/araclar/occasion-profiles";
+
 export default function ObservanceCatalog({mode}:{mode:"pano"|"ceremony"}){
  const [query,setQuery]=useState("");
- const rows=officialDays.filter(day=>(mode==="pano"||ceremonyIds.includes(day.id))&&day.title.toLocaleLowerCase("tr-TR").includes(query.trim().toLocaleLowerCase("tr-TR")));
- return <><section className="ui-panel"><label className="text-sm font-medium">Gün veya hafta ara<input className="mt-2 block w-full" value={query} onChange={e=>setQuery(e.target.value)}/></label></section><SectionMenu label={mode==="pano"?"Pano alanları":"Kutlama ve tören taslakları"} groups={[{items:rows.map(day=>({id:String(day.id),title:mode==="ceremony"&&day.id===19?"10 Kasım Atatürk’ü Anma Töreni":day.title,description:mode==="ceremony"&&day.id===19?"10 Kasım":day.date,href:`/torenler/${mode==="pano"?"panolar":"kutlama-ve-torenler"}/${day.id}`,icon:mode==="pano"?"documents":"events"}))}]}/>{!rows.length&&<p>Aramana uygun gün veya hafta bulunamadı.</p>}</>;
+ const q=query.trim().toLocaleLowerCase("tr-TR"),rows=officialDays.filter(day=>day.title.toLocaleLowerCase("tr-TR").includes(q)||day.date.toLocaleLowerCase("tr-TR").includes(q));
+ const here=mode==="pano"?"panolar":"kutlama-ve-torenler",other=mode==="pano"?"kutlama-ve-torenler":"panolar";
+ return <><section className="ui-panel"><label className="text-sm font-medium">Gün veya hafta ara<input className="mt-2 block w-full" value={query} onChange={e=>setQuery(e.target.value)}/></label></section>
+  {categoryOrder.map(category=>{const items=rows.filter(day=>categoryOf(day.id)===category);if(!items.length)return null;return <section key={category} className="ui-menu-group"><h2 className="ui-menu-group-title">{categoryLabels[category]} <span className="text-sm font-normal text-slate-500">({items.length})</span></h2>
+   <div className="ui-menu-grid">{items.map(day=><div key={day.id} className="ui-menu-option flex-col items-stretch">
+    <OriginLink href={`/torenler/${here}/${day.id}`} className="flex items-start gap-3"><span className="ui-menu-icon"><AppIcon name={mode==="pano"?"documents":"events"}/></span><span className="ui-menu-copy"><span className="ui-menu-title">{day.title}</span><span className="ui-menu-description">{day.date}</span>{!hasProfile(day.id)&&<span className="ui-menu-description">Genel taslak; konuya özgü bölümleri düzenleyin.</span>}</span></OriginLink>
+    <OriginLink href={`/torenler/${other}/${day.id}`} className="mt-2 text-sm text-indigo-700 underline">{mode==="pano"?"Aynı günün tören programı":"Aynı günün pano seti"}</OriginLink>
+   </div>)}</div></section>;})}
+  {!rows.length&&<p>Aramanıza uygun gün veya hafta bulunamadı.</p>}</>;
 }

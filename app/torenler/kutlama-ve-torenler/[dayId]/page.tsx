@@ -1,6 +1,7 @@
 import {notFound} from "next/navigation";
-import ReturnLink from "../../../components/ReturnLink";
 import PageHeader from "../../../components/PageHeader";
+import ReturnLink from "../../../components/ReturnLink";
 import {officialDays} from "../../../data/social-activities";
-export function generateStaticParams(){return officialDays.filter(day=>[3,6,15,19,25,39,41,53,63,69].includes(day.id)).map(day=>({dayId:String(day.id)}));}
-export default async function Page({params}:{params:Promise<{dayId:string}>}){const {dayId}=await params;const day=officialDays.find(item=>String(item.id)===dayId);if(!day||![3,6,15,19,25,39,41,53,63,69].includes(day.id))notFound();const title=day.id===19?"10 Kasım Atatürk’ü Anma Töreni":day.title;return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title={title+" · Tören Taslağı"} icon="events" meta={day.date} actions={<ReturnLink fallbackHref="/torenler/kutlama-ve-torenler" className="ui-button ui-button-secondary">← Kutlama ve Törenler</ReturnLink>}/><section className="ui-panel"><h2 className="font-semibold">Kutlama ve anma programı</h2><p className="mt-2 text-sm text-slate-500">Bu günün program akışı ve sunucu metni henüz hazırlanmadı. Taslak okulun programına göre düzenlenecek.</p></section></main>;}
+import TeacherToolEditor from "../../../evraklar/araclar/TeacherToolEditor";
+export function generateStaticParams(){return officialDays.map(day=>({dayId:String(day.id)}));}
+export default async function Page({params}:{params:Promise<{dayId:string}>}){const {dayId}=await params;const day=officialDays.find(d=>String(d.id)===dayId);if(!day)notFound();return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8"><PageHeader title={day.title+" · Program"} icon="flag" meta={day.date} description="Hazır sunucu metinleri ve program akışı; yer, saat ve görevleri okul programına göre tamamla." actions={<ReturnLink className="ui-button ui-button-secondary" fallbackHref="/torenler/kutlama-ve-torenler">← Gün ve hafta listesi</ReturnLink>}/><TeacherToolEditor key={dayId} kind="kutlama" context={dayId} contextTitle={day.title}/></main>;}

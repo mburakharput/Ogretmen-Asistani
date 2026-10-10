@@ -49,8 +49,10 @@
   .nav-item { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 9px 12px; border-radius: 13px; color: #5c6980; font-size: 13px; font-weight: 500; }
   .nav-item:hover { color: #3453be; background: #f3f6fe; }
   .nav-item.is-active { background: #edf2ff; color: #3453be; font-weight: 700; }
-  .nav-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0; }
-  .is-active .nav-icon { background: white; border-radius: 9px; box-shadow: 0 2px 6px #4667dc10; }
+  .nav-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0; }
+  .is-active .nav-icon { box-shadow: 0 0 0 2px white, 0 0 0 3.5px currentColor; }
+  .nav-child { min-height: 40px; margin-left: 20px; padding: 6px 10px; font-size: 12.5px; border-left: 2px solid #dbe4fb; border-radius: 4px 13px 13px 4px; }
+  .nav-child .nav-icon { width: 28px; height: 28px; }
   .nav-active-dot { width: 6px; height: 6px; border-radius: 50%; background: #4667dc; }
   .profile-card { display: flex; gap: 10px; align-items: center; margin: 12px; padding: 14px; border-radius: 16px; background: #f6f8fc; border: 1px solid var(--line); }
   .profile-avatar { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: #e8eefc; color: #4667dc; font-size: 12px; font-weight: 700; }
@@ -111,7 +113,7 @@
  .app-shell .ui-menu-option:disabled, .ui-menu-option.is-unavailable { opacity: 1; cursor: default; background: #fafbfd; }
  .ui-menu-icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #edf2ff; color: #4667dc; }
  .ui-menu-copy { display: block; flex: 1; min-width: 0; }
- .ui-menu-title { display: block; font-size: 14px; font-weight: 650; line-height: 1.5; }
+ .ui-menu-title { display: block; overflow-wrap: anywhere; font-size: 14px; font-weight: 650; line-height: 1.5; }
  .ui-menu-description { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; line-height: 1.6; color: #71809b; }
  .ui-menu-end { flex-shrink: 0; color: #71809b; }
  .ui-menu-selected { color: #4667dc; font-size: 11px; font-weight: 600; }

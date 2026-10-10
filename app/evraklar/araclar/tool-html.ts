@@ -1,0 +1,29 @@
+import {teacherTools} from "./tool-catalog";
+import {rubricTotal,type ToolDocument} from "./tool-model";
+export const escapeHtml=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
+const e=escapeHtml,lines=(s:string)=>e(s||"—").replace(/\n/g,"<br>"),section=(title:string,text:string)=>`<h3>${e(title)}</h3><p>${lines(text)}</p>`;
+const table=(heads:string[],rows:string[][])=>`<table><thead><tr>${heads.map(h=>`<th>${e(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${lines(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+export function toolHtml(d:ToolDocument):string{
+ const def=teacherTools[d.kind],classLabel=d.kind==="maarif-aylik"?`${d.fields.grade||"5"}. sınıf`:d.kind==="bep"?d.fields.className||`${d.fields.grade||"5"}. sınıf`:d.classId.toUpperCase().replace("-","/"),header=`<h2>${e(d.school)}</h2><h1>${e(d.title)}</h1><p class="meta">${e(d.year)} · ${e(d.date)} · ${e(classLabel)}</p>`;
+ const student=d.students.find(s=>s.id===d.studentId);
+ let body=header;
+ if(d.kind==="dilekce")body=`<h2>${e(d.fields.recipient)}</h2>${section("Konu",d.fields.subject)}<p>${lines(d.fields.body)}</p><div class="right"><p>${e(d.date)}<br>${e(d.teacher)}<br>${e(d.fields.role)}<br>İmza: __________________</p></div>${section("Adres / iletişim",[d.fields.address,d.fields.phone].filter(Boolean).join("\n"))}${section("Ekler",d.fields.attachments)}`;
+ else {
+  if(d.kind==="bep")body+=section("Öğrenci",`${d.fields.studentNo||student?.no||"[okul numarası]"} · ${d.fields.studentName||student?.name||"[öğrenci adı soyadı]"}`)+section("Eğitsel tanı",d.fields.diagnoses||"")+section("Eğitsel değerlendirme raporu",d.fields.diagnosisReference||"")+section("Kademe / sınıf ve dersler",`Ortaokul · ${d.fields.grade||"5"}. sınıf\n${d.fields.subjects||"Türkçe"}`)+section("Davranışa yönelik tedbirler",d.fields.behavior||"");
+  else if(student)body+=section("Öğrenci",`${student.no} · ${student.name}`);
+  if(d.kind==="tutanak")body+=section("Tutanak metni",d.fields.body||[d.fields.facts,d.fields.statements,d.fields.actions].filter(Boolean).join("\n\n"))+section("Ekler",d.fields.attachments);
+  else body+=def.fields.map(f=>section(f.label,d.fields[f.key]||"")).join("");
+  if(def.rubric){
+   body+=section("Puanlama",`Azami ölçüt toplamı: ${d.rows.reduce((n,r)=>n+Number(r[1]),0)}. Sonuç 100 üzerinden hesaplanır. Boş puan, sıfır olarak kabul edilmez.`)+table(["Ölçüt","Azami puan"],d.rows);
+   body+=table(["No","Ad soyad",...d.rows.map(r=>r[0]),"Sonuç / 100","Kanıt / açıklama"],d.students.map(s=>[s.no,s.name,...s.scores.map(n=>n===null?"":String(n)),rubricTotal(d.rows,s.scores)?.toLocaleString("tr-TR")??"Eksik değerlendirme",s.note]));
+  }else if(d.kind==="pano"){
+   body+=`<div class="pagebreak"></div><h1>${e(d.title)}</h1>`+d.rows.map(r=>`<div class="pano-card"><h2>${e(r[0])}</h2><p>${lines(r[1])}</p></div>`).join("");
+   body+=`<div class="pagebreak"></div><h1>${e(d.title)}</h1>${section("Şiir",d.fields.poem)}${section("Katıl, düşün, üret",d.fields.activity)}`;
+  }else if(d.rows.length)body+=table(def.columns,d.rows);
+  if(def.roster&&!def.rubric)body+=`<div class="pagebreak"></div><h2>${d.kind==="veli-toplantisi"?"Veli katılım ve imza çizelgesi":"Katılımcı öğrenci listesi"}</h2><p>${e(d.title)} · ${e(d.date)}</p>`+table(["Sıra","No","Öğrenci",d.kind==="veli-toplantisi"?"Veli adı soyadı / iletişim":"Açıklama","İmza"],d.students.map((s,i)=>[String(i+1),s.no,s.name,s.note,""]));
+  if(d.kind==="veli-toplantisi")body+=`<div class="pagebreak"></div><h2>Veli toplantısı daveti</h2><p>Sayın Velimiz, ${e(d.date)} tarihinde saat ${e(d.fields.time||"[saat]")}, ${e(d.fields.place||"[yer]")} yerinde yapılması planlanan ${e(d.classId.toUpperCase().replace("-","/"))} sınıfı veli toplantısına katılımınızı bekliyoruz.</p>${section("Gündem",d.fields.agenda)}`;
+  if(d.kind==="gezi")body+=d.students.map(s=>`<div class="pagebreak"></div><h2>Gezi katılımı veli izin formu</h2><p>${e(d.school)} · ${e(d.title)}</p><p>Öğrenci: ${e(s.no)} · ${e(s.name)}</p>${section("Yer / güzergâh",d.fields.destination)}${section("Hareket ve dönüş",`${d.fields.departure}\n${d.fields.return}`)}${section("Ulaşım / görevli",d.fields.transport)}${section("Maliyet",d.fields.cost)}<p>Yukarıdaki bilgileri inceledim. Öğrencimin bu geziye katılımına izin veriyorum.</p><p>Veli adı soyadı: __________________<br>Telefon: __________________<br>Tarih ve imza: __________________</p>`).join("");
+  body+=d.kind==="tutanak"?section("İmza sahipleri",d.fields.signers)+"<p>İmzalar: _____________________________________</p>":`<div class="signatures"><p>${e(d.teacher)}<br>Hazırlayan öğretmen<br>İmza: __________________</p><p>Görüş / onay<br>Ad soyad: __________________<br>İmza: __________________</p></div>`;
+ }
+ return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${e(d.title)}</title><style>@page{size:A4 ${def.rubric||d.kind==="bep"?"landscape":"portrait"};margin:16mm}body{font:12pt 'Times New Roman',serif;color:#172554;padding:22px;background:white}h1{font-size:20pt;text-align:center}h2{font-size:15pt}h3{font-size:12pt;margin-bottom:5px}p{line-height:1.5;white-space:normal}table{width:100%;border-collapse:collapse;font-size:10pt;margin:14px 0}td,th{border:1px solid #475569;padding:7px;vertical-align:top}thead{display:table-header-group}th{background:#eef2ff}tr{break-inside:avoid}.meta{text-align:center}.pagebreak{break-before:page}.right{text-align:right}.signatures{display:flex;justify-content:space-between;gap:32px}.pano-card{border:3px dashed #6366f1;padding:24px;margin:20px 0;break-inside:avoid;text-align:center}.pano-card h2{color:#4338ca}.pano-card p{font-size:18pt}@media print{body{padding:0}}</style></head><body>${body}</body></html>`;
+}

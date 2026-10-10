@@ -1,5 +1,6 @@
 import type {TeacherDocument} from "./document-model";
-export type DraftAction="discussion"|"decisions"|"monthly";
+import {sectionPrompt} from "./expanded-sections";
+export type DraftAction="discussion"|"decisions"|"monthly"|"outline";
 const items=(s:string)=>s.split(/\n+/).map(t=>t.replace(/^\s*\d+[.)-]\s*/,"").trim()).filter(Boolean).slice(0,20);
 function recommendation(topic:string){
  if(/okuma|kitap|kütüphane/i.test(topic))return "Düzenli okuma çalışmalarının planlanması, okuma gelişiminin izlenmesi ve sonuçların sonraki toplantıda değerlendirilmesi";
@@ -12,6 +13,7 @@ function recommendation(topic:string){
 }
 export function suggestDocument(d:TeacherDocument,action:DraftAction):{sections:TeacherDocument["sections"];error?:string}{
  const sections=d.sections.map(s=>({...s})),get=(title:string)=>sections.find(s=>s.title===title)?.text||"",set=(title:string,text:string)=>{const s=sections.find(s=>s.title===title);if(s)s.text=text.slice(0,15000);};
+ if(action==="outline")for(const s of sections){const prompt=sectionPrompt(d.kind,s.title);if(prompt&&!s.text.trim())s.text=`Hazırlama taslağı — gerçek bilgilerle tamamlanacak:\n${prompt}\n\nSomut bulgular / görüşler: [doldurulacak]\nPlanlanan çalışma / karar: [doldurulacak]\nSorumlu ve tarih: [doldurulacak]\nİzleme kanıtı: [doldurulacak]`;}
  if(action==="discussion"){const topics=items(get("Gündem maddeleri")).filter(t=>!/açılış|yoklama|dilek|temenni/i.test(t));if(!topics.length)return {sections,error:"Önce gündem maddelerini yaz."};set("Gündem maddelerinin görüşülmesi",topics.map((t,i)=>`${i+1}. ${t}\n${t} kapsamında mevcut durum ve ihtiyaçlar ele alınır. ${recommendation(t)} için katılımcı görüşleri, somut gözlemler ve uygulama önerileri bu başlık altında düzenlenir.`).join("\n\n"));}
  if(action==="decisions"){const content=get("Gündem maddelerinin görüşülmesi");if(!content.trim())return {sections,error:"Önce görüşme içeriğini yaz veya gündemden görüşme taslağı oluştur."};const numbered=content.split(/\n/).filter(t=>/^\s*\d+[.)-]/.test(t)),topics=items(numbered.length?numbered.join("\n"):content).slice(0,12);set("Alınan kararlar ve izleme",topics.map((t,i)=>`${i+1}. ${t.slice(0,250)}\nÖnerilen karar: ${recommendation(t)}.\nSorumlu: [belirlenecek] · Uygulama tarihi: [belirlenecek] · İzleme: [sonuç ve değerlendirme]`).join("\n\n"));}
  if(action==="monthly"){const themes=get("Temalar ve içerik çerçeveleri").trim(),outcomes=get("Öğrenme çıktıları").trim();if(!themes)return {sections,error:"Önce bu ayın tema veya temalarını yaz."};const scope=items(themes).join(", ");const target=outcomes?` Seçilen öğrenme çıktıları: ${outcomes.slice(0,2000)}.`:" Öğrenme çıktıları ilgili alanda öğretim programına göre seçilmelidir.";

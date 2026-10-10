@@ -3,42 +3,29 @@ import { useRef } from "react";
 import { useAccountProfile } from "./AccountProfile";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import AppIcon from "./AppIcon";
+import AppIcon, { iconTone } from "./AppIcon";
 import SignOutButton from "./SignOutButton";
-
-const groups = [
- { title: "Çalışma alanım", items: [
-  { icon: "home", label: "Ana Panel", href: "/" },
-  { icon: "classes", label: "Sınıflarım", href: "/siniflarim" },
-  { icon: "plan", label: "Planlama", href: "/planlama" },
-  { icon: "exam", label: "Sınav Merkezi", href: "/sinavlar" },
-  { icon: "transfer", label: "E-Okul Merkezi", href: "/e-okul" },
- ]},
- { title: "Raporlar ve etkinlikler", items: [
-  { icon: "guidance", label: "Rehberlik & Sınıf Yönetimi", href: "/rehberlik" },
-  { icon: "book", label: "Maarif Modeli", href: "/maarif" },
-  { icon: "documents", label: "Evrak Merkezi", href: "/evraklar" },
-  { icon: "events", label: "Tören & Etkinlikler", href: "/torenler" },
-  { icon: "calendar", label: "Takvim", href: "/takvim" },
- ]},
- { title: "Hesabım", items: [{ icon: "settings", label: "Ayarlar", href: "/ayarlar" }]},
-];
+import { matches, navGroups, type NavItem } from "./navigation";
 
 export default function Sidebar() {
  const pathname = usePathname();
  const profile = useAccountProfile();
  const mobileMenu = useRef<HTMLDetailsElement>(null);
- const active = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
- const links = (mobile = false) => groups.map(group => <div key={group.title} className="mb-5">
+ const active = (href: string) => matches(pathname, href);
+ const close = () => { if (mobileMenu.current) mobileMenu.current.open = false; };
+ const entry = (item: NavItem, child = false) => {
+  const on = active(item.href) && !(item.children ?? []).some(c => active(c.href));
+  return <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined} onClick={close}
+   className={`nav-item ${on ? "is-active" : ""} ${child ? "nav-child" : ""}`}>
+   <span className="nav-icon" style={iconTone(item.icon)}><AppIcon name={item.icon} className="h-[18px] w-[18px]"/></span>
+   <span className="min-w-0 flex-1">{item.label}</span>
+   {on && <span className="nav-active-dot"/>}
+  </Link>;
+ };
+ const links = (mobile = false) => navGroups.map(group => <div key={group.title} className="mb-5" role="group" aria-label={group.title}>
   <p className="nav-group-title">{group.title}</p>
   <div className={mobile ? "grid gap-1 sm:grid-cols-2" : "space-y-1"}>
-   {group.items.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href) ? "page" : undefined}
-     onClick={() => { if (mobileMenu.current) mobileMenu.current.open = false; }}
-     className={`nav-item ${active(item.href) ? "is-active" : ""}`}>
-     <span className="nav-icon"><AppIcon name={item.icon}/></span>
-     <span className="min-w-0 flex-1">{item.label}</span>
-     {active(item.href) && <span className="nav-active-dot"/>}
-   </Link>)}
+   {group.items.map(item => <div key={item.href} className={mobile ? "contents" : ""}>{entry(item)}{item.children && active(item.href) && item.children.map(c => entry(c, true))}</div>)}
    {group.title === "Hesabım" && pathname !== "/giris" && <SignOutButton/>}
   </div>
  </div>);

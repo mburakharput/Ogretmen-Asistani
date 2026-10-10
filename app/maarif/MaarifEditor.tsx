@@ -2,14 +2,9 @@
 import {useEffect,useRef,useState} from "react";
 import useAccountPreference from "../sinavlar/useAccountPreference";
 import {useEditExitGuard} from "../sinavlar/edit-exit-guard";
-export const reportMonths=["Eylül 2026","Ekim 2026","Kasım 2026","Aralık 2026","Ocak 2027","Şubat 2027","Mart 2027","Nisan 2027","Mayıs 2027","Haziran 2027"];
-export const reportKey=(month:number)=>`maarif-report:2026-2027:${month}`;
-export type SavedReport={version:1;month:number;title:string;html:string;updatedAt:string};
-export function validReport(value:unknown):value is SavedReport{
- if(!value||typeof value!=="object")return false;
- const r=value as SavedReport;
- return r.version===1&&Number.isInteger(r.month)&&r.month>=0&&r.month<10&&typeof r.title==="string"&&r.title===reportMonths[r.month]&&typeof r.html==="string"&&r.html.length<=170000&&typeof r.updatedAt==="string"&&Number.isFinite(Date.parse(r.updatedAt));
-}
+import {expandedTopics} from "../evraklar/expanded-sections";
+import {reportMonths,reportKey,validReport,type SavedReport} from "./maarif-list";
+export {reportMonths,reportKey,validReport,type SavedReport};
 // Saved/pasted content is restricted to document markup; scripts and active attributes are discarded.
 export function cleanReport(source:string,doc:Document){
  const template=doc.createElement("template");template.innerHTML=source;
@@ -32,6 +27,18 @@ export default function MaarifEditor(){
  useEditExitGuard(dirty,()=>setDirty(false),"maarif-report");
  const invalid=account.ready&&account.value!==null&&(!validReport(account.value)||account.value.month!==month);
  function current(){return frame.current?.contentDocument?.querySelector<HTMLElement>(".report:not([hidden])");}
+ function extend(){
+  const article=current();if(!article||account.busy||!account.ready||invalid)return;
+  const titles=new Set([...article.querySelectorAll("h2,h3")].map(h=>h.textContent?.trim().toLocaleLowerCase("tr-TR")));
+  let count=0;
+  for(const topic of expandedTopics.maarif){
+   if(titles.has(topic.title.toLocaleLowerCase("tr-TR")))continue;
+   const section=article.ownerDocument.createElement("div"),heading=article.ownerDocument.createElement("h3"),text=article.ownerDocument.createElement("p");
+   heading.textContent=topic.title;text.textContent=topic.prompt+"\nGerçekleşen çalışma / kanıt: […]";text.contentEditable="true";
+   section.append(heading,text);article.append(section);count++;
+  }
+  setDirty(article.innerHTML!==baseline.current);setNotice(count?"Eski metinler korunarak ayrıntılı başlıklar eklendi. Alanları tamamlayıp hesabına kaydet.":"Ayrıntılı başlıklar zaten mevcut.");
+ }
  function attach(){
   cleanup.current();const doc=frame.current?.contentDocument,select=doc?.querySelector<HTMLSelectElement>("select");
   if(!doc||!select){setNotice("Rapor havuzu açılamadı. Sayfayı yenileyin.");return;}
@@ -51,11 +58,13 @@ export default function MaarifEditor(){
  }
  useEffect(()=>()=>cleanup.current(),[]);
  useEffect(()=>{
-  if(!loaded||!account.ready||!validReport(account.value)||account.value.month!==month||activeMonth.current!==month)return;
+  if(dirty||!loaded||!account.ready||!validReport(account.value)||account.value.month!==month||activeMonth.current!==month)return;
   const target=frame.current?.contentDocument?.querySelector<HTMLElement>(".report:not([hidden])");
   if(!target)return;
-  try{target.innerHTML=cleanReport(account.value.html,target.ownerDocument);baseline.current=target.innerHTML;setDirty(false);setNotice("Kayıtlı raporunuz açıldı.");}catch{setNotice("Kayıt okunamadı; mevcut kaydın üzerine yazılmadı.");}
- },[loaded,month,account.ready,account.value]);
+  let cancelled=false;
+  queueMicrotask(()=>{if(cancelled)return;try{target.innerHTML=cleanReport(account.value!.html,target.ownerDocument);baseline.current=target.innerHTML;setDirty(false);setNotice("Kayıtlı raporunuz açıldı.");}catch{setNotice("Kayıt okunamadı; mevcut kaydın üzerine yazılmadı.");}});
+  return()=>{cancelled=true;};
+ },[dirty,loaded,month,account.ready,account.value]);
  // Rebind the selector guard with the current save state.
  useEffect(()=>{
   const select=frame.current?.contentDocument?.querySelector<HTMLSelectElement>("select");
@@ -81,6 +90,7 @@ export default function MaarifEditor(){
   <section className="ui-panel flex flex-wrap items-center justify-between gap-3">
    <p className="text-sm">{reportMonths[month]}{dirty?" · Kaydedilmemiş değişiklikler var":""}</p>
    <button type="button" className="ui-button ui-button-primary" disabled={!loaded||!account.ready||account.busy||invalid} onClick={()=>void save()}>{account.busy?"Kaydediliyor…":"Hesabıma kaydet"}</button>
+   <button type="button" className="ui-button ui-button-secondary" disabled={!loaded||!account.ready||account.busy||invalid} onClick={extend}>Eksik ayrıntılı başlıkları ekle</button>
    {(notice||account.message||invalid)&&<p className="w-full text-sm" role="status">{invalid?"Kayıt biçimi okunamadı; üzerine yazılmadı.":notice||account.message}</p>}
   </section>
   <section className="ui-panel overflow-hidden"><iframe ref={frame} onLoad={attach} title="5. sınıf Türkçe aylık Maarif raporları" src="/raporlar/maarif-aylik.html" className="w-full rounded-xl border-0" style={{height:"75vh",minHeight:650}}/></section>

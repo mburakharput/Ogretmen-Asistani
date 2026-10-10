@@ -1,3 +1,4 @@
+import {teacherTools} from "../../evraklar/araclar/tool-catalog";
 import ReturnLink from "../../components/ReturnLink";
 import PageHeader from "../../components/PageHeader";
 import SectionMenu from "../../components/SectionMenu";
@@ -8,7 +9,7 @@ export default function Page(){
  const label=getClassById(classId)?.name ?? classId;
  return <main className="mx-auto max-w-6xl space-y-6 p-5 md:p-8">
   <PageHeader title="Sınıf Yönetimi" icon="guidance" meta={`Rehberlik sınıfım · ${label}`} description="Rehberlik sınıfının öğrenci ve sınıf işlemlerine ulaş." actions={<ReturnLink fallbackHref="/rehberlik" className="ui-button ui-button-secondary">← Rehberlik & Sınıf Yönetimi</ReturnLink>}/>
-  <SectionMenu label="Sınıf Yönetimi alt menüsü" groups={[{items:[
+  <SectionMenu label="Sınıf Yönetimi alt menüsü" groups={[{title:"Ayrıntılı Rehberlik Araçları",items:[{id:"veli-toplantisi",title:teacherTools["veli-toplantisi"].title,description:teacherTools["veli-toplantisi"].description,href:"/evraklar/araclar/veli-toplantisi",icon:"guidance"},{id:"ogrenci-tanima",title:teacherTools["ogrenci-tanima"].title,description:teacherTools["ogrenci-tanima"].description,href:"/evraklar/araclar/ogrenci-tanima",icon:"guidance"},{id:"destek-izleme",title:teacherTools["destek-izleme"].title,description:teacherTools["destek-izleme"].description,href:"/evraklar/araclar/destek-izleme",icon:"guidance"},{id:"risk-izleme",title:teacherTools["risk-izleme"].title,description:teacherTools["risk-izleme"].description,href:"/evraklar/araclar/risk-izleme",icon:"guidance"},{id:"veli-izin",title:teacherTools["veli-izin"].title,description:teacherTools["veli-izin"].description,href:"/evraklar/araclar/veli-izin",icon:"guidance"},{id:"bep",title:teacherTools["bep"].title,description:teacherTools["bep"].description,href:"/evraklar/araclar/bep",icon:"guidance"},{id:"rehberlik-plani",title:teacherTools["rehberlik-plani"].title,description:teacherTools["rehberlik-plani"].description,href:"/evraklar/araclar/rehberlik-plani",icon:"guidance"},{id:"rehberlik-raporu",title:teacherTools["rehberlik-raporu"].title,description:teacherTools["rehberlik-raporu"].description,href:"/evraklar/araclar/rehberlik-raporu",icon:"guidance"}]},{items:[
     {id:"class",title:"Sınıf işlemleri ve öğrenciler",description:`${label} sınıfının öğrenci listesi ve sınıfa ait işlem menüsü.`,href:`/siniflarim/${classId}`,icon:"classes"},
     {id:"books",title:"Kitap & Okuma",description:"Sınıf kitaplığı ve öğrencilerin okuma kayıtları.",href:`/siniflarim/${classId}/kitaplar`,icon:"book"},
     {id:"eokul",title:"e-Okul işlemleri",description:"Rehberlik sınıfının e-Okul işlem menüsü.",href:"/e-okul",icon:"transfer"},
