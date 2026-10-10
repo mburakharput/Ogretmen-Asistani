@@ -2,8 +2,10 @@
 import YearInput from "../components/YearInput";
 import DateInput from "../components/DateInput";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import useExamPreparation from "./useExamPreparation";
 import { scenarioForBuilder, type PreparationContext } from "./exam-preparation";
+import {readQuestionScope,questionMatchesScope} from "./exam-question-scope";
 import ScenarioRecommendations from "./ScenarioRecommendations";
 import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 
@@ -21,8 +23,10 @@ import type { Exam, Question, Scenario } from "./model";
 import { scoreExamQuestions } from "./exam-scoring";
 import { writingLast, scenarioOrder } from "./question-order";
 import { randomScenarioQuestions } from "./random-question-selection";
+import { paperTaskEligible } from "./question-task-adaptation";
 
 type Props = {
+  isActive?:boolean;
   classes: SchoolClass[];
   pool: Question[];
   scenarios: Scenario[];
@@ -44,6 +48,7 @@ export function previewCandidates(
 ) {
   return pool.filter(
     (q) =>
+      paperTaskEligible(q) && q.pedagogicalReview?.status !== "needs-revision" &&
       (includePending || q.approved) &&
       q.text.trim() &&
       q.subject.trim() === scenario.subject.trim() &&
@@ -116,6 +121,7 @@ const secondary =
   "rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold disabled:opacity-40";
 
 export default function ExamBuilder({
+  isActive=true,
   classes,
   pool,
   scenarios,
@@ -125,6 +131,7 @@ export default function ExamBuilder({
   onPreview,
   onSave,
 }: Props) {
+  const preparationQuery = useSearchParams().toString();
   const [review, setReview] = useState(false);
 const [reviewApproved, setReviewApproved] = useState(false);
 const reviewTop = useRef<HTMLFieldSetElement>(null);
@@ -158,7 +165,7 @@ useEffect(() => {
   const [message, setMessage] = useState("");
 
   const [initialDate]=useState(date);
-  useEditExitGuard(ids.length>0||Object.keys(questionOverrides).length>0||!!scenarioId||mode!=="scenario"||classId!==defaultClass||program!==year||term!=="1"||number!=="1"||title!=="Türkçe Yazılı Sınavı"||date!==initialDate||duration!==40,()=>{},"wizard");
+  useEditExitGuard(isActive&&(ids.length>0||Object.keys(questionOverrides).length>0||!!scenarioId||mode!=="scenario"||classId!==defaultClass||program!==year||term!=="1"||number!=="1"||title!=="Türkçe Yazılı Sınavı"||date!==initialDate||duration!==40),()=>{},"wizard");
   const draft = useLocalDraft("exam-builder",{version:1,mode,classId,program,term,number,title,date,duration,scenarioId,includePending,questionOverrides,ids,review},value=>{
     const data=value as Record<string,unknown>;if(!data||data.version!==1||!Array.isArray(data.ids)||!data.ids.every(id=>typeof id==="string")||!data.questionOverrides||typeof data.questionOverrides!=="object")throw Error("Taslak geçersiz");
     const stringFields=["classId","program","term","number","title","date","scenarioId"];if(stringFields.some(key=>typeof data[key]!=="string"))throw Error("Taslak geçersiz");
@@ -171,18 +178,21 @@ useEffect(() => {
     (item) => item.id === classId
   );
   useEffect(() => {
-    const query = new URLSearchParams(window.location.search);
-    if (!query.get("scenarioId")) return;
+    const query = new URLSearchParams(preparationQuery);
+    if (!isActive || !query.get("scenarioId")) return;
     const selectedClass = classes.find(c => c.id === query.get("classId") && c.grade === 5 && c.branch === "Türkçe");
     if (!selectedClass) return;
     setClassId(selectedClass.id); setProgram(query.get("year") || year); setTerm(query.get("term") || "1"); setNumber(query.get("examNumber") || "1"); setDate(query.get("examDate") || ""); setScenarioId(query.get("scenarioId") || ""); setMode("scenario");
-  }, [classes, year]);
+    setIds([]); setQuestionOverrides({}); setReview(false); setReviewApproved(false);
+  }, [classes, year, preparationQuery,isActive]);
 
   const gradeFiveTurkish = currentClass?.grade === 5 && currentClass.branch.trim() === "Türkçe";
   const context: PreparationContext = { classId, year: program, term: Number(term), examNumber: Number(number), examDate: date, scenarioId };
   const preparation = useExamPreparation(context, gradeFiveTurkish);
   const [checkingPreparation, setCheckingPreparation] = useState(false);
-  const preparationReady = !gradeFiveTurkish || (mode === "scenario" && !!preparation.checked);
+  const queryScope=readQuestionScope(new URLSearchParams(preparationQuery).get("questionScope"),preparation.checked?.scenario.requirements.map(r=>r.outcome)||[]);
+  const queryScopeValid=queryScope.length>0;
+  const preparationReady = !gradeFiveTurkish || (mode === "scenario" && !!preparation.checked && !!queryScopeValid);
   useEffect(() => { if (gradeFiveTurkish) setMode("scenario"); }, [gradeFiveTurkish]);
   const suitable = gradeFiveTurkish ? preparation.scenarios.map(scenarioForBuilder) : scenarios.filter((scenario) => {
     const metadata = scenario as Scenario & {
@@ -208,6 +218,7 @@ useEffect(() => {
   const classPool = pool.filter(
     (q) =>
       currentClass &&
+      (!gradeFiveTurkish || questionMatchesScope(q,queryScope)) &&
       q.text.trim() &&
       q.grade === currentClass.grade &&
       q.subject.trim() === currentClass.branch.trim() &&
@@ -386,7 +397,7 @@ setReviewApproved(false);
       {gradeFiveTurkish && <section className="space-y-2 rounded-xl border border-blue-200 bg-blue-50 p-4"><h3 className="font-bold">5. sınıf Türkçe hazırlık kontrolü</h3><p role="status" className="text-sm">{preparation.problem || (mode === "scenario" ? "Senaryo doğrulandı ve tüm çıktılar sınavdan önce işlendi." : "Sınav için MEB senaryosunu seçin.")}</p><nav className="flex flex-wrap gap-3 text-sm underline"><Link href="/sinavlar/islenen-ciktilar">1. İşlenen çıktılar</Link><Link href="/sinavlar/meb-senaryolari">2. MEB senaryosu</Link><Link href="/sinavlar/kapsam-kontrolu">3. Kapsam kontrolü</Link></nav></section>}
       {review && !preparationReady && <button type="button" className={secondary} onClick={() => setReview(false)}>Sınav bilgilerine dön</button>}
 <fieldset disabled={checkingPreparation} hidden={review} className="space-y-5">
-      <div className="flex flex-wrap gap-3">
+      <div hidden={gradeFiveTurkish} className="flex flex-wrap gap-3">
         {(
           [
             ["scenario", "Senaryoya göre"],
@@ -416,6 +427,7 @@ setReviewApproved(false);
           <select
             className={field}
             value={classId}
+            disabled={gradeFiveTurkish}
             onChange={(e) => {
               setClassId(e.target.value);
               resetContext();
@@ -436,6 +448,7 @@ setReviewApproved(false);
           <YearInput
             className={field}
             value={program}
+            disabled={gradeFiveTurkish}
             onChange={(e) => {
               setProgram(e.target.value);
               resetContext();
@@ -458,6 +471,7 @@ setReviewApproved(false);
             className={field}
             type="date"
             value={date}
+            disabled={gradeFiveTurkish}
             onChange={(e) => setDate(e.target.value)}
           />
         </label>
@@ -467,6 +481,7 @@ setReviewApproved(false);
           <select
             className={field}
             value={term}
+            disabled={gradeFiveTurkish}
             onChange={(e) => {
               setTerm(e.target.value);
               resetContext();
@@ -482,6 +497,7 @@ setReviewApproved(false);
           <select
             className={field}
             value={number}
+            disabled={gradeFiveTurkish}
             onChange={(e) => {
               setNumber(e.target.value);
               resetContext();
@@ -521,7 +537,7 @@ setReviewApproved(false);
 
       {mode === "scenario" ? (
         <div className="space-y-3">
-          <ScenarioRecommendations classId={classId} grade={currentClass?.grade||0} year={program} date={date} scenarios={suitable} selectedId={scenarioId} disabled={disabled} onAssessment={receiveAssessment} onSelect={id=>{setScenarioId(id);setIds([]);}}/>
+          <div hidden={gradeFiveTurkish}><ScenarioRecommendations classId={classId} grade={currentClass?.grade||0} year={program} date={date} scenarios={suitable} selectedId={scenarioId} disabled={disabled} onAssessment={receiveAssessment} onSelect={id=>{setScenarioId(id);setIds([]);}}/>
           <label className="block">
             Senaryo
             <select
@@ -552,6 +568,8 @@ setReviewApproved(false);
             </p>
           )}
 
+          </div>
+          {gradeFiveTurkish && <p className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm">{queryScopeValid ? "Önceki adımdaki çıktı, alt bileşen ve kurgu seçimlerine uyan sorular listeleniyor." : "Önce kapsam kontrolünde senaryoyu, alt bileşenleri ve kurguları seçin."} <Link className="underline" href={"/sinavlar/kapsam-kontrolu?"+new URLSearchParams({classId,year:program,term,examNumber:number,examDate:date,scenarioId,questionScope:JSON.stringify(queryScope)}).toString()}>Kapsam kontrolüne dön</Link></p>}
           {active?.requirements.map((requirement) => (
             <p
               key={requirement.outcome}

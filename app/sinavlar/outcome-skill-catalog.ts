@@ -2,6 +2,7 @@ import catalog from "./meb-turkce-katalog.json";
 import grade5Skills from "./grade5-outcome-skills.json";
 import { outcomeQuestionTemplates } from "./outcome-question-templates";
 import { skillsFor } from "./soru-becerileri";
+import { responseFormats } from "./grade5-question-variety-catalog";
 
 export type QuestionTypeDefinition = {
   id: string;
@@ -62,6 +63,10 @@ export const questionTypeCatalog: QuestionTypeDefinition[] = [
     expectedAnswerFormat: "Sorun ve çözüm için iki ayrı kısa ifade.",
     status: "teacher-draft",
   },
+  ...responseFormats.filter(f => f.id !== "paragraph").map((f): QuestionTypeDefinition => ({
+    id: f.id, name: f.label, description: f.expectedAnswer, expectedAnswerFormat: f.expectedAnswer,
+    status: "teacher-draft", assessmentMode: ["live-performance", "media-response", "process-log"].includes(f.answerArea.interaction || "") ? "performance" : "written",
+  })),
 ];
 
 const outcomeCode = "T.O.5.6";

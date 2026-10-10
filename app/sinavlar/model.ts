@@ -4,6 +4,7 @@ import { gradeErrors, type ExamGrades } from "./exam-grades";
 import type { QuestionImage, QuestionLayout } from "./question-layout";
 import { validQuestionImage } from "./question-layout";
 import { crossword, puzzleError } from "./question-puzzle";
+import { paperTaskEligible, taskBindings } from "./question-task-adaptation";
 export type SharedPassage = {
   image?: QuestionImage;
   imagePosition?: "side" | "above";
@@ -21,7 +22,11 @@ export type Question = {
   skillIds?: string[];
   questionType?: string;
   expectedAnswerFormat?: string;
+  name?: string;
+  taskTemplateIds?: string[];
+  adaptation?: { version: "2026-10-10"; adaptedAt: string; previousQuestion: Question };
   readingTextId?: string;
+  pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
   text: string;
@@ -43,11 +48,12 @@ export type Question = {
 };export type Requirement = { outcome: string; count: number };
 export type Scenario = { id: string; title: string; source: string; subject: string; grade: number; program: string; requirements: Requirement[] };
 export type Exam = { planAssessment?: PlanAssessment; grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
-export type Store = { passages?:ReadingText[]; version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
+export type Store = { removedQuestions?: {question: Question; reason: string; removedAt: string}[]; passages?:ReadingText[]; version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
 export type Student = { id: string; first_name: string; last_name: string; student_no: string; class_id: string };
 export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [], passages:[] });
 export function questionErrors(q: Question): string[] {
   const errors: string[] = [];
+  if (q.taskTemplateIds !== undefined && (!Array.isArray(q.taskTemplateIds) || !q.taskTemplateIds.length || q.taskTemplateIds.some(id=>typeof id!=="string") || new Set(q.taskTemplateIds).size!==q.taskTemplateIds.length || taskBindings(q).some(item=>!item) || taskBindings(q).some(item=>!q.skillIds?.includes(item!.layer==="pilot"?item!.template.pilotSkillId:item!.template.skillId)))) errors.push("Kurgu ve alt beceri eşleşmesini kontrol et.");
   if (![q.id,q.subject,q.program,q.outcome,q.text,q.answer,q.rubric,q.source].every(v => typeof v === 'string' && v.trim())) errors.push('Soru, cevap, ölçüt, kaynak ve kazanım alanlarını doldur.');
   if (!Number.isInteger(q.grade) || q.grade < 5 || q.grade > 8) errors.push('Sınıf seviyesi 5–8 olmalı.');
   if (!Number.isInteger(q.points) || q.points < 1 || q.points > 100) errors.push('Bu sürümde soru puanı 1–100 arasında tam sayı olmalı.');
@@ -72,7 +78,7 @@ export function scenarioErrors(s: Scenario): string[] {
   return errors;
 }
 export function candidates(pool: Question[], s: Scenario, outcome: string) {
-  return pool.filter(q => q.approved && !questionErrors(q).length && q.subject === s.subject && q.grade === s.grade && q.program === s.program && q.outcome === outcome);
+  return pool.filter(q => paperTaskEligible(q) && q.pedagogicalReview?.status !== "needs-revision" && q.approved && !questionErrors(q).length && q.subject === s.subject && q.grade === s.grade && q.program === s.program && q.outcome === outcome);
 }
 export function examErrors(questions: Question[], s: Scenario) {
   const errors = scenarioErrors(s);
@@ -125,5 +131,19 @@ export function decodeStore(raw: string): Store {
   for (const e of data.exams) if (!e.id || !e.title || !e.classId || !Array.isArray(e.questions) || examErrors(e.questions,e.scenario).length) throw new Error('Yedekte geçersiz sınav var.');
   for (const exam of data.exams) if (exam.grades && gradeErrors(exam,exam.grades).length) throw new Error("Yedekte geçersiz öğrenci puanları var.");
   if(data.passages!==undefined && (!Array.isArray(data.passages)||data.passages.length>1000||data.passages.some(t=>readingTextError(t))||new Set(data.passages.map(t=>t.id)).size!==data.passages.length))throw new Error("Yedekte geçersiz metin havuzu var.");
+  if (data.removedQuestions !== undefined) {
+    if (!Array.isArray(data.removedQuestions) || data.removedQuestions.length > 10000 || data.removedQuestions.some(r => !r || typeof r.reason !== "string" || !r.reason.trim() || typeof r.removedAt !== "string" || !Number.isFinite(Date.parse(r.removedAt)))) throw Error("Çıkarılan soru kayıtları geçersiz.");
+    decodeStore(JSON.stringify({version:1, questions:data.removedQuestions.map(r=>r.question), scenarios:[], exams:[]}));
+    if (data.removedQuestions.some(r => data.questions.some(q => q.id === r.question.id))) throw Error("Çıkarılan soru aynı anda aktif havuzda bulunamaz.");
+  }
+  for (const q of [...data.questions, ...(data.removedQuestions || []).map(r=>r.question)]) if (q.pedagogicalReview && (!["reviewed","needs-revision"].includes(q.pedagogicalReview.status) || typeof q.pedagogicalReview.reason !== "string" || !q.pedagogicalReview.reason.trim() || typeof q.pedagogicalReview.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.pedagogicalReview.reviewedAt)))) throw Error("Pedagojik inceleme kaydı geçersiz.");
+  for (const q of [...data.questions, ...(data.removedQuestions || []).map(r=>r.question)]) {
+    if (q.name!==undefined && (typeof q.name!=="string"||!q.name.trim())) throw Error("Soru adı geçersiz.");
+    if (q.taskTemplateIds!==undefined && questionErrors(q).includes("Kurgu ve alt beceri eşleşmesini kontrol et.")) throw Error("Kurgu kaydı geçersiz.");
+    if (q.adaptation) {
+      if (q.adaptation.version!=="2026-10-10"||!Number.isFinite(Date.parse(q.adaptation.adaptedAt))||!q.adaptation.previousQuestion||q.adaptation.previousQuestion.adaptation||q.adaptation.previousQuestion.id!==q.id) throw Error("Soru önceki sürümü geçersiz.");
+      decodeStore(JSON.stringify({version:1,questions:[q.adaptation.previousQuestion],scenarios:[],exams:[]}));
+    }
+  }
   return data;
 }

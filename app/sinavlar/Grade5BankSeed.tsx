@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { Question } from "./model";
 import { questionErrors } from "./model";
 import catalog from "./meb-turkce-katalog.json";
+import {adaptReviewedQuestion} from "./question-task-adaptation";
 
 const PROGRAM = "2026-2027";
 
@@ -839,7 +840,10 @@ export default function Grade5BankSeed({
 
   const existingIds = new Set(existing.map((q) => q.id));
 
-  const incoming = makeGrade5Questions().filter(
+  const incoming = makeGrade5Questions().flatMap(q=>{
+    const adapted=adaptReviewedQuestion(q,"2026-10-10T00:00:00Z");
+    return adapted?[adapted]:[];
+  }).filter(
     (q) => !existingIds.has(q.id)
   );
 
@@ -899,8 +903,9 @@ export default function Grade5BankSeed({
       </h2>
 
       <p className="mt-2 text-sm leading-6 text-slate-700">
-        26 kazanım için üçer özgün soru: 78 soru.
-        Cevap anahtarı, puanlama ve ortak metin bağlantıları hazır.
+        Güncel alt beceri ve kurgu kataloğuna uyarlanmış başlangıç soruları.
+        Cevap anahtarı, puanlama ve ortak metin bağlantıları birlikte düzenlendi;
+        sorular öğretmen onayı bekler. Süreç görevleri normal yazılıya eklenmez.
         Paket yeniden eklenirse aynı sorular çoğaltılmaz;
         düzenlemelerin korunur.
       </p>

@@ -4,6 +4,8 @@ import LocalAiNotice,{useLocalAiAvailable} from "./LocalAiNotice";
 
 import {useEditExitGuard} from "./edit-exit-guard";
 import { useState } from "react";
+import {wordingIssue} from "./short-question-wording";
+import ImportedQuestionBinding from "./ImportedQuestionBinding";
 import QuestionMediaEditor from "./QuestionMediaEditor";
 import { readWordMedia, readPdfMedia } from "./read-exam-media";
 import { cleanImageMarkers, imageMarker, inferQuestionLayout } from "./question-layout";
@@ -240,7 +242,7 @@ text: question.sharedPassage
             item.id === question.id
               ? {
                   ...item,
-                  outcome: suggestedCode,
+                  outcome: suggestedCode, skillIds: [], taskTemplateIds: undefined, name: undefined, questionType: undefined, expectedAnswerFormat: undefined,
                   approved: false,
                 }
               : item
@@ -288,7 +290,7 @@ text: question.sharedPassage
     setItems((previous) =>
       previous.map((question, questionIndex) =>
         questionIndex === index
-          ? { ...question, ...patch, approved: false }
+          ? { ...question, ...("outcome" in patch ? {skillIds:[],taskTemplateIds:undefined,name:undefined,questionType:undefined,expectedAnswerFormat:undefined}:{}), ...patch, approved: false }
           : patch.sharedPassage && previous[index]?.sharedPassage?.id && question.sharedPassage?.id===previous[index].sharedPassage?.id
             ? {...question,sharedPassage:structuredClone(patch.sharedPassage),approved:false}
             : question
@@ -299,7 +301,7 @@ text: question.sharedPassage
       setItems((previous) =>
         previous.map((question, questionIndex) =>
           questionIndex === index
-            ? { ...question, outcome: "" }
+            ? { ...question, outcome: "", skillIds: [], taskTemplateIds: undefined, name: undefined, questionType: undefined, expectedAnswerFormat: undefined }
             : question
         )
       );
@@ -581,6 +583,8 @@ text: question.sharedPassage
               }
             />
 
+            {question.grade===5&&wordingIssue(question.text)&&<p className="text-sm text-amber-800">{wordingIssue(question.text)}</p>}
+            <ImportedQuestionBinding question={question} onChange={patch=>update(index,patch)}/>
             <QuestionMediaEditor question={question} disabled={busy} onChange={patch => update(index, patch)} />
             <div className="grid gap-3 sm:grid-cols-2">
                             <label className="text-sm">
@@ -676,4 +680,4 @@ text: question.sharedPassage
     </section>
   );
 }
-
+

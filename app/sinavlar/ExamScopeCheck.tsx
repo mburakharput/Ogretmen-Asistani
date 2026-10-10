@@ -1,6 +1,9 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {useSearchParams} from "next/navigation";
+import ExamQuestionScope from "./ExamQuestionScope";
+import {readQuestionScope,type QuestionScopeRow} from "./exam-question-scope";
 import DateInput from "../components/DateInput";
 import type { SchoolClass } from "../data/school";
 import useAccountPreference from "./usePreparationPreference";
@@ -21,12 +24,15 @@ const stateStyle: Record<CoverageState, string> = {
 };
 
 export default function ExamScopeCheck({ classes, year }: { classes: SchoolClass[]; year: string }) {
+  const incomingQuery=useSearchParams().toString();
   const gradeFive = classes.filter((item) => item.grade === 5);
   const [classId, setClassId] = useState(gradeFive[0]?.id ?? "");
   const [examDate, setExamDate] = useState("");
   const [term, setTerm] = useState(1);
   const [examNumber, setExamNumber] = useState(1);
   const [scenarioId, setScenarioId] = useState("");
+  const [questionScope,setQuestionScope]=useState<QuestionScopeRow[]>([]);
+  useEffect(()=>{const q=new URLSearchParams(incomingQuery);if(classes.some(c=>c.id===q.get("classId")&&c.grade===5))setClassId(q.get("classId")!);if(q.get("examDate"))setExamDate(q.get("examDate")!);if(q.get("scenarioId"))setScenarioId(q.get("scenarioId")!);if(q.get("term"))setTerm(Number(q.get("term")));if(q.get("examNumber"))setExamNumber(Number(q.get("examNumber")));try{const rows=JSON.parse(q.get("questionScope")||"[]");if(Array.isArray(rows)&&rows.every(r=>r&&["outcome","componentId","skillId","taskId","questionType","answerType"].every(k=>typeof r[k]==="string")))setQuestionScope(rows);}catch{}},[incomingQuery,classes]);
 
   const catalogStore = useAccountPreference<ScenarioCatalog>(scenarioCatalogKey);
   const recordStore = useAccountPreference<ClassTeachingRecords>(classId ? teachingKey(classId) : "teaching-outcomes-v1:none");
@@ -41,6 +47,10 @@ export default function ExamScopeCheck({ classes, year }: { classes: SchoolClass
   const scenario = scenarios.find((item) => item.id === scenarioId);
   const check = scenario ? checkScenarioScope({ scenario, examDate, records, plan: planState.plan }) : null;
 
+  const outcomes=scenario?.requirements.map(r=>r.outcome)||[];
+  const acceptedScope=readQuestionScope(JSON.stringify(questionScope),outcomes);
+  const scopeComplete=outcomes.length>0&&acceptedScope.length===outcomes.length;
+  useEffect(()=>{if(check?.verdict!=="compatible"||!scenario)return;const q=new URLSearchParams({classId,year,term:String(term),examNumber:String(examNumber),examDate,scenarioId});if(scopeComplete)q.set("questionScope",JSON.stringify(acceptedScope));window.history.replaceState(window.history.state,"","/sinavlar/kapsam-kontrolu?"+q.toString());},[classId,year,term,examNumber,examDate,scenarioId,check?.verdict,JSON.stringify(acceptedScope)]);
   if (!gradeFive.length) return <p className="ui-panel text-sm">Hesabında 5. sınıf şubesi bulunamadı.</p>;
 
   return (
@@ -71,10 +81,11 @@ export default function ExamScopeCheck({ classes, year }: { classes: SchoolClass
       {recordsInvalid && <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm">Şubenin işlenme kayıtları okunamadı; karşılaştırma yapılmadı.</p>}
 
       <div className="ui-panel space-y-3">
-        <h3 className="font-bold">Uygun resmî senaryolar</h3>
+        <h3 className="font-bold">{scenario ? "Önceki adımdan seçilen senaryo" : "Önce MEB Senaryoları ekranından senaryo seç"}</h3>
         {catalog && !scenarios.length && <p className="text-sm">{year}, {term}. dönem {examNumber}. yazılı için katalogda senaryo yok. Başka bir senaryo varsayılmaz; <Link className="underline" href="/sinavlar/meb-senaryolari">MEB Senaryoları</Link> ekranından resmî belgeye göre ekleyin.</p>}
+        {!scenario&&<Link className="ui-button ui-button-secondary" href="/sinavlar/meb-senaryolari">MEB Senaryoları’ndan seç</Link>}
         <ul className="space-y-2">
-          {scenarios.map((item) => (
+          {scenarios.filter(item=>item.id===scenario?.id).map((item) => (
             <li key={item.id}>
               <button type="button" aria-pressed={item.id === scenarioId} onClick={() => setScenarioId(item.id)} className={`${wrap} w-full rounded-xl border-2 p-3 text-left text-sm ${item.id === scenarioId ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white"}`}>
                 <span className="font-semibold">{item.title}</span>
@@ -107,7 +118,9 @@ export default function ExamScopeCheck({ classes, year }: { classes: SchoolClass
                 {!!check.issues.length && <ul className="mt-2 list-disc pl-5 text-sm">{check.issues.map((item) => <li key={item}>{item}</li>)}</ul>}
                 {!!check.warnings.length && <ul role="note" className="mt-2 list-disc pl-5 text-sm text-amber-900">{check.warnings.map(item => <li key={item}>{item}</li>)}</ul>}
               </div>
-              {check.verdict === "compatible" && <div className="flex flex-wrap gap-3">{[["wizard", "Bu kapsamla sınav hazırla →"], ["texts", "Bu kapsamla metinden soru üret →"]].map(([section, title]) => <Link key={section} className="ui-button ui-button-primary" href={"/sinavlar/" + section + "?" + new URLSearchParams({ classId, year, term: String(term), examNumber: String(examNumber), examDate, scenarioId }).toString()}>{title}</Link>)}</div>}
+              {check.verdict === "compatible" && <ExamQuestionScope outcomes={outcomes} value={questionScope} onChange={setQuestionScope}/>}
+              {check.verdict === "compatible" && !scopeComplete && <p className="text-sm text-amber-800">Sınav hazırlamaya geçmeden önce her çıktının alt bileşenini, alt becerisini, kurgusunu, soru ve cevap tipini seç.</p>}
+              {check.verdict === "compatible" && scopeComplete && <div className="flex flex-wrap gap-3">{[["wizard", "Bu kapsamla sınav hazırla →"], ["texts", "Bu kapsamla metinden soru üret →"]].map(([section, title]) => <Link key={section} className="ui-button ui-button-primary" href={"/sinavlar/" + section + "?" + new URLSearchParams({ classId, year, term: String(term), examNumber: String(examNumber), examDate, scenarioId, questionScope:JSON.stringify(acceptedScope) }).toString()}>{title}</Link>)}</div>}
               <div className="flex flex-wrap gap-2 text-sm">
                 {(Object.keys(coverageLabels) as CoverageState[]).map((state) => <span key={state} className={`${chip} ${stateStyle[state]}`}>{coverageLabels[state]}: {check.counts[state]}</span>)}
                 <span className={`${chip} bg-slate-100 text-slate-800`}>Toplam {check.totalQuestions} soru</span>

@@ -1,0 +1,1206 @@
+[
+  {
+    "outcome": "T.O.5.1",
+    "text": "Su tasarrufu konusunda güvenilir bilgi edinmek istiyorsunuz. Önünüzde yazar ve tarih bilgisi bulunan bir çocuk ansiklopedisi, kaynağı belirsiz bir paylaşım ve bir masal kitabı var. Hangi materyali seçersiniz? Amacınıza uygunluğunu ve güvenilirliğini iki gerekçeyle açıklayınız.",
+    "passage": "",
+    "answer": "Çocuk ansiklopedisi seçilir. Bilgi edinme amacına uygundur; yazar, tarih ve kaynak bilgisi içeriğin denetlenmesini sağlar. Başka bir kaynak önerisi, güvenilirlik gerekçesi varsa kabul edilir.",
+    "rubric": "Amaca uygun materyal: 4 puan.\nAmaca uygunluk gerekçesi: 3 puan.\nGüvenilirlik gerekçesi: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.1:material-feature-analysis"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.3",
+    "text": "Su tasarrufu ile ilgili bir metinden önemli bilgileri öğrenip daha sonra hatırlamak istiyorsunuz. Kullanacağınız okuma yöntemini yazınız. Okumadan önce, okuma sırasında ve okumadan sonra ne yapacağınızı kısaca açıklayınız.",
+    "passage": "",
+    "answer": "Örnek: Not alarak okurum. Önce başlıkları inceleyip amacımı belirlerim; okurken temel bilgileri kendi sözcüklerimle not ederim; sonunda notları metinle karşılaştırırım. Amaca uygun farklı yöntemler kabul edilir.",
+    "rubric": "Amaca uygun yöntem: 4 puan.\nÖn hazırlık: 2 puan.\nYöntemin uygulanması: 2 puan.\nSon kontrol: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.3:method-technique-selection"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.4",
+    "text": "Henüz okumadığınız bir öykünün başlığı “Kitap Köşesi”. Yalnızca başlıktan yararlanarak öyküde neler anlatılabileceğine ilişkin bir tahmin yazınız. Tahmininizi başlıktaki bir ipucuyla gerekçelendiriniz.",
+    "passage": "",
+    "answer": "“Kitap Köşesi” başlığıyla ilişkili, tutarlı bir olay tahmini ve başlığa dayanan gerekçe kabul edilir. Gerçek öyküyü bilmek gerekmez.",
+    "rubric": "Başlıkla ilişkili tahmin: 6 puan.\nİpucuna dayalı gerekçe: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.4:content-prediction",
+      "pilot:T.O.5.4:prediction-justification"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.5",
+    "text": "Metindeki kullanımlarından hareketle şu üç sözcük veya söz grubunun anlamlarını yazınız: durulmak, cılız, özenle. Her biri 10 puandır.",
+    "passage": "Yağmur durunca hava duruldu; rüzgâr artık esmiyordu. Ece cılız fidana baktı: İncecik gövdesi güçsüz görünüyordu. Toprağı özenle, hiçbir yere zarar vermeden suladı.",
+    "answer": "Durulmak: sakinleşmek. Cılız: ince ve güçsüz. Özenle: dikkat ederek, titizlikle.",
+    "rubric": "durulmak için bağlama uygun anlam: 10 puan.\ncılız için bağlama uygun anlam: 10 puan.\nözenle için bağlama uygun anlam: 10 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Metin, istenen sözcüklerin anlamlarını doğrudan veriyor; tahmin ve çıkarım gerektiren bağlam kanıtı yerine verilen eş anlamı kopyalama ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.7",
+    "text": "Bir haftada ödünç alınan kitaplar\nHer ■ iki birimi gösterir.\nÖykü       ■■■■\nŞiir          ■■\nBilim       ■■■\n\nGrafikte en çok olan kategori hangisidir? En çok ve en az kategori arasındaki fark kaç birimdir?",
+    "passage": "",
+    "answer": "Öykü. Öykü ile şiir arasındaki fark 4 kitaptır.",
+    "rubric": "En çok kategoriyi belirleme: 5 puan.\nGörseldeki birim anahtarıyla doğru fark: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.7/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.11",
+    "text": "Bir metinde şu unsurlar anlatılıyor: cam kavanoz, muz kabuğu, gazete, elma kabuğu. Bu unsurları “geri dönüştürülebilir atık / organik atık” başlıkları altında sınıflandırınız. Gruplandırma ölçütünüzü açıklayınız.",
+    "passage": "",
+    "answer": "Geri dönüştürülebilir: cam kavanoz, gazete. Organik: muz kabuğu, elma kabuğu. Ölçüt belirtilen ortak özelliklerdir.",
+    "rubric": "Dört unsuru doğru sınıflandırma (her biri 2): 8 puan.\nOrtak özellik ölçütünü açıklama: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Gruplar ve ölçüt yönergede hazır verilmiş; asıl okuma metni yok. Okunan metni çözümleme yerine ön bilgiden liste sınıflandırma ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.13",
+    "text": "Öykünün kişi, yer, zaman ve olay unsurlarını yazınız. Olayı, karşılaşılan sorun ve çözümüyle birlikte özetleyiniz.",
+    "passage": "Pazartesi öğle arasında Ela okul kütüphanesine gitti. Mert ile küçük öğrencilere bir kitap köşesi hazırlayacaklardı. Kitapları taşırken raf devrildi; bütün kitaplar yere saçıldı. Ela önce telaşlandı, sonra arkadaşlarını yardıma çağırdı. Birlikte kitapları türlerine göre ayırıp sağlam bir rafa yerleştirdiler. Küçük öğrenciler geldiğinde kitap köşesi hazırdı.",
+    "answer": "Kişiler: Ela, Mert. Yer: okul kütüphanesi. Zaman: pazartesi öğle arası. Sorun: rafın devrilmesi. Çözüm: kitapları arkadaşlarıyla yeniden yerleştirmesi. Yardımcı kişiler de kabul edilir.",
+    "rubric": "Kişiler: 5 puan.\nYer: 5 puan.\nZaman: 5 puan.\nSorun ve çözümü içeren olay: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.13/a",
+      "teacher-skill:T.O.5.13/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.15",
+    "text": "Metnin konusunu temsil eden üç anahtar sözcük veya söz grubu yazınız. Bunlardan birinin neden anahtar olduğunu açıklayınız.",
+    "passage": "Su tasarrufu, suyu gereksiz yere harcamadan ihtiyacımız kadar kullanmaktır. Musluğu gereksiz yere açık bırakmamak ve sızıntıları onarmak buna örnektir. Açık bırakılan musluk, kapatılan musluğa göre daha çok su tüketir. Küçük alışkanlıklar bir araya geldiğinde büyük bir tasarruf sağlar.",
+    "answer": "su, tasarruf, alışkanlık. Konuyu doğrudan temsil eden farklı sözcükler ve metinle ilişkili gerekçeler kabul edilir.",
+    "rubric": "Konuyu temsil eden üç anahtar ifade (her biri 2): 6 puan.\nSeçim gerekçesi: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.15/a",
+      "teacher-skill:T.O.5.15/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.16",
+    "text": "Öykünün serim, düğüm ve çözüm bölümlerini belirleyiniz. Her bölümde anlatılanları kendi sözlerinizle birer cümlede yazınız.",
+    "passage": "Pazartesi öğle arasında Ela okul kütüphanesine gitti. Mert ile küçük öğrencilere bir kitap köşesi hazırlayacaklardı. Kitapları taşırken raf devrildi; bütün kitaplar yere saçıldı. Ela önce telaşlandı, sonra arkadaşlarını yardıma çağırdı. Birlikte kitapları türlerine göre ayırıp sağlam bir rafa yerleştirdiler. Küçük öğrenciler geldiğinde kitap köşesi hazırdı.",
+    "answer": "Serim: Ela ile Mert, okul kütüphanesi içinde bir amaçla bulunur. Düğüm: rafın devrilmesi üzerine yaşanan güçlük. Çözüm: kitapları arkadaşlarıyla yeniden yerleştirmesi ve olayın sonuçlanması. Metne uygun bölüm sınırları kabul edilir.",
+    "rubric": "Serim: 3 puan.\nDüğüm: 4 puan.\nÇözüm: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.16/a"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.17",
+    "text": "Sabah güneşi açar\nÇiçekler ışığa bakar\nKüçük bir kuş dalından\nYeni bir güne uçar\n\nBu şiirde kaç dize ve kaç dörtlük vardır? Şiirin bir dizesini yazarak düzyazıdan farklı bir biçim özelliğini açıklayınız.",
+    "passage": "",
+    "answer": "4 dize, 1 dörtlük. Metinden herhangi bir dize doğru aktarılabilir. Şiir dizeler hâlinde düzenlenmiştir; paragraf düzeninden farklıdır.",
+    "rubric": "Dize sayısı: 3 puan.\nDörtlük sayısı: 3 puan.\nBir dize örneği: 2 puan.\nBiçim özelliği: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.17/a"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.18",
+    "text": "Metindeki tanımlama ve örneklendirmeye birer örnek gösteriniz. İki cümlenin düşünceyi nasıl geliştirdiğini açıklayınız.",
+    "passage": "Su tasarrufu, suyu gereksiz yere harcamadan ihtiyacımız kadar kullanmaktır. Musluğu gereksiz yere açık bırakmamak ve sızıntıları onarmak buna örnektir. Açık bırakılan musluk, kapatılan musluğa göre daha çok su tüketir. Küçük alışkanlıklar bir araya geldiğinde büyük bir tasarruf sağlar.",
+    "answer": "Tanımlama: İlk cümle, su tasarrufu kavramının ne olduğunu açıklar. Örneklendirme: musluğu gereksiz yere açık bırakmamak, sızıntıları onarmak; kavramı somutlaştırır.",
+    "rubric": "Tanımlama cümlesi: 3 puan.\nÖrneklendirme cümlesi: 3 puan.\nTanımlamanın işlevi: 2 puan.\nÖrneklendirmenin işlevi: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.18/a",
+      "teacher-skill:T.O.5.18/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.19",
+    "text": "“Rüzgâr pencereme usulca bir şarkı söyledi.” cümlesindeki söz sanatını yazınız. Cümledeki ifadeden yararlanarak gerekçenizi açıklayınız.",
+    "passage": "",
+    "answer": "kişileştirme: Rüzgâra insana ait şarkı söyleme özelliği verilmiştir.",
+    "rubric": "Söz sanatını doğru belirleme: 5 puan.\nCümleye dayalı açıklama: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.19/a"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.20",
+    "text": "“Ece küçük çantasını aldı ve hızlı adımlarla yürüdü.”\nŞu sözcük ilişkilerini yazınız: küçük: zıt anlamlısı / hızlı: eş anlamlısı. Eş anlamlı sözcüğü kullanarak metindeki anlamı koruyan yeni bir cümle kurunuz.",
+    "passage": "",
+    "answer": "Küçük → büyük; hızlı → süratli veya çabuk. Yeni cümle verilen anlamı korumalıdır.",
+    "rubric": "Zıt anlam: 3 puan.\nEş anlam: 3 puan.\nBağlama uygun yeni kullanım: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.20:synonym-near",
+      "pilot:T.O.5.20:antonym"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.22",
+    "text": "Bir öğrenci su tasarrufu metnini hızla okuyup önemli bilgileri hatırlayamadığını fark ediyor. Okuma sürecindeki bir eksikliği belirleyiniz. Bunu gidermek için bir yöntem ve yöntemin işe yaradığını nasıl kontrol edeceğini yazınız.",
+    "passage": "",
+    "answer": "Örnek: Amaç belirlemeden ve not almadan okumuştur. Önemli bilgileri not ederek yeniden okuyabilir. Metni kapatıp notlarıyla özetleyerek, sonra metinle karşılaştırarak öğrenmesini kontrol edebilir.",
+    "rubric": "Okuma sürecindeki eksikliği belirleme: 3 puan.\nUygulanabilir iyileştirme: 4 puan.\nSonucu değerlendirme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Öğrencinin kendi okuma/yazma sürecine ait ürün veya süreç kanıtı yok. Başkasının senaryosundaki eksikleri söylemek, öz değerlendirme ve sonraki uygulamaya aktarımı göstermiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.1",
+    "text": "Su tasarrufu hakkında kısa bir yazı hazırlayınız. Önce amacınızı ve okuyucunuzu belirtiniz; üç maddelik plan yapınız. Ardından dört cümlelik taslak yazınız. Son olarak taslakta geliştirdiğiniz bir cümleyi eski ve yeni biçimiyle gösteriniz.",
+    "passage": "",
+    "answer": "Amaca ve okuyucuya uygun plan, planı izleyen bir taslak ve gerekçeli bir düzeltme beklenir. Konuya uygun farklı metinler kabul edilir.",
+    "rubric": "Amaç ve okuyucu: 4 puan.\nYazı planı: 5 puan.\nPlanı izleyen taslak: 7 puan.\nGörünür düzeltme: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.1/a"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.2",
+    "text": "Bir okul bahçesini renk, ses ve görünüş ayrıntılarıyla okuyucunun zihninde canlandırınız. betimleme yöntemini kullanarak 5–6 cümle yazınız. Sonuna bu yöntemi seçme nedeninizi bir cümleyle ekleyiniz.",
+    "passage": "",
+    "answer": "Bahçeyi canlandıran somut duyu ayrıntıları beklenir. Yöntemin yazının amacına uygunluğu açıklanmalıdır. Tek bir doğru metin yoktur.",
+    "rubric": "İstenen yöntemi kullanma: 8 puan.\nYönteme uygun içerik: 6 puan.\nTutarlı düzen: 3 puan.\nYöntem seçimini gerekçelendirme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Kullanılacak yöntem öğrenciye doğrudan söylenmiş; amaç ve koşulları çözümleyerek yöntem seçme davranışı gözlenemiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.4",
+    "text": "Su tasarrufu konusunda bir afiş tasarlayınız. Afişte bir başlık, iki kısa bilgilendirici cümle ve bir slogan kullanınız. Mesajı destekleyen bir görsel çiziniz; görselin yazıyla nasıl ilişkili olduğunu bir cümleyle açıklayınız.",
+    "passage": "",
+    "answer": "Başlık, iki bilgilendirici cümle, slogan ve yazılı mesajla ilişkili öğrencinin kendi görseli beklenir. Sanatsal çizim becerisi değil, yazı-görsel ilişkisi değerlendirilir.",
+    "rubric": "Başlık ve slogan: 4 puan.\nBilgilendirici yazı: 6 puan.\nYazıyla anlam ilişkisi olan görsel: 6 puan.\nYazı-görsel ilişkisini açıklama: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.4/a",
+      "teacher-skill:T.Y.5.4/b",
+      "teacher-skill:T.Y.5.4/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.5",
+    "text": "Bir sabah çantanızın konuşmaya başladığını hayal ediniz. Gözlem veya deneyimlerinizden de yararlanarak 6–8 cümlelik özgün bir hikâye yazınız. Hikâyenize başlık koyunuz.",
+    "passage": "",
+    "answer": "Verilen başlangıçtan hareketle hayal gücünü kullanan, gözlem/deneyim ayrıntıları içeren ve tutarlı ilerleyen özgün bir hikâye beklenir. Sabit cevap yoktur.",
+    "rubric": "Özgün hayal unsurları: 8 puan.\nGözlem veya deneyim ayrıntıları: 4 puan.\nTutarlı olay akışı: 5 puan.\nBaşlık ve tamamlanan metin: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.5/b",
+      "teacher-skill:T.Y.5.5/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.6",
+    "text": "Ela, kitap köşesine geldiğinde rafta küçük bir zarf gördü. Zarfın üzerinde sınıfının adı yazıyordu.\nBu başlangıçtaki ipuçlarından hareketle olayın nasıl sürebileceğini tahmin ediniz. Tahmininizi geliştiren 5–6 cümlelik bir devam yazınız. Sonuna kullandığınız ipucunu belirtiniz.",
+    "passage": "",
+    "answer": "Başlangıçtaki kişi, yer ve nesnelerle çelişmeyen bir tahmine dayalı devam ve açıkça belirtilen ipucu beklenir. Farklı sonuçlar kabul edilir.",
+    "rubric": "İpucuna dayalı tahmin: 6 puan.\nTahmini geliştiren devam: 7 puan.\nBaşlangıçla tutarlılık: 4 puan.\nİpucunu belirtme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.6/b",
+      "teacher-skill:T.Y.5.6/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.8",
+    "text": "Şu unsurları kullanarak kısa bir bilgilendirici yazı yazınız: cam kavanoz, muz kabuğu, gazete, elma kabuğu. Yazınızda “geri dönüştürülebilir atık / organik atık” sınıflandırmasını kullanınız. Her grubun ortak özelliğini birer cümleyle açıklayınız.",
+    "passage": "",
+    "answer": "Geri dönüştürülebilir: cam kavanoz, gazete. Organik: muz kabuğu, elma kabuğu. Sınıflandırmayı gösteren düzenli bir yazı ve ortak özellik açıklaması beklenir.",
+    "rubric": "Unsurları doğru gruplandırarak yazma: 6 puan.\nİki grubun ortak özelliğini açıklama: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.8/b",
+      "teacher-skill:T.Y.5.8/c",
+      "teacher-skill:T.Y.5.8/ç"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.13",
+    "text": "bir sınıf etkinliği konusunda kısa bir paragraf yazınız. “el ele vermek” deyimini anlamına uygun kullanınız. Aynı sözcüğü gereksiz yere tekrarlamadan anlatımınızı farklı sözcüklerle zenginleştiriniz.",
+    "passage": "",
+    "answer": "“el ele vermek” deyimi “yardımlaşmak” anlamında kullanılmalıdır. Konuya uygun ve sözcük çeşitliliği bulunan farklı paragraflar kabul edilir.",
+    "rubric": "Deyimi anlamına uygun kullanma: 5 puan.\nKonuya uygun bağlam: 3 puan.\nSözcük çeşitliliği: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.Y.5.13:idiom-use"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.15",
+    "text": "Su tasarrufu konusunda 4–5 cümlelik bir paragraf yazınız. Şu bağlantı ifadelerini anlam ilişkilerine uygun kullanınız: ama, çünkü, bu nedenle.",
+    "passage": "",
+    "answer": "ama, çünkü, bu nedenle ifadeleri işlevlerine uygun olmalı; cümleler arasında tutarlı bağlantı kurulmalıdır. Tek doğru paragraf yoktur.",
+    "rubric": "Üç bağlantı ifadesini anlamına uygun kullanma (her biri 3): 9 puan.\nParagrafın bütünlüğü: 1 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.15:written-connectors"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.16",
+    "text": "Aşağıdaki iki cümleyi büyük harf, özel ada gelen ek ve cümle sonu işaretlerine dikkat ederek yeniden yazınız:\nela ankaraya gitti\nali de gelecek mi",
+    "passage": "",
+    "answer": "Ela Ankara'ya gitti.\nAli de gelecek mi?",
+    "rubric": "İki kişi adının büyük harfi (her biri 1): 2 puan.\nŞehir adının büyük harfi: 2 puan.\nÖzel ada gelen ekte kesme: 2 puan.\nİlk cümlenin sonuna nokta: 2 puan.\nİkinci cümlenin sonuna soru işareti: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.16:spelling",
+      "teacher-skill:T.Y.5.16:punctuation"
+    ],
+    "questionType": "sentence-edit",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.17",
+    "text": "Bir öğrenci Su tasarrufu konusunda yazdığı taslağında aynı bilgiyi birkaç kez tekrarlamış ve yazısını sonuç cümlesi olmadan bitirmiştir. Bu taslağın içerik ve düzen bakımından iki eksikliğini belirtiniz. Her eksiklik için bir düzeltme öneriniz. Gelecek yazısında aynı sorunları önlemek için kullanabileceği bir kontrol listesi maddesi yazınız.",
+    "passage": "",
+    "answer": "Eksikler: Gereksiz bilgi tekrarları ve sonuç bölümünün yokluğu. Tekrarları birleştirme/çıkarma ve ana düşünceyi toparlayan sonuç ekleme önerilebilir. Kontrol maddesi: Tekrar var mı? Yazımın sonucu tamamlanmış mı?",
+    "rubric": "İki eksikliği belirleme (her biri 3): 6 puan.\nİki uygulanabilir düzeltme (her biri 5): 10 puan.\nSonraki yazıya yönelik kontrol maddesi: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Öğrencinin kendi okuma/yazma sürecine ait ürün veya süreç kanıtı yok. Başkasının senaryosundaki eksikleri söylemek, öz değerlendirme ve sonraki uygulamaya aktarımı göstermiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.1",
+    "text": "Geri dönüşüm konusunda güvenilir bilgi edinmek istiyorsunuz. Önünüzde yazar ve tarih bilgisi bulunan bir çocuk ansiklopedisi, kaynağı belirsiz bir paylaşım ve bir masal kitabı var. Hangi materyali seçersiniz? Amacınıza uygunluğunu ve güvenilirliğini iki gerekçeyle açıklayınız.",
+    "passage": "",
+    "answer": "Çocuk ansiklopedisi seçilir. Bilgi edinme amacına uygundur; yazar, tarih ve kaynak bilgisi içeriğin denetlenmesini sağlar. Başka bir kaynak önerisi, güvenilirlik gerekçesi varsa kabul edilir.",
+    "rubric": "Amaca uygun materyal: 4 puan.\nAmaca uygunluk gerekçesi: 3 puan.\nGüvenilirlik gerekçesi: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.1:material-feature-analysis"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.3",
+    "text": "Geri dönüşüm ile ilgili bir metinden önemli bilgileri öğrenip daha sonra hatırlamak istiyorsunuz. Kullanacağınız okuma yöntemini yazınız. Okumadan önce, okuma sırasında ve okumadan sonra ne yapacağınızı kısaca açıklayınız.",
+    "passage": "",
+    "answer": "Örnek: Not alarak okurum. Önce başlıkları inceleyip amacımı belirlerim; okurken temel bilgileri kendi sözcüklerimle not ederim; sonunda notları metinle karşılaştırırım. Amaca uygun farklı yöntemler kabul edilir.",
+    "rubric": "Amaca uygun yöntem: 4 puan.\nÖn hazırlık: 2 puan.\nYöntemin uygulanması: 2 puan.\nSon kontrol: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.3:method-technique-selection"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.4",
+    "text": "Henüz okumadığınız bir öykünün başlığı “Uçurtma”. Yalnızca başlıktan yararlanarak öyküde neler anlatılabileceğine ilişkin bir tahmin yazınız. Tahmininizi başlıktaki bir ipucuyla gerekçelendiriniz.",
+    "passage": "",
+    "answer": "“Uçurtma” başlığıyla ilişkili, tutarlı bir olay tahmini ve başlığa dayanan gerekçe kabul edilir. Gerçek öyküyü bilmek gerekmez.",
+    "rubric": "Başlıkla ilişkili tahmin: 6 puan.\nİpucuna dayalı gerekçe: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.4:content-prediction",
+      "pilot:T.O.5.4:prediction-justification"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.5",
+    "text": "Metindeki kullanımlarından hareketle şu üç sözcük veya söz grubunun anlamlarını yazınız: onarmak, kıymetli, takdir etmek. Her biri 10 puandır.",
+    "passage": "Can, yırtılan kitabı onardı; kopan sayfaları yeniden yapıştırdı. Ardından kıymetli hediyesini dikkatle rafa koydu. Kitap onun için çok değerliydi. Kardeşi de bu davranışı takdir etti, beğendiğini söyledi.",
+    "answer": "Onarmak: bozuk veya zarar görmüş şeyi düzeltmek. Kıymetli: değerli. Takdir etmek: beğenmek, olumlu değerlendirmek.",
+    "rubric": "onarmak için bağlama uygun anlam: 10 puan.\nkıymetli için bağlama uygun anlam: 10 puan.\ntakdir etmek için bağlama uygun anlam: 10 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Metin, istenen sözcüklerin anlamlarını doğrudan veriyor; tahmin ve çıkarım gerektiren bağlam kanıtı yerine verilen eş anlamı kopyalama ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.6",
+    "text": "Metne göre olay nerede ve ne zaman gerçekleşmiştir? İki bilgiyi ayrı ayrı yazınız.",
+    "passage": "Cumartesi sabahı Eren ile Duru mahalle parkına gitti. Eren yaptığı uçurtmayı ilk kez uçuracaktı. Birden esen rüzgâr uçurtmayı ağaca sürükledi. Eren ağaca tırmanmak istedi, Duru bunun tehlikeli olduğunu söyledi. İkisi park görevlisinden yardım istedi. Görevli uzun bir çubukla uçurtmayı indirdi. Çocuklar bu kez ağaçlardan uzak, açık alanda oynamaya başladı.",
+    "answer": "Yer: mahalle parkı. Zaman: cumartesi sabahı.",
+    "rubric": "Yer bilgisi: 5 puan.\nZaman bilgisi: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.6/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.7",
+    "text": "Kulüp etkinliğine katılım\nHer ■ iki birimi gösterir.\nResim     ■■■\nMüzik      ■■■■■\nSatranç  ■■\n\nGrafikte en çok olan kategori hangisidir? En çok ve en az kategori arasındaki fark kaç birimdir?",
+    "passage": "",
+    "answer": "Müzik. Müzik ile satranç arasındaki fark 6 öğrencidir.",
+    "rubric": "En çok kategoriyi belirleme: 5 puan.\nGörseldeki birim anahtarıyla doğru fark: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.7/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.11",
+    "text": "Bir metinde şu unsurlar anlatılıyor: kedi, çam, serçe, papatya. Bu unsurları “hayvan / bitki” başlıkları altında sınıflandırınız. Gruplandırma ölçütünüzü açıklayınız.",
+    "passage": "",
+    "answer": "Hayvan: kedi, serçe. Bitki: çam, papatya. Ölçüt belirtilen ortak özelliklerdir.",
+    "rubric": "Dört unsuru doğru sınıflandırma (her biri 2): 8 puan.\nOrtak özellik ölçütünü açıklama: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Gruplar ve ölçüt yönergede hazır verilmiş; asıl okuma metni yok. Okunan metni çözümleme yerine ön bilgiden liste sınıflandırma ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.13",
+    "text": "Öykünün kişi, yer, zaman ve olay unsurlarını yazınız. Olayı, karşılaşılan sorun ve çözümüyle birlikte özetleyiniz.",
+    "passage": "Cumartesi sabahı Eren ile Duru mahalle parkına gitti. Eren yaptığı uçurtmayı ilk kez uçuracaktı. Birden esen rüzgâr uçurtmayı ağaca sürükledi. Eren ağaca tırmanmak istedi, Duru bunun tehlikeli olduğunu söyledi. İkisi park görevlisinden yardım istedi. Görevli uzun bir çubukla uçurtmayı indirdi. Çocuklar bu kez ağaçlardan uzak, açık alanda oynamaya başladı.",
+    "answer": "Kişiler: Eren, Duru. Yer: mahalle parkı. Zaman: cumartesi sabahı. Sorun: uçurtmanın ağaca takılması. Çözüm: park görevlisinden yardım istemesi. Yardımcı kişiler de kabul edilir.",
+    "rubric": "Kişiler: 5 puan.\nYer: 5 puan.\nZaman: 5 puan.\nSorun ve çözümü içeren olay: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.13/a",
+      "teacher-skill:T.O.5.13/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.15",
+    "text": "Metnin konusunu temsil eden üç anahtar sözcük veya söz grubu yazınız. Bunlardan birinin neden anahtar olduğunu açıklayınız.",
+    "passage": "Geri dönüşüm, kullanılmış bazı maddelerin işlenerek yeniden kullanılabilir hâle getirilmesidir. Kâğıdı ve camı uygun kutularda toplamak buna örnektir. Ayrı toplanan atıklar, karışık atıklara göre daha kolay işlenir. Bu çalışma hem ham madde kullanımını azaltır hem çevreyi korumaya yardımcı olur.",
+    "answer": "geri dönüşüm, atık, çevre. Konuyu doğrudan temsil eden farklı sözcükler ve metinle ilişkili gerekçeler kabul edilir.",
+    "rubric": "Konuyu temsil eden üç anahtar ifade (her biri 2): 6 puan.\nSeçim gerekçesi: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.15/a",
+      "teacher-skill:T.O.5.15/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.16",
+    "text": "Öykünün serim, düğüm ve çözüm bölümlerini belirleyiniz. Her bölümde anlatılanları kendi sözlerinizle birer cümlede yazınız.",
+    "passage": "Cumartesi sabahı Eren ile Duru mahalle parkına gitti. Eren yaptığı uçurtmayı ilk kez uçuracaktı. Birden esen rüzgâr uçurtmayı ağaca sürükledi. Eren ağaca tırmanmak istedi, Duru bunun tehlikeli olduğunu söyledi. İkisi park görevlisinden yardım istedi. Görevli uzun bir çubukla uçurtmayı indirdi. Çocuklar bu kez ağaçlardan uzak, açık alanda oynamaya başladı.",
+    "answer": "Serim: Eren ile Duru, mahalle parkı içinde bir amaçla bulunur. Düğüm: uçurtmanın ağaca takılması üzerine yaşanan güçlük. Çözüm: park görevlisinden yardım istemesi ve olayın sonuçlanması. Metne uygun bölüm sınırları kabul edilir.",
+    "rubric": "Serim: 3 puan.\nDüğüm: 4 puan.\nÇözüm: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.16/a"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.17",
+    "text": "Yağmur iner usulca\nToprak kokar bahçede\nBir çocuk gülümserken\nDamla parlar pencerede\n\nBu şiirde kaç dize ve kaç dörtlük vardır? Şiirin bir dizesini yazarak düzyazıdan farklı bir biçim özelliğini açıklayınız.",
+    "passage": "",
+    "answer": "4 dize, 1 dörtlük. Metinden herhangi bir dize doğru aktarılabilir. Şiir dizeler hâlinde düzenlenmiştir; paragraf düzeninden farklıdır.",
+    "rubric": "Dize sayısı: 3 puan.\nDörtlük sayısı: 3 puan.\nBir dize örneği: 2 puan.\nBiçim özelliği: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.17/a"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.18",
+    "text": "Metindeki tanımlama ve örneklendirmeye birer örnek gösteriniz. İki cümlenin düşünceyi nasıl geliştirdiğini açıklayınız.",
+    "passage": "Geri dönüşüm, kullanılmış bazı maddelerin işlenerek yeniden kullanılabilir hâle getirilmesidir. Kâğıdı ve camı uygun kutularda toplamak buna örnektir. Ayrı toplanan atıklar, karışık atıklara göre daha kolay işlenir. Bu çalışma hem ham madde kullanımını azaltır hem çevreyi korumaya yardımcı olur.",
+    "answer": "Tanımlama: İlk cümle, geri dönüşüm kavramının ne olduğunu açıklar. Örneklendirme: kâğıdı ve camı uygun kutularda toplamak; kavramı somutlaştırır.",
+    "rubric": "Tanımlama cümlesi: 3 puan.\nÖrneklendirme cümlesi: 3 puan.\nTanımlamanın işlevi: 2 puan.\nÖrneklendirmenin işlevi: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.18/a",
+      "teacher-skill:T.O.5.18/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.19",
+    "text": "“Çocuk, bir kuş gibi hafif adımlarla koşuyordu.” cümlesindeki söz sanatını yazınız. Cümledeki ifadeden yararlanarak gerekçenizi açıklayınız.",
+    "passage": "",
+    "answer": "benzetme: Çocuğun hafif hareketi kuşa benzetilmiştir.",
+    "rubric": "Söz sanatını doğru belirleme: 5 puan.\nCümleye dayalı açıklama: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.19/a"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.20",
+    "text": "“Yeni görev kolaydı; öğrenciler sevinçle işe başladı.”\nŞu sözcük ilişkilerini yazınız: kolay: zıt anlamlısı / sevinç: eş anlamlısı. Eş anlamlı sözcüğü kullanarak metindeki anlamı koruyan yeni bir cümle kurunuz.",
+    "passage": "",
+    "answer": "Kolay → zor; sevinç → mutluluk veya neşe. Yeni cümle verilen anlamı korumalıdır.",
+    "rubric": "Zıt anlam: 3 puan.\nEş anlam: 3 puan.\nBağlama uygun yeni kullanım: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.20:synonym-near",
+      "pilot:T.O.5.20:antonym"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.22",
+    "text": "Bir öğrenci geri dönüşüm metnini hızla okuyup önemli bilgileri hatırlayamadığını fark ediyor. Okuma sürecindeki bir eksikliği belirleyiniz. Bunu gidermek için bir yöntem ve yöntemin işe yaradığını nasıl kontrol edeceğini yazınız.",
+    "passage": "",
+    "answer": "Örnek: Amaç belirlemeden ve not almadan okumuştur. Önemli bilgileri not ederek yeniden okuyabilir. Metni kapatıp notlarıyla özetleyerek, sonra metinle karşılaştırarak öğrenmesini kontrol edebilir.",
+    "rubric": "Okuma sürecindeki eksikliği belirleme: 3 puan.\nUygulanabilir iyileştirme: 4 puan.\nSonucu değerlendirme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Öğrencinin kendi okuma/yazma sürecine ait ürün veya süreç kanıtı yok. Başkasının senaryosundaki eksikleri söylemek, öz değerlendirme ve sonraki uygulamaya aktarımı göstermiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.1",
+    "text": "Geri dönüşüm hakkında kısa bir yazı hazırlayınız. Önce amacınızı ve okuyucunuzu belirtiniz; üç maddelik plan yapınız. Ardından dört cümlelik taslak yazınız. Son olarak taslakta geliştirdiğiniz bir cümleyi eski ve yeni biçimiyle gösteriniz.",
+    "passage": "",
+    "answer": "Amaca ve okuyucuya uygun plan, planı izleyen bir taslak ve gerekçeli bir düzeltme beklenir. Konuya uygun farklı metinler kabul edilir.",
+    "rubric": "Amaç ve okuyucu: 4 puan.\nYazı planı: 5 puan.\nPlanı izleyen taslak: 7 puan.\nGörünür düzeltme: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.1/a"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.2",
+    "text": "Sınıfta kitap ödünç alma işleminin nasıl yapılacağını açıklayınız. açıklama yöntemini kullanarak 5–6 cümle yazınız. Sonuna bu yöntemi seçme nedeninizi bir cümleyle ekleyiniz.",
+    "passage": "",
+    "answer": "İşlemi anlaşılır bir sıra ve yeterli bilgiyle açıklama beklenir. Yöntemin yazının amacına uygunluğu açıklanmalıdır. Tek bir doğru metin yoktur.",
+    "rubric": "İstenen yöntemi kullanma: 8 puan.\nYönteme uygun içerik: 6 puan.\nTutarlı düzen: 3 puan.\nYöntem seçimini gerekçelendirme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Kullanılacak yöntem öğrenciye doğrudan söylenmiş; amaç ve koşulları çözümleyerek yöntem seçme davranışı gözlenemiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.3",
+    "text": "Geri dönüşüm hakkında bir bilgilendirici yazı oluşturunuz. Önce girişte tanıtacağınız konuyu, gelişmede işleyeceğiniz iki bilgiyi ve sonuçta vereceğiniz öneriyi planlayınız. Bu plana uygun 5–6 cümlelik yazınıza başlık koyunuz.",
+    "passage": "",
+    "answer": "Konuya uygun başlık, içerik seçimini gösteren plan ve giriş-gelişme-sonuç düzenindeki bilgilendirici yazı kabul edilir.",
+    "rubric": "Başlık ve konu seçimi: 3 puan.\nİçerik planı: 5 puan.\nGiriş-gelişme-sonuç yapısı: 6 puan.\nSeçilen bilgileri geliştirme: 6 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.3/b"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.4",
+    "text": "Geri dönüşüm konusunda bir afiş tasarlayınız. Afişte bir başlık, iki kısa bilgilendirici cümle ve bir slogan kullanınız. Mesajı destekleyen bir görsel çiziniz; görselin yazıyla nasıl ilişkili olduğunu bir cümleyle açıklayınız.",
+    "passage": "",
+    "answer": "Başlık, iki bilgilendirici cümle, slogan ve yazılı mesajla ilişkili öğrencinin kendi görseli beklenir. Sanatsal çizim becerisi değil, yazı-görsel ilişkisi değerlendirilir.",
+    "rubric": "Başlık ve slogan: 4 puan.\nBilgilendirici yazı: 6 puan.\nYazıyla anlam ilişkisi olan görsel: 6 puan.\nYazı-görsel ilişkisini açıklama: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.4/a",
+      "teacher-skill:T.Y.5.4/b",
+      "teacher-skill:T.Y.5.4/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.5",
+    "text": "Mahallenizdeki bir ağacın size geçmişini anlattığını hayal ediniz. Gözlem veya deneyimlerinizden de yararlanarak 6–8 cümlelik özgün bir hikâye yazınız. Hikâyenize başlık koyunuz.",
+    "passage": "",
+    "answer": "Verilen başlangıçtan hareketle hayal gücünü kullanan, gözlem/deneyim ayrıntıları içeren ve tutarlı ilerleyen özgün bir hikâye beklenir. Sabit cevap yoktur.",
+    "rubric": "Özgün hayal unsurları: 8 puan.\nGözlem veya deneyim ayrıntıları: 4 puan.\nTutarlı olay akışı: 5 puan.\nBaşlık ve tamamlanan metin: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.5/b",
+      "teacher-skill:T.Y.5.5/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.6",
+    "text": "Eren uçurtmanın ipinde bağlı bir not gördü. Notta parkın girişindeki saate dikkat etmesi yazıyordu.\nBu başlangıçtaki ipuçlarından hareketle olayın nasıl sürebileceğini tahmin ediniz. Tahmininizi geliştiren 5–6 cümlelik bir devam yazınız. Sonuna kullandığınız ipucunu belirtiniz.",
+    "passage": "",
+    "answer": "Başlangıçtaki kişi, yer ve nesnelerle çelişmeyen bir tahmine dayalı devam ve açıkça belirtilen ipucu beklenir. Farklı sonuçlar kabul edilir.",
+    "rubric": "İpucuna dayalı tahmin: 6 puan.\nTahmini geliştiren devam: 7 puan.\nBaşlangıçla tutarlılık: 4 puan.\nİpucunu belirtme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.6/b",
+      "teacher-skill:T.Y.5.6/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.8",
+    "text": "Şu unsurları kullanarak kısa bir bilgilendirici yazı yazınız: kedi, çam, serçe, papatya. Yazınızda “hayvan / bitki” sınıflandırmasını kullanınız. Her grubun ortak özelliğini birer cümleyle açıklayınız.",
+    "passage": "",
+    "answer": "Hayvan: kedi, serçe. Bitki: çam, papatya. Sınıflandırmayı gösteren düzenli bir yazı ve ortak özellik açıklaması beklenir.",
+    "rubric": "Unsurları doğru gruplandırarak yazma: 6 puan.\nİki grubun ortak özelliğini açıklama: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.8/b",
+      "teacher-skill:T.Y.5.8/c",
+      "teacher-skill:T.Y.5.8/ç"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.13",
+    "text": "bir canlıya yardım konusunda kısa bir paragraf yazınız. “göz kulak olmak” deyimini anlamına uygun kullanınız. Aynı sözcüğü gereksiz yere tekrarlamadan anlatımınızı farklı sözcüklerle zenginleştiriniz.",
+    "passage": "",
+    "answer": "“göz kulak olmak” deyimi “korumak, ilgilenmek” anlamında kullanılmalıdır. Konuya uygun ve sözcük çeşitliliği bulunan farklı paragraflar kabul edilir.",
+    "rubric": "Deyimi anlamına uygun kullanma: 5 puan.\nKonuya uygun bağlam: 3 puan.\nSözcük çeşitliliği: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.Y.5.13:idiom-use"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.15",
+    "text": "Geri dönüşüm konusunda 4–5 cümlelik bir paragraf yazınız. Şu bağlantı ifadelerini anlam ilişkilerine uygun kullanınız: önce, sonra, sonunda.",
+    "passage": "",
+    "answer": "önce, sonra, sonunda ifadeleri işlevlerine uygun olmalı; cümleler arasında tutarlı bağlantı kurulmalıdır. Tek doğru paragraf yoktur.",
+    "rubric": "Üç bağlantı ifadesini anlamına uygun kullanma (her biri 3): 9 puan.\nParagrafın bütünlüğü: 1 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.15:written-connectors"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.16",
+    "text": "Aşağıdaki iki cümleyi büyük harf, özel ada gelen ek ve cümle sonu işaretlerine dikkat ederek yeniden yazınız:\neren izmirden geldi\nduru da burada mı",
+    "passage": "",
+    "answer": "Eren İzmir'den geldi.\nDuru da burada mı?",
+    "rubric": "İki kişi adının büyük harfi (her biri 1): 2 puan.\nŞehir adının büyük harfi: 2 puan.\nÖzel ada gelen ekte kesme: 2 puan.\nİlk cümlenin sonuna nokta: 2 puan.\nİkinci cümlenin sonuna soru işareti: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.16:spelling",
+      "teacher-skill:T.Y.5.16:punctuation"
+    ],
+    "questionType": "sentence-edit",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.17",
+    "text": "Bir öğrenci Geri dönüşüm konusunda yazdığı taslağında aynı bilgiyi birkaç kez tekrarlamış ve yazısını sonuç cümlesi olmadan bitirmiştir. Bu taslağın içerik ve düzen bakımından iki eksikliğini belirtiniz. Her eksiklik için bir düzeltme öneriniz. Gelecek yazısında aynı sorunları önlemek için kullanabileceği bir kontrol listesi maddesi yazınız.",
+    "passage": "",
+    "answer": "Eksikler: Gereksiz bilgi tekrarları ve sonuç bölümünün yokluğu. Tekrarları birleştirme/çıkarma ve ana düşünceyi toparlayan sonuç ekleme önerilebilir. Kontrol maddesi: Tekrar var mı? Yazımın sonucu tamamlanmış mı?",
+    "rubric": "İki eksikliği belirleme (her biri 3): 6 puan.\nİki uygulanabilir düzeltme (her biri 5): 10 puan.\nSonraki yazıya yönelik kontrol maddesi: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Öğrencinin kendi okuma/yazma sürecine ait ürün veya süreç kanıtı yok. Başkasının senaryosundaki eksikleri söylemek, öz değerlendirme ve sonraki uygulamaya aktarımı göstermiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.1",
+    "text": "Düzenli okuma konusunda güvenilir bilgi edinmek istiyorsunuz. Önünüzde yazar ve tarih bilgisi bulunan bir çocuk ansiklopedisi, kaynağı belirsiz bir paylaşım ve bir masal kitabı var. Hangi materyali seçersiniz? Amacınıza uygunluğunu ve güvenilirliğini iki gerekçeyle açıklayınız.",
+    "passage": "",
+    "answer": "Çocuk ansiklopedisi seçilir. Bilgi edinme amacına uygundur; yazar, tarih ve kaynak bilgisi içeriğin denetlenmesini sağlar. Başka bir kaynak önerisi, güvenilirlik gerekçesi varsa kabul edilir.",
+    "rubric": "Amaca uygun materyal: 4 puan.\nAmaca uygunluk gerekçesi: 3 puan.\nGüvenilirlik gerekçesi: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.1:material-feature-analysis"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.3",
+    "text": "Düzenli okuma ile ilgili bir metinden önemli bilgileri öğrenip daha sonra hatırlamak istiyorsunuz. Kullanacağınız okuma yöntemini yazınız. Okumadan önce, okuma sırasında ve okumadan sonra ne yapacağınızı kısaca açıklayınız.",
+    "passage": "",
+    "answer": "Örnek: Not alarak okurum. Önce başlıkları inceleyip amacımı belirlerim; okurken temel bilgileri kendi sözcüklerimle not ederim; sonunda notları metinle karşılaştırırım. Amaca uygun farklı yöntemler kabul edilir.",
+    "rubric": "Amaca uygun yöntem: 4 puan.\nÖn hazırlık: 2 puan.\nYöntemin uygulanması: 2 puan.\nSon kontrol: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.3:method-technique-selection"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.4",
+    "text": "Henüz okumadığınız bir öykünün başlığı “Kaybolan Saksı”. Yalnızca başlıktan yararlanarak öyküde neler anlatılabileceğine ilişkin bir tahmin yazınız. Tahmininizi başlıktaki bir ipucuyla gerekçelendiriniz.",
+    "passage": "",
+    "answer": "“Kaybolan Saksı” başlığıyla ilişkili, tutarlı bir olay tahmini ve başlığa dayanan gerekçe kabul edilir. Gerçek öyküyü bilmek gerekmez.",
+    "rubric": "Başlıkla ilişkili tahmin: 6 puan.\nİpucuna dayalı gerekçe: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.4:content-prediction",
+      "pilot:T.O.5.4:prediction-justification"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.5",
+    "text": "Metindeki kullanımlarından hareketle şu üç sözcük veya söz grubunun anlamlarını yazınız: temkinli, tenha, nihayet. Her biri 10 puandır.",
+    "passage": "Yolun daraldığı yerde bisikletli temkinli davrandı; yavaşlayıp çevresini kontrol etti. İleride tenha bir alan vardı, orada kimse görünmüyordu. Nihayet köye ulaştı; uzun yolculuk sonunda bitmişti.",
+    "answer": "Temkinli: dikkatli ve tedbirli. Tenha: kalabalık olmayan, az kişinin bulunduğu. Nihayet: sonunda.",
+    "rubric": "temkinli için bağlama uygun anlam: 10 puan.\ntenha için bağlama uygun anlam: 10 puan.\nnihayet için bağlama uygun anlam: 10 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Metin, istenen sözcüklerin anlamlarını doğrudan veriyor; tahmin ve çıkarım gerektiren bağlam kanıtı yerine verilen eş anlamı kopyalama ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.6",
+    "text": "Metne göre olay nerede ve ne zaman gerçekleşmiştir? İki bilgiyi ayrı ayrı yazınız.",
+    "passage": "Çarşamba ders bitiminde Zeynep ile Ali okul bahçesine çıktı. Bir hafta önce diktikleri fidana su vereceklerdi. Ancak saksı yerinde değildi. Zeynep, fidanın kaybolduğunu düşünerek üzüldü. Ali bahçıvana sormayı önerdi. Bahçıvan, soğuktan korumak için saksıyı seraya taşıdığını anlattı. Çocuklar seraya gidip fidanı suladı ve saksının üzerine sınıflarının adını yazdı.",
+    "answer": "Yer: okul bahçesi. Zaman: çarşamba ders bitimi.",
+    "rubric": "Yer bilgisi: 5 puan.\nZaman bilgisi: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.6/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.7",
+    "text": "Toplanan atık miktarı\nHer ■ iki birimi gösterir.\nKâğıt      ■■■■■■\nCam         ■■■■\nPlastik    ■■■\n\nGrafikte en çok olan kategori hangisidir? En çok ve en az kategori arasındaki fark kaç birimdir?",
+    "passage": "",
+    "answer": "Kâğıt. Kâğıt ile plastik arasındaki fark 6 birimdir.",
+    "rubric": "En çok kategoriyi belirleme: 5 puan.\nGörseldeki birim anahtarıyla doğru fark: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.7/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.11",
+    "text": "Bir metinde şu unsurlar anlatılıyor: başkasının sözünü kesmek, söz istemek, konuşanı dinlemek, arkadaşını alaya almak. Bu unsurları “iletişimi destekleyen / iletişimi zorlaştıran davranış” başlıkları altında sınıflandırınız. Gruplandırma ölçütünüzü açıklayınız.",
+    "passage": "",
+    "answer": "Destekleyen: söz istemek, konuşanı dinlemek. Zorlaştıran: söz kesmek, alaya almak. Ölçüt belirtilen ortak özelliklerdir.",
+    "rubric": "Dört unsuru doğru sınıflandırma (her biri 2): 8 puan.\nOrtak özellik ölçütünü açıklama: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Gruplar ve ölçüt yönergede hazır verilmiş; asıl okuma metni yok. Okunan metni çözümleme yerine ön bilgiden liste sınıflandırma ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.13",
+    "text": "Öykünün kişi, yer, zaman ve olay unsurlarını yazınız. Olayı, karşılaşılan sorun ve çözümüyle birlikte özetleyiniz.",
+    "passage": "Çarşamba ders bitiminde Zeynep ile Ali okul bahçesine çıktı. Bir hafta önce diktikleri fidana su vereceklerdi. Ancak saksı yerinde değildi. Zeynep, fidanın kaybolduğunu düşünerek üzüldü. Ali bahçıvana sormayı önerdi. Bahçıvan, soğuktan korumak için saksıyı seraya taşıdığını anlattı. Çocuklar seraya gidip fidanı suladı ve saksının üzerine sınıflarının adını yazdı.",
+    "answer": "Kişiler: Zeynep, Ali. Yer: okul bahçesi. Zaman: çarşamba ders bitimi. Sorun: saksının yerinde olmaması. Çözüm: bahçıvana sorup saksının serada olduğunu öğrenmesi. Yardımcı kişiler de kabul edilir.",
+    "rubric": "Kişiler: 5 puan.\nYer: 5 puan.\nZaman: 5 puan.\nSorun ve çözümü içeren olay: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.13/a",
+      "teacher-skill:T.O.5.13/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.15",
+    "text": "Metnin konusunu temsil eden üç anahtar sözcük veya söz grubu yazınız. Bunlardan birinin neden anahtar olduğunu açıklayınız.",
+    "passage": "Düzenli okuma, belirli zamanlarda okumaya devam etme alışkanlığıdır. Her gün bir öykü veya bir bilgilendirici metin okumak buna örnektir. Düzenli okuyan biri, seyrek okuyana göre daha çok yeni sözcükle karşılaşır. Okunan metin üzerine düşünmek de bu alışkanlığın yararını artırır.",
+    "answer": "okuma, alışkanlık, sözcük. Konuyu doğrudan temsil eden farklı sözcükler ve metinle ilişkili gerekçeler kabul edilir.",
+    "rubric": "Konuyu temsil eden üç anahtar ifade (her biri 2): 6 puan.\nSeçim gerekçesi: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.15/a",
+      "teacher-skill:T.O.5.15/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.16",
+    "text": "Öykünün serim, düğüm ve çözüm bölümlerini belirleyiniz. Her bölümde anlatılanları kendi sözlerinizle birer cümlede yazınız.",
+    "passage": "Çarşamba ders bitiminde Zeynep ile Ali okul bahçesine çıktı. Bir hafta önce diktikleri fidana su vereceklerdi. Ancak saksı yerinde değildi. Zeynep, fidanın kaybolduğunu düşünerek üzüldü. Ali bahçıvana sormayı önerdi. Bahçıvan, soğuktan korumak için saksıyı seraya taşıdığını anlattı. Çocuklar seraya gidip fidanı suladı ve saksının üzerine sınıflarının adını yazdı.",
+    "answer": "Serim: Zeynep ile Ali, okul bahçesi içinde bir amaçla bulunur. Düğüm: saksının yerinde olmaması üzerine yaşanan güçlük. Çözüm: bahçıvana sorup saksının serada olduğunu öğrenmesi ve olayın sonuçlanması. Metne uygun bölüm sınırları kabul edilir.",
+    "rubric": "Serim: 3 puan.\nDüğüm: 4 puan.\nÇözüm: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.16/a"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.17",
+    "text": "Kitabımı açarım\nYeni yollar bulurum\nHer sayfada bir dostla\nSessiz sessiz konuşurum\n\nBu şiirde kaç dize ve kaç dörtlük vardır? Şiirin bir dizesini yazarak düzyazıdan farklı bir biçim özelliğini açıklayınız.",
+    "passage": "",
+    "answer": "4 dize, 1 dörtlük. Metinden herhangi bir dize doğru aktarılabilir. Şiir dizeler hâlinde düzenlenmiştir; paragraf düzeninden farklıdır.",
+    "rubric": "Dize sayısı: 3 puan.\nDörtlük sayısı: 3 puan.\nBir dize örneği: 2 puan.\nBiçim özelliği: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.17/a"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.18",
+    "text": "Metindeki tanımlama ve örneklendirmeye birer örnek gösteriniz. İki cümlenin düşünceyi nasıl geliştirdiğini açıklayınız.",
+    "passage": "Düzenli okuma, belirli zamanlarda okumaya devam etme alışkanlığıdır. Her gün bir öykü veya bir bilgilendirici metin okumak buna örnektir. Düzenli okuyan biri, seyrek okuyana göre daha çok yeni sözcükle karşılaşır. Okunan metin üzerine düşünmek de bu alışkanlığın yararını artırır.",
+    "answer": "Tanımlama: İlk cümle, düzenli okuma kavramının ne olduğunu açıklar. Örneklendirme: her gün bir öykü veya bir bilgilendirici metin okumak; kavramı somutlaştırır.",
+    "rubric": "Tanımlama cümlesi: 3 puan.\nÖrneklendirme cümlesi: 3 puan.\nTanımlamanın işlevi: 2 puan.\nÖrneklendirmenin işlevi: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.18/a",
+      "teacher-skill:T.O.5.18/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.19",
+    "text": "“Seni beklerken bin yıl geçti sandım.” cümlesindeki söz sanatını yazınız. Cümledeki ifadeden yararlanarak gerekçenizi açıklayınız.",
+    "passage": "",
+    "answer": "abartma: Bekleme süresi gerçekte olamayacak kadar büyütülmüştür.",
+    "rubric": "Söz sanatını doğru belirleme: 5 puan.\nCümleye dayalı açıklama: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.19/a"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.20",
+    "text": "“Uzun yolda yaşlı bir yolcuya yardım ettik.”\nŞu sözcük ilişkilerini yazınız: uzun: zıt anlamlısı / yaşlı: eş anlamlısı. Eş anlamlı sözcüğü kullanarak metindeki anlamı koruyan yeni bir cümle kurunuz.",
+    "passage": "",
+    "answer": "Uzun → kısa; yaşlı → ihtiyar. Yeni cümle verilen anlamı korumalıdır.",
+    "rubric": "Zıt anlam: 3 puan.\nEş anlam: 3 puan.\nBağlama uygun yeni kullanım: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.O.5.20:synonym-near",
+      "pilot:T.O.5.20:antonym"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.22",
+    "text": "Bir öğrenci düzenli okuma metnini hızla okuyup önemli bilgileri hatırlayamadığını fark ediyor. Okuma sürecindeki bir eksikliği belirleyiniz. Bunu gidermek için bir yöntem ve yöntemin işe yaradığını nasıl kontrol edeceğini yazınız.",
+    "passage": "",
+    "answer": "Örnek: Amaç belirlemeden ve not almadan okumuştur. Önemli bilgileri not ederek yeniden okuyabilir. Metni kapatıp notlarıyla özetleyerek, sonra metinle karşılaştırarak öğrenmesini kontrol edebilir.",
+    "rubric": "Okuma sürecindeki eksikliği belirleme: 3 puan.\nUygulanabilir iyileştirme: 4 puan.\nSonucu değerlendirme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Öğrencinin kendi okuma/yazma sürecine ait ürün veya süreç kanıtı yok. Başkasının senaryosundaki eksikleri söylemek, öz değerlendirme ve sonraki uygulamaya aktarımı göstermiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.1",
+    "text": "Düzenli okuma hakkında kısa bir yazı hazırlayınız. Önce amacınızı ve okuyucunuzu belirtiniz; üç maddelik plan yapınız. Ardından dört cümlelik taslak yazınız. Son olarak taslakta geliştirdiğiniz bir cümleyi eski ve yeni biçimiyle gösteriniz.",
+    "passage": "",
+    "answer": "Amaca ve okuyucuya uygun plan, planı izleyen bir taslak ve gerekçeli bir düzeltme beklenir. Konuya uygun farklı metinler kabul edilir.",
+    "rubric": "Amaç ve okuyucu: 4 puan.\nYazı planı: 5 puan.\nPlanı izleyen taslak: 7 puan.\nGörünür düzeltme: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.1/a"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.2",
+    "text": "Bir arkadaşınıza yardım ettiğiniz bir olayı başlangıç, gelişme ve sonuç sırasıyla anlatınız. öyküleme yöntemini kullanarak 5–6 cümle yazınız. Sonuna bu yöntemi seçme nedeninizi bir cümleyle ekleyiniz.",
+    "passage": "",
+    "answer": "Kişi ve eylemlerle ilerleyen tutarlı olay sırası beklenir. Yöntemin yazının amacına uygunluğu açıklanmalıdır. Tek bir doğru metin yoktur.",
+    "rubric": "İstenen yöntemi kullanma: 8 puan.\nYönteme uygun içerik: 6 puan.\nTutarlı düzen: 3 puan.\nYöntem seçimini gerekçelendirme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Kullanılacak yöntem öğrenciye doğrudan söylenmiş; amaç ve koşulları çözümleyerek yöntem seçme davranışı gözlenemiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.3",
+    "text": "Düzenli okuma hakkında bir bilgilendirici yazı oluşturunuz. Önce girişte tanıtacağınız konuyu, gelişmede işleyeceğiniz iki bilgiyi ve sonuçta vereceğiniz öneriyi planlayınız. Bu plana uygun 5–6 cümlelik yazınıza başlık koyunuz.",
+    "passage": "",
+    "answer": "Konuya uygun başlık, içerik seçimini gösteren plan ve giriş-gelişme-sonuç düzenindeki bilgilendirici yazı kabul edilir.",
+    "rubric": "Başlık ve konu seçimi: 3 puan.\nİçerik planı: 5 puan.\nGiriş-gelişme-sonuç yapısı: 6 puan.\nSeçilen bilgileri geliştirme: 6 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.3/b"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.4",
+    "text": "Düzenli okuma konusunda bir afiş tasarlayınız. Afişte bir başlık, iki kısa bilgilendirici cümle ve bir slogan kullanınız. Mesajı destekleyen bir görsel çiziniz; görselin yazıyla nasıl ilişkili olduğunu bir cümleyle açıklayınız.",
+    "passage": "",
+    "answer": "Başlık, iki bilgilendirici cümle, slogan ve yazılı mesajla ilişkili öğrencinin kendi görseli beklenir. Sanatsal çizim becerisi değil, yazı-görsel ilişkisi değerlendirilir.",
+    "rubric": "Başlık ve slogan: 4 puan.\nBilgilendirici yazı: 6 puan.\nYazıyla anlam ilişkisi olan görsel: 6 puan.\nYazı-görsel ilişkisini açıklama: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.4/a",
+      "teacher-skill:T.Y.5.4/b",
+      "teacher-skill:T.Y.5.4/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.5",
+    "text": "Gelecekte açılacak bir okulda bir gün geçirdiğinizi hayal ediniz. Gözlem veya deneyimlerinizden de yararlanarak 6–8 cümlelik özgün bir hikâye yazınız. Hikâyenize başlık koyunuz.",
+    "passage": "",
+    "answer": "Verilen başlangıçtan hareketle hayal gücünü kullanan, gözlem/deneyim ayrıntıları içeren ve tutarlı ilerleyen özgün bir hikâye beklenir. Sabit cevap yoktur.",
+    "rubric": "Özgün hayal unsurları: 8 puan.\nGözlem veya deneyim ayrıntıları: 4 puan.\nTutarlı olay akışı: 5 puan.\nBaşlık ve tamamlanan metin: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.5/b",
+      "teacher-skill:T.Y.5.5/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.6",
+    "text": "Zeynep seraya girdiğinde fidanının yanında yeni bir saksı gördü. Saksının üzerinde bir soru vardı.\nBu başlangıçtaki ipuçlarından hareketle olayın nasıl sürebileceğini tahmin ediniz. Tahmininizi geliştiren 5–6 cümlelik bir devam yazınız. Sonuna kullandığınız ipucunu belirtiniz.",
+    "passage": "",
+    "answer": "Başlangıçtaki kişi, yer ve nesnelerle çelişmeyen bir tahmine dayalı devam ve açıkça belirtilen ipucu beklenir. Farklı sonuçlar kabul edilir.",
+    "rubric": "İpucuna dayalı tahmin: 6 puan.\nTahmini geliştiren devam: 7 puan.\nBaşlangıçla tutarlılık: 4 puan.\nİpucunu belirtme: 3 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.6/b",
+      "teacher-skill:T.Y.5.6/c"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.8",
+    "text": "Şu unsurları kullanarak kısa bir bilgilendirici yazı yazınız: başkasının sözünü kesmek, söz istemek, konuşanı dinlemek, arkadaşını alaya almak. Yazınızda “iletişimi destekleyen / iletişimi zorlaştıran davranış” sınıflandırmasını kullanınız. Her grubun ortak özelliğini birer cümleyle açıklayınız.",
+    "passage": "",
+    "answer": "Destekleyen: söz istemek, konuşanı dinlemek. Zorlaştıran: söz kesmek, alaya almak. Sınıflandırmayı gösteren düzenli bir yazı ve ortak özellik açıklaması beklenir.",
+    "rubric": "Unsurları doğru gruplandırarak yazma: 6 puan.\nİki grubun ortak özelliğini açıklama: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.8/b",
+      "teacher-skill:T.Y.5.8/c",
+      "teacher-skill:T.Y.5.8/ç"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.13",
+    "text": "bir arkadaşını dinlemek konusunda kısa bir paragraf yazınız. “kulak vermek” deyimini anlamına uygun kullanınız. Aynı sözcüğü gereksiz yere tekrarlamadan anlatımınızı farklı sözcüklerle zenginleştiriniz.",
+    "passage": "",
+    "answer": "“kulak vermek” deyimi “dikkatle dinlemek” anlamında kullanılmalıdır. Konuya uygun ve sözcük çeşitliliği bulunan farklı paragraflar kabul edilir.",
+    "rubric": "Deyimi anlamına uygun kullanma: 5 puan.\nKonuya uygun bağlam: 3 puan.\nSözcük çeşitliliği: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "pilot:T.Y.5.13:idiom-use"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.15",
+    "text": "Düzenli okuma konusunda 4–5 cümlelik bir paragraf yazınız. Şu bağlantı ifadelerini anlam ilişkilerine uygun kullanınız: örneğin, ayrıca, ancak.",
+    "passage": "",
+    "answer": "örneğin, ayrıca, ancak ifadeleri işlevlerine uygun olmalı; cümleler arasında tutarlı bağlantı kurulmalıdır. Tek doğru paragraf yoktur.",
+    "rubric": "Üç bağlantı ifadesini anlamına uygun kullanma (her biri 3): 9 puan.\nParagrafın bütünlüğü: 1 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.15:written-connectors"
+    ],
+    "questionType": "paragraph",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.16",
+    "text": "Aşağıdaki iki cümleyi büyük harf, özel ada gelen ek ve cümle sonu işaretlerine dikkat ederek yeniden yazınız:\nzeynep bursaya gidiyor\nali de gidiyor mu",
+    "passage": "",
+    "answer": "Zeynep Bursa'ya gidiyor.\nAli de gidiyor mu?",
+    "rubric": "İki kişi adının büyük harfi (her biri 1): 2 puan.\nŞehir adının büyük harfi: 2 puan.\nÖzel ada gelen ekte kesme: 2 puan.\nİlk cümlenin sonuna nokta: 2 puan.\nİkinci cümlenin sonuna soru işareti: 2 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.Y.5.16:spelling",
+      "teacher-skill:T.Y.5.16:punctuation"
+    ],
+    "questionType": "sentence-edit",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.17",
+    "text": "Bir öğrenci Düzenli okuma konusunda yazdığı taslağında aynı bilgiyi birkaç kez tekrarlamış ve yazısını sonuç cümlesi olmadan bitirmiştir. Bu taslağın içerik ve düzen bakımından iki eksikliğini belirtiniz. Her eksiklik için bir düzeltme öneriniz. Gelecek yazısında aynı sorunları önlemek için kullanabileceği bir kontrol listesi maddesi yazınız.",
+    "passage": "",
+    "answer": "Eksikler: Gereksiz bilgi tekrarları ve sonuç bölümünün yokluğu. Tekrarları birleştirme/çıkarma ve ana düşünceyi toparlayan sonuç ekleme önerilebilir. Kontrol maddesi: Tekrar var mı? Yazımın sonucu tamamlanmış mı?",
+    "rubric": "İki eksikliği belirleme (her biri 3): 6 puan.\nİki uygulanabilir düzeltme (her biri 5): 10 puan.\nSonraki yazıya yönelik kontrol maddesi: 4 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "remove",
+    "reason": "Öğrencinin kendi okuma/yazma sürecine ait ürün veya süreç kanıtı yok. Başkasının senaryosundaki eksikleri söylemek, öz değerlendirme ve sonraki uygulamaya aktarımı göstermiyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.9",
+    "text": "Okuduğunuz metnin ana fikrini veya ana duygusunu açıklayınız.",
+    "passage": "Düzenli okuma, belirli zamanlarda okumaya devam etme alışkanlığıdır. Her gün bir öykü veya bir bilgilendirici metin okumak buna örnektir. Düzenli okuyan biri, seyrek okuyana göre daha çok yeni sözcükle karşılaşır. Okunan metin üzerine düşünmek de bu alışkanlığın yararını artırır.",
+    "answer": "Düzenli okuma alışkanlığı, yeni sözcüklerle daha fazla karşılaşmayı ve metin üzerine düşünmeyi sağlar. Bu, okuyucunun bilgi ve düşünme yeteneğini artırır.",
+    "rubric": "Düzenli okuma alışkanlığına ilişkin fayda: 5 puan\nMetin üzerindeki bilgi desteklemesi: 5 puan",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.9/b"
+    ],
+    "questionType": "explanation",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.6",
+    "text": "Okuduğunuz metnin konusu nedir? Bir cümleyle açıklayınız.",
+    "passage": "Düzenli okuma, belirli zamanlarda okumaya devam etme alışkanlığıdır. Her gün bir öykü veya bir bilgilendirici metin okumak buna örnektir. Düzenli okuyan biri, seyrek okuyana göre daha çok yeni sözcükle karşılaşır. Okunan metin üzerine düşünmek de bu alışkanlığın yararını artırır.",
+    "answer": "Düzenli okuma, belirli zamanlarda devam eden bir alışkanlık olarak tanımlanır ve bu alışkanlık, yeni sözcüklerle karşılaşmaya ve metin üzerine düşünmeye imkan tanır.",
+    "rubric": "Metnin ana fikri ile karıştırılmadan konu belirtilir: 4 puan\nBir cümleyle ifade edilir: 3 puan\nDüzenli okuma alışkanlığına dair bilgi verilir: 3 puan",
+    "decision": "repair",
+    "reason": "Konu bütün metinden çıkarılıyor; T.O.5.6 açık bilgi davranışıyla eşleşme kesin değil. Konu ve ana fikir ayrımı ile çıktı kodu yeniden incelenmeli; kod otomatik değiştirilmedi.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.8",
+    "text": "Okuduğunuz metne uygun bir başlık belirleyiniz. Bu başlığı seçme nedeninizi metinden hareketle açıklayınız.",
+    "passage": "Kafeinin vücudumuzdaki etkisi kişiden kişiye değişebilir. CYP1A2 gibi kafein metabolizmasıyla ilişkili genlerdeki farklılıklar bu değişkenliğe katkıda bulunan etkenlerden biridir. \n\nKahvenin üzerimizdeki etkisini tek bir nedene bağlamak mümkün değil. Düzenli kafein tüketimi zamanla kafeinin bazı etkilerine karşı tolerans gelişmesine yol açabilir. Ancak kafeine verdiğimiz bireysel yanıtı yalnızca alışkanlıklarımız belirlemez. Tükettiğimiz kafein miktarı, kahveyi günün hangi saatinde içtiğimiz, uyku düzenimiz, kullandığımız bazı ilaçlar ve çeşitli fizyolojik özelliklerimiz de bu yanıtı etkileyebilir. \n\nGenetik farklılıklarımız da bu etkenler arasında yer alır. Araştırmalar, bazı genlerdeki farklılıkların kafeinin vücudumuzda nasıl metabolize edildiği ve beynimizin kafeine nasıl yanıt verdiğiyle ilişkili olabileceğini gösteriyor. Ancak genler, bu hikâyenin tamamını tek başına açıklamıyor.",
+    "answer": "Kafein Metabolizması ve Bireysel Yanıtlar: Genetik ve Fizyolojik Faktörlerin Etkisi\nMetin, kafein metabolizmasının bireysel yanıtlara neden olabilecek genetik farklılıkların yanı sıra, tüketim miktarı, içilme saati, uyku düzeni, ilaçlar ve fizyolojik özelliklerin etkilerini vurgulamaktadır. Bu nedenle, başlık 'Kafein Metabolizması ve Bire: Genetik ve Fizyolojik Faktörlerin Etkisi' seçildi. Başka uygun başlıklar olarak 'Kafein Tüketiminin Bireysel Etkileri' veya 'Genetik Farklılıkların Kafein Metabolizmasına Etkisi' kabul edilebilir.",
+    "rubric": "Metinle uyumlu başlık: 3 puan\nBaşlık seçme nedeni metinden hareketle açıklayıcı: 3 puan\nKısa gerekçe ve metinle ilişkisi: 2 puan\nBaşka uygun başlıkların kabul edilebilirliği: 2 puan",
+    "decision": "remove",
+    "reason": "5. sınıf için açıklanmamış genetik/fizyolojik terimler içeren ağır metin kullanılmış. Başlık sorusunda çıktı eşleşmesi, ana fikir sorusunda cevap/ölçüt uyumu da sorunlu.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.9",
+    "text": "Okuduğunuz metnin ana fikrini veya ana duygusunu açıklayınız. Cevabınızı metinden bir bilgiyle destekleyiniz.",
+    "passage": "Kafeinin vücudumuzdaki etkisi kişiden kişiye değişebilir. CYP1A2 gibi kafein metabolizmasıyla ilişkili genlerdeki farklılıklar bu değişkenliğe katkıda bulunan etkenlerden biridir. \n\nKahvenin üzerimizdeki etkisini tek bir nedene bağlamak mümkün değil. Düzenli kafein tüketimi zamanla kafeinin bazı etkilerine karşı tolerans gelişmesine yol açabilir. Ancak kafeine verdiğimiz bireysel yanıtı yalnızca alışkanlıklarımız belirlemez. Tükettiğimiz kafein miktarı, kahveyi günün hangi saatinde içtiğimiz, uyku düzenimiz, kullandığımız bazı ilaçlar ve çeşitli fizyolojik özelliklerimiz de bu yanıtı etkileyebilir. \n\nGenetik farklılıklarımız da bu etkenler arasında yer alır. Araştırmalar, bazı genlerdeki farklılıkların kafeinin vücudumuzda nasıl metabolize edildiği ve beynimizin kafeine nasıl yanıt verdiğiyle ilişkili olabileceğini gösteriyor. Ancak genler, bu hikâyenin tamamını tek başına açıklamıyor.",
+    "answer": "Kafein metabolizmasıyla ilişkili genlerdeki farklılıklar, tükettiğimiz kafein miktarı, kahveyi günün hangi saatinde içtiğimiz, uyku düzenimiz, kullandığımız ilaçlar ve fizyolojik özellikler bu değişkenlikte rol oynar. Bu bilgi metin 2. paragrafından alınmıştır.",
+    "rubric": "Kafein metabolizmasıyla ilişkili genlerdeki farklılıklar: 3 puan\nTükettiğim: kafein miktarı: 3 puan\nKahveyi günün hangi saatinde içtiğimiz: 2 puan\nUyku düzeni: 2 puan",
+    "decision": "remove",
+    "reason": "5. sınıf için açıklanmamış genetik/fizyolojik terimler içeren ağır metin kullanılmış. Başlık sorusunda çıktı eşleşmesi, ana fikir sorusunda cevap/ölçüt uyumu da sorunlu.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.6",
+    "text": "Okuduğunuz metnin konusu nedir? Bir cümleyle açıklayınız.",
+    "passage": "Kafeinin vücudumuzdaki etkisi kişiden kişiye değişebilir. CYP1A2 gibi kafein metabolizmasıyla ilişkili genlerdeki farklılıklar bu değişkenliğe katkıda bulunan etkenlerden biridir. \n\nKahvenin üzerimizdeki etkisini tek bir nedene bağlamak mümkün değil. Düzenli kafein tüketimi zamanla kafeinin bazı etkilerine karşı tolerans gelişmesine yol açabilir. Ancak kafeine verdiğimiz bireysel yanıtı yalnızca alışkanlıklarımız belirlemez. Tükettiğimiz kafein miktarı, kahveyi günün hangi saatinde içtiğimiz, uyku düzenimiz, kullandığımız bazı ilaçlar ve çeşitli fizyolojik özelliklerimiz de bu yanıtı etkileyebilir. \n\nGenetik farklılıklarımız da bu etkenler arasında yer alır. Araştırmalar, bazı genlerdeki farklılıkların kafeinin vücudumuzda nasıl metabolize edildiği ve beynimizin kafeine nasıl yanıt verdiğiyle ilişkili olabileceğini gösteriyor. Ancak genler, bu hikâyenin tamamını tek başına açıklamıyor.",
+    "answer": "Kafein metabolizması ve vücudumuzdaki etkilerin bireysel yanıtların nedenleri üzerine konu edilmiştir.",
+    "rubric": "Metnin ana fikri ile karıştırılmadan tek cümleyle açıklanması: 5 puan\nKafein metabolizması ve bireysel yanıtların nedenleri üzerine odaklanılması: 5 puan",
+    "decision": "repair",
+    "reason": "Konu bütün metinden çıkarılıyor; T.O.5.6 açık bilgi davranışıyla eşleşme kesin değil. Konu ve ana fikir ayrımı ile çıktı kodu yeniden incelenmeli; kod otomatik değiştirilmedi.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.Y.5.3",
+    "text": "Su tasarrufu hakkında bir bilgilendirici yazı oluşturunuz. Önce girişte tanıtacağınız konuyu, gelişmede işleyeceğiniz iki bilgiyi ve sonuçta vereceğiniz öneriyi planlayınız. Bu plana uygun 5–6 cümlelik yazınıza başlık koyunuz.",
+    "passage": "",
+    "answer": "Su tasarrufu, günümüzde en kritik kaynaklardan biri olarak öne çıkan konudur. Su tasarrufu, hem bireyler hem de toplum düzeyinde önemli bir konudur. İlk olarak, su tasarrufu ne demek olduğunu tanımlayalım. İkinci olarak, su tasarrufu neden önemlidir? Son olarak, su tasarr: Su tasarrufu, su kaybını azaltarak su kaynaklarının daha verimli kullanılmasını sağlar. Su tasarrufu, hem bireyler hem de toplum düzeyinde önemli bir konudur. Su tasarrufu, su kaybını azaltarak su kaynaklarının daha verimli kullanılmasını sağlar. Su tasarrufu, su kaybını azaltarak su kaynaklarının daha verimli kullanılmasını sağlar.",
+    "rubric": "1. Girişte konuyu tanımlama: 4 puan\n2. İki bilgiyi gelişmede işleyerek açıklama: 4 puan\n3. Sonuçta önerinin verilmesi: 4 puan\n4. 5–6 cümlelik yazının başlık olması: 4 puan\n5. Doğru yazım, noktalama ve cümle kurma: 4 puan\nToplam: 20 puan",
+    "decision": "remove",
+    "reason": "Onaylı cevap anahtarı kesilmiş ve aynı cümleler tekrarlanmış; öneri ve planı göstermiyor. Ölçütte öğrenci ürünü yerine başlığın cümle sayısı puanlanıyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.6",
+    "text": "Metne göre olay nerede ve ne zaman gerçekleşmiştir? İki bilgiyi ayrı ayrı yazınız.",
+    "passage": "Pazartesi öğle arasında Ela okul kütüphanesine gitti. Mert ile küçük öğrencilere bir kitap köşesi hazırlayacaklardı. Kitapları taşırken raf devrildi; bütün kitaplar yere saçıldı. Ela önce telaşlandı, sonra arkadaşlarını yardıma çağırdı. Birlikte kitapları türlerine göre ayırıp sağlam bir rafa yerleştirdiler. Küçük öğrenciler geldiğinde kitap köşesi hazırdı.",
+    "answer": "Yer: okul kütüphanesi. Zaman: pazartesi öğle arası.",
+    "rubric": "Yer bilgisi: 5 puan.\nZaman bilgisi: 5 puan.\nEş anlamlı ve anlamca doğru ifadeler kabul edilir. Açık uçlu yazılarda örnek cevap tek doğru değildir.",
+    "decision": "retain",
+    "reason": "Yönerge ve puanlama, belirtilen alt becerinin gözlenebilir bir bölümünü ölçüyor; çıktı bütünüyle ölçülmüş sayılmaz.",
+    "skillIds": [
+      "teacher-skill:T.O.5.6/b"
+    ],
+    "questionType": "item-list",
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.20",
+    "text": "“Okul” sözcüğünün eş anlamlısını yazınız. Tek sözcükle cevaplayınız.",
+    "passage": "",
+    "answer": "Mektep.",
+    "rubric": "Doğru eş anlamlı sözcük: 10 puan.",
+    "decision": "remove",
+    "reason": "Sözcük metin bağlamından koparılmış; T.O.5.20 için bağlama dayalı söz varlığı çözümlemesi yerine ezber eş/zıt anlam bilgisi ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.20",
+    "text": "“Mutlu” sözcüğünün zıt anlamlısını yazınız. Tek sözcükle cevaplayınız.",
+    "passage": "",
+    "answer": "Mutsuz.",
+    "rubric": "Doğru zıt anlamlı sözcük: 10 puan.",
+    "decision": "remove",
+    "reason": "Sözcük metin bağlamından koparılmış; T.O.5.20 için bağlama dayalı söz varlığı çözümlemesi yerine ezber eş/zıt anlam bilgisi ölçülüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  },
+  {
+    "outcome": "T.O.5.7",
+    "text": "Grafikte en çok kitap okuyan sınıf hangisidir? Tek sözcükle cevaplayınız.",
+    "passage": "",
+    "answer": "B sınıfı.",
+    "rubric": "B sınıfı yanıtı: 10 puan.",
+    "decision": "remove",
+    "reason": "Grafiğe bağlı soru; görsel, tablo veya veri verilmemişse cevap kanıtı yok.",
+    "skillIds": [],
+    "requiresMissingVisual": true
+  },
+  {
+    "outcome": "T.O.5.7",
+    "text": "Grafikte en az kitap okuyan sınıf hangisidir? Tek sözcükle cevaplayınız.",
+    "passage": "",
+    "answer": "C sınıfı.",
+    "rubric": "C sınıfı yanıtı: 10 puan.",
+    "decision": "remove",
+    "reason": "Grafiğe bağlı soru; görsel, tablo veya veri verilmemişse cevap kanıtı yok.",
+    "skillIds": [],
+    "requiresMissingVisual": true
+  },
+  {
+    "outcome": "T.Y.5.3",
+    "text": "Grafikteki kitap okuma sonuçlarından hareketle okulda okumayı artırmak için önerilerinizi 6–8 cümlelik bir paragrafla açıklayınız. Grafikteki iki bilgiyi yazınızda kullanınız.",
+    "passage": "",
+    "answer": "A: 4, B: 6, C: 3 bilgilerini doğru kullanarak okuma etkinliği öneren tutarlı bir paragraf.",
+    "rubric": "Verileri doğru kullanma 10; öneriler 10; paragraf bütünlüğü 10 puan.",
+    "decision": "remove",
+    "reason": "Grafiğe bağlı soru; görsel, tablo veya veri verilmemişse cevap kanıtı yok.",
+    "skillIds": [],
+    "requiresMissingVisual": true
+  },
+  {
+    "outcome": "T.O.5.5",
+    "text": "Anlamları verilen beş sözcüğü çengel bulmacaya yazınız.",
+    "passage": "",
+    "answer": "Kitap, kalem, okul, masa, lamba.",
+    "rubric": "Her doğru sözcük 5 puan; toplam 25 puan.",
+    "decision": "remove",
+    "reason": "Tanımdan sözcük bulma görevi, metin bağlamından anlam tahmin etme çıktısını ölçmüyor.",
+    "skillIds": [],
+    "requiresMissingVisual": false
+  }
+]

@@ -1,9 +1,10 @@
 "use client";
+import Link from "next/link";
 import MebScenarioImport from "./MebScenarioImport";
 import type {Scenario} from "./model";
 import ScenarioExamGroups from "./ScenarioExamGroups";
 import LegacyScenarioCatalog from "./LegacyScenarioCatalog";
-import { useState,type ReactNode } from "react";
+import { useEffect,useState,type ReactNode } from "react";
 import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 import { officialGradeFiveOutcomes } from "./meb-2026-official-catalog";
 import useAccountPreference from "./usePreparationPreference";
@@ -42,6 +43,10 @@ const blank = (year: string): ScenarioDraft => ({
 
 export default function MebScenarioCatalog({ year, existing,legacyRecords,legacyDisabled,onLegacyImport,legacyManualEditor,onGradeChange }: { year: string; existing: ExistingScenarioInput[];legacyRecords:Scenario[];legacyDisabled:boolean;onLegacyImport:(rows:Scenario[])=>boolean|Promise<boolean>;legacyManualEditor:ReactNode;onGradeChange:(grade:number)=>boolean }) {
   const [grade,setGrade]=useState(5);
+  const [selectedScenario,setSelectedScenario]=useState("");
+  const [expandedScenario,setExpandedScenario]=useState("");
+  useEffect(()=>{setSelectedScenario(new URLSearchParams(window.location.search).get("scenarioId")||"");},[]);
+  function selectScenario(record:ScenarioRecord){setSelectedScenario(record.id);const q=new URLSearchParams(window.location.search);q.set("scenarioId",record.id);q.set("year",record.year);q.set("term",String(record.term));q.set("examNumber",String(record.examNumber));q.delete("questionScope");window.history.replaceState(window.history.state,"","/sinavlar/meb-senaryolari?"+q.toString());}
   const store = useAccountPreference<ScenarioCatalog>(scenarioCatalogKey);
   const invalid = store.ready && store.value !== null && !validScenarioCatalog(store.value);
   const catalog = store.ready && !invalid ? (store.value ?? emptyScenarioCatalog()) : null;
@@ -183,14 +188,15 @@ export default function MebScenarioCatalog({ year, existing,legacyRecords,legacy
 
       <ScenarioExamGroups year={year} records={catalog?.records ?? []}>{(record: ScenarioRecord) => (
           <li key={record.id}>
-            <AppDisclosure className="rounded-2xl border border-slate-200 bg-white p-4">
-              <DisclosureTitle className="cursor-pointer">
+            <AppDisclosure open={expandedScenario===record.id} className={`rounded-2xl border-2 bg-white p-4 ${selectedScenario===record.id?"border-blue-600 bg-blue-50":"border-slate-200"}`}>
+              <DisclosureTitle aria-label={record.title+(selectedScenario===record.id?" · Seçili":" · Seç")} className="cursor-pointer" onClick={event=>{event.preventDefault();selectScenario(record);}}>
                 <span className={`${wrap} flex-1`}>
-                  <span className="block font-semibold">{record.title}</span>
+                  <span className="block font-semibold">{record.title} {selectedScenario===record.id&&<span className={`${chip} bg-blue-100 text-blue-900`}>Seçili</span>}</span>
                   <span className={`${chip} mt-1 mr-2 bg-slate-100 text-slate-800`}>{record.year} · {record.term}. Dönem · {record.examNumber}. Yazılı</span>
                   <span className={`${chip} mt-1 ${record.verification === "verified" ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}>{verificationLabels[record.verification]}</span>
                 </span>
                 <span className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">{record.requirements.reduce((sum,item)=>sum+item.count,0)} Soru</span>
+                <button type="button" aria-label={record.title+" ayrıntılarını "+(expandedScenario===record.id?"kapat":"aç")} className="rounded-lg border px-3 py-2 text-sm" onClick={event=>{event.preventDefault();event.stopPropagation();setExpandedScenario(expandedScenario===record.id?"":record.id);}}>{expandedScenario===record.id?"⌃":"⌄"}</button>
               </DisclosureTitle>
               <div className="space-y-4">
                 <dl className="space-y-2 text-sm">
@@ -211,6 +217,7 @@ export default function MebScenarioCatalog({ year, existing,legacyRecords,legacy
                   </AppDisclosure>
                 )}
                 <div className="flex flex-wrap gap-2">
+                  {record.verification==="verified" && <Link className="ui-button ui-button-primary" href={"/sinavlar/kapsam-kontrolu?"+new URLSearchParams({scenarioId:record.id,year:record.year,term:String(record.term),examNumber:String(record.examNumber)}).toString()}>Bu senaryoyla kapsamı seç →</Link>}
                   <button type="button" className="ui-button ui-button-secondary" disabled={!!draft || store.busy} onClick={() => { setDraft(draftOf(record)); setEditingId(record.id); setReason(""); setMessage(""); }}>Düzenle</button>
                   {record.verification !== "verified" && <button type="button" className="ui-button ui-button-primary" disabled={store.busy || !!officialScenarioSourceError(record.sourceUrl)} onClick={() => void verify(record.id)}>Kaynakla karşılaştırdım, doğrula</button>}
                 </div>

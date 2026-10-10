@@ -193,11 +193,13 @@ export default function TeachingOutcomes({ classes, year }: { classes: SchoolCla
           const status: TeachingStatus = record?.status ?? "not-started";
           const presence = planPresence(outcome.code, planState.plan);
           let planSelectable = false;
+          let planSelectionReason = "";
+          const checkingPlanSelection = !records || !scheduleStore.ready || planState.loading;
           if (records && scheduleStore.ready && !planState.loading) {
             try {
               plannedTeachingDate({outcome:outcome.code,classId,year,plan:planState.plan,themeId:group.id.includes(":")?group.id.slice(group.id.indexOf(":")+1):"unmapped",schedule:typeof scheduleStore.value?.schedule==="string"?scheduleStore.value.schedule:"",scheduleGrid:scheduleStore.value?.scheduleGrid,today:new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),random:()=>0});
               planSelectable = true;
-            } catch { /* Uygun plan günü bulunmayan çıktı mevcut görünümünü korur. */ }
+            } catch (error) { planSelectionReason = error instanceof Error ? error.message : "Bu tema için uygun plan ve ders günü bulunamadı."; }
           }
           const planText = !planState.planId ? "Plan seçilmedi" : planState.loading ? "Yükleniyor…" : !planState.plan ? "Plan okunamadı" : presence.state === "present" ? "Evet" : "Hayır";
           return (
@@ -206,7 +208,7 @@ export default function TeachingOutcomes({ classes, year }: { classes: SchoolCla
               <DisclosureTitle className="flex flex-wrap items-center gap-2 text-sm">
                 <strong>{outcome.code}</strong>
                 <span className={`${wrap} min-w-0 flex-1`}>{outcome.title}</span>
-                {planSelectable && <span className={`${chip} bg-emerald-100 text-emerald-900`}>Plana göre seçilebilir</span>}
+                {checkingPlanSelection ? <span className={`${chip} bg-slate-100 text-slate-600`}>Plan kontrol ediliyor…</span> : <span title={planSelectable ? "Bu tema için plan ve ders programına uygun tarih bulunuyor." : planSelectionReason} className={`${chip} ${planSelectable ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-800"}`}>{planSelectable ? "Plana göre seçilebilir" : "Plana göre seçilemez"}</span>}
                 <select aria-label={`${outcome.code} işlenme durumu`} title="İşlendi seçilince tarih plan ve ders programına göre önerilir" className={`${chip} ${statusStyle[status]} cursor-pointer border-0 pr-6`} disabled={!records || store.busy || !!editing} value={status} onClick={event=>event.stopPropagation()} onKeyDown={event=>event.stopPropagation()} onChange={event=>void quickStatus(outcome.code,event.target.value as TeachingStatus,group.id)}>{(Object.keys(teachingStatusLabels) as TeachingStatus[]).map(value=><option key={value} value={value}>{teachingStatusLabels[value]}</option>)}</select>
               </DisclosureTitle>
               <div className="mt-3 space-y-3">
@@ -253,8 +255,10 @@ export default function TeachingOutcomes({ classes, year }: { classes: SchoolCla
           );
         })}
         </ul></div>)}</TeachingAreaGroups>
-        <button type="button" className="ui-button ui-button-primary mt-3" disabled={!records || store.busy || !!editing || !scheduleStore.ready || planState.loading} onClick={() => void markEligibleDone(group.codes, group.id)}>{store.busy ? "Kaydediliyor…" : "Bu temadaki uygun çıktıların tümünü işlendi seç"}</button>
+        <div className="px-4 pb-4 pt-3 sm:px-5">
+        <button type="button" className="ui-button ui-button-primary max-w-full whitespace-normal text-left" disabled={!records || store.busy || !!editing || !scheduleStore.ready || planState.loading} onClick={() => void markEligibleDone(group.codes, group.id)}>{store.busy ? "Kaydediliyor…" : "Bu temadaki uygun çıktıların tümünü işlendi seç"}</button>
         <p className="mt-2 text-xs text-slate-500">Bu temanın bütün öğrenme alanlarındaki yeşil çıktılar otomatik kaydedilir. Bugün veya öncesinde ders programına uyan plan günü bulunmayan çıktılar ve zaten işlenenler değiştirilmez. İleri tarihli temalar zamanı gelince yeşil görünür.</p>
+        </div>
         </AppDisclosure>)}
         {!visible.length && <p className="text-sm">Bu ölçütlere uyan çıktı yok.</p>}
     </section>

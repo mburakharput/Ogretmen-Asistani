@@ -5,7 +5,18 @@ import {outcomeQuestionTemplates,templateContextLabel} from "./outcome-question-
 import {useState} from "react";
 import type {Question} from "./model";
 import {outcomesFor} from "./meb-curriculum";
-export default function QuestionPromptTemplates({question,disabled,onApply}:{question:Question;disabled:boolean;onApply:(text:string)=>void}){
+import {resolveSkillsForOutcome,resolveTaskTemplatesForSkill} from "./grade5-question-skill-resolution";
+type Props={question:Question;disabled:boolean;onApply:(text:string,binding?:{name:string;skillIds:string[];taskTemplateIds:string[]})=>void};
+export default function QuestionPromptTemplates(props:Props){return props.question.grade===5&&props.question.subject==="Türkçe"?<CurrentTaskTemplates {...props}/>:<LegacyPromptTemplates {...props}/>;}
+function CurrentTaskTemplates({question,disabled,onApply}:Props){
+ const skills=resolveSkillsForOutcome(question.outcome).selectedSkills;
+ const [selected,setSelected]=useState("");
+ const skill=skills.find(item=>item.id===selected)||skills.find(item=>question.skillIds?.includes(item.id))||skills[0];
+ const drafts=skill?resolveTaskTemplatesForSkill(skill.id):[];
+ if(!question.outcome)return null;
+ return <AppDisclosure className="rounded-xl border bg-blue-50 p-3"><DisclosureTitle className="font-semibold">Alt beceriye göre güncel kurgu taslakları</DisclosureTitle><p className="my-2 text-sm">Kurgu hazır soru değildir. Seçtiğiniz görevin materyalini, öğrenci yönergesini, cevap anahtarını ve puanlamasını tamamlayınız. Eski kısa kalıplar yerine güncel kurgu kataloğu kullanılır.</p><select aria-label="Kurgu alt becerisi" className="w-full rounded-lg border p-2" value={skill?.id||""} onChange={e=>setSelected(e.target.value)}>{skills.map(item=><option key={item.id} value={item.id}>{item.measurableBehavior}</option>)}</select><div className="mt-3 space-y-3">{drafts.map(item=>{const task=item.template;const instruction=item.layer==="pilot"?item.template.instructionTemplate:item.template.exampleInstruction;const material=item.layer==="pilot"?item.template.material.specification:item.template.material.requirement;return <div key={task.id} className="rounded-xl border bg-white p-3 space-y-2"><h4 className="font-semibold">{task.description}</h4><p className="text-sm">{instruction}</p><p className="text-xs text-slate-600">Gerekli materyal: {material}</p><p className="text-xs">{task.ordinaryPaperQuestionEligible?"Yazılı görev":"Süreç veya performans gözlemi gerekir"}</p><button type="button" disabled={disabled} className="ui-button ui-button-secondary" onClick={()=>{if((question.answer||question.rubric)&&!confirm("Kurgu değişince cevap ve puanlama taslağı temizlenecek. Güncel kurguyu kullanmak istiyor musun?"))return;onApply(instruction,{name:task.description,skillIds:[skill!.id],taskTemplateIds:[task.id]});}}>Kurguyu kullan</button></div>;})}</div>{!drafts.length&&<p>Bu çıktı için güncel kurgu bulunamadı; başka çıktıya geçilmez.</p>}</AppDisclosure>;
+}
+function LegacyPromptTemplates({question,disabled,onApply}:Props){
  const [count,setCount]=useState(3),[topic,setTopic]=useState(""),[sources,setSources]=useState("ansiklopedi, masal kitabı ve kaynağı belirsiz paylaşım");
  if(!question.outcome)return null;
  const title=outcomesFor(question.grade,question.program).find(o=>o.code===question.outcome)?.title.toLocaleLowerCase("tr-TR")||"";
