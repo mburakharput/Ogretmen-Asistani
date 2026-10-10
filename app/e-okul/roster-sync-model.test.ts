@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {rosterChanges,validateRosterApproval,validateRosterSource} from "./roster-sync-model";
+import {missingRosterStudents,rosterChanges,validateRosterApproval,validateRosterSource} from "./roster-sync-model";
 const existing=[{id:"history",student_no:"0012",first_name:"Ali Can",last_name:"Yılmaz"},{id:"missing",student_no:"799",first_name:"Ayşe",last_name:"Kaya"}];
 test("number normalization preserves identity and does not delete unseen students",()=>{
  const before=JSON.stringify(existing),source=validateRosterSource([{no:"12",name:"ALİ CAN YILMAZ"},{no:"13",name:"Mehmet Ali Öztürk"}]);
@@ -20,4 +20,19 @@ test("duplicate numbers, malformed rows and ambiguous current identity fail befo
  assert.throws(()=>validateRosterSource([]));assert.throws(()=>validateRosterSource([null]));
  assert.throws(()=>validateRosterSource([{no:"NaN",name:"Ali Yılmaz"}]));
  assert.throws(()=>rosterChanges([{no:"12",name:"Ali Yılmaz"}],[existing[0],{...existing[0],id:"duplicate"}]));
+});
+
+test("official roster removes only missing identities and normalizes numbers",()=>{
+ const source=validateRosterSource([{no:"12",name:"Ali Can Yılmaz"}]);
+ assert.deepEqual(missingRosterStudents(source,existing),[existing[1]]);
+ assert.deepEqual(missingRosterStudents(validateRosterSource([{no:"0012",name:"Ali Can Yılmaz"},{no:"799",name:"Ayşe Kaya"}]),existing),[]);
+ const otherClass=[{id:"new-class",student_no:"800",first_name:"Can",last_name:"Kaya"}];
+ assert.deepEqual(missingRosterStudents(source,otherClass),otherClass);
+ assert.throws(()=>validateRosterSource([]));
+});
+
+test("automatic additions preserve the approved EL surname separation",()=>{
+ const changes=rosterChanges(validateRosterSource([{no:"702",name:"AHLAM HIŞMAN EL ŞEYHU"},{no:"760",name:"ZEYD EL AHMED"}]),[]);
+ assert.equal(changes[0].first_name,"AHLAM HIŞMAN");assert.equal(changes[0].last_name,"EL ŞEYHU");
+ assert.equal(changes[1].first_name,"ZEYD");assert.equal(changes[1].last_name,"EL AHMED");
 });

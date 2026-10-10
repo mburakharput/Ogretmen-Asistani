@@ -15,7 +15,7 @@ export function rosterChanges(source:RosterSource[],existing:RosterExisting[]):R
  for(const row of existing){const no=studentNumber(row.student_no);if(byNumber.has(no))throw Error("Mevcut sınıfta yinelenen öğrenci numarası var: "+no);byNumber.set(no,row);}
  return source.map(row=>{const old=byNumber.get(row.no),oldName=old?old.first_name+" "+old.last_name:"",parts=row.name.split(" ");
  const kind=old?(rosterName(oldName)===rosterName(row.name)?"same":"conflict"):"new";
- return {...row,id:old?.id??null,kind,oldName,first_name:kind==="same"?old!.first_name:parts.slice(0,-1).join(" "),last_name:kind==="same"?old!.last_name:parts.at(-1)!,approved:kind==="same"};});
+ return {...row,id:old?.id??null,kind,oldName,first_name:kind==="same"?old!.first_name:parts.slice(0,rosterName(parts.at(-2)??"")==="EL"?-2:-1).join(" "),last_name:kind==="same"?old!.last_name:parts.slice(rosterName(parts.at(-2)??"")==="EL"?-2:-1).join(" "),approved:kind==="same"};});
 }
 export function validateRosterApproval(change:RosterChange,review:unknown){
  if(!review||typeof review!=="object")throw Error(change.no+": ad ve soyadı kontrol et.");
@@ -24,4 +24,9 @@ export function validateRosterApproval(change:RosterChange,review:unknown){
  if(!row.approved)return null;
  if(typeof row.first_name!=="string"||typeof row.last_name!=="string"||!row.first_name.trim()||!row.last_name.trim()||row.first_name.length>100||row.last_name.length>100||rosterName(row.first_name+" "+row.last_name)!==rosterName(change.name))throw Error(change.no+": ad ve soyad e-Okul adıyla uyuşmuyor.");
  return {first_name:row.first_name.trim(),last_name:row.last_name.trim()};
+}
+
+export function missingRosterStudents(source:RosterSource[],existing:RosterExisting[]):RosterExisting[]{
+ const numbers=new Set(source.map(row=>studentNumber(row.no)));
+ return existing.filter(row=>!numbers.has(studentNumber(row.student_no)));
 }
