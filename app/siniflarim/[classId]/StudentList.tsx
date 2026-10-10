@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "../../../utils/supabase/client";
 import { classes } from "../../data/school";
+import { splitStudentRoster } from "../../data/student-roster";
+import useAbsentStudents from "../../data/useAbsentStudents";
 
 type Student = {
   id: string;
@@ -26,6 +28,7 @@ export default function StudentList({
   onChanged?: () => void | Promise<void>;
 }) {
   const router = useRouter();
+  const absence = useAbsentStudents(classId);
 
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -35,7 +38,7 @@ export default function StudentList({
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState("");
 
-  const busy = moving || deleting;
+  const busy = moving || deleting || absence.busy;
 
   const filteredStudents = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("tr-TR");
@@ -67,7 +70,8 @@ export default function StudentList({
     (schoolClass) => schoolClass.id !== classId
   );
 
-  const filteredIds = filteredStudents.map((student) => student.id);
+  const sections = splitStudentRoster(filteredStudents, absence.numbers);
+  const filteredIds = sections.regular.map((student) => student.id);
 
   const allFilteredSelected =
     filteredIds.length > 0 &&
@@ -269,8 +273,53 @@ router.refresh();
     }
   }
 
+  const renderStudent = (student: Student) => {
+            const selected = selectedIds.includes(student.id);
+
+            return (
+              <div
+                key={student.id}
+                className={`flex items-center gap-4 p-4 transition ${
+                  selected ? "bg-blue-50" : "hover:bg-slate-50"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={selected}
+                  disabled={busy}
+                  onChange={() => toggleStudent(student.id)}
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  aria-label={`${student.first_name} ${student.last_name} seç`}
+                />
+
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700">
+                  {student.student_no}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">
+                    {student.first_name} {student.last_name}
+                  </p>
+
+                  <p className="text-sm text-slate-500">
+                    Öğrenci No: {student.student_no}
+                  </p>
+                </div>
+
+                <button type="button" disabled={busy || !absence.ready} className="ui-button ui-button-secondary text-xs" onClick={()=>void absence.save({numbers:absence.numbers.includes(String(student.student_no))?absence.numbers.filter(n=>n!==String(student.student_no)):[...absence.numbers,String(student.student_no)]})}>{absence.numbers.includes(String(student.student_no))?"Devamsızlardan çıkar":"Devamsızlara ekle"}</button>
+                <Link
+                  href={`/siniflarim/${classId}/ogrenciler/${student.id}`}
+                  className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-100"
+                >
+                  Öğrenci Kartı →
+                </Link>
+              </div>
+            );
+          };
+
   return (
     <>
+      {absence.message&&<p role="status" className="p-3 text-sm">{absence.message}</p>}
       <div className="border-b border-slate-200 p-4">
         <div className="relative">
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -429,48 +478,11 @@ router.refresh();
             </p>
           </div>
         ) : (
-          filteredStudents.map((student) => {
-            const selected = selectedIds.includes(student.id);
-
-            return (
-              <div
-                key={student.id}
-                className={`flex items-center gap-4 p-4 transition ${
-                  selected ? "bg-blue-50" : "hover:bg-slate-50"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={selected}
-                  disabled={busy}
-                  onChange={() => toggleStudent(student.id)}
-                  className="h-5 w-5 shrink-0 cursor-pointer accent-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
-                  aria-label={`${student.first_name} ${student.last_name} seç`}
-                />
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700">
-                  {student.student_no}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold">
-                    {student.first_name} {student.last_name}
-                  </p>
-
-                  <p className="text-sm text-slate-500">
-                    Öğrenci No: {student.student_no}
-                  </p>
-                </div>
-
-                <Link
-                  href={`/siniflarim/${classId}/ogrenciler/${student.id}`}
-                  className="rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-100"
-                >
-                  Öğrenci Kartı →
-                </Link>
-              </div>
-            );
-          })
+          <>{sections.regular.map(renderStudent)}
+            <details className="border-t border-slate-200 bg-slate-50"><summary className="cursor-pointer p-4 font-semibold">Sürekli devamsızlar · {sections.permanentlyAbsent.length} öğrenci</summary><p className="px-4 text-sm">Öğrencinin yanındaki “Devamsızlara ekle” düğmesiyle bu listeyi düzenleyebilirsin.</p><div className="divide-y divide-slate-100">
+              <label className="flex items-center gap-2 p-4 text-sm"><input type="checkbox" disabled={busy} checked={sections.permanentlyAbsent.every(student => selectedIds.includes(student.id))} onChange={event => { const ids = sections.permanentlyAbsent.map(student => student.id); setSelectedIds(current => event.target.checked ? [...new Set([...current, ...ids])] : current.filter(id => !ids.includes(id))); }}/> Bu gruptaki öğrencilerin tümünü seç</label>
+              {sections.permanentlyAbsent.map(renderStudent)}</div></details>
+          </>
         )}
       </div>
     </>

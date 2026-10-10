@@ -1,6 +1,7 @@
 "use client";
 import {AppDisclosure,DisclosureTitle} from "../components/AppDisclosure";
 import {usePathname,useRouter} from "next/navigation";
+import dynamic from "next/dynamic";
 import ReturnLink from "../components/ReturnLink";
 import {withReturnOrigin} from "../components/return-navigation";
 import PageHeader from "../components/PageHeader";
@@ -45,12 +46,11 @@ import ExamImport from "./ExamImport";
 import { MEB_SCENARIOS, randomQuestions } from "./meb-curriculum";
 import ExamPaper from "./ExamPaper";
 import type { PassagePosition } from "./ExamPaper";
-import MebScenarioImport from "./MebScenarioImport";
 import ReadingTextBank from "./ReadingTextBank";
-import ScenarioList from "./ScenarioList";
 import QuestionAnswerAssistant from "./QuestionAnswerAssistant";
 import QuestionMediaEditor from "./QuestionMediaEditor";
 import ExamBuilder from "./ExamBuilder";
+import PreparationNavigation from "./PreparationNavigation";
 import Grade5BankSeed from "./Grade5BankSeed";
 import { createClient as createBrowserSupabase } from "../../utils/supabase/client";
 import ExamOutcomeAnalysis from "./ExamOutcomeAnalysis";
@@ -60,6 +60,11 @@ import SaveExamPreview from "./SaveExamPreview";
 import ExamPrintFlow from "./ExamPrintFlow";
 
 const KEY = "ogretmen-asistani:sinav-merkezi:v1";
+
+const QuestionInfrastructureReview = dynamic(() => import("./QuestionInfrastructureReview"), { loading: () => <p>Altyapı kayıtları yükleniyor…</p> });
+const TeachingOutcomes = dynamic(() => import("./TeachingOutcomes"));
+const MebScenarioCatalog = dynamic(() => import("./MebScenarioCatalog"));
+const ExamScopeCheck = dynamic(() => import("./ExamScopeCheck"));
 
 const input =
   "w-full rounded-xl border border-slate-300 bg-white p-3 text-sm";
@@ -143,7 +148,8 @@ export default function ExamCenter({
 
   const [message, setMessage] = useState("");
   const pathname=usePathname(),router=useRouter();
-  const tab=pathname.split("/")[2]||"home";
+  const section=pathname.split("/")[2]||"home";
+  const tab=section==="scenarios"?"meb-senaryolari":section;
   const setTab=(id:string)=>{const origin=new URLSearchParams(window.location.search).get("from") || "/sinavlar";router.push(id==="home"?"/sinavlar":withReturnOrigin(`/sinavlar/${id}`,origin));};
   const [question, setQuestion] = useState<Question>(blankQuestion);
   const [scenario, setScenario] = useState<Scenario>(blankScenario);
@@ -524,6 +530,10 @@ function deleteAllQuestions() {
   ["import", "Sınav yükle"],
   ["pool", "Soru havuzu"],
   ["texts", "Metin havuzu"],
+  ["altyapi", "Soru Bankası Altyapısını İncele"],
+  ["islenen-ciktilar", "İşlenen Öğrenme Çıktıları"],
+  ["meb-senaryolari", "MEB Senaryoları"],
+  ["kapsam-kontrolu", "Sınav Kapsamı Kontrolü"],
   ["backups", "Yedekler"],
   ["files", "Dosya arşivim"],
   ["scenarios", "Senaryolar"],
@@ -612,11 +622,101 @@ function deleteAllQuestions() {
         {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
  groups={[
   {title: "Genel", ids: ["home", "backups", "files"]},
-  {title: "Soru hazırlama", ids: ["import", "pool", "texts"]},
-  {title: "Sınav", ids: ["scenarios", "wizard", "exams"]},
+  {title: "Soru hazırlama", ids: ["import", "pool", "texts", "altyapi"]},
+  {title: "Sınav hazırlama akışı", ids: ["islenen-ciktilar", "meb-senaryolari", "kapsam-kontrolu", "wizard"]},
+  {title: "Sınavlar ve geçmiş", ids: ["exams"]},
   {title: "Not ve analiz", ids: ["grades"]},
  ].map(group => ({title: group.title, items: tabs.filter(([id]) => group.ids.includes(id)).map(([id, title]) => ({id, title, icon: "exam"}))}))}/>}
 
+
+        {["islenen-ciktilar","meb-senaryolari","kapsam-kontrolu","wizard"].includes(tab) && <PreparationNavigation active={tab}/>}
+        {tab === "altyapi" && <QuestionInfrastructureReview />}
+        {tab === "islenen-ciktilar" && <TeachingOutcomes classes={classes} year={year} />}
+        {tab === "meb-senaryolari" && <MebScenarioCatalog year={year} existing={store.scenarios} legacyRecords={allScenarios} legacyDisabled={!loaded||locked} onLegacyImport={incoming=>{const ids=new Set(incoming.map(row=>row.id));return persist({...store,scenarios:[...store.scenarios.filter(row=>!ids.has(row.id)),...incoming]});}} onGradeChange={grade=>{if(!requestEditExit("scenarios"))return false;setScenario({...blankScenario(),grade});setRequirements("");return true;}} legacyManualEditor={<div className="rounded-2xl border bg-white p-5">
+                  <h2 className="text-lg font-bold">
+                    Senaryo dağılımını elle ekle
+                  </h2>
+
+                  <p className="mt-2 text-sm text-slate-500">
+                    Otomatik getirmenin dışında bir kaynak
+                    kullanacaksan dağılımı buradan girebilirsin.
+                  </p>
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {(
+                      [
+                        "title",
+                        "subject",
+                        "program",
+                        "source",
+                      ] as const
+                    ).map((key, index) => (
+                      <Field
+                        key={key}
+                        title={
+                          [
+                            "Senaryo başlığı",
+                            "Ders",
+                            "Öğretim programı sürümü",
+                            "Resmî belge bağlantısı / kaynak",
+                          ][index]
+                        }
+                      >
+                        <input
+                          className={input}
+                          value={scenario[key]}
+                          onChange={(event) =>
+                            setScenario({
+                              ...scenario,
+                              [key]: event.target.value,
+                            })
+                          }
+                        />
+                      </Field>
+                    ))}
+
+                    <Field title="Sınıf seviyesi">
+                      <select
+                        className={input}
+                        value={scenario.grade}
+                        onChange={(event) =>
+                          setScenario({
+                            ...scenario,
+                            grade: Number(event.target.value),
+                          })
+                        }
+                      >
+                        {[6, 7, 8].map((value) => (
+                          <option key={value}>{value}</option>
+                        ))}
+                      </select>
+                    </Field>
+
+                    <Field title="Her satırda kazanım kodu = soru adedi">
+                      <textarea
+                        rows={5}
+                        className={input}
+                        placeholder={
+                          "KAZANIM-KODU-1 = 2\nKAZANIM-KODU-2 = 3"
+                        }
+                        value={requirements}
+                        onChange={(event) =>
+                          setRequirements(event.target.value)
+                        }
+                      />
+                    </Field>
+                  </div>
+
+                  <button
+                    className={`${button} mt-4`}
+                    disabled={locked}
+                    onClick={saveScenario}
+                  >
+                    Dağılımı kaydet
+                  </button>
+                </div>
+} />}
+        {tab === "kapsam-kontrolu" && <ExamScopeCheck classes={classes} year={year} />}
 
         {!loaded ? (
           <p>Kayıtlar yükleniyor…</p>
@@ -1007,127 +1107,8 @@ function deleteAllQuestions() {
 </section></EditScope>
 
             <EditScope scope="texts"><div hidden={tab!=="texts"}><ReadingTextBank key={restoreRevision+":"+(exitRevision.texts||0)} store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div></EditScope>
-            {tab === "scenarios" && (
-              <section className="space-y-4">
-                <MebScenarioImport
-                  disabled={!loaded || locked}
-                  onImport={(incoming) => {
-                    const incomingIds = new Set(
-                      incoming.map((item) => item.id)
-                    );
-
-                    return persist({
-                      ...store,
-                      scenarios: [
-                        ...store.scenarios.filter(
-                          (item) => !incomingIds.has(item.id)
-                        ),
-                        ...incoming,
-                      ],
-                    });
-                  }}
-                />
-
-                <a
-                  href="https://odsgm.meb.gov.tr/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-block text-sm font-semibold text-blue-700"
-                >
-                  MEB Ölçme, Değerlendirme ve Sınav
-                  Hizmetleri →
-                </a>
-
-                <ScenarioList scenarios={allScenarios} manualEditor={
-<div className="rounded-2xl border bg-white p-5">
-                  <h2 className="text-lg font-bold">
-                    Senaryo dağılımını elle ekle
-                  </h2>
-
-                  <p className="mt-2 text-sm text-slate-500">
-                    Otomatik getirmenin dışında bir kaynak
-                    kullanacaksan dağılımı buradan girebilirsin.
-                  </p>
-
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {(
-                      [
-                        "title",
-                        "subject",
-                        "program",
-                        "source",
-                      ] as const
-                    ).map((key, index) => (
-                      <Field
-                        key={key}
-                        title={
-                          [
-                            "Senaryo başlığı",
-                            "Ders",
-                            "Öğretim programı sürümü",
-                            "Resmî belge bağlantısı / kaynak",
-                          ][index]
-                        }
-                      >
-                        <input
-                          className={input}
-                          value={scenario[key]}
-                          onChange={(event) =>
-                            setScenario({
-                              ...scenario,
-                              [key]: event.target.value,
-                            })
-                          }
-                        />
-                      </Field>
-                    ))}
-
-                    <Field title="Sınıf seviyesi">
-                      <select
-                        className={input}
-                        value={scenario.grade}
-                        onChange={(event) =>
-                          setScenario({
-                            ...scenario,
-                            grade: Number(event.target.value),
-                          })
-                        }
-                      >
-                        {[5, 6, 7, 8].map((value) => (
-                          <option key={value}>{value}</option>
-                        ))}
-                      </select>
-                    </Field>
-
-                    <Field title="Her satırda kazanım kodu = soru adedi">
-                      <textarea
-                        rows={5}
-                        className={input}
-                        placeholder={
-                          "KAZANIM-KODU-1 = 2\nKAZANIM-KODU-2 = 3"
-                        }
-                        value={requirements}
-                        onChange={(event) =>
-                          setRequirements(event.target.value)
-                        }
-                      />
-                    </Field>
-                  </div>
-
-                  <button
-                    className={`${button} mt-4`}
-                    disabled={locked}
-                    onClick={saveScenario}
-                  >
-                    Dağılımı kaydet
-                  </button>
-                </div>
-                } />
-            </section>
-          )}
-
             <EditScope scope="wizard"><div hidden={tab !== "wizard"}>
-  <section className="ui-panel mb-5"><h2 className="font-semibold">Sınavını 3 adımda hazırla</h2><ol className="mt-3 list-inside list-decimal space-y-2 text-sm text-slate-600"><li>Sınıfını ve sınav bilgilerini seç.</li><li>Senaryoya göre ya da serbest seçimle sorularını belirle.</li><li>Soruları kontrol et, kaydet ve çıktını al.</li></ol></section>
+  <section className="ui-panel mb-5"><h2 className="font-semibold">Sınavını 3 adımda hazırla</h2><ol className="mt-3 list-inside list-decimal space-y-2 text-sm text-slate-600"><li>Sınıfını ve sınav bilgilerini seç.</li><li>5. sınıf Türkçe için MEB senaryosunu ve işlenme kayıtlarını doğrula; kapsam uygunsa soruları seç.</li><li>Soruları kontrol et, kaydet ve çıktını al.</li></ol></section>
   <ExamBuilder key={restoreRevision+":"+(exitRevision.wizard||0)}
     classes={classes}
     pool={store.questions}

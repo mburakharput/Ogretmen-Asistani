@@ -1,5 +1,6 @@
 "use client";
 import DateInput from "../components/DateInput";
+import GradeFiveScenarioRecommendations from "./GradeFiveScenarioRecommendations";
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import useAccountPreference from './useAccountPreference';
@@ -9,6 +10,10 @@ import {outcomesFor} from './meb-curriculum';
 import {isDate,rankScenarios,statusLabels,validLog,validScope,yearKey,type PlanReference,type PlanScope,type TeachingLog,type TeachingEntry,type PlanAssessment} from '../planlama/plan-scope';
 type Props={classId:string;grade:number;year:string;date:string;scenarios:Scenario[];selectedId:string;disabled:boolean;onSelect:(id:string)=>void;onAssessment:(value:PlanAssessment|null)=>void};
 export default function ScenarioRecommendations(props:Props){
+ if(props.grade===5)return <GradeFiveScenarioRecommendations classId={props.classId} date={props.date} scenarios={props.scenarios}/>;
+ return <LegacyScenarioRecommendations {...props}/>;
+}
+function LegacyScenarioRecommendations(props:Props){
  const {onAssessment}=props;
  const archive=useAccountPreference<{version:1;plans:PlanReference[]}>('annual-turkish-plans-v1');
  const [planId,setPlanId]=useState('');

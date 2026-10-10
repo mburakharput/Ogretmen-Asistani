@@ -1,6 +1,9 @@
 "use client";
 import YearInput from "../components/YearInput";
 import DateInput from "../components/DateInput";
+import Link from "next/link";
+import useExamPreparation from "./useExamPreparation";
+import { scenarioForBuilder, type PreparationContext } from "./exam-preparation";
 import ScenarioRecommendations from "./ScenarioRecommendations";
 import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 
@@ -124,7 +127,7 @@ export default function ExamBuilder({
 }: Props) {
   const [review, setReview] = useState(false);
 const [reviewApproved, setReviewApproved] = useState(false);
-const reviewTop = useRef<HTMLDivElement>(null);
+const reviewTop = useRef<HTMLFieldSetElement>(null);
 
 useEffect(() => {
   if (review) {
@@ -160,15 +163,28 @@ useEffect(() => {
     const data=value as Record<string,unknown>;if(!data||data.version!==1||!Array.isArray(data.ids)||!data.ids.every(id=>typeof id==="string")||!data.questionOverrides||typeof data.questionOverrides!=="object")throw Error("Taslak geçersiz");
     const stringFields=["classId","program","term","number","title","date","scenarioId"];if(stringFields.some(key=>typeof data[key]!=="string"))throw Error("Taslak geçersiz");
     if(!classes.some(item=>item.id===data.classId))throw Error("Taslağın sınıfı artık bulunamıyor");
-    setMode(data.mode==="custom"?"custom":"scenario");setClassId(data.classId as string);setProgram(data.program as string);setTerm(data.term as string);setNumber(data.number as string);setTitle(data.title as string);setDate(data.date as string);setDuration(typeof data.duration==="number"&&data.duration>=1&&data.duration<=240?data.duration:40);setScenarioId(scenarios.some(item=>item.id===data.scenarioId)?data.scenarioId as string:"");setIncludePending(data.includePending!==false);
+    setMode(data.mode==="custom"?"custom":"scenario");setClassId(data.classId as string);setProgram(data.program as string);setTerm(data.term as string);setNumber(data.number as string);setTitle(data.title as string);setDate(data.date as string);setDuration(typeof data.duration==="number"&&data.duration>=1&&data.duration<=240?data.duration:40);setScenarioId(classes.some(c=>c.id===data.classId&&c.grade===5&&c.branch==="Türkçe")?data.scenarioId as string:scenarios.some(item=>item.id===data.scenarioId)?data.scenarioId as string:"");setIncludePending(data.includePending!==false);
     const available=new Set(pool.map(q=>q.id));setIds((data.ids as string[]).filter(id=>available.has(id)));setQuestionOverrides(Object.fromEntries(Object.entries(data.questionOverrides as Record<string,Partial<Question>>).filter(([id])=>available.has(id))));setReview(data.review===true);setReviewApproved(false);
   },!disabled);
 
   const currentClass = classes.find(
     (item) => item.id === classId
   );
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    if (!query.get("scenarioId")) return;
+    const selectedClass = classes.find(c => c.id === query.get("classId") && c.grade === 5 && c.branch === "Türkçe");
+    if (!selectedClass) return;
+    setClassId(selectedClass.id); setProgram(query.get("year") || year); setTerm(query.get("term") || "1"); setNumber(query.get("examNumber") || "1"); setDate(query.get("examDate") || ""); setScenarioId(query.get("scenarioId") || ""); setMode("scenario");
+  }, [classes, year]);
 
-  const suitable = scenarios.filter((scenario) => {
+  const gradeFiveTurkish = currentClass?.grade === 5 && currentClass.branch.trim() === "Türkçe";
+  const context: PreparationContext = { classId, year: program, term: Number(term), examNumber: Number(number), examDate: date, scenarioId };
+  const preparation = useExamPreparation(context, gradeFiveTurkish);
+  const [checkingPreparation, setCheckingPreparation] = useState(false);
+  const preparationReady = !gradeFiveTurkish || (mode === "scenario" && !!preparation.checked);
+  useEffect(() => { if (gradeFiveTurkish) setMode("scenario"); }, [gradeFiveTurkish]);
+  const suitable = gradeFiveTurkish ? preparation.scenarios.map(scenarioForBuilder) : scenarios.filter((scenario) => {
     const metadata = scenario as Scenario & {
       term?: number;
       examNumber?: number;
@@ -250,6 +266,7 @@ const scoringWarning =
   0
 );
   const basicReady =
+    preparationReady &&
     !!currentClass &&
     !!title.trim() &&
     !!date &&
@@ -306,7 +323,17 @@ setReviewApproved(false);
     });
   }
 
-  function createExam(draft: boolean) {
+  async function createExam(draft: boolean) {
+    if (gradeFiveTurkish) {
+      if (!preparationReady || !effectiveScenario || checkingPreparation) { setMessage(preparation.problem || "5. sınıf Türkçe için doğrulanmış MEB senaryosu gerekir."); return; }
+      setCheckingPreparation(true);
+      try {
+        const response = await fetch("/api/sinav-hazirlik", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ context, requirements: effectiveScenario.requirements }) });
+        const result = await response.json();
+        if (!response.ok) throw Error(result.error);
+      } catch (error) { setMessage(error instanceof Error ? error.message : "Kapsam doğrulanamadı."); setCheckingPreparation(false); return; }
+      setCheckingPreparation(false);
+    }
     if (
       disabled ||
       !basicReady ||
@@ -325,7 +352,7 @@ setReviewApproved(false);
       title: `${draft ? "[TASLAK] " : ""}${title.trim()}`,
       classId,
       date,
-      year,
+      year: gradeFiveTurkish ? program : year,
       term,
       number,
       duration,
@@ -356,7 +383,9 @@ setReviewApproved(false);
           tamamlanmış ve toplamın 100 puan olması gerekir.
         </p>
       </div>
-<div hidden={review} className="space-y-5">
+      {gradeFiveTurkish && <section className="space-y-2 rounded-xl border border-blue-200 bg-blue-50 p-4"><h3 className="font-bold">5. sınıf Türkçe hazırlık kontrolü</h3><p role="status" className="text-sm">{preparation.problem || (mode === "scenario" ? "Senaryo doğrulandı ve tüm çıktılar sınavdan önce işlendi." : "Sınav için MEB senaryosunu seçin.")}</p><nav className="flex flex-wrap gap-3 text-sm underline"><Link href="/sinavlar/islenen-ciktilar">1. İşlenen çıktılar</Link><Link href="/sinavlar/meb-senaryolari">2. MEB senaryosu</Link><Link href="/sinavlar/kapsam-kontrolu">3. Kapsam kontrolü</Link></nav></section>}
+      {review && !preparationReady && <button type="button" className={secondary} onClick={() => setReview(false)}>Sınav bilgilerine dön</button>}
+<fieldset disabled={checkingPreparation} hidden={review} className="space-y-5">
       <div className="flex flex-wrap gap-3">
         {(
           [
@@ -367,9 +396,11 @@ setReviewApproved(false);
           <button
             key={value}
             type="button"
+            disabled={disabled || (gradeFiveTurkish && value === "custom")}
             aria-pressed={mode === value}
             className={mode === value ? button : secondary}
             onClick={() => {
+              if (gradeFiveTurkish && value === "custom") return;
               setMode(value);
               resetContext();
             }}
@@ -517,8 +548,7 @@ setReviewApproved(false);
           {!suitable.length && (
             <p className="text-sm text-amber-800">
               Bu sınıf, program, dönem ve sınav için
-              senaryo bulunamadı. Serbest soru seçimiyle
-              devam edebilirsin.
+              senaryo bulunamadı. {gradeFiveTurkish ? "MEB Senaryoları ekranından kaynakla doğrulanmış senaryo ekleyin." : "Serbest soru seçimiyle devam edebilirsin."}
             </p>
           )}
 
@@ -548,9 +578,9 @@ setReviewApproved(false);
             <button
               className={button}
               type="button"
-              disabled={disabled || !active}
+              disabled={disabled || !active || !preparationReady}
               onClick={() => {
-                if (active) {
+                if (active && preparationReady) {
                   setIds(
                     draftQuestions(
                       eligible,
@@ -568,9 +598,9 @@ setReviewApproved(false);
             <button
               className={secondary}
               type="button"
-              disabled={disabled || !active}
+              disabled={disabled || !active || !preparationReady}
               onClick={() => {
-                if (active) {
+                if (active && preparationReady) {
                   setIds(
                     draftQuestions(
                       eligible,
@@ -596,15 +626,15 @@ setReviewApproved(false);
 <button
   type="button"
   className={secondary}
-  disabled={disabled || (mode === "scenario" && !active)}
+  disabled={disabled || !preparationReady || (mode === "scenario" && !active)}
   onClick={() => setReview(true)}
 >
   Soruları elle seç / kontrol et →
 </button>
-{ids.length > 0 && <div className="rounded-xl border border-blue-200 bg-blue-50 p-3"><p className="mb-2 text-sm">Seçtiğin sorular ve düzenlemeler korunuyor. Yeniden rastgele seçim yapmadan devam edebilirsin.</p><button type="button" className={button} disabled={disabled} onClick={()=>setReview(true)}>Seçilen sorulara geri dön →</button></div>}
-</div>
+{ids.length > 0 && <div className="rounded-xl border border-blue-200 bg-blue-50 p-3"><p className="mb-2 text-sm">Seçtiğin sorular ve düzenlemeler korunuyor. Yeniden rastgele seçim yapmadan devam edebilirsin.</p><button type="button" className={button} disabled={disabled || !preparationReady} onClick={()=>setReview(true)}>Seçilen sorulara geri dön →</button></div>}
+</fieldset>
 
-<div hidden={!review} ref={reviewTop} className="space-y-5 scroll-mt-5">
+<fieldset disabled={checkingPreparation || !preparationReady} hidden={!review} ref={reviewTop} className="space-y-5 scroll-mt-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h3 className="text-lg font-bold">
         2. Soruları kontrol et
@@ -829,7 +859,7 @@ setReviewApproved(false);
           </p>
         )}
            </div>
-        </div>
+        </fieldset>
     </section>
   );
 }

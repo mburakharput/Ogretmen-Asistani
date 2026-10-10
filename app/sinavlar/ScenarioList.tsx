@@ -8,6 +8,7 @@ import type { Scenario } from "./model";
 type Props = {
   scenarios: Scenario[];
   manualEditor?:ReactNode;
+  initialGrade?:number;
 };
 
 type ScenarioMetadata = Scenario & {
@@ -22,9 +23,9 @@ const selectedButton =
 const normalButton =
   "rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 hover:bg-blue-50";
 
-export default function ScenarioList({ scenarios,manualEditor }: Props) {
+export default function ScenarioList({ scenarios,manualEditor,initialGrade=5 }: Props) {
   const [manualOpen,setManualOpen]=useState(false);
-  const [grade, setGrade] = useState(5);
+  const [grade, setGrade] = useState(initialGrade);
   const [term, setTerm] = useState(1);
   const [examNumber, setExamNumber] = useState(1);
 

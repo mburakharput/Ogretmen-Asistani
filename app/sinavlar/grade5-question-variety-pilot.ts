@@ -56,7 +56,7 @@ export type LegacySkillRelation = {
   rationale: string;
 };
 
-type TaskSpec = {
+export type TaskSpec = {
   id: string;
   description: string;
   materialKind: string;
@@ -75,7 +75,7 @@ type TaskSpec = {
   requiresMultipleApplications?: boolean;
 };
 
-type SkillSpec = {
+export type SkillSpec = {
   id: string;
   outcomeCode: string;
   components: string[];
@@ -86,7 +86,7 @@ type SkillSpec = {
   tasks: TaskSpec[];
 };
 
-const task = (
+export const task = (
   id: string,
   description: string,
   materialKind: string,
@@ -519,7 +519,7 @@ function responseVariantFor(spec: TaskSpec, formatId: string): ResponseVariant {
   };
 }
 
-function skillFromSpec(spec: SkillSpec): PilotSkill {
+export function skillFromSpec(spec: SkillSpec): PilotSkill {
   const outcome = officialGradeFiveOutcomes.find((item) => item.code === spec.outcomeCode);
   if (!outcome) throw new Error("Resmî çıktı bulunamadı: " + spec.outcomeCode);
   return {
@@ -535,7 +535,7 @@ function skillFromSpec(spec: SkillSpec): PilotSkill {
   };
 }
 
-function taskFromSpec(spec: SkillSpec, draft: TaskSpec): PilotTaskDraft {
+export function taskFromSpec(spec: SkillSpec, draft: TaskSpec): PilotTaskDraft {
   const outcome = officialGradeFiveOutcomes.find((item) => item.code === spec.outcomeCode)!;
   const modes = draft.speechModes;
   if (outcome.assessmentContext === "speaking" && (!modes?.length || !modes.every((mode) => outcome.communicationModes?.includes(mode)))) {
@@ -557,6 +557,11 @@ function taskFromSpec(spec: SkillSpec, draft: TaskSpec): PilotTaskDraft {
     "T.O.5.20": ["{metin}", "{hedefSozVarligi}", "{baglamKaniti}"],
     "T.Y.5.13": ["{yazmaAmaci}", "{hedefKitle}", "{taslakVeyaUrun}"],
     "T.K.5.8": ["{konusmaGorevi}", "{dinleyiciVeOrtam}", "{hedefPerformansOlcutu}"],
+    "T.O.5.1": ["{okumaAmaci}", "{materyalSecenekleri}", "{kosullar?}"],
+    "T.O.5.2": ["{okumaMetni}", "{gozlemOlcutu}", "{okumaKaydi?}"],
+    "T.O.5.3": ["{okumaDurumu}", "{stratejiVeYontemSecenekleri}", "{kosullar?}"],
+    "T.O.5.4": ["{baslikGorselVeyaBolum}", "{tahminGorevi}", "{gerekce?}"],
+    "T.O.5.5": ["{metin}", "{hedefSozVarligi}", "{baglamKaniti}"],
   };
   const voiceMetricBySkill: Record<string, string> = {
     "pilot:T.K.5.8:breath": "Nefes kontrolü: nefes noktası anlam birimini korur ve sözcük/cümle kesilmesine yol açmaz.",
@@ -591,7 +596,7 @@ function taskFromSpec(spec: SkillSpec, draft: TaskSpec): PilotTaskDraft {
     performanceCriteria: performanceCriteria ? [...performanceCriteria] : undefined,
     supportingLanguageStructureIds: draft.supportingLanguageStructureIds ? [...draft.supportingLanguageStructureIds] : undefined,
     requiresMultipleApplications: !!draft.requiresMultipleApplications,
-    ordinaryPaperQuestionEligible: outcome.assessmentContext === "written" && draft.evaluationEnvironment !== "process-observation",
+    ordinaryPaperQuestionEligible: outcome.assessmentContext === "written" && (draft.evaluationEnvironment ?? "written-task") === "written-task",
   };
 }
 

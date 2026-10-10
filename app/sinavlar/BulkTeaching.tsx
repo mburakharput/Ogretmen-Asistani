@@ -1,0 +1,23 @@
+"use client";
+import {useState} from "react";
+import DateInput from "../components/DateInput";
+import type {PlanScope} from "../planlama/plan-scope";
+import type {ClassTeachingRecords} from "./teaching-outcomes-model";
+import {officialGradeFiveOutcomes} from "./meb-2026-official-catalog";
+import {expectedTeachingCodes,markExpectedTeachingDone} from "./bulk-teaching";
+export default function BulkTeaching({codes,plan,year,records,disabled,onSave,initialComparisonDate}:{codes:string[];plan:PlanScope|null;year:string;records:ClassTeachingRecords|null;disabled:boolean;onSave:(next:ClassTeachingRecords)=>Promise<boolean>;initialComparisonDate?:string}){
+ const [comparisonDate,setComparisonDate]=useState(()=>initialComparisonDate || new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));
+ const [doneDate,setDoneDate]=useState(""),[selected,setSelected]=useState<string[]>([]),[confirmed,setConfirmed]=useState(""),[message,setMessage]=useState(""),[saving,setSaving]=useState(false);
+ const expected=expectedTeachingCodes(codes,plan,year,comparisonDate,records),picked=selected.filter(code=>expected.includes(code));
+ const token=JSON.stringify({picked,doneDate,comparisonDate,records,plan});
+ async function save(){if(disabled||saving||!records||confirmed!==token||!picked.length)return;
+ setSaving(true);try{const next=markExpectedTeachingDone({codes:picked,plan,year,comparisonDate,records,doneDate,now:new Date().toISOString()});if(await onSave(next)){setSelected([]);setConfirmed("");setDoneDate("");setMessage(`${picked.length} çıktı bu şube için işlendi olarak kaydedildi. Önceki kayıtlar geçmişte korundu.`);}else setMessage("Kayıt tamamlanamadı. Seçimler korunuyor; hesap bağlantısını kontrol et.");}catch(error){setMessage(error instanceof Error?error.message:"Toplu kayıt yapılamadı.");}finally{setSaving(false);}}
+ return <details className="ui-panel space-y-3"><summary className="cursor-pointer font-semibold">Plana göre beklenen çıktıları topluca işlendi seç</summary><p className="text-sm">Bu ekrandaki seçili kapsamda, planda bu tarihten önce tamamlanması beklenen çıktılar önerilir. Henüz devam eden veya tema eşleşmesi doğrulanmamış kapsam önerilmez. Plan fiilî işlenme kanıtı değildir; yalnız gerçekten işlediğin çıktıları seç.</p>
+ <label className="block text-sm font-semibold">Planı karşılaştırma tarihi<DateInput type="date" value={comparisonDate} onChange={event=>{setComparisonDate(event.target.value);setSelected([]);setConfirmed("");}}/></label>
+ {!plan&&<p className="text-sm">Önce yıllık plan seç.</p>}{!records&&<p className="text-sm">Şube kayıtları yüklenmeden toplu kayıt yapılamaz.</p>}
+ <p className="text-sm">{expected.length} plan önerisi · {picked.length} seçildi. Zaten işlendi olanlar değiştirilmez.</p>
+ <div className="flex flex-wrap gap-2"><button type="button" className="ui-button ui-button-secondary" disabled={disabled||saving||!expected.length} onClick={()=>{setSelected(expected);setConfirmed("");}}>Önerilenlerin tümünü seç</button><button type="button" className="ui-button ui-button-secondary" disabled={saving||!picked.length} onClick={()=>{setSelected([]);setConfirmed("");}}>Seçimi temizle</button></div>
+ <div className="max-h-72 space-y-2 overflow-auto">{expected.map(code=>{const outcome=officialGradeFiveOutcomes.find(item=>item.code===code);return <label key={code} className="flex items-start gap-2 rounded border bg-white p-3 text-sm"><input type="checkbox" disabled={disabled||saving} checked={picked.includes(code)} onChange={event=>{setSelected(current=>event.target.checked?[...new Set([...current,code])]:current.filter(value=>value!==code));setConfirmed("");}}/><span><strong>{code}</strong> · {outcome?.title}<span className="block text-xs text-slate-500">{outcome?.fieldSkill}</span></span></label>;})}</div>
+ {!!picked.length&&<><label className="block text-sm font-semibold">Seçilenlerin gerçek işlenme tarihi<DateInput type="date" value={doneDate} onChange={event=>{setDoneDate(event.target.value);setConfirmed("");}}/></label><p className="text-xs">Farklı tarihlerde işlediğin çıktıları ayrı gruplarda kaydet.</p><label className="block text-sm"><input type="checkbox" disabled={disabled||saving||!doneDate} checked={confirmed===token} onChange={event=>setConfirmed(event.target.checked?token:"")}/> Seçilen çıktıları gerçekten işledim; bu tarihi kontrol ettim.</label><button type="button" className="ui-button ui-button-primary" disabled={disabled||saving||!doneDate||confirmed!==token} onClick={()=>void save()}>{saving?"Kaydediliyor…":`Seçilen ${picked.length} çıktıyı işlendi olarak kaydet`}</button></>}
+ {message&&<p role="status" className="text-sm">{message}</p>}</details>;
+}

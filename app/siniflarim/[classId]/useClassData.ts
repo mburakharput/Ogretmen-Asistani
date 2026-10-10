@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import {studentRosterChanged} from "../../data/student-roster";
 import { createClient } from "../../../utils/supabase/client";
 
 type Student = {
@@ -160,6 +161,13 @@ export default function useClassData(classId: string) {
       active.current?.abort();
       active.current = null;
     };
+  }, [reload]);
+
+  useEffect(() => {
+    const refresh = () => { void reload(); };
+    window.addEventListener(studentRosterChanged, refresh);
+    window.addEventListener("focus", refresh);
+    return () => { window.removeEventListener(studentRosterChanged, refresh); window.removeEventListener("focus", refresh); };
   }, [reload]);
 
   return {

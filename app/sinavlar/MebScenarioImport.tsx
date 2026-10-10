@@ -6,7 +6,8 @@ import { scenarioErrors } from "./model";
 
 type Props = {
   disabled: boolean;
-  onImport: (scenarios: Scenario[]) => boolean;
+  grade?: number;
+  onImport: (scenarios: Scenario[]) => boolean | Promise<boolean>;
 };
 
 type MebScenario = Scenario & {
@@ -26,12 +27,14 @@ const button =
 
 export default function MebScenarioImport({
   disabled,
+  grade,
   onImport,
 }: Props) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
-  function save(scenarios: Scenario[], note = "") {
+  async function save(scenarios: Scenario[], note = "") {
+    if (grade) scenarios = scenarios.filter(row=>row.grade===grade);
     if (
       !scenarios.length ||
       scenarios.some(
@@ -45,7 +48,7 @@ export default function MebScenarioImport({
       );
     }
 
-    if (!onImport(scenarios)) {
+    if (!await onImport(scenarios)) {
       throw new Error(
         "Senaryolar kaydedilemedi. Mevcut kayıtlar korunuyor."
       );
@@ -84,7 +87,7 @@ export default function MebScenarioImport({
         throw new Error("Gelen dosyada senaryo bulunamadı.");
       }
 
-      save(result.scenarios, result.note);
+      await save(result.scenarios, result.note);
     } catch (error) {
       setMessage(
         (error instanceof Error
@@ -317,7 +320,7 @@ export default function MebScenarioImport({
         );
       }
 
-      save(scenarios, NOTE);
+      await save(scenarios, NOTE);
     } catch (error) {
       setMessage(
         error instanceof Error

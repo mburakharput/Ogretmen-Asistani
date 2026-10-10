@@ -6,13 +6,23 @@ import {
   type TeacherDesignedOutcomeSkill,
 } from "./grade5-question-variety-catalog";
 import {
-  gradeFivePilotSkills,
-  gradeFivePilotTaskDrafts,
-  pilotLegacySkillRelations,
+  gradeFivePilotSkills as pilotBatchSkills,
+  gradeFivePilotTaskDrafts as pilotBatchTaskDrafts,
+  pilotLegacySkillRelations as pilotBatchRelations,
   type LegacySkillRelation,
   type PilotSkill,
   type PilotTaskDraft,
 } from "./grade5-question-variety-pilot";
+import {
+  gradeFiveReadingProcessSkills,
+  gradeFiveReadingProcessTaskDrafts,
+  readingProcessLegacySkillRelations,
+} from "./grade5-question-variety-reading-process";
+
+// Ayrıntılı katmanlar (pilot + okuma süreci) tek kaynak gibi çözülür; temel katmanla çift seçim engellenir.
+const gradeFivePilotSkills: PilotSkill[] = [...pilotBatchSkills, ...gradeFiveReadingProcessSkills];
+const gradeFivePilotTaskDrafts: PilotTaskDraft[] = [...pilotBatchTaskDrafts, ...gradeFiveReadingProcessTaskDrafts];
+const pilotLegacySkillRelations: LegacySkillRelation[] = [...pilotBatchRelations, ...readingProcessLegacySkillRelations];
 
 export type SkillResolutionLayer = "pilot" | "base" | "legacy" | "none";
 export type ResolvedSkill = PilotSkill | TeacherDesignedOutcomeSkill | {

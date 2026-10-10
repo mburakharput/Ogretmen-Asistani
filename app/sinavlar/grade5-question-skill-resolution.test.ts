@@ -8,14 +8,17 @@ import {
 import {
   gradeFivePilotSkills,
   gradeFivePilotTaskDrafts,
-  pilotLegacySkillRelations,
+  pilotLegacySkillRelations as pilotBatchRelations,
 } from "./grade5-question-variety-pilot";
+import { readingProcessLegacySkillRelations } from "./grade5-question-variety-reading-process";
 import {
   resolveSkillId,
   resolveSkillsForOutcome,
   resolveTaskTemplatesForOutcome,
   resolveTaskTemplatesForSkill,
 } from "./grade5-question-skill-resolution";
+
+const pilotLegacySkillRelations = [...pilotBatchRelations, ...readingProcessLegacySkillRelations];
 
 test("detailed pilot skills take precedence per outcome without returning base duplicates", () => {
   for (const code of ["T.O.5.8", "T.O.5.20", "T.Y.5.13", "T.K.5.8"]) {
