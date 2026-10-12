@@ -11,7 +11,7 @@ import {readingQuestionOptions} from "../../sinavlar/reading-question-options";
 import {generateReviewedReadingQuestion} from '../../sinavlar/reading-generation-pipeline';
 import {readingBlueprint} from '../../sinavlar/reviewed-reading-catalog';
 export const runtime="nodejs";
-export const maxDuration=240;
+export const maxDuration=600;
 export async function POST(request:Request){try{
  const url=new URL(request.url),origin=request.headers.get("origin");
  if(!["localhost","127.0.0.1","[::1]"].includes(url.hostname)||origin&&new URL(origin).host!==url.host)throw Error("Soru üretimini kişisel bilgisayarında aç.");
@@ -30,9 +30,13 @@ export async function POST(request:Request){try{
   const blueprint=readingBlueprint(body.taskTemplateId);
   if(body.componentId&&body.componentId!==blueprint?.componentId)throw Error('Alt bileşen ve kurgu uyuşmuyor.');
   if(!types.length)throw Error('Bu kurgu için uygun cevap türü bulunamadı.');
+  let modelStage=0;
   const item=await generateReviewedReadingQuestion({passage,skillId:skill.id,taskId:body.taskTemplateId,questionType:types[0].id,model:async prompt=>{
-   const response=await ollamaFetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.any([request.signal,AbortSignal.timeout(55000)]),body:JSON.stringify({model:process.env.OLLAMA_EXAM_MODEL||'qwen3:4b',stream:false,think:false,format:'json',options:{temperature:0,num_predict:2000,num_ctx:16384},prompt})});
-   if(!response.ok)throw Error('Yerel model yanıt vermedi.');
+   const stageName=['Metne uygunluk','Soru ve cevap üretimi','İçerik kontrolü'][modelStage++]||'Model yanıtı';
+   let response:Response;
+   try{response=await ollamaFetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.any([request.signal,AbortSignal.timeout(180000)]),body:JSON.stringify({model:process.env.OLLAMA_EXAM_MODEL||'qwen3:4b',stream:false,think:false,format:'json',options:{temperature:0,num_predict:2000,num_ctx:prompt.length<12000?8192:16384},prompt})});
+   }catch(error){if(error instanceof Error&&error.name==='TimeoutError')throw Error(stageName+' aşamasında yerel model 3 dakika içinde yanıt veremedi. Model hazırken yeniden deneyiniz.');throw error;}
+   if(!response.ok)throw Error(stageName+' aşamasında yerel model yanıt vermedi.');
    const data=await response.json();return JSON.parse(String(data.response||''));
   }});
   return NextResponse.json({item});
