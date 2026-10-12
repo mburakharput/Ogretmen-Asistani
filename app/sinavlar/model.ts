@@ -4,7 +4,7 @@ import { gradeErrors, type ExamGrades } from "./exam-grades";
 import type { QuestionImage, QuestionLayout } from "./question-layout";
 import { validQuestionImage } from "./question-layout";
 import { crossword, puzzleError } from "./question-puzzle";
-import { paperTaskEligible, taskBindings } from "./question-task-adaptation";
+import { paperTaskEligible, archivedPaperTaskEligible, taskBindings } from "./question-task-adaptation";
 import type {GenerationReview} from './reading-generation-pipeline';
 export type SharedPassage = {
   image?: QuestionImage;
@@ -82,11 +82,16 @@ export function scenarioErrors(s: Scenario): string[] {
 export function candidates(pool: Question[], s: Scenario, outcome: string) {
   return pool.filter(q => paperTaskEligible(q) && q.pedagogicalReview?.status !== "needs-revision" && q.approved && !questionErrors(q).length && q.subject === s.subject && q.grade === s.grade && q.program === s.program && q.outcome === outcome);
 }
-export function examErrors(questions: Question[], s: Scenario) {
+export function examErrors(questions: Question[], s: Scenario, context: 'creation' | 'archive' = 'creation') {
   const errors = scenarioErrors(s);
   for (const r of s.requirements) if (questions.filter(q => q.outcome === r.outcome).length !== r.count) errors.push(`${r.outcome}: ${r.count} soru gerekli.`);
   if (new Set(questions.map(q => q.id)).size !== questions.length) errors.push('Aynı soru tekrar seçilmiş.');
-  for (const q of questions) if (!candidates([q],s,q.outcome).length || !s.requirements.some(r => r.outcome === q.outcome)) errors.push('Uygun olmayan veya onaysız soru var.');
+  for (const q of questions) {
+    const eligible = context === 'archive'
+      ? archivedPaperTaskEligible(q) && q.pedagogicalReview?.status !== 'needs-revision' && q.approved && !questionErrors(q).length && q.subject === s.subject && q.grade === s.grade && q.program === s.program
+      : candidates([q],s,q.outcome).length > 0;
+    if (!eligible || !s.requirements.some(r => r.outcome === q.outcome)) errors.push('Uygun olmayan veya onaysız soru var.');
+  }
   if (questions.reduce((n,q) => n + q.points,0) !== 100) errors.push('Toplam puan 100 olmalı. Soru puanlarını havuzda düzenle.');
   return [...new Set(errors)];
 }
@@ -130,7 +135,7 @@ export function decodeStore(raw: string): Store {
 }
   for (const s of data.scenarios) if (scenarioErrors(s).length) throw new Error('Yedekte geçersiz senaryo var.');
   for (const list of [data.questions,data.scenarios,data.exams]) if (new Set(list.map(item => item.id)).size !== list.length) throw new Error('Yedekte yinelenen kimlik var.');
-  for (const e of data.exams) if (!e.id || !e.title || !e.classId || !Array.isArray(e.questions) || examErrors(e.questions,e.scenario).length) throw new Error('Yedekte geçersiz sınav var.');
+  for (const e of data.exams) if (!e.id || !e.title || !e.classId || !Array.isArray(e.questions) || examErrors(e.questions,e.scenario,'archive').length) throw new Error('Yedekte geçersiz sınav var.');
   for (const exam of data.exams) if (exam.grades && gradeErrors(exam,exam.grades).length) throw new Error("Yedekte geçersiz öğrenci puanları var.");
   if(data.passages!==undefined && (!Array.isArray(data.passages)||data.passages.length>1000||data.passages.some(t=>readingTextError(t))||new Set(data.passages.map(t=>t.id)).size!==data.passages.length))throw new Error("Yedekte geçersiz metin havuzu var.");
   if (data.removedQuestions !== undefined) {

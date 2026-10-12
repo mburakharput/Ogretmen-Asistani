@@ -4,7 +4,15 @@ import {decodeStore} from "../../sinavlar/model";
 export const runtime="nodejs";
 const json=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store, private"}});
 const failure="Hesap kayıtlarına bağlanılamadı. SQL kurulumu ve internet bağlantısını kontrol et.";
-export async function GET(){try{const db=await createClient(),auth=await db.auth.getUser();if(auth.error||!auth.data.user)return json({error:"Kayıtlarını açmak için hesabına giriş yap."},401);const {data,error}=await db.from("exam_account_store").select("revision,updated_at,payload").eq("user_id",auth.data.user.id).abortSignal(AbortSignal.timeout(15000)).maybeSingle();if(error)return json({error:failure},503);return json({userId:auth.data.user.id,revision:data?.revision||0,updatedAt:data?.updated_at||null,store:data?decodeStore(JSON.stringify(data.payload)):null});}catch{return json({error:failure},503);}}
+export async function GET(){try{
+ const db=await createClient(),auth=await db.auth.getUser();
+ if(auth.error||!auth.data.user)return json({error:"Kayıtlarını açmak için hesabına giriş yap."},401);
+ const {data,error}=await db.from("exam_account_store").select("revision,updated_at,payload").eq("user_id",auth.data.user.id).abortSignal(AbortSignal.timeout(15000)).maybeSingle();
+ if(error)return json({error:failure},503);
+ let store=null;
+ if(data){try{store=decodeStore(JSON.stringify(data.payload));}catch(error){return json({error:`Hesap kayıtları alındı ancak kayıt biçimi açılamadı. ${error instanceof Error?error.message:'Kayıt uyumluluğunu kontrol edin.'} Kayıtlarınız değiştirilmedi.`,code:'STORE_DECODE_FAILED'},422);}}
+ return json({userId:auth.data.user.id,revision:data?.revision||0,updatedAt:data?.updated_at||null,store});
+ }catch{return json({error:failure},503);}}
 export async function PUT(request:Request){try{
  if(request.headers.get("origin")&&new URL(request.headers.get("origin")!).host!==new URL(request.url).host)return json({error:"Geçersiz istek."},403);
  const db=await createClient(),auth=await db.auth.getUser();if(auth.error||!auth.data.user)return json({error:"Hesabına yeniden giriş yap. Bekleyen kayıtlar bilgisayarında korunuyor."},401);

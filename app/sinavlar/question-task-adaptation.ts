@@ -10,6 +10,10 @@ export function taskBindings(q: Question) {
 }
 export function paperTaskEligible(q: Question) {
   if(q.grade===5&&q.outcome.startsWith('T.O.5.')&&!q.taskTemplateIds?.some(id=>id.startsWith('reviewed-reading:')))return false;
+  return archivedPaperTaskEligible(q);
+}
+// Reading an existing exam is not permission to select its questions in a new exam.
+export function archivedPaperTaskEligible(q: Question) {
   if (!q.taskTemplateIds?.length) return true; // Historical exams and 6–8 records retain their original contract.
   return taskBindings(q).every(item => item?.template.ordinaryPaperQuestionEligible);
 }
