@@ -25,6 +25,11 @@ export function validateSkillResult(raw:unknown,skillId:string,passage:ReadingTe
  if(taskId?.startsWith('reviewed-reading:')){if(item.prompt!.trim().length>600||/Yeni bağlam:|Ürününüz|belirtilen alt beceri/u.test(item.prompt!))throw Error('Soru yönergesi gereksiz uzun veya tasarım etiketi içeriyor.');}
  else if(taskId&&wordingIssue(item.prompt!))throw Error(wordingIssue(item.prompt!));
  if(!Array.isArray(item.criteria)||!item.criteria.length||item.criteria.length>4||item.criteria.some(c=>typeof c!=="string"||!c.trim()||c.length>500))throw Error("Puanlama ölçütleri geçersiz.");
+ if(taskId?.startsWith('reviewed-reading:')){
+  const generic=/^(?:5\.?\s*sınıf seviyesindeki soru|cevap anahtarı|doğru cevap|soruya uygun cevap|1\s*[-–]\s*4\s*puansız ölçüt)[.!:]?$/iu;
+  if(item.criteria.some(c=>generic.test(c.trim())||/puansız ölçüt|json şeması|supported\s*:/iu.test(c)))throw Error('Ölçütler öğrenci davranışı yerine üretim talimatını tekrar ediyor. Metne ve istenen davranışa özgü ölçüt gerekli.');
+  if(taskId.startsWith('reviewed-reading:T.O.5.13:b:')&&/^(?:boğulma tehlikesi(?:dir)?|tehlike|kurtulma|kurtuluş)[.!]?$/iu.test(item.answer!.trim()))throw Error('Cevap yalnız sonucu adlandırıyor; hikâye unsurları arasındaki bağlantıyı açıklamıyor.');
+ }
  const normalize=(s:string)=>s.replace(/\s+/g," ").trim();
  if(item.evidence!.trim().length<8||!normalize(passage.text).includes(normalize(item.evidence!)))throw Error("Üretilen dayanak kaynak metinde bulunamadı.");
  return {...item,skillId,supported:true,reason:""} as SkillResult;

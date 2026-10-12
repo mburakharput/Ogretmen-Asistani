@@ -39,3 +39,9 @@ Varsayılan akış tek model çağrısında metne uygunluk, soru, cevap, ölçü
 İstemden tespit/geçmiş ve ilgisiz bileşen paragrafları çıkarılır; kurgu koşulları, kanıt ve kapsam sınırları korunur. Kısa metinlerde 4096 bağlam, uzunluk gerektiğinde 8192/16384 kullanılır. Kısa üretimde çıktı üst sınırı 900, yeniden anlatım/özette 1250, ek incelemede 700 tokendir. Bunlar soru uzunluğu/puanlama şartı değildir. Model 30 dakika bellekte tutulur; bu yeniden yükleme maliyetini azaltabilir, hız garantisi değildir.
 
 Eski üç çağrılı akış ve ilk test sonuçları yukarıda tarihsel kayıt olarak kalır. Test dosyası yeni sözleşmeye uyarlandı, kullanıcı isteği doğrultusunda yeniden çalıştırılmadı; gerçek model hız/kalite denemesi yapılmadı.
+
+## Eksik cevap/ölçüt ve dayanak hatası
+
+Üretim yönergesi, ilişki sorusunda yalnız sonuç etiketi yerine metne bağlı bağlantıyı açıklayan kısa cevap ister. Ölçütlerde üretim alan adları ve talimatları öğrenci başarısı gibi kabul edilmez. Bilinen genel talimat tekrarları ve 5.13/b için çıplak sonuç etiketleri kodla reddedilir; bu dar kontrol tüm anlamsal hataları yakaladığı iddiası taşımaz.
+
+Alıntının kaynakta bulunmaması, talimatı tekrar eden ölçüt veya bilinen eksik ilişki cevabında en fazla bir düzeltme çağrısı yapılır. Tekrar hatalı çıktı kabul edilmez; sınırsız yeniden deneme yoktur. Normal geçerli çıktı tek çağrıda kalır. Dayanak bulunmaması, tek başına alt bileşenin metne uygun olmadığını göstermez. Model denemesi/test çalıştırılmadı.
