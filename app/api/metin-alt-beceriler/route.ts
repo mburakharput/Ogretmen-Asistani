@@ -31,10 +31,10 @@ export async function POST(request:Request){try{
   if(body.componentId&&body.componentId!==blueprint?.componentId)throw Error('Alt bileşen ve kurgu uyuşmuyor.');
   if(!types.length)throw Error('Bu kurgu için uygun cevap türü bulunamadı.');
   let modelStage=0;
-  const item=await generateReviewedReadingQuestion({passage,skillId:skill.id,taskId:body.taskTemplateId,questionType:types[0].id,model:async prompt=>{
-   const stageName=['Metne uygunluk','Soru ve cevap üretimi','İçerik kontrolü'][modelStage++]||'Model yanıtı';
+  const item=await generateReviewedReadingQuestion({passage,skillId:skill.id,taskId:body.taskTemplateId,questionType:types[0].id,detailedReview:body.detailedReview===true,model:async (prompt,options)=>{
+   const stageName=['Uygunluk ve soru üretimi','Ek içerik incelemesi'][modelStage++]||'Model yanıtı';
    let response:Response;
-   try{response=await ollamaFetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.any([request.signal,AbortSignal.timeout(180000)]),body:JSON.stringify({model:process.env.OLLAMA_EXAM_MODEL||'qwen3:4b',stream:false,think:false,format:'json',options:{temperature:0,num_predict:2000,num_ctx:prompt.length<12000?8192:16384},prompt})});
+   try{response=await ollamaFetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.any([request.signal,AbortSignal.timeout(180000)]),body:JSON.stringify({model:process.env.OLLAMA_EXAM_MODEL||'qwen3:4b',stream:false,think:false,keep_alive:'30m',format:options?.schema||'json',options:{temperature:0,num_predict:options?.maxTokens||900,num_ctx:prompt.length<6000?4096:prompt.length<12000?8192:16384},prompt})});
    }catch(error){if(error instanceof Error&&error.name==='TimeoutError')throw Error(stageName+' aşamasında yerel model 3 dakika içinde yanıt veremedi. Model hazırken yeniden deneyiniz.');throw error;}
    if(!response.ok)throw Error(stageName+' aşamasında yerel model yanıt vermedi.');
    const data=await response.json();return JSON.parse(String(data.response||''));

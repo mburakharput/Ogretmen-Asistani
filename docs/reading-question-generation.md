@@ -29,3 +29,13 @@ Cevap biçimi yalnız kısa açık uçlu değildir. Kurguya göre maddeler, tabl
 İçerik incelemesi aynı yerel modele ayrı çağrıdır, farklı bağımsız uzman değildir. Metinde alıntının bulunması kodla doğrulanır; ilişkinin anlamsal doğruluğu ve ölçme niteliği model/öğretmen kontrolüne bağlıdır. Son öğretmen onayı kaldırılmadı. Kaynak eşleştirme, gerçek metin uygunluğu, koşullu adaylar ve kurgu çeşitliliği boşlukları sürer.
 
 Bu aşama tek kayıtlı metin üzerindeki üretim altyapısıdır; havuzun tamamını otomatik tarayıp her alt bileşen için yeterli çeşitlilikte soru doldurma ve ek materyalli/süreç görevleri ayrı geliştirme gerektirir. Yerel model ile ilk kullanıcı denemesi için “Karınca ile Güvercin”, T.O.5.13/b, “Yer–olay ilişkisi” seçilebilir. Örnek beklenen bağlantı akıntıya kapılma–boğulma tehlikesidir. Üretimin bunu bulması ve öğretmen onayı olmadan sınava girmemesi kontrol edilir.
+
+## Hızlı üretim güncellemesi
+
+Varsayılan akış tek model çağrısında metne uygunluk, soru, cevap, ölçüt ve dayanak üretir. JSON şeması ile supported dahil gerekli alanlar zorunludur. Alt bileşen, kurgu ve cevap türü sunucu tarafından bağlanır. Temel kayıt/biçim ve alıntının metinde bulunması kodla kontrol edilir. Sonuç `structural-checks-passed` olarak kaydedilir; anlamsal inceleme yapılmış sayılmaz.
+
+“Ek model incelemesi yap” seçilirse ikinci çağrıda beş içerik kontrolü uygulanır. Başarılıysa `automated-checks-passed` kaydı oluşur. Her iki durumda da öğretmen son onayı gerekir. Düzenleme otomatik kontrol kaydını geçersiz kılar.
+
+İstemden tespit/geçmiş ve ilgisiz bileşen paragrafları çıkarılır; kurgu koşulları, kanıt ve kapsam sınırları korunur. Kısa metinlerde 4096 bağlam, uzunluk gerektiğinde 8192/16384 kullanılır. Kısa üretimde çıktı üst sınırı 900, yeniden anlatım/özette 1250, ek incelemede 700 tokendir. Bunlar soru uzunluğu/puanlama şartı değildir. Model 30 dakika bellekte tutulur; bu yeniden yükleme maliyetini azaltabilir, hız garantisi değildir.
+
+Eski üç çağrılı akış ve ilk test sonuçları yukarıda tarihsel kayıt olarak kalır. Test dosyası yeni sözleşmeye uyarlandı, kullanıcı isteği doğrultusunda yeniden çalıştırılmadı; gerçek model hız/kalite denemesi yapılmadı.

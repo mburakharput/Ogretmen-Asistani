@@ -35,16 +35,16 @@ test('fabricated grounding and negative or incomplete checks fail closed',()=>{
  assert.throws(()=>validateGenerationReview({checks:{...checks,textGrounding:false},reason:'Cevapta olmayan olay var',evidence:[quote]},passage));
  assert.throws(()=>validateGenerationReview({checks:{targetBehavior:true},reason:'Eksik kontrol',evidence:[quote]},passage));
 });
-test('three stages return grounded draft but never teacher approval',async()=>{
- const replies=[{supported:true,reason:'Akıntı tehlikeyi oluşturuyor.',relation:'Akıntıya kapılma–boğulma tehlikesi',evidence:[quote]},draft,{checks,reason:'Soru ilişkiyi ölçüyor, cevap ve ölçüt metne uygun.',evidence:[quote]}];
+test('fast mode uses one generation call and never claims semantic review or teacher approval',async()=>{
+ const replies=[draft];
  const prompts:string[]=[];
  const result=await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async prompt=>{prompts.push(prompt);return replies.shift();}});
- assert.equal(prompts.length,3);assert.match(prompts[0],/soru üretme/);assert.match(prompts[2],/doğru varsaymadan/);
- assert.equal(result.generationReview?.status,'automated-checks-passed');assert.equal((result as unknown as {approved?:boolean}).approved,undefined);
+ assert.equal(prompts.length,1);assert.match(prompts[0],/Tek adımda/);
+ assert.equal(result.generationReview?.status,'structural-checks-passed');assert.equal((result as unknown as {approved?:boolean}).approved,undefined);
 });
 test('negative semantic review rejects structurally valid question',async()=>{
- const replies=[{supported:true,reason:'Var',relation:'Yer–olay',evidence:[quote]},draft,{checks:{...checks,rubricAlignment:false},reason:'Sorulmayan davranış puanlanıyor',evidence:[quote]}];
- await assert.rejects(()=>generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async()=>replies.shift()}),/içerik kontrolünden geçmedi/);
+ const replies=[draft,{checks:{...checks,rubricAlignment:false},reason:'Sorulmayan davranış puanlanıyor',evidence:[quote]}];
+ await assert.rejects(()=>generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',detailedReview:true,model:async()=>replies.shift()}),/içerik kontrolünden geçmedi/);
 });
 test('conditional and process tasks never call model',async()=>{
  for(const task of ['reviewed-reading:T.O.5.22:b:1','reviewed-reading:T.O.5.17:a:5']){
