@@ -12,6 +12,10 @@ Okuma üretimi eski sabit kurgu kayıtları yerine 2026-10-13 içerik incelemesi
 
 Aynı metin/soru tekrarları yeni kapsam sayılmaz. Alt bileşen bazında taslak, onaylı soru ve onaylı soru bulunan kurgu sayıları ayrı gösterilir. Bu sayılar tek başına yeterlilik veya çeşitlilik kanıtı değildir.
 
+Metin türü kurgu düzeyinde ön filtredir: hikâye unsurları yalnız öyküleyici, şiir biçimi yalnız şiir, bilgilendirici yapı ve düşünceyi geliştirme adayları bilgilendirici metinde gösterilir. Bölüm ve özet adaylarının öyküleyici/bilgilendirici varyantları ayrılır. Aynı kontrol üretim katmanında da uygulanır; türün uygun olması gerçek içerik bağının bulunduğunu kanıtlamaz, uygunluk aşaması ayrıca gerekir.
+
+Cevap biçimi yalnız kısa açık uçlu değildir. Kurguya göre maddeler, tablo, gerekçeli/kanıtlı cevap, bakış açısıyla yeniden anlatım veya özet paragrafı açılır. Her biçim her kurguya atanmaz. Yeni üretim yönergelerinde sabit cümle/kelime sayıları, zorunlu kanıt sütunları ve hedef dışı gerekçe koşulları kullanılmaz; seçilen biçim üretim ve kontrol bağlamına aktarılır.
+
 ## Kayıtlar ve geçiş
 
 `reviewed-reading-blueprints.json` güncel adayların düzeltilmiş yönergelerini ve ortak kurallarını taşır. `reviewed-reading-catalog.ts` bunları resmî bileşenlere bağlar. `reading-generation-pipeline.ts` üç aşamalı üretimi uygular. Eski kurgular aktif okuma seçeneklerinden ve eski sabit üretim uç noktasından çıkarılmıştır; tarihsel kayıtları okuyabilmek için uyumluluk çözümlemesi korunur. Eski sorular yeni kapsamın dayanağı sayılmaz; kayıtlı kullanıcı soruları silinmez veya yeni etiketlere otomatik dönüştürülmez.
