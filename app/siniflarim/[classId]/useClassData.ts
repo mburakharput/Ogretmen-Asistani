@@ -6,6 +6,9 @@ import {
   useRef,
   useState,
 } from "react";
+import {useAccountProfile} from "../../components/AccountProfile";
+import usePreparationPreference from "../../sinavlar/usePreparationPreference";
+import {readRosterState,rosterStateKey,type RosterState} from "../../e-okul/roster-state";
 import {studentRosterChanged} from "../../data/student-roster";
 import { createClient } from "../../../utils/supabase/client";
 
@@ -27,6 +30,10 @@ type Book = {
 };
 
 export default function useClassData(classId: string) {
+  const profile=useAccountProfile(),stateKey=rosterStateKey(classId,profile.academicYear);
+  const archive=usePreparationPreference<RosterState>(stateKey);
+  let inactiveIds:string[]=[],archiveError=archive.message;
+  if(archive.ready)try{inactiveIds=readRosterState(archive.value).inactiveIds;}catch(cause){archiveError=cause instanceof Error?cause.message:"Öğrenci arşivi açılamadı.";}
   const [loadedClass,setLoadedClass]=useState("");
   const [students, setStudents] = useState<Student[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
@@ -166,18 +173,19 @@ export default function useClassData(classId: string) {
   }, [reload]);
 
   useEffect(() => {
-    const refresh = () => { void reload(); };
+    const refresh = () => { window.dispatchEvent(new CustomEvent("exam-preparation-preference-changed",{detail:stateKey}));void reload(); };
     window.addEventListener(studentRosterChanged, refresh);
     window.addEventListener("focus", refresh);
     return () => { window.removeEventListener(studentRosterChanged, refresh); window.removeEventListener("focus", refresh); };
-  }, [reload]);
+  }, [reload,stateKey]);
 
   return {
-    students:loadedClass===classId?students:[],
+    students:loadedClass===classId&&archive.ready&&!archiveError?students.filter(s=>!inactiveIds.includes(s.id)):[],
+    archivedStudents:loadedClass===classId&&archive.ready&&!archiveError?students.filter(s=>inactiveIds.includes(s.id)):[],
     books:loadedClass===classId?books:[],
-    error:loadedClass===classId?error:null,
+    error:archiveError||(loadedClass===classId?error:null),
     bookError:loadedClass===classId?bookError:null,
-    loading:loadedClass!==classId||loading,
+    loading:loadedClass!==classId||loading||(!archive.ready&&!archiveError),
     reload,
   };
 }
