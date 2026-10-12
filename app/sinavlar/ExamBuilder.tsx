@@ -1,4 +1,5 @@
 "use client";
+import {questionShortages} from "./preparation-navigation";
 import YearInput from "../components/YearInput";
 import DateInput from "../components/DateInput";
 import Link from "next/link";
@@ -570,6 +571,7 @@ setReviewApproved(false);
 
           </div>
           {gradeFiveTurkish && <p className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm">{queryScopeValid ? "Önceki adımdaki çıktı, alt bileşen ve kurgu seçimlerine uyan sorular listeleniyor." : "Önce kapsam kontrolünde senaryoyu, alt bileşenleri ve kurguları seçin."} <Link className="underline" href={"/sinavlar/kapsam-kontrolu?"+new URLSearchParams({classId,year:program,term,examNumber:number,examDate:date,scenarioId,questionScope:JSON.stringify(queryScope)}).toString()}>Kapsam kontrolüne dön</Link></p>}
+          {active&&queryScopeValid&&questionShortages(active.requirements,eligible).length>0&&<div role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4"><h3 className="font-semibold">Bu kapsam için soru havuzunu tamamla</h3><p className="mt-1 text-sm">{questionShortages(active.requirements,eligible).map(r=>`${r.outcome}: ${r.missing} soru eksik`).join(" · ")}</p><p className="mt-2 text-sm">Seçilen beceri ve kurguya uygun sorular henüz yeterli değil. Metinden soru oluşturabilir veya havuza soru ekleyebilirsin.</p><Link className="ui-button ui-button-secondary mt-3" href={"/sinavlar/texts?"+new URLSearchParams({classId,year:program,term,examNumber:number,examDate:date,scenarioId,questionScope:JSON.stringify(queryScope)}).toString()}>Bu kapsamla metinden soru oluştur →</Link></div>}
           {active?.requirements.map((requirement) => (
             <p
               key={requirement.outcome}

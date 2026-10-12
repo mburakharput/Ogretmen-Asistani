@@ -1,8 +1,20 @@
 "use client";
 import YearInput from "../components/YearInput";
 import PageHeader from "../components/PageHeader";
-import {useEffect,useState} from "react";
+import {useState} from "react";
 import {defaultProfile,validProfile,type Profile} from "../components/AccountProfile";
 import useAccountPreference from "../sinavlar/useAccountPreference";
 import {useEditExitGuard} from "../sinavlar/edit-exit-guard";
-export default function Settings(){const settings=useAccountPreference<Profile>("profile"),[profile,setProfile]=useState(defaultProfile),[baseline,setBaseline]=useState(JSON.stringify(defaultProfile));useEffect(()=>{if(settings.ready){const p=validProfile(settings.value)?settings.value:defaultProfile;setProfile(p);setBaseline(JSON.stringify(p));}},[settings.ready]);useEditExitGuard(JSON.stringify(profile)!==baseline,()=>setProfile(JSON.parse(baseline)),"settings");return <main className="mx-auto max-w-3xl p-6"><PageHeader title="Hesap Ayarları" icon="settings" description="Öğretmen ve okul bilgilerin hesabında saklanır; diğer bilgisayarda da kullanılır."/><div className="grid gap-4 rounded-2xl border bg-white p-5">{([['teacherName','Öğretmen adı soyadı'],['schoolName','Okul adı'],['academicYear','Öğretim yılı'],['branch','Branş']] as const).map(([key,label])=><label key={key} className="block">{label}<YearInput yearField={key==="academicYear"} className="mt-2 block w-full rounded border p-3" maxLength={150} disabled={!settings.ready||settings.busy} value={profile[key]} onChange={e=>setProfile({...profile,[key]:e.target.value})}/></label>)}<button type="button" disabled={!settings.ready||settings.busy||!validProfile(profile)} className="rounded bg-blue-600 p-3 text-white disabled:opacity-40" onClick={()=>void settings.save(profile).then(ok=>{if(ok){setBaseline(JSON.stringify(profile));window.location.reload();}})}>Ayarları hesabıma kaydet</button><p role="status">{settings.message}</p></div><p className="mt-4 text-sm">Görsel üretimi ve fotoğraf okuma için kişisel bilgisayarındaki yerel uygulamayı aç. e-Okul tarayıcı eklentisini kullanacağın her bilgisayarda ayrıca kur.</p></main>;}
+export default function Settings(){
+ const settings=useAccountPreference<Profile>("profile");
+ const [local,setLocal]=useState<Profile|null>(null);
+ const saved=validProfile(settings.value)?settings.value:defaultProfile;
+ const profile=local||saved,dirty=!!local&&JSON.stringify(local)!==JSON.stringify(saved);
+ const invalid=settings.ready&&settings.value!==null&&!validProfile(settings.value);
+ useEditExitGuard(dirty,()=>setLocal(null),"settings");
+ return <main className="mx-auto max-w-3xl space-y-4 p-6"><PageHeader title="Hesap Ayarları" icon="settings" description="Öğretmen ve okul bilgilerin belgelerine aktarılır; hesabında saklanır."/>
+ <section className="ui-panel grid gap-4">{([['teacherName','Öğretmen adı soyadı'],['schoolName','Okul adı'],['academicYear','Öğretim yılı'],['branch','Branş']] as const).map(([key,label])=><label key={key}>{label}<YearInput yearField={key==="academicYear"} className="mt-2 block w-full" maxLength={150} disabled={!settings.ready||settings.busy||invalid} value={profile[key]} onChange={e=>setLocal({...profile,[key]:e.target.value})}/></label>)}
+ <div className="flex flex-wrap gap-2"><button disabled={!settings.ready||settings.busy||invalid||!validProfile(profile)||!dirty} className="ui-button ui-button-primary" onClick={async()=>{if(await settings.save(profile)){setLocal(null);window.location.reload();}}}>{settings.busy?"Kaydediliyor…":"Ayarları hesabıma kaydet"}</button>{dirty&&<button className="ui-button ui-button-secondary" disabled={settings.busy} onClick={()=>setLocal(null)}>Değişiklikleri geri al</button>}</div>
+ <p role="status">{invalid?"Kayıtlı profil bu sürümde okunamadı; mevcut bilgiler korunuyor.":settings.message||(!settings.ready?"Bilgiler açılıyor…":dirty?"Kaydedilmemiş değişiklikler var.":"Bilgiler güncel.")}</p></section>
+ <p className="text-sm">Fotoğraf okuma için bilgisayarındaki yerel uygulamayı aç. e-Okul eklentisini kullanacağın her bilgisayarda ayrıca kur.</p></main>;
+}

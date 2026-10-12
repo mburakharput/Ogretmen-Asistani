@@ -1,5 +1,5 @@
 import {createClient} from "../../../utils/supabase/server";
-import {FILE_BUCKET,MAX_FILE_BYTES,fileError,fileType,matchesFileType} from "../../sinavlar/account-files";
+import {FILE_BUCKET,MAX_FILE_BYTES,fileError,fileType,matchesFileType,fileCategory} from "../../sinavlar/account-files";
 export const runtime="nodejs";
 const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store, private"}});
 const unavailable="Dosya arşivine bağlanılamadı. Bağlantını ve bulut dosya kurulumunu kontrol et.";
@@ -18,9 +18,11 @@ export async function GET(request:Request){
    if(downloadError||!file)return json({error:"Dosya indirilemedi. Yeniden dene."},503);
    return new Response(file,{headers:{"Content-Type":record.mime,"Content-Disposition":"attachment; filename=\"dosya\"; filename*=UTF-8''"+encodeURIComponent(record.name),"Cache-Control":"no-store, private","X-Content-Type-Options":"nosniff"}});
   }
-  const {data,error}=await db.from("account_files").select("id,name,size,created_at").eq("user_id",auth.user.id).order("created_at",{ascending:false}).limit(500).abortSignal(AbortSignal.timeout(15000));
+  const {data,error}=await db.from("account_files").select("id,name,path,size,created_at").eq("user_id",auth.user.id).order("created_at",{ascending:false}).limit(500).abortSignal(AbortSignal.timeout(15000));
   if(error)return json({error:unavailable},503);
-  return json({files:data||[]});
+  const scope=new URL(request.url).searchParams.get("scope");
+  const files=(data||[]).map(({path,...file})=>({...file,category:fileCategory(file.name,path)}));
+  return json({files:scope?files.filter(file=>file.category===scope):files});
  }catch{return json({error:unavailable},503);}
 }
 export async function POST(request:Request){
@@ -36,12 +38,14 @@ export async function POST(request:Request){
   const invalid=fileError(name,file.size);if(invalid)return json({error:invalid},400);
   const mime=fileType(name)!,bytes=new Uint8Array(await file.arrayBuffer());
   if(!matchesFileType(bytes,mime))return json({error:"Dosyanın içeriği uzantısıyla uyuşmuyor veya metin UTF-8 biçiminde değil."},400);
-  const id=crypto.randomUUID(),path=auth.user.id+"/"+id+"."+name.toLowerCase().split(".").pop();
+  const scope=form.get("category");
+  const category=typeof scope==="string"&&["exam","plan","reading","document"].includes(scope)?scope:"document";
+  const id=crypto.randomUUID(),path=auth.user.id+"/"+category+"/"+id+"."+name.toLowerCase().split(".").pop();
   const {error:uploadError}=await db.storage.from(FILE_BUCKET).upload(path,bytes,{contentType:mime,upsert:false});
   if(uploadError)return json({error:"Dosya buluta yüklenemedi. İnternet bağlantısını, dosya alanının kurulumunu ve boş alanı kontrol et."},503);
   const {data:record,error}=await db.from("account_files").insert({id,user_id:auth.user.id,name,path,mime,size:file.size}).select("id,name,size,created_at").single();
   if(error){await db.storage.from(FILE_BUCKET).remove([path]);return json({error:"Dosya arşive kaydedilemedi. Seçtiğin dosya bilgisayarında duruyor."},503);}
-  return json({file:record},201);
+  return json({file:{...record,category}},201);
  }catch{return json({error:"Dosya yüklenemedi. Seçtiğin dosya bilgisayarında duruyor; yeniden dene."},503);}
 }
 export async function DELETE(request:Request){

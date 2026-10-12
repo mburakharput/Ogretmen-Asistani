@@ -39,7 +39,7 @@ export default function YillikPlanlar(){
      record=archivedPlan?{id:archivedPlan.fileId,name:archivedPlan.fileName,size:0,created_at:archivedPlan.savedAt}:undefined;
     }
     else if(file){
-     const form=new FormData();form.set("file",file);
+     const form=new FormData();form.set("file",file);form.set("category","plan");
      const response=await fetch("/api/hesap-dosya",{method:"POST",body:form,signal:AbortSignal.timeout(60000)}),body=await response.json();
      if(!response.ok)throw Error(body.error||"Plan yüklenemedi.");
      if(!validFile(body.file))throw Error("Yükleme sonucu okunamadı. Dosya arşivini kontrol edin.");

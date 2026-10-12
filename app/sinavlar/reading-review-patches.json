@@ -1,0 +1,2823 @@
+[
+  {
+    "id": "maarif-local-text-v1-B001",
+    "previousText": "Sonbaharda bir ağacın altında durduğumuzda yerde sarı, turuncu ve kırmızı yapraklar görebiliriz. Birkaç hafta önce yeşil olan bu yaprakların değişmesinde, içlerinde bulunan renk verici maddeler rol oynar. Yaprağın yeşil görünmesini sağlayan maddeye klorofil denir. Klorofil, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYapraklarda yeşilin yanında başka renkleri oluşturan maddeler de bulunabilir. Ancak ilkbahar ve yaz aylarında klorofilin etkisi daha belirgin olduğundan sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azaldığında bu tonlar daha görünür olur. Kırmızı renklerin ortaya çıkmasında ise farklı renk maddeleri etkilidir.\n\nBu nedenle sonbahardaki renk değişimi, yaprakların dışarıdan boyanmasıyla açıklanamaz. Değişen şey, yaprak içindeki maddelerin etkisidir. Mevsim ilerledikçe renklerini değiştiren birçok yaprak dalından ayrılır. Böylece aynı ağaç, yılın farklı dönemlerinde birbirinden oldukça farklı görünebilir.",
+    "text": "Sonbaharda bir ağacın altında durduğumuzda yerde sarı, turuncu ve kırmızı yapraklar görebiliriz. Birkaç hafta önce yeşil olan bu yaprakların değişmesinde, içlerinde bulunan renk verici maddeler rol oynar. Yaprağın yeşil görünmesini sağlayan maddeye klorofil denir. Klorofil, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYapraklarda yeşilin yanında başka renkleri oluşturan maddeler de bulunabilir. Ancak ilkbahar ve yaz aylarında klorofilin etkisi daha belirgin olduğundan sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azaldığında bu tonlar daha görünür olur. Kırmızı renklerin ortaya çıkmasında ise farklı renk maddeleri etkilidir.\n\nBu nedenle sonbahardaki renk değişimi, yaprakların dışarıdan boyanmasıyla açıklanamaz. Değişen şey, yaprak içindeki maddelerin etkisidir. Mevsim ilerledikçe renklerini değiştiren birçok yaprak dalından ayrılır. Böylece aynı ağaç, yılın farklı dönemlerinde birbirinden oldukça farklı görünebilir.",
+    "notesPatch": {
+      "vocabulary": [
+        "belirgin",
+        "ton",
+        "koşul",
+        "etki",
+        "ayrılmak",
+        "klorofil"
+      ],
+      "wordCount": 122,
+      "structure": "Açıklama ve neden-sonuç; gözlemden bilimsel açıklamaya geçiş.",
+      "limits": "Antosiyaninlerin her yaprakta her mevsimde bulunduğu gibi bir genelleme yapılmadı. Fen bilgisi ezberi gerektiren soru yazılmayacak.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Klorofilin görevleri doğrudan belirtiliyor."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Klorofilin azalması ile renklerin görünmesi arasında ilişki var."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Mevsim, yaprak, klorofil ve renk kavramları konuyu temsil ediyor."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bilgilerine dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Sonbaharda Yapraklar Neden Renk Değiştirir?"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "belirgin",
+        "form": "belirgin"
+      },
+      {
+        "word": "ton",
+        "form": "tonları"
+      },
+      {
+        "word": "koşul",
+        "form": "koşulları"
+      },
+      {
+        "word": "etki",
+        "form": "etkisi"
+      },
+      {
+        "word": "ayrılmak",
+        "form": "ayrılır"
+      },
+      {
+        "word": "klorofil",
+        "form": "klorofil"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B002",
+    "previousText": "Bir keçinin gözlerine dikkatle bakıldığında göz bebeklerinin yatay bir dikdörtgene benzediği fark edilir. Bu biçim, hayvanın çevresindeki geniş bir alanı görebilmesine yardımcı olur. Keçi, başını sürekli farklı yönlere çevirmeden yakınındaki hareketleri algılayabilir. Açık arazide yaşayan ve avcı hayvanlardan korunması gereken bir canlı için bu önemli bir avantajdır.\n\nGöz bebeğinin yatay yapısı yalnızca çevreyi izlemeyi kolaylaştırmaz. Parlak ışığın ve yansımaların etkisini azaltarak daha net görmeye de katkı sağlar. Böylece keçi, gündüz yiyecek ararken çevresindeki olası tehlikeleri daha kolay fark edebilir. Aynı özellik hem beslenmeyle hem korunmayla ilişkilidir.\n\nKeçi başını eğdiğinde de göz bebekleri yatay duruşlarını koruyabilir. Dağlık yerlerde hareket eden bir hayvanın çevresini görmeyi sürdürmesi önem taşır. Küçük gibi görünen bir göz özelliği, bu nedenle keçinin yaşadığı ortamla yakından bağlantılıdır. Hayvanın bedenini incelemek, yaşamını nasıl sürdürdüğünü anlamamıza yardımcı olur.",
+    "text": "Bir keçinin gözlerine dikkatle bakıldığında göz bebeklerinin yatay bir dikdörtgene benzediği fark edilir. Bu biçim, hayvanın çevresindeki geniş bir alanı görebilmesine yardımcı olur. Keçi, başını sürekli farklı yönlere çevirmeden yakınındaki hareketleri algılayabilir. Açık arazide yaşayan ve avcı hayvanlardan korunması gereken bir canlı için bu önemli bir avantajdır.\n\nGöz bebeğinin yatay yapısı yalnızca çevreyi izlemeyi kolaylaştırmaz. Parlak ışığın ve yansımaların etkisini azaltarak daha net görmeye de katkı sağlar. Böylece keçi, gündüz yiyecek ararken çevresindeki olası tehlikeleri daha kolay fark edebilir. Aynı özellik hem beslenmeyle hem korunmayla ilişkilidir.\n\nKeçi başını eğdiğinde de göz bebekleri yatay duruşlarını koruyabilir. Dağlık yerlerde hareket eden bir hayvanın çevresini görmeyi sürdürmesi önem taşır. Küçük gibi görünen bir göz özelliği, bu nedenle keçinin yaşadığı ortamla yakından bağlantılıdır. Hayvanın bedenini incelemek, yaşamını nasıl sürdürdüğünü anlamamıza yardımcı olur.",
+    "notesPatch": {
+      "vocabulary": [
+        "algılamak",
+        "avantaj",
+        "yansıma",
+        "olası",
+        "net",
+        "yatay"
+      ],
+      "wordCount": 128,
+      "structure": "Bir özelliğin farklı işlevlerini açıklayan neden-sonuç ilişkileri.",
+      "limits": "Görsel kullanılmadığı için görsel okuma etiketlenmez. Denge kurmayı yalnız göz bebeğinin biçimine bağlayan kesin ifade kullanılmadı.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Göz yapısının görme, beslenme ve korunma işlevleri açıkça veriliyor."
+        },
+        {
+          "component": "T.O.5.14/a",
+          "evidence": "Paragraflar aynı özelliğin farklı işlevlerini açıklıyor."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Tekrarlanan açıklamalar ayrıştırılarak kısa bir özet kurulabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bilgilerine dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Keçilerin Göz Bebekleri Neden Dikdörtgen Şeklindedir?"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "algılamak",
+        "form": "algılayabilir"
+      },
+      {
+        "word": "avantaj",
+        "form": "avantajdır"
+      },
+      {
+        "word": "yansıma",
+        "form": "yansımaların"
+      },
+      {
+        "word": "olası",
+        "form": "olası"
+      },
+      {
+        "word": "net",
+        "form": "net"
+      },
+      {
+        "word": "yatay",
+        "form": "yatay"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B003",
+    "previousText": "Besin kaynağı bulan bir bal arısı, kovana döndüğünde diğer arılara yalnızca yiyecek taşımaz. Bulduğu yer hakkında bilgi de verir. Bunu peteğin üzerinde yaptığı hareketlerle gerçekleştirir. İnsanlara dansı hatırlatan bu hareketler, arıların aynı kaynağa yönelmesine yardımcı olur.\n\nArının hareketleri, besin kaynağının yakınlığına göre değişebilir. Yakındaki bir kaynak için daireler çizerek hareket ederken daha uzaktaki bir kaynak için kuyruk sallama dansı yapar. Bu dansta izlediği doğrultu, kaynağın yönü hakkında bilgi taşır. Böylece bütün arıların yiyecek bulmak için çevreyi baştan sona ayrı ayrı araması gerekmez.\n\nDiğer arılar, besini getiren arının üzerindeki kokuyu ve taşıdığı bal özünü de inceleyebilir. Bunlar, ziyaret edilen çiçekler hakkında ipucu verir. Kovandaki haberleşme, yalnız hareketlerin görülmesine dayanmaz; koku ve besin de bu iletişimde rol oynar. Küçük bir arının dönüşü, çok sayıda arının bir sonraki uçuşunu etkileyebilir.",
+    "text": "Besin kaynağı bulan bir bal arısı, kovana döndüğünde diğer arılara yalnızca yiyecek taşımaz. Bulduğu yer hakkında bilgi de verir. Bunu peteğin üzerinde yaptığı hareketlerle gerçekleştirir. İnsanlara dansı hatırlatan bu hareketler, arıların aynı kaynağa yönelmesine yardımcı olur.\n\nArının hareketleri, besin kaynağının yakınlığına göre değişebilir. Yakındaki bir kaynak için daireler çizerek hareket ederken daha uzaktaki bir kaynak için kuyruk sallama dansı yapar. Bu dansta izlediği doğrultu, kaynağın yönü hakkında bilgi taşır. Böylece bütün arıların yiyecek bulmak için çevreyi baştan sona ayrı ayrı araması gerekmez.\n\nDiğer arılar, besini getiren arının üzerindeki kokuyu ve taşıdığı bal özünü de inceleyebilir. Bunlar, ziyaret edilen çiçekler hakkında ipucu verir. Kovandaki haberleşme, yalnız hareketlerin görülmesine dayanmaz; koku ve besin de bu iletişimde rol oynar. Küçük bir arının dönüşü, çok sayıda arının bir sonraki uçuşunu etkileyebilir.",
+    "notesPatch": {
+      "vocabulary": [
+        "kaynak",
+        "doğrultu",
+        "ipucu",
+        "haberleşme",
+        "dayanmak",
+        "yönelmek"
+      ],
+      "wordCount": 127,
+      "structure": "Karşılaştırma ve bir sürecin açıklanması.",
+      "limits": "Künye ve tam bölüm doğrulanana kadar sınavda kullanıma hazır sayılmaz. Kesin mesafe sınırı veya kaynakta görülmeyen sayı eklenmedi.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Yakın ve uzak besin kaynakları için yapılan hareketler farklı."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Hareket, yön bilgisi ve diğer arıların davranışı arasında ilişki kuruluyor."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Haberleşme ve besin kaynağı kavramlarının metinle bağlantısı açıklanabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Görülebilen kaynak bölümündeki bilgilere dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Balarıları — Dans Etmeyi Çok Severim! bölümü"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "kaynak",
+        "form": "kaynağı"
+      },
+      {
+        "word": "doğrultu",
+        "form": "doğrultu"
+      },
+      {
+        "word": "ipucu",
+        "form": "ipucu"
+      },
+      {
+        "word": "haberleşme",
+        "form": "haberleşme"
+      },
+      {
+        "word": "dayanmak",
+        "form": "dayanmaz"
+      },
+      {
+        "word": "yönelmek",
+        "form": "yönelmesine"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O001",
+    "previousText": "Uyuyan bir aslanın yüzünün üzerinden küçük bir fare geçti. Uykusu bölünen aslan, öfkeyle doğrulup fareyi yakaladı. Fare kurtulmak için yalvarırken bir gün bu iyiliğin karşılığını verebileceğini söyledi. Aslan, küçücük bir farenin kendisine yardım edebileceği düşüncesine güldü; yine de pençesini açarak onu bıraktı.\n\nAradan bir süre geçti. Avcılar aslanı yakalayıp sağlam iplerle yere bağladı. Aslan kurtulmaya çalıştıkça ipler onu daha sıkı tutuyor, güçlü pençeleri işe yaramıyordu. Kükremesini duyan fare, sesin geldiği yere koştu. Daha önce kendisini serbest bırakan aslanı görünce iplerden birini kemirmeye başladı.\n\nFare, dişleriyle ipleri birer birer kopardı. Sonunda aslan ayağa kalkabildi. Fare ona, yardım sözünü söylediğinde kendisine güldüğünü hatırlattı. Aslanın büyük bedeni ve gücü onu kurtaramamış, küçümsediği farenin küçük dişleri ise ipleri çözmüştü. Bu kez aslan, karşısındaki fareye ilk karşılaşmalarındaki gibi bakmıyordu.",
+    "text": "Uyuyan bir aslanın yüzünün üzerinden küçük bir fare geçti. Uykusu bölünen aslan, öfkeyle doğrulup fareyi yakaladı. Fare kurtulmak için yalvarırken bir gün bu iyiliğin karşılığını verebileceğini söyledi. Aslan, küçücük bir farenin kendisine yardım edebileceği düşüncesine güldü; yine de pençesini açarak onu bıraktı.\n\nAradan bir süre geçti. Avcılar aslanı yakalayıp sağlam iplerle yere bağladı. Aslan kurtulmaya çalıştıkça ipler onu daha sıkı tutuyor, güçlü pençeleri işe yaramıyordu. Kükremesini duyan fare, sesin geldiği yere koştu. Daha önce kendisini serbest bırakan aslanı görünce iplerden birini kemirmeye başladı.\n\nFare, dişleriyle ipleri birer birer kopardı. Sonunda aslan ayağa kalkabildi. Fare ona, yardım sözünü söylediğinde kendisine güldüğünü hatırlattı. Aslanın büyük bedeni ve gücü onu kurtaramamış, küçümsediği farenin küçük dişleri ise ipleri çözmüştü. Bu kez aslan, karşısındaki fareye ilk karşılaşmalarındaki gibi bakmıyordu.",
+    "notesPatch": {
+      "vocabulary": [
+        "doğrulmak",
+        "pençe",
+        "kemirmek",
+        "küçümsemek",
+        "yalvarmak",
+        "kükremek"
+      ],
+      "wordCount": 124,
+      "structure": "İyiliğin karşılığı; güç beklentisinin tersine dönmesi.",
+      "limits": "Öğretici sonuç metnin sonunda hazır bir atasözü olarak verilmedi. Son cümle anlatım uyarlamasıdır; eski sürümden birebir çeviri değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "İlk karşılaşmadaki davranış, sonraki kurtarma olayını etkiliyor."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Başlangıç ve sondaki aslan davranışları birlikte yorumlanabilir."
+        },
+        {
+          "component": "T.Y.5.9/c",
+          "evidence": "Olay fare veya aslanın bakış açısından yeniden yazılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve düzeye uygun yeniden anlatım; modern Türkçe çeviriden alıntı değildir.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Lion and the Mouse"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "doğrulmak",
+        "form": "doğrulup"
+      },
+      {
+        "word": "pençe",
+        "form": "pençesini"
+      },
+      {
+        "word": "kemirmek",
+        "form": "kemirmeye"
+      },
+      {
+        "word": "küçümsemek",
+        "form": "küçümsediği"
+      },
+      {
+        "word": "yalvarmak",
+        "form": "yalvarırken"
+      },
+      {
+        "word": "kükremek",
+        "form": "kükremesini"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O002",
+    "previousText": "Susuz kalan bir karga, içinde biraz su bulunan bir testi gördü. Hemen testinin kenarına konup gagasını içeri uzattı. Ne var ki su çok aşağıdaydı. Karga ne kadar eğilirse eğilsin gagası suya değmiyordu. Bulduğu suyu görebiliyor, fakat ondan bir yudum bile içemiyordu.\n\nKarga suya ulaşmak için çeşitli yollar denedi; çabaları sonuç vermedi. Ardından çevredeki küçük taşları topladı. Gagasına aldığı taşları testinin içine birer birer bıraktı. Her taşın ardından suyun biraz daha yükseldiğini görünce aynı işi sürdürdü. Testiyi bırakıp başka bir yere gitmek yerine, karşılaştığı engeli aşacak yolu uyguladı.\n\nBir süre sonra su, karganın gagasının erişebileceği yüksekliğe çıktı. Karga eğilip suyunu içti. Başlangıçta işe yaramaz gibi görünen küçük taşlar, onu susuzluktan kurtarmıştı. Testideki suyu değiştirmemişti; suya ulaşmasını engelleyen durumu değiştirmişti. Karganın çözümü, tek bir büyük hareketten değil, art arda yaptığı küçük hareketlerden oluşmuştu.",
+    "text": "Susuz kalan bir karga, içinde biraz su bulunan bir testi gördü. Hemen testinin kenarına konup gagasını içeri uzattı. Ne var ki su çok aşağıdaydı. Karga ne kadar eğilirse eğilsin gagası suya değmiyordu. Bulduğu suyu görebiliyor, fakat ondan bir yudum bile içemiyordu.\n\nKarga suya ulaşmak için çeşitli yollar denedi; çabaları sonuç vermedi. Ardından çevredeki küçük taşları topladı. Gagasına aldığı taşları testinin içine birer birer bıraktı. Her taşın ardından suyun biraz daha yükseldiğini görünce aynı işi sürdürdü. Testiyi bırakıp başka bir yere gitmek yerine, karşılaştığı engeli aşacak yolu uyguladı.\n\nBir süre sonra su, karganın gagasının erişebileceği yüksekliğe çıktı. Karga eğilip suyunu içti. Başlangıçta işe yaramaz gibi görünen küçük taşlar, onu susuzluktan kurtarmıştı. Testideki suyu değiştirmemişti; suya ulaşmasını engelleyen durumu değiştirmişti. Karganın çözümü, tek bir büyük hareketten değil, art arda yaptığı küçük hareketlerden oluşmuştu.",
+    "notesPatch": {
+      "vocabulary": [
+        "testi",
+        "yudum",
+        "engel",
+        "erişmek",
+        "çaba",
+        "sürdürmek"
+      ],
+      "wordCount": 131,
+      "structure": "Sorun, başarısız denemeler, çözüm ve sonuç.",
+      "limits": "Tahmin sorusunda son paragraf öğrenciye gösterilmez. Bilinen fabl olması nedeniyle ezber cevap riskine dikkat edilir.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Olayın başlangıç, gelişme ve sonuç basamakları ayrılabilir."
+        },
+        {
+          "component": "T.O.5.8/b",
+          "evidence": "Taşlar ile suya erişme ilişkisine yönelik yakın çıkarım yapılabilir."
+        },
+        {
+          "component": "T.Y.5.6/c",
+          "evidence": "İkinci paragrafta kesilmiş sürümden mantıklı devam yazılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Crow and the Pitcher"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "testi",
+        "form": "testi"
+      },
+      {
+        "word": "yudum",
+        "form": "yudum"
+      },
+      {
+        "word": "engel",
+        "form": "engeli"
+      },
+      {
+        "word": "erişmek",
+        "form": "erişebileceği"
+      },
+      {
+        "word": "çaba",
+        "form": "çabaları"
+      },
+      {
+        "word": "sürdürmek",
+        "form": "sürdürdü"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O003",
+    "previousText": "Rüzgâr ile Güneş, hangisinin daha güçlü olduğunu tartışıyordu. Yoldan geçen bir yolcuyu görünce yarışmaya karar verdiler: Yolcunun pelerinini çıkarmasını sağlayan, daha güçlü sayılacaktı. Rüzgâr, sert esişiyle bunu kolayca başaracağını düşünerek önce denemek istedi. Güneş ise beklemeyi kabul etti.\n\nRüzgâr bütün gücüyle esmeye başladı. Fakat esişi sertleştikçe yolcu pelerinine daha sıkı sarılıyordu. Rüzgâr, istediği sonuca ulaşmak için gücünü artırıyor; yolcu da soğuktan korunmak için giysisini daha sıkı tutuyordu. Sonunda Rüzgâr yorulup denemeyi bıraktı. Yolcunun pelerini hâlâ üzerindeydi.\n\nSıra Güneş'e geldiğinde sıcak ışınlar yolcuyu ısıtmaya başladı. Yolcu önce pelerinini gevşetti, ardından sıcaklığı hissedince onu çıkardı. Rüzgârın bütün zorlamalarıyla yapamadığı işi Güneş, farklı bir yolla başarmıştı. Yarışmanın başında yalnız güçlerini karşılaştıran ikisi, aynı sonuca ulaşmak için seçilen yolun da önemli olduğunu görmüştü.",
+    "text": "Rüzgâr ile Güneş, hangisinin daha güçlü olduğunu tartışıyordu. Yoldan geçen bir yolcuyu görünce yarışmaya karar verdiler: Yolcunun pelerinini çıkarmasını sağlayan, daha güçlü sayılacaktı. Rüzgâr, sert esişiyle bunu kolayca başaracağını düşünerek önce denemek istedi. Güneş ise beklemeyi kabul etti.\n\nRüzgâr bütün gücüyle esmeye başladı. Fakat esişi sertleştikçe yolcu pelerinine daha sıkı sarılıyordu. Rüzgâr, istediği sonuca ulaşmak için gücünü artırıyor; yolcu da soğuktan korunmak için giysisini daha sıkı tutuyordu. Sonunda Rüzgâr yorulup denemeyi bıraktı. Yolcunun pelerini hâlâ üzerindeydi.\n\nSıra Güneş'e geldiğinde sıcak ışınlar yolcuyu ısıtmaya başladı. Yolcu önce pelerinini gevşetti, ardından sıcaklığı hissedince onu çıkardı. Rüzgârın bütün zorlamalarıyla yapamadığı işi Güneş, farklı bir yolla başarmıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "pelerin",
+        "gevşetmek",
+        "ışın",
+        "zorlama",
+        "esiş",
+        "giysi"
+      ],
+      "wordCount": 103,
+      "structure": "İki yöntemin karşılaştırılması ve beklenmedik sonuç.",
+      "limits": "Eski sürümdeki akarsuya girme ayrıntısı çıkarıldı. Kişileştirme sorusu ancak sınıf düzeyindeki öğretim kapsamı doğrulanarak yazılır.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Amaç, yöntem ve sonuç ortak karşılaştırma ölçütleri olabilir."
+        },
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Rüzgâr ile Güneş'in yöntem ve sonuçları farklı."
+        },
+        {
+          "component": "T.Y.5.7/c",
+          "evidence": "Yöntem farklarını ilişkilendiren karşılaştırma paragrafı yazılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden kısaltılmış, Türkçeye serbest çevrilmiş anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The North Wind and the Sun"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "pelerin",
+        "form": "pelerinini"
+      },
+      {
+        "word": "gevşetmek",
+        "form": "gevşetti"
+      },
+      {
+        "word": "ışın",
+        "form": "ışınlar"
+      },
+      {
+        "word": "zorlama",
+        "form": "zorlamalarıyla"
+      },
+      {
+        "word": "esiş",
+        "form": "esişiyle"
+      },
+      {
+        "word": "giysi",
+        "form": "giysisini"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O004",
+    "previousText": "Tilki, Turna'yı akşam yemeğine çağırdı. Hazırladığı çorbayı geniş ve sığ bir tabağa koydu. Kendisi tabaktan kolayca yiyebiliyordu. Turna ise uzun gagasıyla çorbayı almaya çalıştığında gagasında tutabildiği çorba dökülüyordu. Tilki, konuğunun yemek yiyememesini görüp eğlenirken Turna sofradan aç kalktı.\n\nDaha sonra Turna da Tilki'yi yemeğe davet etti. Bu kez yemek, ağzı dar ve boynu uzun bir kaba konmuştu. Turna, uzun gagasını kabın içine uzatarak rahatça yiyordu. Tilki ise başını kabın ağzından geçiremiyor, yemeğin kokusunu aldığı hâlde tadına bakamıyordu. Önceki sofrada rahatça yiyen Tilki, bu sofrada çaresiz kalmıştı.\n\nİki sofrada da bir konuk için yemek vardı; fakat yemekleri sunma biçimi aynı değildi. Tilki ilk davette yalnız kendi rahatını düşünmüştü. Turna'nın hazırladığı sofrada ise bu seçimin sonucunu kendisi yaşadı. Birbirlerine sundukları yemek kadar, ötekinin o yemeğe ulaşabilmesi de önem taşıyordu. Tilki, önceki akşam eğlendiği durumun içinde bu kez kendisini bulmuştu.",
+    "text": "Tilki, Turna'yı akşam yemeğine çağırdı. Hazırladığı çorbayı geniş ve sığ bir tabağa koydu. Kendisi tabaktan kolayca yiyebiliyordu. Turna ise uzun gagasıyla çorbayı almaya çalıştığında gagasında tutabildiği çorba dökülüyordu. Tilki, konuğunun yemek yiyememesini görüp eğlenirken Turna sofradan aç kalktı.\n\nDaha sonra Turna da Tilki'yi yemeğe davet etti. Bu kez yemek, ağzı dar ve boynu uzun bir kaba konmuştu. Turna, uzun gagasını kabın içine uzatarak rahatça yiyordu. Tilki ise başını kabın ağzından geçiremiyor, yemeğin kokusunu aldığı hâlde tadına bakamıyordu. Önceki sofrada rahatça yiyen Tilki, bu sofrada çaresiz kalmıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "sığ",
+        "konuk",
+        "çaresiz",
+        "davet",
+        "sofra"
+      ],
+      "wordCount": 86,
+      "structure": "İki benzer olayda rollerin ve sonucun tersine dönmesi.",
+      "limits": "Son paragraf açıklayıcı yeniden anlatımdır; örtük ana fikir sorusu için bu paragrafın çıkarıldığı sürüm kullanılmalıdır.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/b",
+          "evidence": "İki davetteki ortak özellikler metinde bulunuyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "İlk davet ile ikinci davetin gelişimi ilişkili."
+        },
+        {
+          "component": "T.Y.5.11/a",
+          "evidence": "Bir davranışın uygunluğu metindeki olaylara dayanarak savunulabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Fox and the Crane"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "sığ",
+        "form": "sığ"
+      },
+      {
+        "word": "konuk",
+        "form": "konuğunun"
+      },
+      {
+        "word": "çaresiz",
+        "form": "çaresiz"
+      },
+      {
+        "word": "davet",
+        "form": "davet"
+      },
+      {
+        "word": "sofra",
+        "form": "sofra"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O005",
+    "previousText": "Bir baba, sürekli tartışan oğullarının anlaşmasını istiyordu. Onlarla defalarca konuşmuş, fakat tartışmalarını sona erdirememişti. Bir gün oğullarından bir demet dal getirmelerini istedi. Dalları birbirine bağlı hâlde sırayla her birinin eline verdi ve demeti kırmalarını söyledi. Oğullar bütün güçleriyle uğraştıkları hâlde dalları kıramadı.\n\nBaba daha sonra demetin bağını çözdü. Dalları ayırıp oğullarına bu kez birer birer uzattı. Az önce bütün olarak kıramadıkları dalları şimdi kolayca kırıyorlardı. Demet aynı dallardan oluşuyordu; değişen, dalların birbirinden ayrılmasıydı. Oğullar, ilk denemelerinde gösterdikleri çabanın küçük bir bölümünü harcayarak ikinci denemeyi tamamladı.\n\nBaba, birlikte durduklarında demet gibi güçlü olacaklarını, birbirlerinden ayrıldıklarında ise tek dal gibi kolayca kırılabileceklerini anlattı. Söylemek istediğini bu kez yalnız sözlerle değil, oğullarının kendi yaptıkları denemeyle göstermişti. Başlangıçta basit bir iş gibi görünen dal kırma denemesi, aralarındaki anlaşmazlığı düşünmeleri için bir örneğe dönüşmüştü.",
+    "text": "Bir baba, sürekli tartışan oğullarının anlaşmasını istiyordu. Onlarla defalarca konuşmuş, fakat tartışmalarını sona erdirememişti. Bir gün oğullarından bir demet dal getirmelerini istedi. Dalları birbirine bağlı hâlde sırayla her birinin eline verdi ve demeti kırmalarını söyledi. Oğullar bütün güçleriyle uğraştıkları hâlde dalları kıramadı.\n\nBaba daha sonra demetin bağını çözdü. Dalları ayırıp oğullarına bu kez birer birer uzattı. Az önce bütün olarak kıramadıkları dalları şimdi kolayca kırıyorlardı. Demet aynı dallardan oluşuyordu; değişen, dalların birbirinden ayrılmasıydı. Oğullar, ilk denemelerinde gösterdikleri çabanın küçük bir bölümünü harcayarak ikinci denemeyi tamamladı.\n\nBaba, birlikte durduklarında demet gibi güçlü olacaklarını, birbirlerinden ayrıldıklarında ise tek dal gibi kolayca kırılabileceklerini anlattı.",
+    "notesPatch": {
+      "vocabulary": [
+        "demet",
+        "bağ",
+        "çözmek",
+        "uğraşmak",
+        "ayırmak"
+      ],
+      "wordCount": 101,
+      "structure": "Sorun, somut gösterim, iki denemenin karşılaştırılması ve açıklama.",
+      "limits": "Bu sürümde mesaj açık verildiği için mesajı bulma sorusu derin anlam çıkarımı diye etiketlenmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Babanın verdiği mesaj son paragrafta doğrudan belirtiliyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Babanın amacı ile dal denemesi arasında ilişki var."
+        },
+        {
+          "component": "T.Y.5.10/c",
+          "evidence": "Ana olaylar sırayla, ayrıntılar elenerek özetlenebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Father and His Sons"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "demet",
+        "form": "demet"
+      },
+      {
+        "word": "bağ",
+        "form": "bağını"
+      },
+      {
+        "word": "çözmek",
+        "form": "çözdü"
+      },
+      {
+        "word": "uğraşmak",
+        "form": "uğraştıkları"
+      },
+      {
+        "word": "ayırmak",
+        "form": "ayırıp"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O006",
+    "previousText": "Bir zamanlar annesiyle yaşayan küçük bir kız vardı. Evlerinde yiyecek kalmayınca kız ormana gitti. Orada karşılaştığı yaşlı bir kadın ona küçük bir tencere verdi. Tencereye pişirmesini söyleyen sözleri söylediğinde içinde tatlı bir yiyecek hazırlanıyor, durmasını söyleyen sözleri söylediğinde ise pişirme sona eriyordu. Kız tencereyi eve götürdü; artık annesiyle birlikte aç kalmıyorlardı.\n\nBir gün kız evden ayrıldığında annesi tencereyi çalıştırdı. Yiyecek hazırlandı ve anne karnını doyurdu. Ancak tencereyi durduracak sözleri bilmiyordu. Tencere pişirmeyi sürdürdü. Yiyecek önce kenarından taştı, ardından mutfağı ve evi doldurdu. Taşan yiyecek sokağa ulaşınca çevrede yaşayanlar da ne yapacaklarını şaşırdı.\n\nSorun, yalnızca yeterince yemek hazırlanmasıyla bitmemişti; tencerenin ne zaman ve nasıl durdurulacağını da bilmek gerekiyordu. Evlerine dönmeye çalışan insanlar, sokağı kaplayan yiyeceğin arasında ilerlemeye uğraşıyordu. Anne tencerenin başında bekliyor, fakat onu susturacak sözleri bulamıyordu. Herkes bu olağanüstü bolluğun sona ermesini istiyordu.",
+    "text": "Bir zamanlar annesiyle yaşayan küçük bir kız vardı. Evlerinde yiyecek kalmayınca kız ormana gitti. Orada karşılaştığı yaşlı bir kadın ona küçük bir tencere verdi. Tencereye pişirmesini söyleyen sözleri söylediğinde içinde tatlı bir yiyecek hazırlanıyor, durmasını söyleyen sözleri söylediğinde ise pişirme sona eriyordu. Kız tencereyi eve götürdü; artık annesiyle birlikte aç kalmıyorlardı.\n\nBir gün kız evden ayrıldığında annesi tencereyi çalıştırdı. Yiyecek hazırlandı ve anne karnını doyurdu. Ancak tencereyi durduracak sözleri bilmiyordu. Tencere pişirmeyi sürdürdü. Yiyecek önce kenarından taştı, ardından mutfağı ve evi doldurdu. Taşan yiyecek sokağa ulaşınca çevrede yaşayanlar da ne yapacaklarını şaşırdı.\n\nSonunda kız eve döndü ve tencereye durmasını söyleyen sözleri söyledi. Tencere hemen pişirmeyi bıraktı. Ancak taşan yiyecek sokakları kaplamıştı. Kasabaya dönmek isteyenler, kendilerine yol açmak için önlerine çıkan tatlı yiyeceği yemek zorunda kaldı.",
+    "notesPatch": {
+      "vocabulary": [
+        "taşmak",
+        "sürdürmek",
+        "karşılaşmak",
+        "hazırlanmak",
+        "son",
+        "durdurmak"
+      ],
+      "wordCount": 125,
+      "structure": "Açlık ve sihirli yardım ile başlayan, tencerenin taşmasıyla gelişen ve kızın dönüşünde tencerenin durmasıyla sonuçlanan kısa masal.",
+      "limits": "Kaynak masalın ana olayları ve sonucu korunmuştur. Tahmin veya devam yazma sorusunda sonuç paragrafı önceden gösterilmemelidir; tam metin gösterilerek bilinen sonuç tahmin gibi sorulmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Anne, kız, yaşlı kadın; ev, orman ve sokak; yardım, taşma ve çözüm sırası belirlenebilir."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Tencerenin verilmesi, annenin durduramaması ve kızın çözümü olay sırası korunarak özetlenebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak masalın başlangıç, gelişme ve gerçek sonucu korunarak hazırlanmış kısa Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "Grimm’s Fairy Tales — Sweet Porridge"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "taşmak",
+        "form": "taştı"
+      },
+      {
+        "word": "sürdürmek",
+        "form": "sürdürdü"
+      },
+      {
+        "word": "karşılaşmak",
+        "form": "karşılaştığı"
+      },
+      {
+        "word": "hazırlanmak",
+        "form": "hazırlanıyor"
+      },
+      {
+        "word": "son",
+        "form": "sona"
+      },
+      {
+        "word": "durdurmak",
+        "form": "durduracak"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B004",
+    "previousText": "Bir elmayı kestiğimizde iç kısmı başlangıçta açık renklidir. Dilimleri bir süre beklettiğimizde ise yüzeylerinde kahverengi bir renk oluşabilir. Bu değişimde, elmanın içindeki maddelerin havayla karşılaşması etkilidir. Kesilen yüzey oksijenle temas eder ve elmanın dokusunda bazı kimyasal değişimler başlar. Benzer renk değişimleri armut ve muz gibi başka meyvelerde de görülebilir.\n\nElmada bulunan bir enzim, yani kimyasal tepkimeleri hızlandıran özel bir protein, bu süreçte görev alır. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur. Bu nedenle kararmayı anlamak için yalnız bekleme süresine bakmak yeterli değildir. Elmanın kesilmesi, havayla temas etmesi ve içindeki maddelerin etkileşmesi birlikte düşünülmelidir.\n\nKararmayı yavaşlatmak için farklı yollar kullanılabilir. Kesilen yüzeyin havayla temasını azaltmak bunlardan biridir. Limon suyu ise asitli yapısıyla enzimin etkinliğini azaltır. İki yöntemin amacı benzer olsa da etkili oldukları nokta farklıdır. Bu örnek, günlük yaşamda karşılaştığımız küçük bir değişimin arkasında birden fazla etken bulunabileceğini gösterir.",
+    "text": "Bir elmayı kestiğimizde iç kısmı başlangıçta açık renklidir. Dilimleri bir süre beklettiğimizde ise yüzeylerinde kahverengi bir renk oluşabilir. Bu değişimde, elmanın içindeki maddelerin havayla karşılaşması etkilidir. Kesilen yüzey oksijenle temas eder ve elmanın dokusunda bazı kimyasal değişimler başlar. Benzer renk değişimleri armut ve muz gibi başka meyvelerde de görülebilir.\n\nElmada bulunan bir enzim, yani kimyasal tepkimeleri hızlandıran özel bir protein, bu süreçte görev alır. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur. Bu nedenle kararmayı anlamak için yalnız bekleme süresine bakmak yeterli değildir. Elmanın kesilmesi, havayla temas etmesi ve içindeki maddelerin etkileşmesi birlikte düşünülmelidir.\n\nKararmayı yavaşlatmak için farklı yollar kullanılabilir. Kesilen yüzeyin havayla temasını azaltmak bunlardan biridir. Limon suyu ise asitli yapısıyla enzimin etkinliğini azaltır. İki yöntemin amacı benzer olsa da etkili oldukları nokta farklıdır. Bu örnek, günlük yaşamda karşılaştığımız küçük bir değişimin arkasında birden fazla etken bulunabileceğini gösterir.",
+    "notesPatch": {
+      "vocabulary": [
+        "enzim",
+        "tepkime",
+        "temas",
+        "süreç",
+        "etken",
+        "etkinlik"
+      ],
+      "wordCount": 138,
+      "structure": "Neden-sonuç açıklaması; aynı soruna farklı çözüm yolları.",
+      "limits": "Bu metin gıda güvenliği tavsiyesi değildir. Enzim adını veya kimyasal formülü ezberletmek hedeflenmez. Sözcük tahmini için doğrudan tanım içermeyen ayrı soru sürümü gerekir.",
+      "candidates": [
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Kesme, oksijenle temas ve renk değişimi ilişkili."
+        },
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Havayla teması azaltma ile limonun etkisi farklı mekanizmalarla açıklanıyor."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Enzim sözcüğünün açıklaması yakın bağlamda bulunuyor; tahmin sorusunda açıklama doğrudan gösterilmemeli."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bilgilerine dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Kesilmiş Elma Neden Kararır?"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "enzim",
+        "form": "enzim"
+      },
+      {
+        "word": "tepkime",
+        "form": "tepkimeleri"
+      },
+      {
+        "word": "temas",
+        "form": "temas"
+      },
+      {
+        "word": "süreç",
+        "form": "süreçte"
+      },
+      {
+        "word": "etken",
+        "form": "etken"
+      },
+      {
+        "word": "etkinlik",
+        "form": "etkinliğini"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B005",
+    "previousText": "Kuşları birbirinden ayırırken çoğu zaman renklerine ve büyüklüklerine bakarız. Oysa gagalarının biçimi de yaşamları hakkında bilgi verir. Kuşlar gagalarını yalnız yemek için kullanmaz; yuva yaparken malzeme taşır, tüylerini düzenler ve yavrularını beslerler. Bununla birlikte besin toplama, gaganın en önemli görevlerinden biridir. Bu yüzden gaga biçimiyle beslenme arasında yakın bir ilişki vardır.\n\nTohumla beslenen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan kuşlarda ise uzun ve ince gagalar görülebilir. Böyle bir gaga, çiçeğin içindeki besine ulaşmayı kolaylaştırır. Her iki kuş da beslenmek için gagasını kullanır; ancak ulaşacağı besin ve karşılaşacağı engel aynı değildir.\n\nBu örnekler, bütün kuşlar için tek bir gaga biçiminin uygun olmayacağını gösterir. Sert bir kabuğu kırmaya yarayan yapı, dar bir çiçeğin içine ulaşmak için aynı ölçüde elverişli olmayabilir. Kuşları incelerken yalnız gagalarının görünüşünü değil, ne işe yaradığını da düşünmek gerekir. Böylece biçimle görev arasındaki bağlantı daha açık anlaşılır.",
+    "text": "Kuşları birbirinden ayırırken çoğu zaman renklerine ve büyüklüklerine bakarız. Oysa gagalarının biçimi de yaşamları hakkında bilgi verir. Kuşlar gagalarını yalnız yemek için kullanmaz; yuva yaparken malzeme taşır, tüylerini düzenler ve yavrularını beslerler. Bununla birlikte besin toplama, gaganın en önemli görevlerinden biridir. Bu yüzden gaga biçimiyle beslenme arasında yakın bir ilişki vardır.\n\nTohumla beslenen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan kuşlarda ise uzun ve ince gagalar görülebilir. Böyle bir gaga, çiçeğin içindeki besine ulaşmayı kolaylaştırır. Her iki kuş da beslenmek için gagasını kullanır; ancak ulaşacağı besin ve karşılaşacağı engel aynı değildir.\n\nBu örnekler, bütün kuşlar için tek bir gaga biçiminin uygun olmayacağını gösterir. Sert bir kabuğu kırmaya yarayan yapı, dar bir çiçeğin içine ulaşmak için aynı ölçüde elverişli olmayabilir. Kuşları incelerken yalnız gagalarının görünüşünü değil, ne işe yaradığını da düşünmek gerekir. Böylece biçimle görev arasındaki bağlantı daha açık anlaşılır.",
+    "notesPatch": {
+      "vocabulary": [
+        "elverişli",
+        "besin",
+        "malzeme",
+        "engel",
+        "bağlantı",
+        "biçim"
+      ],
+      "wordCount": 144,
+      "structure": "İki beslenme biçiminin karşılaştırılması; biçim-görev ilişkisi.",
+      "limits": "Bütün kuş türleri için kesin kural gibi sunulmaz. Görsel kullanılmadan görsel okuma sorusu hazırlanmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Gaga biçimi, besin ve kullanım ortak ölçütlerdir."
+        },
+        {
+          "component": "T.O.5.11/c",
+          "evidence": "Verilen kuş özellikleri beslenme türüne göre gruplandırılabilir."
+        },
+        {
+          "component": "T.Y.5.7/b",
+          "evidence": "İki kuşun beslenmek için gagasını kullanma benzerliği yazıda açıklanabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bilgilerine dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Kuşların Gagası Neden Birbirinden Farklı?"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "elverişli",
+        "form": "elverişli"
+      },
+      {
+        "word": "besin",
+        "form": "besin"
+      },
+      {
+        "word": "malzeme",
+        "form": "malzeme"
+      },
+      {
+        "word": "engel",
+        "form": "engel"
+      },
+      {
+        "word": "bağlantı",
+        "form": "bağlantı"
+      },
+      {
+        "word": "biçim",
+        "form": "biçimiyle"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O007",
+    "previousText": "Tavşan, Kaplumbağa’nın kısa ayaklarıyla yavaş yürüyüşünü görünce onunla alay etti. Kaplumbağa ise bir yarışta onu geçebileceğini söyledi. Tavşan bu söze inanmadı, fakat yarışı kabul etti. Yarışın yolunu ve bitiş yerini Tilki belirledi. Böylece ikisi aynı başlangıçtan aynı hedefe doğru yola çıktı.\n\nKaplumbağa, yavaş ama düzenli adımlarla ilerliyordu. Yol boyunca durmadı ve hedefinden ayrılmadı. Tavşan ise hızlı koşabileceğine o kadar güveniyordu ki yolun kenarında uzanıp uyudu. Onun için aradaki farkı kapatmak kolay görünüyordu. Fakat Tavşan dinlenirken Kaplumbağa yol almayı sürdürüyordu; yarış yalnız hızlı hareket edilen anlardan oluşmuyordu.\n\nTavşan uyandığında bütün hızıyla koşmaya başladı. Ancak bitiş yerine ulaştığında Kaplumbağa’nın yarışı tamamladığını gördü. Başlangıçta alay ettiği rakibi, kendisinden önce hedefe varmıştı. Tavşan daha hızlı koşabilmiş, Kaplumbağa ise ilerlemeyi bırakmamıştı. Yarışın sonucu, ikisinin bedenleri kadar yarış boyunca yaptıkları seçimlerle de ilgiliydi.",
+    "text": "Tavşan, Kaplumbağa’nın kısa ayaklarıyla yavaş yürüyüşünü görünce onunla alay etti. Kaplumbağa ise bir yarışta onu geçebileceğini söyledi. Tavşan bu söze inanmadı, fakat yarışı kabul etti. Yarışın yolunu ve bitiş yerini Tilki belirledi. Böylece ikisi aynı başlangıçtan aynı hedefe doğru yola çıktı.\n\nKaplumbağa, yavaş ama düzenli adımlarla ilerliyordu. Yol boyunca durmadı ve hedefinden ayrılmadı. Tavşan ise hızlı koşabileceğine o kadar güveniyordu ki yolun kenarında uzanıp uyudu. Onun için aradaki farkı kapatmak kolay görünüyordu. Fakat Tavşan dinlenirken Kaplumbağa yol almayı sürdürüyordu..\n\nTavşan uyandığında bütün hızıyla koşmaya başladı. Ancak bitiş yerine ulaştığında Kaplumbağa’nın yarışı tamamladığını gördü. Başlangıçta alay ettiği rakibi, kendisinden önce hedefe varmıştı. Tavşan daha hızlı koşabilmiş, Kaplumbağa ise ilerlemeyi bırakmamıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "alay",
+        "hedef",
+        "rakip",
+        "düzenli",
+        "uzanmak",
+        "bitiş"
+      ],
+      "wordCount": 109,
+      "structure": "Başlangıç beklentisinin tersine dönmesi; farklı davranışların karşılaştırılması.",
+      "limits": "Bilinen eserden ezber cevap riskine dikkat edilir. Son paragraftaki açıklama çıkarılırsa örtük mesaj için yeni sürüm tekrar incelenir.",
+      "candidates": [
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "İlk beklenti, süreç ve sonuç birlikte değerlendirilerek neden yorumlanabilir."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Tavşanın uyuması ve kaplumbağanın durmaması sonucu etkiler."
+        },
+        {
+          "component": "T.Y.5.9/c",
+          "evidence": "Yarış bir karakterin bakış açısından yeniden anlatılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Hare and the Tortoise"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "alay",
+        "form": "alay"
+      },
+      {
+        "word": "hedef",
+        "form": "hedefinden"
+      },
+      {
+        "word": "rakip",
+        "form": "rakibi"
+      },
+      {
+        "word": "düzenli",
+        "form": "düzenli"
+      },
+      {
+        "word": "uzanmak",
+        "form": "uzanıp"
+      },
+      {
+        "word": "bitiş",
+        "form": "bitiş"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O008",
+    "previousText": "Şiddetli bir rüzgâr, büyük bir meşe ağacını kökünden söküp derenin üzerine devirdi. Meşe, düştüğü yerde ince sazları gördü. Kendisini yere seren rüzgârın bu hafif ve güçsüz görünen bitkileri nasıl parçalamadığını anlayamadı. Kalın gövdesine rağmen devrilmişti; sazlar ise hâlâ yerlerindeydi.\n\nMeşe, sazlara bu durumun nedenini sordu. Sazlar, rüzgâr estiğinde onunla karşı karşıya durup direnmediklerini anlattı. En küçük esintide bile eğiliyor, rüzgârın geçmesine izin veriyorlardı. Meşe ise sert gövdesiyle rüzgâra karşı koymuştu. Dışarıdan bakıldığında güçlü ve zayıf görünen bitkiler, aynı rüzgâr karşısında farklı davranmıştı.\n\nSazların ince olması, bu olayda onların yok olmasına yol açmamıştı. Eğilebilmeleri, kırılmadan kalmalarını sağlamıştı. Meşe, yalnız gövdenin büyüklüğüne bakarak yaptığı karşılaştırmanın yeterli olmadığını gördü. İki bitkinin karşılaştığı güç aynıydı; fakat bu güce verdikleri karşılık farklıydı. Sonuç da bu farkla birlikte değişmişti.",
+    "text": "Şiddetli bir rüzgâr, büyük bir meşe ağacını kökünden söküp derenin üzerine devirdi. Meşe, düştüğü yerde ince sazları gördü. Kendisini yere seren rüzgârın bu hafif ve güçsüz görünen bitkileri nasıl parçalamadığını anlayamadı. Kalın gövdesine rağmen devrilmişti; sazlar ise hâlâ yerlerindeydi.\n\nMeşe, sazlara bu durumun nedenini sordu. Sazlar, rüzgâr estiğinde onunla karşı karşıya durup direnmediklerini anlattı. En küçük esintide bile eğiliyor, rüzgârın geçmesine izin veriyorlardı. Meşe ise sert gövdesiyle rüzgâra karşı koymuştu. Dışarıdan bakıldığında güçlü ve zayıf görünen bitkiler, aynı rüzgâr karşısında farklı davranmıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "saz",
+        "esinti",
+        "direnmek",
+        "devirmek",
+        "şiddetli",
+        "gövde"
+      ],
+      "wordCount": 82,
+      "structure": "Güç algısı ve esneklik; karşılaştırmalı neden-sonuç.",
+      "limits": "Bu anlatı botanik genelleme değil fabldır. Her durumda boyun eğmek gerekir gibi bağlam dışı zorunlu ahlak yorumu dayatılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Rüzgâra direnme ve eğilme davranışları farklıdır."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Bitkilerin özellikleriyle olayın sonucu bağlantılıdır."
+        },
+        {
+          "component": "T.Y.5.11/a",
+          "evidence": "Farklı davranışların uygunluğu metindeki kanıtlarla tartışılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Oak and the Reeds"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "saz",
+        "form": "sazları"
+      },
+      {
+        "word": "esinti",
+        "form": "esintide"
+      },
+      {
+        "word": "direnmek",
+        "form": "direnmediklerini"
+      },
+      {
+        "word": "devirmek",
+        "form": "devirdi"
+      },
+      {
+        "word": "şiddetli",
+        "form": "şiddetli"
+      },
+      {
+        "word": "gövde",
+        "form": "gövdesine"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O009",
+    "previousText": "Nasreddin Hoca, bir gün komşusundan bir kazan ödünç aldı. İşi bitince kazanın içine küçük bir tencere koyup ikisini birlikte geri götürdü. Komşusu küçük tencereyi görünce bunun ne olduğunu sordu. Hoca, kazanın doğurduğunu söyledi. Komşu, eline geçen küçük tencereyi alıp bu açıklamayı kabul etti.\n\nBir süre sonra Hoca aynı kazanı yeniden istedi. Komşusu kazanın yine kazanç getireceğini düşünerek onu verdi. Fakat günler geçtiği hâlde kazan geri gelmedi. Önce bekleyen komşu, sonunda Hoca’nın kapısını çaldı ve kazanını istedi. Hoca bu kez kazanın öldüğünü söyleyince komşusu öfkelendi.\n\nKomşu, bir kazanın nasıl ölebileceğini sorarak itiraz etti. Hoca ise kazanının doğurduğuna inanırken şimdi öldüğüne neden inanmadığını sordu. Komşu, ilk açıklamayı kabul ederken onun mümkün olup olmadığını düşünmemişti. Küçük tencereyi aldığı gün ile kendi kazanını istediği gün, aynı türden açıklamaya farklı tepkiler veriyordu.",
+    "text": "Nasreddin Hoca, bir gün komşusundan bir kazan ödünç aldı. İşi bitince kazanın içine küçük bir tencere koyup ikisini birlikte geri götürdü. Komşusu küçük tencereyi görünce bunun ne olduğunu sordu. Hoca, kazanın doğurduğunu söyledi. Komşu, eline geçen küçük tencereyi alıp bu açıklamayı kabul etti.\n\nBir süre sonra Hoca aynı kazanı yeniden istedi. Komşusu kazanın yine kazanç getireceğini düşünerek onu verdi. Fakat günler geçtiği hâlde kazan geri gelmedi. Önce bekleyen komşu, sonunda Hoca’nın kapısını çaldı ve kazanını istedi. Hoca bu kez kazanın öldüğünü söyleyince komşusu öfkelendi.\n\nKomşu, bir kazanın nasıl ölebileceğini sorarak itiraz etti. Hoca ise kazanının doğurduğuna inanırken şimdi öldüğüne neden inanmadığını sordu.",
+    "notesPatch": {
+      "vocabulary": [
+        "ödünç",
+        "itiraz",
+        "kazanç",
+        "öfkelenmek",
+        "açıklama"
+      ],
+      "wordCount": 102,
+      "structure": "Gülmece, aynı mantığın iki farklı durumda farklı kabul edilmesine dayanır.",
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "İki açıklamaya verilen farklı tepkiler birlikte yorumlanabilir."
+        },
+        {
+          "component": "T.Y.5.11/b",
+          "evidence": "Komşunun görüşündeki tutarsızlık metne dayanarak açıklanabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "The Turkish Jester — kazan anlatısı"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ödünç",
+        "form": "ödünç"
+      },
+      {
+        "word": "itiraz",
+        "form": "itiraz"
+      },
+      {
+        "word": "kazanç",
+        "form": "kazanç"
+      },
+      {
+        "word": "öfkelenmek",
+        "form": "öfkelendi"
+      },
+      {
+        "word": "açıklama",
+        "form": "açıklamayı"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O010",
+    "previousText": "Tom, cumartesi sabahı elinde boya kovası ve fırçayla çitin önünde duruyordu. Arkadaşları oyun oynayacakken kendisinin uzun çiti boyaması gerekiyordu. Fırçasıyla birkaç çizgi çekti; yaptığı küçük işi, önünde uzanan koca çitle karşılaştırınca hevesi daha da azaldı. O sırada Ben yanına geldi ve onun çalışmak zorunda olmasıyla alay etti.\n\nTom fırçasını bırakmadı. Ben’e, çit boyamayı sıradan bir iş olarak görmediğini söyledi. Birkaç adım geri çekilip boyadığı yeri inceledi, sonra özenle küçük düzeltmeler yaptı. Ben onun hareketlerini izlerken ilgilenmeye başladı. Az önce küçümsediği işi artık kendisi denemek istiyordu.\n\nBen, fırçayı alabilmek için elmasını vermeyi teklif etti. Tom isteksiz görünerek kabul etti. Ardından başka çocuklar da çiti boyamak için sıraya girdi. Tom gölgede otururken çit boyanıyordu. Başlangıçta herkesin kaçınacağını düşündüğü iş, onun anlatış biçimi ve davranışları sayesinde arkadaşlarının yapmak istediği bir işe dönüşmüştü.",
+    "text": "Tom, cumartesi sabahı elinde boya kovası ve fırçayla çitin önünde duruyordu. Arkadaşları oyun oynayacakken kendisinin uzun çiti boyaması gerekiyordu. Fırçasıyla birkaç çizgi çekti; yaptığı küçük işi, önünde uzanan koca çitle karşılaştırınca hevesi daha da azaldı. O sırada Ben yanına geldi ve onun çalışmak zorunda olmasıyla alay etti.\n\nTom fırçasını bırakmadı. Ben’e, çit boyamayı sıradan bir iş olarak görmediğini söyledi. Birkaç adım geri çekilip boyadığı yeri inceledi, sonra özenle küçük düzeltmeler yaptı. Ben onun hareketlerini izlerken ilgilenmeye başladı. Az önce küçümsediği işi artık kendisi denemek istiyordu.\n\nBen, fırçayı alabilmek için elmasını vermeyi teklif etti. Tom isteksiz görünerek kabul etti. Ardından başka çocuklar da çiti boyamak için sıraya girdi. Tom gölgede otururken çit boyanıyordu. Başlangıçta herkesin kaçınacağını düşündüğü iş, onun anlatış biçimi ve davranışları sayesinde arkadaşlarının yapmak istediği bir işe dönüşmüştü.",
+    "notesPatch": {
+      "vocabulary": [
+        "çit",
+        "heves",
+        "özen",
+        "teklif",
+        "isteksiz",
+        "küçümsemek"
+      ],
+      "wordCount": 129,
+      "structure": "Romanın ikinci bölümünden olay özeti; bağımsız öykü olarak etiketlenmez.",
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Tom’un tavrı, Ben’in isteğini ve olayın gelişimini etkiliyor."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Başlangıç ve sonuç arasındaki değişim bütünsel yorum gerektiriyor."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "The Adventures of Tom Sawyer — Chapter II"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "çit",
+        "form": "çit"
+      },
+      {
+        "word": "heves",
+        "form": "hevesi"
+      },
+      {
+        "word": "özen",
+        "form": "özenle"
+      },
+      {
+        "word": "teklif",
+        "form": "teklif"
+      },
+      {
+        "word": "isteksiz",
+        "form": "isteksiz"
+      },
+      {
+        "word": "küçümsemek",
+        "form": "küçümsediği"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B006",
+    "previousText": "Cambridge’de geçirdiğim yıllarda Profesör Henslow ile kurduğum dostluk benim için çok değerliydi. Bilimin farklı alanlarında geniş bilgisi vardı. Birlikte yürüyüşlere çıkar, doğadaki ayrıntılar üzerine konuşurduk. Onun uzun süre devam eden dikkatli gözlemlerden sonuç çıkarma alışkanlığını yakından görüyordum.\n\nBir gün nemli bir yüzey üzerindeki çiçek tozlarını incelerken onlardan tüpler çıktığını fark ettim. Gördüğüm şey beni öylesine heyecanlandırdı ki bunu anlatmak için hemen Henslow’un yanına koştum. Olağanüstü bir yenilik bulduğumu düşünüyordum. O ise beni küçümsemeden dinledi ve gözlemimin ne anlama geldiğini açıkladı.\n\nBu olayın daha önce bilindiğini öğrendim; fakat Henslow’un yaklaşımı hevesimi kırmadı. Bir şeyi kendi gözlerimle fark etmiş olmaktan memnundum. Yine de bundan sonra bulgularımı büyük bir keşif olarak duyurmakta acele etmemeye karar verdim. O konuşma, öğrenme isteğimle bildiklerimi kontrol etme gereğini birlikte düşünmeme yardımcı oldu.",
+    "text": "Cambridge’de geçirdiğim yıllarda Profesör Henslow ile kurduğum dostluk benim için çok değerliydi. Bilimin farklı alanlarında geniş bilgisi vardı. Birlikte yürüyüşlere çıkar, doğadaki ayrıntılar üzerine konuşurduk. Onun uzun süre devam eden dikkatli gözlemlerden sonuç çıkarma alışkanlığını yakından görüyordum.\n\nBir gün nemli bir yüzey üzerindeki çiçek tozlarını incelerken onlardan tüpler çıktığını fark ettim. Gördüğüm şey beni öylesine heyecanlandırdı ki bunu anlatmak için hemen Henslow’un yanına koştum. Olağanüstü bir yenilik bulduğumu düşünüyordum. O ise beni küçümsemeden dinledi ve gözlemimin ne anlama geldiğini açıkladı.\n\nBu olayın daha önce bilindiğini öğrendim; fakat Henslow’un yaklaşımı hevesimi kırmadı. Bir şeyi kendi gözlerimle fark etmiş olmaktan memnundum. Yine de bundan sonra bulgularımı büyük bir keşif olarak duyurmakta acele etmemeye karar verdim. O konuşma, öğrenme isteğimle bildiklerimi kontrol etme gereğini birlikte düşünmeme yardımcı oldu.",
+    "notesPatch": {
+      "vocabulary": [
+        "gözlem",
+        "nemli",
+        "heves",
+        "bulgu",
+        "keşif",
+        "küçümsemek"
+      ],
+      "wordCount": 125,
+      "structure": "Otobiyografideki bağımsız hatıra bölümünden anı uyarlaması; birinci kişi korunmuştur.",
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Öğretmenin yaklaşımı anlatıcının düşüncelerini etkiliyor."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Olay ve anlatıcının vardığı sonuç kendi cümleleriyle özetlenebilir."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "The Autobiography of Charles Darwin — Cambridge/Henslow bölümü"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "gözlem",
+        "form": "gözlemlerden"
+      },
+      {
+        "word": "nemli",
+        "form": "nemli"
+      },
+      {
+        "word": "heves",
+        "form": "hevesimi"
+      },
+      {
+        "word": "bulgu",
+        "form": "bulgularımı"
+      },
+      {
+        "word": "keşif",
+        "form": "keşif"
+      },
+      {
+        "word": "küçümsemek",
+        "form": "küçümsemeden"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B007",
+    "previousText": "1832 yılının ocak ayında Porto Praya’ya vardığımızda ada, denizden bakınca oldukça çıplak görünüyordu. Eski yanardağların izleri ve sıcak güneş, çevredeki görünüşe damgasını vurmuştu. Düz alanların arasından tepeler yükseliyor, uzakta daha yüksek dağlar görünüyordu. İngiltere’de alıştığım yeşil manzaralardan çok farklı bir yerdeydim.\n\nGeniş alanlarda yeşil yaprak görmek güçtü; buna rağmen keçiler ve birkaç inek yaşamlarını sürdürüyordu. Yağmurun seyrek yağdığı bu yerde, kısa yağış döneminin ardından kayaların aralıklarında bitkiler büyüyordu. Sonra bunlar kuruyor, hayvanlar da bu doğal otlardan yararlanıyordu. Çevreyi incelemek, ilk bakışta yalnızca boş görünen arazideki yaşamı fark etmemi sağladı.\n\nRibeira Grande’ye giderken yol boyunca kahverengi görünüş devam etti. Ancak küçük bir akarsuyun geçtiği vadide bitkiler daha canlıydı. Biraz ileride eski bir kale ve kilise kalıntıları gördük. Aynı adada hem kurak arazi hem yeşil bir vadi bulunması, gezdiğimiz yeri tek bir görüntüyle tanımlamanın yeterli olmayacağını gösteriyordu.",
+    "text": "1832 yılının ocak ayında Porto Praya’ya vardığımızda ada, denizden bakınca oldukça çıplak görünüyordu. Eski yanardağların izleri ve sıcak güneş, çevredeki görünüşe damgasını vurmuştu. Düz alanların arasından tepeler yükseliyor, uzakta daha yüksek dağlar görünüyordu. İngiltere’de alıştığım yeşil manzaralardan çok farklı bir yerdeydim.\n\nGeniş alanlarda yeşil yaprak görmek güçtü; buna rağmen keçiler ve birkaç inek yaşamlarını sürdürüyordu. Yağmurun seyrek yağdığı bu yerde, kısa yağış döneminin ardından kayaların aralıklarında bitkiler büyüyordu. Sonra bunlar kuruyor, hayvanlar da bu doğal otlardan yararlanıyordu. Çevreyi incelemek, ilk bakışta yalnızca boş görünen arazideki yaşamı fark etmemi sağladı.\n\nRibeira Grande’ye giderken yol boyunca kahverengi görünüş devam etti. Ancak küçük bir akarsuyun geçtiği vadide bitkiler daha canlıydı. Biraz ileride eski bir kale ve kilise kalıntıları gördük. Aynı adada hem kurak arazi hem yeşil bir vadi bulunması, gezdiğimiz yeri tek bir görüntüyle tanımlamanın yeterli olmayacağını gösteriyordu.",
+    "notesPatch": {
+      "vocabulary": [
+        "kurak",
+        "vadi",
+        "seyrek",
+        "arazi",
+        "kalıntı",
+        "çıplak"
+      ],
+      "wordCount": 135,
+      "structure": "Tarihî gezi gözlemlerinin kısa uyarlaması; bugünkü ada koşulları gibi sunulmaz.",
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Kurak arazi ile su çevresindeki bitki örtüsü karşılaştırılabilir."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Su ve bitki örtüsü ilişkisi açıkça anlatılıyor."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "The Voyage of the Beagle — Chapter I"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "kurak",
+        "form": "kurak"
+      },
+      {
+        "word": "vadi",
+        "form": "vadi"
+      },
+      {
+        "word": "seyrek",
+        "form": "seyrek"
+      },
+      {
+        "word": "arazi",
+        "form": "arazi"
+      },
+      {
+        "word": "kalıntı",
+        "form": "kalıntıları"
+      },
+      {
+        "word": "çıplak",
+        "form": "çıplak"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B008",
+    "previousText": "Cahit Arf, 1910–1997 yılları arasında yaşamış bir matematikçidir. Matematik alanındaki özgün çalışmalarıyla uluslararası alanda tanınmıştır. Araştırmalarından doğan bazı kavramların kendi adıyla anılması, bilim dünyasına yaptığı katkıların izlerinden biridir. Onun yaşamında araştırma yapmak kadar öğretmek ve bilim kurumlarının gelişmesine katkı sağlamak da önemli yer tutar.\n\nYükseköğrenimini Fransa’da tamamladıktan sonra Türkiye’de matematik öğretmenliği yaptı. İstanbul Üniversitesinde çalıştı; ardından Almanya’da doktora eğitimini tamamladı. Türkiye’ye dönerek araştırmalarını sürdürdü. Farklı ülkelerde edindiği deneyimleri, ülkesindeki bilim ve eğitim çalışmalarında değerlendirdi.\n\nArf, TÜBİTAK’ın ilk Bilim Kurulu Başkanı olarak görev yaptı ve daha sonra Orta Doğu Teknik Üniversitesinde çalıştı. Emekli olduktan sonra da bilimle bağını koparmadı. Bu yaşam çizgisi, bilimsel çalışmanın tek bir başarıdan ibaret olmadığını gösterir. Araştırma, öğretim ve kurumlara katkı, onun çalışmalarında birbirini tamamlayan alanlar oldu.",
+    "text": "Cahit Arf, 1910–1997 yılları arasında yaşamış bir matematikçidir. Matematik alanındaki özgün çalışmalarıyla uluslararası alanda tanınmıştır. Araştırmalarından doğan bazı kavramların kendi adıyla anılması, bilim dünyasına yaptığı katkıların izlerinden biridir. Onun yaşamında araştırma yapmak kadar öğretmek ve bilim kurumlarının gelişmesine katkı sağlamak da önemli yer tutar.\n\nYükseköğrenimini Fransa’da tamamladıktan sonra Türkiye’de matematik öğretmenliği yaptı. İstanbul Üniversitesinde çalıştı; ardından Almanya’da doktora eğitimini tamamladı. Türkiye’ye dönerek araştırmalarını sürdürdü. Farklı ülkelerde edindiği deneyimleri, ülkesindeki bilim ve eğitim çalışmalarında değerlendirdi.\n\nArf, TÜBİTAK’ın ilk Bilim Kurulu Başkanı olarak görev yaptı ve daha sonra Orta Doğu Teknik Üniversitesinde çalıştı. Emekli olduktan sonra da bilimle bağını koparmadı. Bu yaşam çizgisi, bilimsel çalışmanın tek bir başarıdan ibaret olmadığını gösterir. Araştırma, öğretim ve kurumlara katkı, onun çalışmalarında birbirini tamamlayan alanlar oldu.",
+    "notesPatch": {
+      "vocabulary": [
+        "özgün",
+        "kavram",
+        "katkı",
+        "deneyim",
+        "ibaret",
+        "emekli"
+      ],
+      "wordCount": 120,
+      "structure": "Kaynaklı biyografi özeti; tartışmalı ödül tarihleri veya teknik terimler eklenmedi.",
+      "limits": "Soru tasarım adayıdır. Kaynak bilgileri özetlenmiştir; matematik ön bilgisi gerektiren soru hazırlanmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Eğitim ve görev bilgileri metinde doğrudan var."
+        },
+        {
+          "component": "T.O.5.21/b",
+          "evidence": "Ana yaşam basamakları ile açıklayıcı ayrıntılar ayırt edilebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "Cahit Arf Kimdir?"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "özgün",
+        "form": "özgün"
+      },
+      {
+        "word": "kavram",
+        "form": "kavramların"
+      },
+      {
+        "word": "katkı",
+        "form": "katkı"
+      },
+      {
+        "word": "deneyim",
+        "form": "deneyimleri"
+      },
+      {
+        "word": "ibaret",
+        "form": "ibaret"
+      },
+      {
+        "word": "emekli",
+        "form": "emekli"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B009",
+    "previousText": "Okulumuzda 18 Kasım Çarşamba günü kitap değişim etkinliği yapılacaktır. Etkinlik, son dersin ardından kütüphanede gerçekleştirilecektir. Katılmak isteyen öğrenciler, okumayı tamamladıkları ve başka bir öğrencinin yararlanabileceğini düşündükleri bir kitabı yanlarında getirebilir. Kitap getirmek, etkinliğe katılmanın zorunlu koşulu değildir.\n\nGetirilen kitapların temiz ve kullanılabilir durumda olması beklenmektedir. Öğrenciler, kitapların ilk sayfasına yazılmış kişisel bilgileri etkinlikten önce kontrol etmelidir. Her kitap için küçük bir tanıtım kartı hazırlanacaktır. Kartta kitabın adı, yazarı ve okuyacak kişiye yönelik kısa bir öneri bulunmalıdır.\n\nKitaplar türlerine göre masalara yerleştirilecek ve öğrenciler seçimlerini görevli öğretmenin rehberliğinde yapacaktır. Birden fazla öğrencinin aynı kitabı istemesi durumunda birlikte uygun bir paylaşım sırası belirlenecektir. Etkinlikle ilgili sorular, sınıf temsilcileri aracılığıyla kütüphaneden sorumlu öğretmene iletilebilir.",
+    "text": "Okulumuzda 18 Kasım Çarşamba günü kitap değişim etkinliği yapılacaktır. Etkinlik, son dersin ardından kütüphanede gerçekleştirilecektir. Katılmak isteyen öğrenciler, okumayı tamamladıkları ve başka bir öğrencinin yararlanabileceğini düşündükleri bir kitabı yanlarında getirebilir. Kitap getirmek, etkinliğe katılmanın zorunlu koşulu değildir.\n\nGetirilen kitapların temiz ve kullanılabilir durumda olması beklenmektedir. Öğrenciler, kitapların ilk sayfasına yazılmış kişisel bilgileri etkinlikten önce kontrol etmelidir. Her kitap için küçük bir tanıtım kartı hazırlanacaktır. Kartta kitabın adı, yazarı ve okuyacak kişiye yönelik kısa bir öneri bulunmalıdır.\n\nKitaplar türlerine göre masalara yerleştirilecek ve öğrenciler seçimlerini görevli öğretmenin rehberliğinde yapacaktır. Birden fazla öğrencinin aynı kitabı istemesi durumunda birlikte uygun bir paylaşım sırası belirlenecektir. Etkinlikle ilgili sorular, sınıf temsilcileri aracılığıyla kütüphaneden sorumlu öğretmene iletilebilir.",
+    "notesPatch": {
+      "vocabulary": [
+        "zorunlu",
+        "koşul",
+        "rehberlik",
+        "temsilci",
+        "aracılık",
+        "kişisel"
+      ],
+      "wordCount": 111,
+      "structure": "Amaç, hedef kitle, koşullar ve iletişim yolu içeren işlevsel etkinlik metni.",
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Yer, zaman ve katılım koşulları açıkça belirtiliyor."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Katılım, hazırlık ve kitap seçimi aşamaları bağlantılı."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Özgün kurmaca etkinlik metni; gerçek okul etkinliği değildir.",
+      "sourceTitle": "Kurmaca okul duyurusu"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "zorunlu",
+        "form": "zorunlu"
+      },
+      {
+        "word": "koşul",
+        "form": "koşulu"
+      },
+      {
+        "word": "rehberlik",
+        "form": "rehberliğinde"
+      },
+      {
+        "word": "temsilci",
+        "form": "temsilcileri"
+      },
+      {
+        "word": "aracılık",
+        "form": "aracılığıyla"
+      },
+      {
+        "word": "kişisel",
+        "form": "kişisel"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B010",
+    "previousText": "Tohumların gelişimini izlemek için bir gözlem defteri hazırlayın. Önce saksınıza bir ad verin ve ekim tarihini defterin ilk sayfasına yazın. Aynı sayfada tohumun adını ve saksının bulunduğu yeri belirtin. Günlük kayıtlarınız için tarih, gördükleriniz ve yaptıklarınız başlıklarını taşıyan üç bölüm ayırın.\n\nHer gün mümkün olduğunca aynı saatte saksıyı inceleyin. Gördüğünüz değişimi kısa cümlelerle yazın. Henüz bir değişiklik yoksa bunu da kaydedin. Sulama yaptıysanız yaptığınız işlemi ayrı bölümde belirtin. Gözleminizle tahmininizi birbirine karıştırmayın: gördüğünüz şeyi kayıt bölümüne, olası gelişmeye ilişkin düşüncenizi tahmin bölümüne yazın.\n\nBir hafta sonunda kayıtlarınızı tarih sırasına göre okuyun. İlk gün ile son gün arasındaki farkları belirleyin. En belirgin değişimi seçip kısa bir sonuç paragrafı hazırlayın. Defterinizde bulunmayan bir ayrıntıyı sonuç bölümüne eklemeyin. Arkadaşınızın gözlemi farklıysa onun kaydını kendi kaydınızın yerine geçirmekten kaçının.",
+    "text": "Tohumların gelişimini izlemek için bir gözlem defteri hazırlayın. Önce saksınıza bir ad verin ve ekim tarihini defterin ilk sayfasına yazın. Aynı sayfada tohumun adını ve saksının bulunduğu yeri belirtin. Günlük kayıtlarınız için tarih, gördükleriniz ve yaptıklarınız başlıklarını taşıyan üç bölüm ayırın.\n\nHer gün mümkün olduğunca aynı saatte saksıyı inceleyin. Gördüğünüz değişimi kısa cümlelerle yazın. Henüz bir değişiklik yoksa bunu da kaydedin. Sulama yaptıysanız yaptığınız işlemi ayrı bölümde belirtin. Gözleminizle tahmininizi birbirine karıştırmayın: gördüğünüz şeyi kayıt bölümüne, olası gelişmeye ilişkin düşüncenizi tahmin bölümüne yazın.\n\nBir hafta sonunda kayıtlarınızı tarih sırasına göre okuyun. İlk gün ile son gün arasındaki farkları belirleyin. En belirgin değişimi seçip kısa bir sonuç paragrafı hazırlayın. Defterinizde bulunmayan bir ayrıntıyı sonuç bölümüne eklemeyin. Arkadaşınızın gözlemi farklıysa onun kaydını kendi kaydınızın yerine geçirmekten kaçının.",
+    "notesPatch": {
+      "vocabulary": [
+        "gözlem",
+        "tahmin",
+        "belirgin",
+        "kaydetmek",
+        "olası",
+        "ayrıntı"
+      ],
+      "wordCount": 125,
+      "structure": "Sıralı işlem ve gözlem-tahmin ayrımı içeren yönerge.",
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Yapılması istenen işlemler açıkça sıralanıyor."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Günlük kayıtlar ve sonuç paragrafı bağlantılı."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Özgün etkinlik metni; kaynak makaleden alınmamıştır.",
+      "sourceTitle": "Kurmaca gözlem yönergesi"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "gözlem",
+        "form": "gözlem"
+      },
+      {
+        "word": "tahmin",
+        "form": "tahmininizi"
+      },
+      {
+        "word": "belirgin",
+        "form": "belirgin"
+      },
+      {
+        "word": "kaydetmek",
+        "form": "kaydedin"
+      },
+      {
+        "word": "olası",
+        "form": "olası"
+      },
+      {
+        "word": "ayrıntı",
+        "form": "ayrıntıyı"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B011",
+    "previousText": "Konu: Sınıfımızın kütüphane ziyareti hakkında. Sayın Kütüphane Görevlisi, beşinci sınıf öğrencileri olarak kütüphanenizi ziyaret etmek istiyoruz. Ziyaretimizde kitapların nasıl düzenlendiğini öğrenmeyi ve katalogdan kitap aramayı denemeyi amaçlıyoruz. Bu nedenle yalnız rafları gezmek yerine, kısa bir tanıtımın ardından uygulama yapabileceğimiz bir program hazırlamak istiyoruz.\n\nSınıfımız için gelecek hafta salı veya perşembe öğleden sonra uygun olabilir. Sizin çalışma düzeninize göre bu iki seçenekten birini belirleyebiliriz. Ziyaret süresinin yaklaşık kırk dakika olması planlanmaktadır. Grup hâlinde katılım için önceden bildirmemiz gereken öğrenci sayısı veya hazırlamamız gereken bir belge varsa bilgi vermenizi rica ederiz.\n\nUygun gün ve saati bildirdiğinizde öğretmenimizle birlikte hazırlıklarımızı tamamlayacağız. Ayrıca öğrencilerin uygulama sırasında kullanabilecekleri örnek katalog kartları bulunup bulunmadığını öğrenmek isteriz. Zaman ayırdığınız için teşekkür ederiz. Saygılarımızla, Beşinci Sınıf Kitap Kulübü. Bu yazışma, ziyaret talebimizi iletmek için hazırlanmıştır.",
+    "text": "Konu: Sınıfımızın kütüphane ziyareti hakkında. Sayın Kütüphane Görevlisi, beşinci sınıf öğrencileri olarak kütüphanenizi ziyaret etmek istiyoruz. Ziyaretimizde kitapların nasıl düzenlendiğini öğrenmeyi ve katalogdan kitap aramayı denemeyi amaçlıyoruz. Bu nedenle yalnız rafları gezmek yerine, kısa bir tanıtımın ardından uygulama yapabileceğimiz bir program hazırlamak istiyoruz.\n\nSınıfımız için gelecek hafta salı veya perşembe öğleden sonra uygun olabilir. Sizin çalışma düzeninize göre bu iki seçenekten birini belirleyebiliriz. Ziyaret süresinin yaklaşık kırk dakika olması planlanmaktadır. Grup hâlinde katılım için önceden bildirmemiz gereken öğrenci sayısı veya hazırlamamız gereken bir belge varsa bilgi vermenizi rica ederiz.\n\nUygun gün ve saati bildirdiğinizde öğretmenimizle birlikte hazırlıklarımızı tamamlayacağız. Ayrıca öğrencilerin uygulama sırasında kullanabilecekleri örnek katalog kartları bulunup bulunmadığını öğrenmek isteriz. Zaman ayırdığınız için teşekkür ederiz. Saygılarımızla, Beşinci Sınıf Kitap Kulübü.",
+    "notesPatch": {
+      "vocabulary": [
+        "katalog",
+        "uygulama",
+        "katılım",
+        "seçenek",
+        "yaklaşık",
+        "rica"
+      ],
+      "wordCount": 120,
+      "structure": "Konu, hitap, amaç, ayrıntı ve kapanış içeren yazışma.",
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
+      "candidates": [
+        {
+          "component": "T.Y.5.1/b",
+          "evidence": "Hitap, talep, teşekkür ve kapanış birlikte incelenebilir."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Amaç, alternatif tarihler ve istenen bilgiler açıkça verilmiş."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Özgün kurmaca etkinlik metni; gönderilmiş e-posta değildir.",
+      "sourceTitle": "Kurmaca yazışma örneği"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "katalog",
+        "form": "katalogdan"
+      },
+      {
+        "word": "uygulama",
+        "form": "uygulama"
+      },
+      {
+        "word": "katılım",
+        "form": "katılım"
+      },
+      {
+        "word": "seçenek",
+        "form": "seçenekten"
+      },
+      {
+        "word": "yaklaşık",
+        "form": "yaklaşık"
+      },
+      {
+        "word": "rica",
+        "form": "rica"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B012",
+    "previousText": "Sevgili Deniz, son mektubunda yeni bir kitap seçmekte zorlandığını yazmıştın. Ben de geçen hafta okuduğum bir kitabı sana anlatmak istedim. Kitapta bir grup çocuk, kasabalarındaki eski bir binanın ne amaçla kullanıldığını araştırıyor. Başlangıçta birbirinden ayrı görünen küçük ayrıntılar, ilerleyen bölümlerde bir araya geliyor.\n\nBu kitabı sana önermemin nedeni yalnız merak uyandırması değil. Kahramanlar bir sonuca hemen atlamak yerine buldukları bilgileri karşılaştırıyor. Bazen ilk düşündüklerinin yanlış olduğunu fark ediyorlar. Sen de okurken kendi tahminlerini küçük bir kâğıda yazabilirsin. Sonra yeni bilgiler geldiğinde düşüncendeki değişimi görmek eğlenceli olabilir.\n\nKitabın sonunu anlatmayacağım; çünkü araştırmanın nasıl sonuçlandığını kendin keşfetmeni isterim. Eğer okursan en çok hangi ayrıntının dikkatini çektiğini bana yaz. Aynı olaya farklı gözlerle bakıp bakmadığımızı merak ediyorum. Bir sonraki mektubunda senin de bana bir kitap önermeni bekliyorum. Sevgilerimle, Ece.",
+    "text": "Sevgili Deniz, son mektubunda yeni bir kitap seçmekte zorlandığını yazmıştın. Ben de geçen hafta okuduğum bir kitabı sana anlatmak istedim. Kitapta bir grup çocuk, kasabalarındaki eski bir binanın ne amaçla kullanıldığını araştırıyor. Başlangıçta birbirinden ayrı görünen küçük ayrıntılar, ilerleyen bölümlerde bir araya geliyor.\n\nBu kitabı sana önermemin nedeni yalnız merak uyandırması değil. Kahramanlar bir sonuca hemen atlamak yerine buldukları bilgileri karşılaştırıyor. Bazen ilk düşündüklerinin yanlış olduğunu fark ediyorlar. Sen de okurken kendi tahminlerini küçük bir kâğıda yazabilirsin. Sonra yeni bilgiler geldiğinde düşüncendeki değişimi görmek eğlenceli olabilir.\n\nKitabın sonunu anlatmayacağım; çünkü araştırmanın nasıl sonuçlandığını kendin keşfetmeni isterim. Eğer okursan en çok hangi ayrıntının dikkatini çektiğini bana yaz. Aynı olaya farklı gözlerle bakıp bakmadığımızı merak ediyorum. Bir sonraki mektubunda senin de bana bir kitap önermeni bekliyorum. Sevgilerimle, Ece.",
+    "notesPatch": {
+      "vocabulary": [
+        "tahmin",
+        "ayrıntı",
+        "kahraman",
+        "kasaba",
+        "keşfetmek",
+        "araştırmak"
+      ],
+      "wordCount": 126,
+      "structure": "Kişisel yazışmada öneri ve gerekçelendirme.",
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
+      "candidates": [
+        {
+          "component": "T.Y.5.1/b",
+          "evidence": "Muhataba uygun hitap ve kapanış incelenebilir."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Önerinin gerekçesi açıkça belirtilmiş."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Özgün kurmaca etkinlik metni; adı verilmeyen kitap da kurmacadır.",
+      "sourceTitle": "Kurmaca mektup etkinliği"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "tahmin",
+        "form": "tahminlerini"
+      },
+      {
+        "word": "ayrıntı",
+        "form": "ayrıntılar"
+      },
+      {
+        "word": "kahraman",
+        "form": "kahramanlar"
+      },
+      {
+        "word": "kasaba",
+        "form": "kasabalarındaki"
+      },
+      {
+        "word": "keşfetmek",
+        "form": "keşfetmeni"
+      },
+      {
+        "word": "araştırmak",
+        "form": "araştırıyor"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-S001",
+    "previousText": "İncecikten bir kar yağar\nTozar elif elif deye\nDeli gönül abtal olmuş\nGezer elif elif deye\n\nElif’in uğru nakışlı\nYavru balaban bakışlı\nYaylâ çiçeği kokuşlu\nKokar elif elif deye",
+    "text": "İncecikten bir kar yağar\nTozar elif elif deye\nDeli gönül abtal olmuş\nGezer elif elif deye\n\nElif’in uğru nakışlı\nYavru balaban bakışlı\nYaylâ çiçeği kokuşlu\nKokar elif elif deye",
+    "notesPatch": {
+      "vocabulary": [
+        "tozmak",
+        "gönül",
+        "nakışlı",
+        "balaban",
+        "kokuşlu"
+      ],
+      "wordCount": 29,
+      "structure": "Semai; iki dörtlük, sekiz dize, 8’li hece. Yinelenen sözler ve doğa imgeleri.",
+      "limits": "Kaynak varyantındaki deye ve abtal sözcükleri ölçüyü korumak için değiştirilmedi. Abtal burada aptal diye yorumlanmamalı; tarihî dervişlik/aşk bağlamı açıklanmalı. Balaban bir kuş adıdır. Uğru kelimesinin bu varyanttaki anlamı kesinleştirilmeden sözcük sorusu yazılmamalı. Kafiye veya hece kuralı ezberi, programın öğrenme çıktıları dışında bağımsız hedef yapılmaz. Eski veya kültüre özgü sözcüklerde bağlam yeterli değilse sözlük desteği gerekir; her aday yalnız tahminle ölçülmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dize ve dörtlükler biçimi bozulmadan veriliyor."
+        },
+        {
+          "component": "T.O.5.17/b",
+          "evidence": "Elif elif deye tekrarının şiirsel söyleyişe katkısı açıklanabilir."
+        },
+        {
+          "component": "T.O.5.19/b",
+          "evidence": "Gönlün gezmesi gibi mecazlı anlatımların etkisi sınıf kapsamına göre incelenebilir."
+        }
+      ],
+      "readiness": "İki tam dörtlükten oluşan seçki; şiirin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Şiirin ilk iki dörtlüğü seçildi; dizeler yeniden yazılmadı. Tarihî şiir metni kullanıldı; modern beste veya kayıt alınmadı. Kaynak varyantının yazımı korunup düz apostrof tipografik apostrofa çevrildi.",
+      "sourceTitle": "İncecikten Bir Kar Yağar"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "tozmak",
+        "form": "Tozar"
+      },
+      {
+        "word": "gönül",
+        "form": "gönül"
+      },
+      {
+        "word": "nakışlı",
+        "form": "nakışlı"
+      },
+      {
+        "word": "balaban",
+        "form": "balaban"
+      },
+      {
+        "word": "kokuşlu",
+        "form": "kokuşlu"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-S001",
+    "previousText": "İncecikten bir kar yağar\nTozar Elif Elif diye\nDeli gönül abdal olmuş\nGezer Elif Elif diye\n\nElif’in uğru nakışlı\nYavru balaban bakışlı\nYaylâ çiçeği kokuşlu\nKokar Elif Elif diye",
+    "text": "İncecikten bir kar yağar\nTozar Elif Elif diye\nDeli gönül abdal olmuş\nGezer Elif Elif diye\n\nElif’in uğru nakışlı\nYavru balaban bakışlı\nYaylâ çiçeği kokuşlu\nKokar Elif Elif diye",
+    "notesPatch": {
+      "vocabulary": [
+        "tozmak",
+        "gönül",
+        "nakışlı",
+        "balaban",
+        "kokuşlu"
+      ],
+      "wordCount": 29,
+      "structure": "Semai; iki dörtlük, sekiz dize, 8’li hece. Yinelenen sözler ve doğa imgeleri.",
+      "limits": "Kaynak varyantındaki deye ve abtal sözcükleri ölçüyü korumak için değiştirilmedi. Abtal burada aptal diye yorumlanmamalı; tarihî dervişlik/aşk bağlamı açıklanmalı. Balaban bir kuş adıdır. Uğru kelimesinin bu varyanttaki anlamı kesinleştirilmeden sözcük sorusu yazılmamalı. Kafiye veya hece kuralı ezberi, programın öğrenme çıktıları dışında bağımsız hedef yapılmaz. Eski veya kültüre özgü sözcüklerde bağlam yeterli değilse sözlük desteği gerekir; her aday yalnız tahminle ölçülmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dize ve dörtlükler biçimi bozulmadan veriliyor."
+        },
+        {
+          "component": "T.O.5.17/b",
+          "evidence": "Elif elif deye tekrarının şiirsel söyleyişe katkısı açıklanabilir."
+        },
+        {
+          "component": "T.O.5.19/b",
+          "evidence": "Gönlün gezmesi gibi mecazlı anlatımların etkisi sınıf kapsamına göre incelenebilir."
+        }
+      ],
+      "readiness": "İki tam dörtlükten oluşan seçki; şiirin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Şiirin ilk iki dörtlüğü seçildi; dizeler yeniden yazılmadı. Tarihî şiir metni kullanıldı; modern beste veya kayıt alınmadı. Kaynak varyantının yazımı korunup düz apostrof tipografik apostrofa çevrildi.",
+      "sourceTitle": "İncecikten Bir Kar Yağar"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "tozmak",
+        "form": "Tozar"
+      },
+      {
+        "word": "gönül",
+        "form": "gönül"
+      },
+      {
+        "word": "nakışlı",
+        "form": "nakışlı"
+      },
+      {
+        "word": "balaban",
+        "form": "balaban"
+      },
+      {
+        "word": "kokuşlu",
+        "form": "kokuşlu"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-S002",
+    "previousText": "Çocuktum, ufacıktım,\nTop oynadım acıktım,\nBuldum yerde bir erik,\nKaptı bir Ala Geyik.\n\nGeyik kaçtı ormana,\nBindim bir akdoğana.\nDoğan, yolu şaşırdı,\nKaf Dağından aşırdı.\n\nAttı beni bir göle;\nGölden çıktım bir çöle,\nÇölde buldum izini,\nKoştum, tuttum dizini.",
+    "text": "Çocuktum, ufacıktım,\nTop oynadım acıktım,\nBuldum yerde bir erik,\nKaptı bir Ala Geyik.\n\nGeyik kaçtı ormana,\nBindim bir akdoğana.\nDoğan, yolu şaşırdı,\nKaf Dağından aşırdı.\n\nAttı beni bir göle;\nGölden çıktım bir çöle,\nÇölde buldum izini,\nKoştum, tuttum dizini.",
+    "notesPatch": {
+      "vocabulary": [
+        "ala",
+        "kapmak",
+        "şaşırmak",
+        "aşırmak",
+        "iz",
+        "akdoğan"
+      ],
+      "wordCount": 39,
+      "structure": "Üç dörtlüklük, on iki dizelik seçme bölüm; 7’li hece. Öyküleyici şiir ve masalsı olay akışı.",
+      "limits": "Tam şiir değil başlangıç bölümüdür. Sonuç sorusu, gösterilmeyen devamdan cevap beklememeli. Kaf Dağı masal motifi olarak açıklanmalı. İlkokul etkinliği kopyalanmadı; yalnız kamu malı şiirin kaynakta basılmış bölümü seçildi. Eski veya kültüre özgü sözcüklerde bağlam yeterli değilse sözlük desteği gerekir; her aday yalnız tahminle ölçülmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dize ve dörtlük düzeni korunmuştur."
+        },
+        {
+          "component": "T.O.5.17/b",
+          "evidence": "Kısa dizeler ve ses benzerlikleri hareketli olay akışını destekliyor."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Anlatıcı, geyik ve yolculuğun basamakları şiirde izlenebilir."
+        }
+      ],
+      "readiness": "Üç tam dörtlükten oluşan başlangıç seçkisi; şiirdeki olayın sonucu bu bölümde yoktur. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "MEB kaynağında kısaltılmış olarak basılmış ilk on iki dize alındı; dört dizelik gruplar hâlinde sunuldu. Sözcükler ve dize sırası değiştirilmedi.",
+      "sourceTitle": "Güzel Konuşma, s. 99 — Ala Geyik (kısaltılmış)"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ala",
+        "form": "Ala"
+      },
+      {
+        "word": "kapmak",
+        "form": "kaptı"
+      },
+      {
+        "word": "şaşırmak",
+        "form": "şaşırdı"
+      },
+      {
+        "word": "aşırmak",
+        "form": "aşırdı"
+      },
+      {
+        "word": "iz",
+        "form": "izini"
+      },
+      {
+        "word": "akdoğan",
+        "form": "akdoğana"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O011",
+    "previousText": "Büyük bir yenilgiden sonra Kıyan ile Negüz, aileleriyle birlikte güvenli bir yer aradı. Yanlarına hayvanlarını ve eşyalarını alarak sarp kayalarla çevrili bir yere sığındılar. Ergenekon adını verdikleri bu yerde yaşamlarını yeniden kurdular. Dışarıdaki tehlikelerden uzak kalabildikleri bu yurt, yıllar boyunca onların barınağı oldu.\n\nZaman geçtikçe aileler çoğaldı. Başlangıçta kendilerine yeten yer artık dar geliyordu. Yaşamlarını sürdürmek için yeni yurtlara ulaşmaları gerekiyordu; ancak onları koruyan kayalar aynı zamanda dışarı çıkmalarını engelliyordu. Böylece güvenli bir yere yerleşmekle başlayan anlatıda, o yerden çıkabilmek yeni bir sorun hâline geldi.\n\nKayalar arasında bulunan demir damarını eriterek bir geçit açtılar. Aileler bu yoldan dışarı çıkıp yeni yurtlara ulaştı.",
+    "text": "Büyük bir yenilgiden sonra Kıyan ile Negüz, aileleriyle birlikte güvenli bir yer aradı. Yanlarına hayvanlarını ve eşyalarını alarak sarp kayalarla çevrili bir yere sığındılar. Ergenekon adını verdikleri bu yerde yaşamlarını yeniden kurdular. Dışarıdaki tehlikelerden uzak kalabildikleri bu yurt, yıllar boyunca onların barınağı oldu.\n\nZaman geçtikçe aileler çoğaldı. Başlangıçta kendilerine yeten yer artık dar geliyordu. Yaşamlarını sürdürmek için yeni yurtlara ulaşmaları gerekiyordu; ancak onları koruyan kayalar aynı zamanda dışarı çıkmalarını engelliyordu.\n\nKayalar arasında bulunan demir damarını eriterek bir geçit açtılar. Aileler bu yoldan dışarı çıkıp yeni yurtlara ulaştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "sarp",
+        "yenilgi",
+        "yurt",
+        "barınak",
+        "geçit",
+        "sığınmak"
+      ],
+      "wordCount": 87,
+      "structure": "Sığınma, çoğalma, yeni sorun ve çıkış; destan özeti.",
+      "limits": "Destanın tarihsel ayrıntıları kesin tarih bilgisi gibi sorulmaz. Anlatı kültürel miras örneğidir. Teknik bir demir eritme deneyi veya uygulanabilir işlem tarifi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Koruyucu kayaların sonradan engel oluşu olay akışını etkiliyor."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Sığınma, çoğalma ve çıkış bölümleri neden-sonuçla bağlanıyor."
+        },
+        {
+          "component": "T.Y.5.10/c",
+          "evidence": "Temel olaylar zaman sırasıyla kısa özetlenebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Destan — Ergenekon Destanı bölümü"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "sarp",
+        "form": "sarp"
+      },
+      {
+        "word": "yenilgi",
+        "form": "yenilgiden"
+      },
+      {
+        "word": "yurt",
+        "form": "yurt"
+      },
+      {
+        "word": "barınak",
+        "form": "barınağı"
+      },
+      {
+        "word": "geçit",
+        "form": "geçit"
+      },
+      {
+        "word": "sığınmak",
+        "form": "sığındılar"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O012",
+    "previousText": "Oğuz Kağan büyük bir kurultay topladı. Toplantı için kurulan düzenin sağ ve sol yanlarına yüksek direkler diktirdi. Sağdaki direğin üzerine altın bir tavuk yerleştirildi; altına ak bir koyun bağlandı. Soldaki direğin üzerinde ise gümüş bir tavuk vardı ve dibine kara bir koyun bağlanmıştı.\n\nBozoklar kurultayın sağ yanına, Üçoklar sol yanına oturdu. Toplanan boylar aynı toplantının içindeydi; ancak oturdukları yerler birbirinden ayrılıyordu. Direkler, renkler ve hayvanlar bu düzenin gözle görülebilen işaretleriydi. Böylece toplantıda yalnız kimlerin bulunduğu değil, hangi grubun nerede yer aldığı da belirginleşiyordu.",
+    "text": "Oğuz Kağan büyük bir kurultay topladı. Toplantı için kurulan düzenin sağ ve sol yanlarına yüksek direkler diktirdi. Sağdaki direğin üzerine altın bir tavuk yerleştirildi; altına ak bir koyun bağlandı. Soldaki direğin üzerinde ise gümüş bir tavuk vardı ve dibine kara bir koyun bağlanmıştı.\n\nBozoklar kurultayın sağ yanına, Üçoklar sol yanına oturdu. Toplanan boylar aynı toplantının içindeydi; ancak oturdukları yerler birbirinden ayrılıyordu. Direkler, renkler ve hayvanlar bu düzenin gözle görülebilen işaretleriydi. Böylece toplantıda yalnız kimlerin bulunduğu değil, hangi grubun nerede yer aldığı da belirginleşiyordu.",
+    "notesPatch": {
+      "vocabulary": [
+        "kurultay",
+        "boy",
+        "ak",
+        "kara",
+        "direk",
+        "belirginleşmek"
+      ],
+      "wordCount": 83,
+      "structure": "Kurultay bölümünün kısa özeti; iki grubun düzeni ve simgeler.",
+      "limits": "Bütün destan değil kurultay bölümüdür. Eski sınıflandırmalar günümüz insanlarının üstünlüğü/aşağılığı gibi yorumlanmaz. Tarih veya sembol bilgisi dışarıdan beklenmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Grupların yeri ve işaretler doğrudan belirtiliyor."
+        },
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Sağ ve soldaki düzenin farklılıkları bulunabilir."
+        },
+        {
+          "component": "T.Y.5.7/c",
+          "evidence": "İki tarafın farklarını açıklayan karşılaştırma yazısı hazırlanabilir."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Fikret Türkmen — Oğuzların İdari Yapı ve Boy Teşkilatlarında Dikotomik Özellik"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "kurultay",
+        "form": "kurultay"
+      },
+      {
+        "word": "boy",
+        "form": "boylar"
+      },
+      {
+        "word": "ak",
+        "form": "ak"
+      },
+      {
+        "word": "kara",
+        "form": "kara"
+      },
+      {
+        "word": "direk",
+        "form": "direkler"
+      },
+      {
+        "word": "belirginleşmek",
+        "form": "belirginleşiyordu"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O013",
+    "previousText": "Bayındır Han, Oğuz beylerini bir ziyafette bir araya getirirdi. Dirse Han’ın oğlu da anlatıda yiğitliğiyle dikkat çeken bir çocuktu. Meydandaki boğayla karşılaşmasında gösterdiği cesaretin ardından beyler onun çevresinde toplandı. Başarısını beğendiler ve Dede Korkut’un gelerek çocuğa bir ad vermesini istediler.\n\nDede Korkut, çocuğu babasının yanına götürdü. Dirse Han’a oğlunun erdemini ve yiğitliğini anlattı. Ona beylik, at ve güzel giysiler verilmesini istedi.\n\nDede Korkut, boğayla karşılaşmasından dolayı çocuğa Boğaç adını verdi. Dirse Han da oğluna beylik verdi.",
+    "text": "Bayındır Han, Oğuz beylerini bir ziyafette bir araya getirirdi. Dirse Han’ın oğlu da yiğitliğiyle dikkat çeken bir çocuktu. Meydandaki boğayla karşılaşmasında gösterdiği cesaretin ardından beyler onun çevresinde toplandı. Başarısını beğendiler ve Dede Korkut’un gelerek çocuğa bir ad vermesini istediler.\n\nDede Korkut, çocuğu babasının yanına götürdü. Dirse Han’a oğlunun erdemini ve yiğitliğini anlattı. Ona beylik, at ve güzel giysiler verilmesini istedi.\n\nDede Korkut, boğayla karşılaşmasından dolayı çocuğa Boğaç adını verdi. Dirse Han da oğluna beylik verdi.",
+    "notesPatch": {
+      "vocabulary": [
+        "ziyafet",
+        "yiğitlik",
+        "erdem",
+        "beylik",
+        "cesaret"
+      ],
+      "wordCount": 75,
+      "structure": "Boğaç Han anlatısının ad verme sahnesinden özet; davranış-ad ilişkisi.",
+      "limits": "Dede Korkut hikâyeleri genel olarak efsane diye etiketlenmez; destansı hikâye olarak kaydedildi. Metin bir sahnenin özetidir. Sonraki kıskançlık ve yaralanma bölümleri bu sürümde yoktur.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Çocuğun davranışı, ad verilmesi ve topluluktaki yeri ilişkili."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Dede Korkut’un ve babanın yaptığı işler açıkça belirtiliyor."
+        },
+        {
+          "component": "T.Y.5.9/c",
+          "evidence": "Ad verme sahnesi çocuğun bakış açısından yeniden anlatılabilir."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Türk Dili ve Edebiyatı 10, Beceri Temelli, s. 127 — Dirse Han Oğlu Boğaç Han"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ziyafet",
+        "form": "ziyafette"
+      },
+      {
+        "word": "yiğitlik",
+        "form": "yiğitliğiyle"
+      },
+      {
+        "word": "erdem",
+        "form": "erdemini"
+      },
+      {
+        "word": "beylik",
+        "form": "beylik"
+      },
+      {
+        "word": "cesaret",
+        "form": "cesaretin"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O014",
+    "previousText": "Yusuf, atların özelliklerini iyi bilen bir seyisti. Gösterişli görünmeyen bir tayın ileride iyi bir at olabileceğini fark etmişti. Bolu Beyi tayı beğenmediğinde ise Yusuf ile oğlu Ruşen Ali, onun yetişmesiyle kendileri ilgilendi. Tayın o günkü görünüşüyle gelecekteki gücü arasında henüz kimsenin kolayca göremediği bir fark vardı.\n\nBaba ile oğul, tayı uzun süre eğitti. Yıllar geçtikçe hayvan güçlü bir ata dönüştü. Hızla koşuyor, çeviklikle sıçrıyor ve kendisine öğretilen hareketleri yapıyordu. Yusuf’un başlangıçta gördüğü yetenek, bakım ve eğitimle belirginleşmişti. Ruşen Ali de bu yıllarda büyümüş ve güçlü bir delikanlı olmuştu.",
+    "text": "Yusuf, atların özelliklerini iyi bilen bir seyisti. Gösterişli görünmeyen bir tayın ileride iyi bir at olabileceğini fark etmişti. Bolu Beyi tayı beğenmediğinde ise Yusuf ile oğlu Ruşen Ali, onun yetişmesiyle kendileri ilgilendi. Tayın o günkü görünüşüyle gelecekteki gücü arasında henüz kimsenin kolayca göremediği bir fark vardı.\n\nBaba ile oğul, tayı uzun süre eğitti. Yıllar geçtikçe hayvan güçlü bir ata dönüştü. Hızla koşuyor, çeviklikle sıçrıyor ve kendisine öğretilen hareketleri yapıyordu. Yusuf’un başlangıçta gördüğü yetenek, bakım ve eğitimle belirginleşmişti. Ruşen Ali de bu yıllarda büyümüş ve güçlü bir delikanlı olmuştu.",
+    "notesPatch": {
+      "vocabulary": [
+        "seyis",
+        "tay",
+        "çeviklik",
+        "gösterişli",
+        "yetenek",
+        "belirginleşmek"
+      ],
+      "wordCount": 88,
+      "structure": "Halk hikâyesinin atın yetişmesi bölümünden özet.",
+      "limits": "Tam hikâye değildir. Önceki cezalandırma ve sonraki çatışma ayrıntıları alınmadı. Kaynakta Köroğlu’nun bütün serüvenlerini kapsayan tek bir değişmez sürüm olduğu varsayılmaz. Önceki cezalandırma sahnesi alınmadığından bu kısa sürüm hikâyenin tam başlangıcı olarak değerlendirilmemelidir.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Tayın yetişmesi ile kahramanın büyümesi aynı süreçte ilerliyor."
+        },
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Tayın ilk ve sonraki özellikleri karşılaştırılabilir."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Seçilmiş bölümün olayları sıralı özetlenebilir."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Köroğlu ve Bolu Beyi — Kırat’ın yetişmesi bölümü"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "seyis",
+        "form": "seyisti"
+      },
+      {
+        "word": "tay",
+        "form": "tayın"
+      },
+      {
+        "word": "çeviklik",
+        "form": "çeviklikle"
+      },
+      {
+        "word": "gösterişli",
+        "form": "gösterişli"
+      },
+      {
+        "word": "yetenek",
+        "form": "yetenek"
+      },
+      {
+        "word": "belirginleşmek",
+        "form": "belirginleşmişti"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O015",
+    "previousText": "Bir baba, yedi çocuğuna kendisini ne kadar sevdiklerini sordu. Çocuklarının bazıları bal, bazıları şeker ve pekmez kadar sevdiklerini söyledi. En küçük iki çocuk ise tuz kadar sevdiklerini anlattı. Baba bu cevabı değersiz buldu ve iki çocuğunu ormana götürüp orada bıraktı.\n\nEve dönüş yolunu bulamayan kardeşler ormanda ilerledi. Erkek çocuk, su içtiği bir izin ardından geyiğe dönüştü. Kız kardeşi bir çeşmenin yanındaki kavak ağacına çıktı. Onu indirmeye çalışanlar ağacı kesmeye uğraştı; fakat geyik olan kardeşi gelip ağacı yeniden bütünleştirdi. Sonunda yaşlı bir kadının sözüyle ağaç eğildi ve kız aşağı indi.\n\nKız, sonrasında varlıklı bir aileye gelin oldu. Babası onu ararken yeniden karşılaştılar. Kızın bulunduğu aile, yoksul babaya bir çift öküz verdi. Baba evine döndüğünde, tuz kadar sevdiğini söyleyen çocuğunun yardımını düşünüyordu. Başlangıçta küçümsediği cevabın değerini, yaşananların ardından başka türlü görmeye başladı.",
+    "text": "Bir baba, yedi çocuğuna kendisini ne kadar sevdiklerini sordu. Çocuklarının bazıları bal, bazıları şeker ve pekmez kadar sevdiklerini söyledi. En küçük iki çocuk ise tuz kadar sevdiklerini anlattı. Baba bu cevabı değersiz buldu ve iki çocuğunu ormana götürüp orada bıraktı.\n\nEve dönüş yolunu bulamayan kardeşler ormanda ilerledi. Erkek çocuk, su içtiği bir izin ardından geyiğe dönüştü. Kız kardeşi bir çeşmenin yanındaki kavak ağacına çıktı. Onu indirmeye çalışanlar ağacı kesmeye uğraştı; fakat geyik olan kardeşi gelip ağacı yeniden bütünleştirdi. Sonunda yaşlı bir kadının sözüyle ağaç eğildi ve kız aşağı indi.\n\nKız, sonrasında varlıklı bir aileye gelin oldu. Babası onu ararken yeniden karşılaştılar. Kızın bulunduğu aile, yoksul babaya bir çift öküz verdi. Baba evine döndüğünde, tuz kadar sevdiğini söyleyen çocuğunun yardımını düşünüyordu. Başlangıçta küçümsediği cevabın değerini, yaşananların ardından başka türlü görmeye başladı.",
+    "notesPatch": {
+      "vocabulary": [
+        "pekmez",
+        "kavak",
+        "varlıklı",
+        "yoksul",
+        "küçümsemek",
+        "eğilmek"
+      ],
+      "wordCount": 130,
+      "structure": "Yerel masal özeti; yanlış değerlendirme, olağanüstü olaylar ve değişen görüş.",
+      "limits": "Yerel varyant korunmuştur; başka Tuz Kadar Sevgi sürümlerindeki tuzsuz yemek sahnesi eklenmedi. Çocukların ormanda bırakılması olumlu davranış diye sunulmaz. Kaynakta erkek kardeşin tekrar insana dönüşmesi anlatılmadığından böyle bir son eklenmedi.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Başlangıçtaki cevap ile babanın sondaki düşüncesi ilişkili."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Sevginin ifade edilişi ile davranıştaki karşılığı birlikte yorumlanabilir."
+        },
+        {
+          "component": "T.Y.5.9/c",
+          "evidence": "Babanın değişen görüşü farklı bakış açısıyla anlatılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Anonim masalın Havza varyantından üç kısa paragraflık özet; çağdaş cümleleri birebir kopyalanmadı. Öğretmen değerlendirmeleri metin gövdesinden ayrılarak yalnız açıklama alanlarında tutuldu.",
+      "sourceTitle": "Masallar — Bir Adam ve 7 Evladı"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "pekmez",
+        "form": "pekmez"
+      },
+      {
+        "word": "kavak",
+        "form": "kavak"
+      },
+      {
+        "word": "varlıklı",
+        "form": "varlıklı"
+      },
+      {
+        "word": "yoksul",
+        "form": "yoksul"
+      },
+      {
+        "word": "küçümsemek",
+        "form": "küçümsediği"
+      },
+      {
+        "word": "eğilmek",
+        "form": "eğildi"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O016",
+    "previousText": "Kütahya yöresinde anlatılan bir efsaneye göre yaşlı bir kadınla sarı saçlı kızı, kayalık bir yerde yaşardı. Kızın çok sevdiği sarı bir ineği vardı. Onun yemini ve suyunu kendi eliyle verirdi. Bir gece ineğine saman götürdüğünde kayaların derinliklerinden gelen bir uğultu duydu.\n\nKız, sesin kendisine seslendiğini fark edince korktu ve annesinin yanına koştu. Olanları anlattı; fakat ikisi de bu görünmeyen sesin ne olduğunu anlayamadı. Sabah olunca çevreyi aradılar. Gündüz yaptıkları araştırmada sesin sahibine ilişkin bir iz bulamadılar. Gece geldiğinde ise kız aynı sesi yeniden duydu.\n\nSes birkaç gece yinelenince anne ile kız ona cevap vermeye karar verdi. Kız karanlık yerde yeniden kulak verdi; uğultu bu kez daha açık duyuluyordu. Görünmeyen varlığın ne olduğunu öğrenmek istiyordu.",
+    "text": "Kütahya yöresinde anlatılan bir efsaneye göre yaşlı bir kadınla sarı saçlı kızı, kayalık bir yerde yaşardı. Kızın çok sevdiği sarı bir ineği vardı. Onun yemini ve suyunu kendi eliyle verirdi. Bir gece ineğine saman götürdüğünde kayaların derinliklerinden gelen bir uğultu duydu.\n\nKız, sesin kendisine seslendiğini fark edince korktu ve annesinin yanına koştu. Olanları anlattı; fakat ikisi de bu görünmeyen sesin ne olduğunu anlayamadı. Sabah olunca çevreyi aradılar. Gündüz yaptıkları araştırmada sesin sahibine ilişkin bir iz bulamadılar. Gece geldiğinde ise kız aynı sesi yeniden duydu.\n\nSes birkaç gece yinelenince anne ile kız ona cevap vermeye karar verdi. Kız, görünmeyen sesin sahibini görmek istediğini söyledi. Kayalardan gelen ses yeniden duyulunca ona gelmesini söyledi. Bunun ardından oyuklardan sıcak sular fışkırdı ve mağaraya dolan sular kızı içine aldı. Efsaneye göre bu mağara, Ilıca’daki Boyalık Hamamı oldu.",
+    "notesPatch": {
+      "vocabulary": [
+        "uğultu",
+        "kayalık",
+        "iz",
+        "yinelenmek",
+        "derinlik",
+        "oyuk"
+      ],
+      "wordCount": 132,
+      "structure": "Yer, kişiler ve gece duyulan sesle başlayan; sesin tekrarı ve karşılık verilmesiyle gelişen; sıcak suların ortaya çıkışı ve mağaranın hamam olmasıyla sonuçlanan yerel efsanenin kısaltılmış ana anlatısı.",
+      "limits": "Kaynakta kızın sıcak suların içinde kalması korunmuştur; mutlu bir son uydurulmamıştır. Hamamda geçen ikinci, ayrı rivayet bu metne alınmamıştır. Efsane, sıcak suyun bilimsel oluşum açıklaması değildir. Tam sonuç gösterildiğinde devam tahmini sorusu kullanılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Anne, kız, kayalık yer ve gece-gündüz sırası belirlenebilir."
+        },
+        {
+          "component": "T.O.5.8/b",
+          "evidence": "Kızın korkusu ve araştırma isteği yakın ipuçlarıyla yorumlanabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak efsanenin sesin duyulmasından sıcak suyun ortaya çıkışına kadar uzanan ana anlatısının kısa özeti; olay sırası ve kaynak sonucu korunmuştur. Birebir alıntı değildir.",
+      "sourceTitle": "Sarıkız Harlek Efsanesi — sıcak suyun ortaya çıkışı"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "uğultu",
+        "form": "uğultu"
+      },
+      {
+        "word": "kayalık",
+        "form": "kayalık"
+      },
+      {
+        "word": "iz",
+        "form": "iz"
+      },
+      {
+        "word": "yinelenmek",
+        "form": "yinelenince"
+      },
+      {
+        "word": "derinlik",
+        "form": "derinliklerinden"
+      },
+      {
+        "word": "oyuk",
+        "form": "oyuklardan"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O003",
+    "previousText": "Rüzgâr ile Güneş, hangisinin daha güçlü olduğunu tartışıyordu. Yoldan geçen bir yolcuyu görünce yarışmaya karar verdiler: Yolcunun pelerinini çıkarmasını sağlayan, daha güçlü sayılacaktı. Rüzgâr, sert esişiyle bunu kolayca başaracağını düşünerek önce denemek istedi. Güneş ise beklemeyi kabul etti.\n\nRüzgâr bütün gücüyle esmeye başladı. Fakat esişi sertleştikçe yolcu pelerinine daha sıkı sarılıyordu. Rüzgâr, istediği sonuca ulaşmak için gücünü artırıyor; yolcu da soğuktan korunmak için giysisini daha sıkı tutuyordu. Sonunda Rüzgâr yorulup denemeyi bıraktı. Yolcunun pelerini hâlâ üzerindeydi.\n\nSıra Güneş'e geldiğinde sıcak ışınlar yolcuyu ısıtmaya başladı. Yolcu önce pelerinini gevşetti, ardından sıcaklığı hissedince onu çıkardı. Rüzgârın bütün zorlamalarıyla yapamadığı işi Güneş, farklı bir yolla başarmıştı.",
+    "text": "Rüzgâr ile Güneş, hangisinin daha güçlü olduğunu tartışıyordu. Yoldan geçen bir yolcuyu görünce yarışmaya karar verdiler: Yolcunun pelerinini çıkarmasını sağlayan, daha güçlü sayılacaktı. Rüzgâr, sert esişiyle bunu kolayca başaracağını düşünerek önce denemek istedi. Güneş ise beklemeyi kabul etti.\n\nRüzgâr bütün gücüyle esmeye başladı. Fakat esişi sertleştikçe yolcu pelerinine daha sıkı sarılıyordu. Rüzgâr, istediği sonuca ulaşmak için gücünü artırıyor; yolcu da soğuktan korunmak için giysisini daha sıkı tutuyordu. Sonunda Rüzgâr yorulup denemeyi bıraktı. Yolcunun pelerini hâlâ üzerindeydi.\n\nSıra Güneş'e geldiğinde sıcak ışınlar yolcuyu ısıtmaya başladı. Yolcu önce pelerinini gevşetti, ardından sıcaklığı hissedince onu çıkardı. Rüzgârın bütün zorlamalarıyla yapamadığı işi Güneş, farklı bir yolla başarmıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "pelerin",
+        "gevşetmek",
+        "ışın",
+        "zorlama",
+        "esiş",
+        "giysi"
+      ],
+      "wordCount": 103,
+      "structure": "İki yöntemin karşılaştırılması ve beklenmedik sonuç.",
+      "limits": "Eski sürümdeki akarsuya girme ayrıntısı çıkarıldı. Kişileştirme sorusu ancak sınıf düzeyindeki öğretim kapsamı doğrulanarak yazılır.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Amaç, yöntem ve sonuç ortak karşılaştırma ölçütleri olabilir."
+        },
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Rüzgâr ile Güneş'in yöntem ve sonuçları farklı."
+        },
+        {
+          "component": "T.Y.5.7/c",
+          "evidence": "Yöntem farklarını ilişkilendiren karşılaştırma paragrafı yazılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden kısaltılmış, Türkçeye serbest çevrilmiş anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The North Wind and the Sun"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "pelerin",
+        "form": "pelerinini"
+      },
+      {
+        "word": "gevşetmek",
+        "form": "gevşetti"
+      },
+      {
+        "word": "ışın",
+        "form": "ışınlar"
+      },
+      {
+        "word": "zorlama",
+        "form": "zorlamalarıyla"
+      },
+      {
+        "word": "esiş",
+        "form": "esişiyle"
+      },
+      {
+        "word": "giysi",
+        "form": "giysisini"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O004",
+    "previousText": "Tilki, Turna'yı akşam yemeğine çağırdı. Hazırladığı çorbayı geniş ve sığ bir tabağa koydu. Kendisi tabaktan kolayca yiyebiliyordu. Turna ise uzun gagasıyla çorbayı almaya çalıştığında gagasında tutabildiği çorba dökülüyordu. Tilki, konuğunun yemek yiyememesini görüp eğlenirken Turna sofradan aç kalktı.\n\nDaha sonra Turna da Tilki'yi yemeğe davet etti. Bu kez yemek, ağzı dar ve boynu uzun bir kaba konmuştu. Turna, uzun gagasını kabın içine uzatarak rahatça yiyordu. Tilki ise başını kabın ağzından geçiremiyor, yemeğin kokusunu aldığı hâlde tadına bakamıyordu. Önceki sofrada rahatça yiyen Tilki, bu sofrada çaresiz kalmıştı.",
+    "text": "Tilki, Turna'yı akşam yemeğine çağırdı. Hazırladığı çorbayı geniş ve sığ bir tabağa koydu. Kendisi tabaktan kolayca yiyebiliyordu. Turna ise uzun gagasıyla çorbayı almaya çalıştığında gagasında tutabildiği çorba dökülüyordu. Tilki, konuğunun yemek yiyememesini görüp eğlenirken Turna sofradan aç kalktı.\n\nDaha sonra Turna da Tilki'yi yemeğe davet etti. Bu kez yemek, ağzı dar ve boynu uzun bir kaba konmuştu. Turna, uzun gagasını kabın içine uzatarak rahatça yiyordu. Tilki ise başını kabın ağzından geçiremiyor, yemeğin kokusunu aldığı hâlde tadına bakamıyordu. Önceki sofrada rahatça yiyen Tilki, bu sofrada çaresiz kalmıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "sığ",
+        "konuk",
+        "çaresiz",
+        "davet",
+        "sofra"
+      ],
+      "wordCount": 86,
+      "structure": "İki benzer olayda rollerin ve sonucun tersine dönmesi.",
+      "limits": "Son paragraf açıklayıcı yeniden anlatımdır; örtük ana fikir sorusu için bu paragrafın çıkarıldığı sürüm kullanılmalıdır.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/b",
+          "evidence": "İki davetteki ortak özellikler metinde bulunuyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "İlk davet ile ikinci davetin gelişimi ilişkili."
+        },
+        {
+          "component": "T.Y.5.11/a",
+          "evidence": "Bir davranışın uygunluğu metindeki olaylara dayanarak savunulabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Fox and the Crane"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "sığ",
+        "form": "sığ"
+      },
+      {
+        "word": "konuk",
+        "form": "konuğunun"
+      },
+      {
+        "word": "çaresiz",
+        "form": "çaresiz"
+      },
+      {
+        "word": "davet",
+        "form": "davet"
+      },
+      {
+        "word": "sofra",
+        "form": "sofra"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O005",
+    "previousText": "Bir baba, sürekli tartışan oğullarının anlaşmasını istiyordu. Onlarla defalarca konuşmuş, fakat tartışmalarını sona erdirememişti. Bir gün oğullarından bir demet dal getirmelerini istedi. Dalları birbirine bağlı hâlde sırayla her birinin eline verdi ve demeti kırmalarını söyledi. Oğullar bütün güçleriyle uğraştıkları hâlde dalları kıramadı.\n\nBaba daha sonra demetin bağını çözdü. Dalları ayırıp oğullarına bu kez birer birer uzattı. Az önce bütün olarak kıramadıkları dalları şimdi kolayca kırıyorlardı. Demet aynı dallardan oluşuyordu; değişen, dalların birbirinden ayrılmasıydı. Oğullar, ilk denemelerinde gösterdikleri çabanın küçük bir bölümünü harcayarak ikinci denemeyi tamamladı.\n\nBaba, birlikte durduklarında demet gibi güçlü olacaklarını, birbirlerinden ayrıldıklarında ise tek dal gibi kolayca kırılabileceklerini anlattı.",
+    "text": "Bir baba, sürekli tartışan oğullarının anlaşmasını istiyordu. Onlarla defalarca konuşmuş, fakat tartışmalarını sona erdirememişti. Bir gün oğullarından bir demet dal getirmelerini istedi. Dalları birbirine bağlı hâlde sırayla her birinin eline verdi ve demeti kırmalarını söyledi. Oğullar bütün güçleriyle uğraştıkları hâlde dalları kıramadı.\n\nBaba daha sonra demetin bağını çözdü. Dalları ayırıp oğullarına bu kez birer birer uzattı. Az önce bütün olarak kıramadıkları dalları şimdi kolayca kırıyorlardı. Demet aynı dallardan oluşuyordu; değişen, dalların birbirinden ayrılmasıydı. Oğullar, ilk denemelerinde gösterdikleri çabanın küçük bir bölümünü harcayarak ikinci denemeyi tamamladı.\n\nBaba, birlikte durduklarında demet gibi güçlü olacaklarını, birbirlerinden ayrıldıklarında ise tek dal gibi kolayca kırılabileceklerini anlattı.",
+    "notesPatch": {
+      "vocabulary": [
+        "demet",
+        "bağ",
+        "çözmek",
+        "uğraşmak",
+        "ayırmak"
+      ],
+      "wordCount": 101,
+      "structure": "Sorun, somut gösterim, iki denemenin karşılaştırılması ve açıklama.",
+      "limits": "Bu sürümde mesaj açık verildiği için mesajı bulma sorusu derin anlam çıkarımı diye etiketlenmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Babanın verdiği mesaj son paragrafta doğrudan belirtiliyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Babanın amacı ile dal denemesi arasında ilişki var."
+        },
+        {
+          "component": "T.Y.5.10/c",
+          "evidence": "Ana olaylar sırayla, ayrıntılar elenerek özetlenebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Father and His Sons"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "demet",
+        "form": "demet"
+      },
+      {
+        "word": "bağ",
+        "form": "bağını"
+      },
+      {
+        "word": "çözmek",
+        "form": "çözdü"
+      },
+      {
+        "word": "uğraşmak",
+        "form": "uğraştıkları"
+      },
+      {
+        "word": "ayırmak",
+        "form": "ayırıp"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O006",
+    "previousText": "Bir zamanlar annesiyle yaşayan küçük bir kız vardı. Evlerinde yiyecek kalmayınca kız ormana gitti. Orada karşılaştığı yaşlı bir kadın ona küçük bir tencere verdi. Tencereye pişirmesini söyleyen sözleri söylediğinde içinde tatlı bir yiyecek hazırlanıyor, durmasını söyleyen sözleri söylediğinde ise pişirme sona eriyordu. Kız tencereyi eve götürdü; artık annesiyle birlikte aç kalmıyorlardı.\n\nBir gün kız evden ayrıldığında annesi tencereyi çalıştırdı. Yiyecek hazırlandı ve anne karnını doyurdu. Ancak tencereyi durduracak sözleri bilmiyordu. Tencere pişirmeyi sürdürdü. Yiyecek önce kenarından taştı, ardından mutfağı ve evi doldurdu. Taşan yiyecek sokağa ulaşınca çevrede yaşayanlar da ne yapacaklarını şaşırdı.\n\nSonunda kız eve döndü ve tencereye durmasını söyleyen sözleri söyledi. Tencere hemen pişirmeyi bıraktı. Ancak taşan yiyecek sokakları kaplamıştı. Kasabaya dönmek isteyenler, kendilerine yol açmak için önlerine çıkan tatlı yiyeceği yemek zorunda kaldı.",
+    "text": "Bir zamanlar annesiyle yaşayan küçük bir kız vardı. Evlerinde yiyecek kalmayınca kız ormana gitti. Orada karşılaştığı yaşlı bir kadın ona küçük bir tencere verdi. Tencereye pişirmesini söyleyen sözleri söylediğinde içinde tatlı bir yiyecek hazırlanıyor, durmasını söyleyen sözleri söylediğinde ise pişirme sona eriyordu. Kız tencereyi eve götürdü; artık annesiyle birlikte aç kalmıyorlardı.\n\nBir gün kız evden ayrıldığında annesi tencereyi çalıştırdı. Yiyecek hazırlandı ve anne karnını doyurdu. Ancak tencereyi durduracak sözleri bilmiyordu. Tencere pişirmeyi sürdürdü. Yiyecek önce kenarından taştı, ardından mutfağı ve evi doldurdu. Taşan yiyecek sokağa ulaşınca çevrede yaşayanlar da ne yapacaklarını şaşırdı.\n\nSonunda kız eve döndü ve tencereye durmasını söyleyen sözleri söyledi. Tencere hemen pişirmeyi bıraktı. Ancak taşan yiyecek sokakları kaplamıştı. Kasabaya dönmek isteyenler, kendilerine yol açmak için önlerine çıkan tatlı yiyeceği yemek zorunda kaldı.",
+    "notesPatch": {
+      "vocabulary": [
+        "taşmak",
+        "sürdürmek",
+        "karşılaşmak",
+        "hazırlanmak",
+        "son",
+        "durdurmak"
+      ],
+      "wordCount": 125,
+      "structure": "Açlık ve sihirli yardım ile başlayan, tencerenin taşmasıyla gelişen ve kızın dönüşünde tencerenin durmasıyla sonuçlanan kısa masal.",
+      "limits": "Kaynak masalın ana olayları ve sonucu korunmuştur. Tahmin veya devam yazma sorusunda sonuç paragrafı önceden gösterilmemelidir; tam metin gösterilerek bilinen sonuç tahmin gibi sorulmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Anne, kız, yaşlı kadın; ev, orman ve sokak; yardım, taşma ve çözüm sırası belirlenebilir."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Tencerenin verilmesi, annenin durduramaması ve kızın çözümü olay sırası korunarak özetlenebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak masalın başlangıç, gelişme ve gerçek sonucu korunarak hazırlanmış kısa Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "Grimm’s Fairy Tales — Sweet Porridge"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "taşmak",
+        "form": "taştı"
+      },
+      {
+        "word": "sürdürmek",
+        "form": "sürdürdü"
+      },
+      {
+        "word": "karşılaşmak",
+        "form": "karşılaştığı"
+      },
+      {
+        "word": "hazırlanmak",
+        "form": "hazırlanıyor"
+      },
+      {
+        "word": "son",
+        "form": "sona"
+      },
+      {
+        "word": "durdurmak",
+        "form": "durduracak"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O007",
+    "previousText": "Tavşan, Kaplumbağa’nın kısa ayaklarıyla yavaş yürüyüşünü görünce onunla alay etti. Kaplumbağa ise bir yarışta onu geçebileceğini söyledi. Tavşan bu söze inanmadı, fakat yarışı kabul etti. Yarışın yolunu ve bitiş yerini Tilki belirledi. Böylece ikisi aynı başlangıçtan aynı hedefe doğru yola çıktı.\n\nKaplumbağa, yavaş ama düzenli adımlarla ilerliyordu. Yol boyunca durmadı ve hedefinden ayrılmadı. Tavşan ise hızlı koşabileceğine o kadar güveniyordu ki yolun kenarında uzanıp uyudu. Onun için aradaki farkı kapatmak kolay görünüyordu. Fakat Tavşan dinlenirken Kaplumbağa yol almayı sürdürüyordu..\n\nTavşan uyandığında bütün hızıyla koşmaya başladı. Ancak bitiş yerine ulaştığında Kaplumbağa’nın yarışı tamamladığını gördü. Başlangıçta alay ettiği rakibi, kendisinden önce hedefe varmıştı. Tavşan daha hızlı koşabilmiş, Kaplumbağa ise ilerlemeyi bırakmamıştı.",
+    "text": "Tavşan, Kaplumbağa’nın kısa ayaklarıyla yavaş yürüyüşünü görünce onunla alay etti. Kaplumbağa ise bir yarışta onu geçebileceğini söyledi. Tavşan bu söze inanmadı, fakat yarışı kabul etti. Yarışın yolunu ve bitiş yerini Tilki belirledi. Böylece ikisi aynı başlangıçtan aynı hedefe doğru yola çıktı.\n\nKaplumbağa, yavaş ama düzenli adımlarla ilerliyordu. Yol boyunca durmadı ve hedefinden ayrılmadı. Tavşan ise hızlı koşabileceğine o kadar güveniyordu ki yolun kenarında uzanıp uyudu. Onun için aradaki farkı kapatmak kolay görünüyordu. Fakat Tavşan dinlenirken Kaplumbağa yol almayı sürdürüyordu..\n\nTavşan uyandığında bütün hızıyla koşmaya başladı. Ancak bitiş yerine ulaştığında Kaplumbağa’nın yarışı tamamladığını gördü. Başlangıçta alay ettiği rakibi, kendisinden önce hedefe varmıştı. Tavşan daha hızlı koşabilmiş, Kaplumbağa ise ilerlemeyi bırakmamıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "alay",
+        "hedef",
+        "rakip",
+        "düzenli",
+        "uzanmak",
+        "bitiş"
+      ],
+      "wordCount": 109,
+      "structure": "Başlangıç beklentisinin tersine dönmesi; farklı davranışların karşılaştırılması.",
+      "limits": "Bilinen eserden ezber cevap riskine dikkat edilir. Son paragraftaki açıklama çıkarılırsa örtük mesaj için yeni sürüm tekrar incelenir.",
+      "candidates": [
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "İlk beklenti, süreç ve sonuç birlikte değerlendirilerek neden yorumlanabilir."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Tavşanın uyuması ve kaplumbağanın durmaması sonucu etkiler."
+        },
+        {
+          "component": "T.Y.5.9/c",
+          "evidence": "Yarış bir karakterin bakış açısından yeniden anlatılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Hare and the Tortoise"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "alay",
+        "form": "alay"
+      },
+      {
+        "word": "hedef",
+        "form": "hedefinden"
+      },
+      {
+        "word": "rakip",
+        "form": "rakibi"
+      },
+      {
+        "word": "düzenli",
+        "form": "düzenli"
+      },
+      {
+        "word": "uzanmak",
+        "form": "uzanıp"
+      },
+      {
+        "word": "bitiş",
+        "form": "bitiş"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O008",
+    "previousText": "Şiddetli bir rüzgâr, büyük bir meşe ağacını kökünden söküp derenin üzerine devirdi. Meşe, düştüğü yerde ince sazları gördü. Kendisini yere seren rüzgârın bu hafif ve güçsüz görünen bitkileri nasıl parçalamadığını anlayamadı. Kalın gövdesine rağmen devrilmişti; sazlar ise hâlâ yerlerindeydi.\n\nMeşe, sazlara bu durumun nedenini sordu. Sazlar, rüzgâr estiğinde onunla karşı karşıya durup direnmediklerini anlattı. En küçük esintide bile eğiliyor, rüzgârın geçmesine izin veriyorlardı. Meşe ise sert gövdesiyle rüzgâra karşı koymuştu. Dışarıdan bakıldığında güçlü ve zayıf görünen bitkiler, aynı rüzgâr karşısında farklı davranmıştı.",
+    "text": "Şiddetli bir rüzgâr, büyük bir meşe ağacını kökünden söküp derenin üzerine devirdi. Meşe, düştüğü yerde ince sazları gördü. Kendisini yere seren rüzgârın bu hafif ve güçsüz görünen bitkileri nasıl parçalamadığını anlayamadı. Kalın gövdesine rağmen devrilmişti; sazlar ise hâlâ yerlerindeydi.\n\nMeşe, sazlara bu durumun nedenini sordu. Sazlar, rüzgâr estiğinde onunla karşı karşıya durup direnmediklerini anlattı. En küçük esintide bile eğiliyor, rüzgârın geçmesine izin veriyorlardı. Meşe ise sert gövdesiyle rüzgâra karşı koymuştu. Dışarıdan bakıldığında güçlü ve zayıf görünen bitkiler, aynı rüzgâr karşısında farklı davranmıştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "saz",
+        "esinti",
+        "direnmek",
+        "devirmek",
+        "şiddetli",
+        "gövde"
+      ],
+      "wordCount": 82,
+      "structure": "Güç algısı ve esneklik; karşılaştırmalı neden-sonuç.",
+      "limits": "Bu anlatı botanik genelleme değil fabldır. Her durumda boyun eğmek gerekir gibi bağlam dışı zorunlu ahlak yorumu dayatılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.10/c",
+          "evidence": "Rüzgâra direnme ve eğilme davranışları farklıdır."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Bitkilerin özellikleriyle olayın sonucu bağlantılıdır."
+        },
+        {
+          "component": "T.Y.5.11/a",
+          "evidence": "Farklı davranışların uygunluğu metindeki kanıtlarla tartışılabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Eski kaynak sürümünden Türkçeye serbest çeviri ve yeniden anlatım.",
+      "sourceTitle": "Three Hundred Aesop’s Fables — The Oak and the Reeds"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "saz",
+        "form": "sazları"
+      },
+      {
+        "word": "esinti",
+        "form": "esintide"
+      },
+      {
+        "word": "direnmek",
+        "form": "direnmediklerini"
+      },
+      {
+        "word": "devirmek",
+        "form": "devirdi"
+      },
+      {
+        "word": "şiddetli",
+        "form": "şiddetli"
+      },
+      {
+        "word": "gövde",
+        "form": "gövdesine"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-O009",
+    "previousText": "Nasreddin Hoca, bir gün komşusundan bir kazan ödünç aldı. İşi bitince kazanın içine küçük bir tencere koyup ikisini birlikte geri götürdü. Komşusu küçük tencereyi görünce bunun ne olduğunu sordu. Hoca, kazanın doğurduğunu söyledi. Komşu, eline geçen küçük tencereyi alıp bu açıklamayı kabul etti.\n\nBir süre sonra Hoca aynı kazanı yeniden istedi. Komşusu kazanın yine kazanç getireceğini düşünerek onu verdi. Fakat günler geçtiği hâlde kazan geri gelmedi. Önce bekleyen komşu, sonunda Hoca’nın kapısını çaldı ve kazanını istedi. Hoca bu kez kazanın öldüğünü söyleyince komşusu öfkelendi.\n\nKomşu, bir kazanın nasıl ölebileceğini sorarak itiraz etti. Hoca ise kazanının doğurduğuna inanırken şimdi öldüğüne neden inanmadığını sordu.",
+    "text": "Nasreddin Hoca, bir gün komşusundan bir kazan ödünç aldı. İşi bitince kazanın içine küçük bir tencere koyup ikisini birlikte geri götürdü. Komşusu küçük tencereyi görünce bunun ne olduğunu sordu. Hoca, kazanın doğurduğunu söyledi. Komşu, eline geçen küçük tencereyi alıp bu açıklamayı kabul etti.\n\nBir süre sonra Hoca aynı kazanı yeniden istedi. Komşusu kazanın yine kazanç getireceğini düşünerek onu verdi. Fakat günler geçtiği hâlde kazan geri gelmedi. Önce bekleyen komşu, sonunda Hoca’nın kapısını çaldı ve kazanını istedi. Hoca bu kez kazanın öldüğünü söyleyince komşusu öfkelendi.\n\nKomşu, bir kazanın nasıl ölebileceğini sorarak itiraz etti. Hoca ise kazanının doğurduğuna inanırken şimdi öldüğüne neden inanmadığını sordu.",
+    "notesPatch": {
+      "vocabulary": [
+        "ödünç",
+        "itiraz",
+        "kazanç",
+        "öfkelenmek",
+        "açıklama"
+      ],
+      "wordCount": 102,
+      "structure": "Gülmece, aynı mantığın iki farklı durumda farklı kabul edilmesine dayanır.",
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "İki açıklamaya verilen farklı tepkiler birlikte yorumlanabilir."
+        },
+        {
+          "component": "T.Y.5.11/b",
+          "evidence": "Komşunun görüşündeki tutarsızlık metne dayanarak açıklanabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "The Turkish Jester — kazan anlatısı"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ödünç",
+        "form": "ödünç"
+      },
+      {
+        "word": "itiraz",
+        "form": "itiraz"
+      },
+      {
+        "word": "kazanç",
+        "form": "kazanç"
+      },
+      {
+        "word": "öfkelenmek",
+        "form": "öfkelendi"
+      },
+      {
+        "word": "açıklama",
+        "form": "açıklamayı"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-text-v1-B011",
+    "previousText": "Konu: Sınıfımızın kütüphane ziyareti hakkında. Sayın Kütüphane Görevlisi, beşinci sınıf öğrencileri olarak kütüphanenizi ziyaret etmek istiyoruz. Ziyaretimizde kitapların nasıl düzenlendiğini öğrenmeyi ve katalogdan kitap aramayı denemeyi amaçlıyoruz. Bu nedenle yalnız rafları gezmek yerine, kısa bir tanıtımın ardından uygulama yapabileceğimiz bir program hazırlamak istiyoruz.\n\nSınıfımız için gelecek hafta salı veya perşembe öğleden sonra uygun olabilir. Sizin çalışma düzeninize göre bu iki seçenekten birini belirleyebiliriz. Ziyaret süresinin yaklaşık kırk dakika olması planlanmaktadır. Grup hâlinde katılım için önceden bildirmemiz gereken öğrenci sayısı veya hazırlamamız gereken bir belge varsa bilgi vermenizi rica ederiz.\n\nUygun gün ve saati bildirdiğinizde öğretmenimizle birlikte hazırlıklarımızı tamamlayacağız. Ayrıca öğrencilerin uygulama sırasında kullanabilecekleri örnek katalog kartları bulunup bulunmadığını öğrenmek isteriz. Zaman ayırdığınız için teşekkür ederiz. Saygılarımızla, Beşinci Sınıf Kitap Kulübü.",
+    "text": "Konu: Sınıfımızın kütüphane ziyareti hakkında. Sayın Kütüphane Görevlisi, beşinci sınıf öğrencileri olarak kütüphanenizi ziyaret etmek istiyoruz. Ziyaretimizde kitapların nasıl düzenlendiğini öğrenmeyi ve katalogdan kitap aramayı denemeyi amaçlıyoruz. Bu nedenle yalnız rafları gezmek yerine, kısa bir tanıtımın ardından uygulama yapabileceğimiz bir program hazırlamak istiyoruz.\n\nSınıfımız için gelecek hafta salı veya perşembe öğleden sonra uygun olabilir. Sizin çalışma düzeninize göre bu iki seçenekten birini belirleyebiliriz. Ziyaret süresinin yaklaşık kırk dakika olması planlanmaktadır. Grup hâlinde katılım için önceden bildirmemiz gereken öğrenci sayısı veya hazırlamamız gereken bir belge varsa bilgi vermenizi rica ederiz.\n\nUygun gün ve saati bildirdiğinizde öğretmenimizle birlikte hazırlıklarımızı tamamlayacağız. Ayrıca öğrencilerin uygulama sırasında kullanabilecekleri örnek katalog kartları bulunup bulunmadığını öğrenmek isteriz. Zaman ayırdığınız için teşekkür ederiz. Saygılarımızla, Beşinci Sınıf Kitap Kulübü.",
+    "notesPatch": {
+      "vocabulary": [
+        "katalog",
+        "uygulama",
+        "katılım",
+        "seçenek",
+        "yaklaşık",
+        "rica"
+      ],
+      "wordCount": 120,
+      "structure": "Konu, hitap, amaç, ayrıntı ve kapanış içeren yazışma.",
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
+      "candidates": [
+        {
+          "component": "T.Y.5.1/b",
+          "evidence": "Hitap, talep, teşekkür ve kapanış birlikte incelenebilir."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Amaç, alternatif tarihler ve istenen bilgiler açıkça verilmiş."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Özgün kurmaca etkinlik metni; gönderilmiş e-posta değildir.",
+      "sourceTitle": "Kurmaca yazışma örneği"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "katalog",
+        "form": "katalogdan"
+      },
+      {
+        "word": "uygulama",
+        "form": "uygulama"
+      },
+      {
+        "word": "katılım",
+        "form": "katılım"
+      },
+      {
+        "word": "seçenek",
+        "form": "seçenekten"
+      },
+      {
+        "word": "yaklaşık",
+        "form": "yaklaşık"
+      },
+      {
+        "word": "rica",
+        "form": "rica"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O011",
+    "previousText": "Büyük bir yenilgiden sonra Kıyan ile Negüz, aileleriyle birlikte güvenli bir yer aradı. Yanlarına hayvanlarını ve eşyalarını alarak sarp kayalarla çevrili bir yere sığındılar. Ergenekon adını verdikleri bu yerde yaşamlarını yeniden kurdular. Dışarıdaki tehlikelerden uzak kalabildikleri bu yurt, yıllar boyunca onların barınağı oldu.\n\nZaman geçtikçe aileler çoğaldı. Başlangıçta kendilerine yeten yer artık dar geliyordu. Yaşamlarını sürdürmek için yeni yurtlara ulaşmaları gerekiyordu; ancak onları koruyan kayalar aynı zamanda dışarı çıkmalarını engelliyordu.\n\nKayalar arasında bulunan demir damarını eriterek bir geçit açtılar. Aileler bu yoldan dışarı çıkıp yeni yurtlara ulaştı.",
+    "text": "Büyük bir yenilgiden sonra Kıyan ile Negüz, aileleriyle birlikte güvenli bir yer aradı. Yanlarına hayvanlarını ve eşyalarını alarak sarp kayalarla çevrili bir yere sığındılar. Ergenekon adını verdikleri bu yerde yaşamlarını yeniden kurdular. Dışarıdaki tehlikelerden uzak kalabildikleri bu yurt, yıllar boyunca onların barınağı oldu.\n\nZaman geçtikçe aileler çoğaldı. Başlangıçta kendilerine yeten yer artık dar geliyordu. Yaşamlarını sürdürmek için yeni yurtlara ulaşmaları gerekiyordu; ancak onları koruyan kayalar aynı zamanda dışarı çıkmalarını engelliyordu.\n\nKayalar arasında bulunan demir damarını eriterek bir geçit açtılar. Aileler bu yoldan dışarı çıkıp yeni yurtlara ulaştı.",
+    "notesPatch": {
+      "vocabulary": [
+        "sarp",
+        "yenilgi",
+        "yurt",
+        "barınak",
+        "geçit",
+        "sığınmak"
+      ],
+      "wordCount": 87,
+      "structure": "Sığınma, çoğalma, yeni sorun ve çıkış; destan özeti.",
+      "limits": "Destanın tarihsel ayrıntıları kesin tarih bilgisi gibi sorulmaz. Anlatı kültürel miras örneğidir. Teknik bir demir eritme deneyi veya uygulanabilir işlem tarifi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Koruyucu kayaların sonradan engel oluşu olay akışını etkiliyor."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Sığınma, çoğalma ve çıkış bölümleri neden-sonuçla bağlanıyor."
+        },
+        {
+          "component": "T.Y.5.10/c",
+          "evidence": "Temel olaylar zaman sırasıyla kısa özetlenebilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Destan — Ergenekon Destanı bölümü"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "sarp",
+        "form": "sarp"
+      },
+      {
+        "word": "yenilgi",
+        "form": "yenilgiden"
+      },
+      {
+        "word": "yurt",
+        "form": "yurt"
+      },
+      {
+        "word": "barınak",
+        "form": "barınağı"
+      },
+      {
+        "word": "geçit",
+        "form": "geçit"
+      },
+      {
+        "word": "sığınmak",
+        "form": "sığındılar"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O013",
+    "previousText": "Bayındır Han, Oğuz beylerini bir ziyafette bir araya getirirdi. Dirse Han’ın oğlu da yiğitliğiyle dikkat çeken bir çocuktu. Meydandaki boğayla karşılaşmasında gösterdiği cesaretin ardından beyler onun çevresinde toplandı. Başarısını beğendiler ve Dede Korkut’un gelerek çocuğa bir ad vermesini istediler.\n\nDede Korkut, çocuğu babasının yanına götürdü. Dirse Han’a oğlunun erdemini ve yiğitliğini anlattı. Ona beylik, at ve güzel giysiler verilmesini istedi.\n\nDede Korkut, boğayla karşılaşmasından dolayı çocuğa Boğaç adını verdi. Dirse Han da oğluna beylik verdi.",
+    "text": "Bayındır Han, Oğuz beylerini bir ziyafette bir araya getirirdi. Dirse Han’ın oğlu da yiğitliğiyle dikkat çeken bir çocuktu. Meydandaki boğayla karşılaşmasında gösterdiği cesaretin ardından beyler onun çevresinde toplandı. Başarısını beğendiler ve Dede Korkut’un gelerek çocuğa bir ad vermesini istediler.\n\nDede Korkut, çocuğu babasının yanına götürdü. Dirse Han’a oğlunun erdemini ve yiğitliğini anlattı. Ona beylik, at ve güzel giysiler verilmesini istedi.\n\nDede Korkut, boğayla karşılaşmasından dolayı çocuğa Boğaç adını verdi. Dirse Han da oğluna beylik verdi.",
+    "notesPatch": {
+      "vocabulary": [
+        "ziyafet",
+        "yiğitlik",
+        "erdem",
+        "beylik",
+        "cesaret"
+      ],
+      "wordCount": 75,
+      "structure": "Boğaç Han anlatısının ad verme sahnesinden özet; davranış-ad ilişkisi.",
+      "limits": "Dede Korkut hikâyeleri genel olarak efsane diye etiketlenmez; destansı hikâye olarak kaydedildi. Metin bir sahnenin özetidir. Sonraki kıskançlık ve yaralanma bölümleri bu sürümde yoktur.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Çocuğun davranışı, ad verilmesi ve topluluktaki yeri ilişkili."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Dede Korkut’un ve babanın yaptığı işler açıkça belirtiliyor."
+        },
+        {
+          "component": "T.Y.5.9/c",
+          "evidence": "Ad verme sahnesi çocuğun bakış açısından yeniden anlatılabilir."
+        }
+      ],
+      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Türk Dili ve Edebiyatı 10, Beceri Temelli, s. 127 — Dirse Han Oğlu Boğaç Han"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ziyafet",
+        "form": "ziyafette"
+      },
+      {
+        "word": "yiğitlik",
+        "form": "yiğitliğiyle"
+      },
+      {
+        "word": "erdem",
+        "form": "erdemini"
+      },
+      {
+        "word": "beylik",
+        "form": "beylik"
+      },
+      {
+        "word": "cesaret",
+        "form": "cesaretin"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-turkish-v1-O016",
+    "previousText": "Kütahya yöresinde anlatılan bir efsaneye göre yaşlı bir kadınla sarı saçlı kızı, kayalık bir yerde yaşardı. Kızın çok sevdiği sarı bir ineği vardı. Onun yemini ve suyunu kendi eliyle verirdi. Bir gece ineğine saman götürdüğünde kayaların derinliklerinden gelen bir uğultu duydu.\n\nKız, sesin kendisine seslendiğini fark edince korktu ve annesinin yanına koştu. Olanları anlattı; fakat ikisi de bu görünmeyen sesin ne olduğunu anlayamadı. Sabah olunca çevreyi aradılar. Gündüz yaptıkları araştırmada sesin sahibine ilişkin bir iz bulamadılar. Gece geldiğinde ise kız aynı sesi yeniden duydu.\n\nSes birkaç gece yinelenince anne ile kız ona cevap vermeye karar verdi. Kız, görünmeyen sesin sahibini görmek istediğini söyledi. Kayalardan gelen ses yeniden duyulunca ona gelmesini söyledi. Bunun ardından oyuklardan sıcak sular fışkırdı ve mağaraya dolan sular kızı içine aldı. Efsaneye göre bu mağara, Ilıca’daki Boyalık Hamamı oldu.",
+    "text": "Kütahya yöresinde anlatılan bir efsaneye göre yaşlı bir kadınla sarı saçlı kızı, kayalık bir yerde yaşardı. Kızın çok sevdiği sarı bir ineği vardı. Onun yemini ve suyunu kendi eliyle verirdi. Bir gece ineğine saman götürdüğünde kayaların derinliklerinden gelen bir uğultu duydu.\n\nKız, sesin kendisine seslendiğini fark edince korktu ve annesinin yanına koştu. Olanları anlattı; fakat ikisi de bu görünmeyen sesin ne olduğunu anlayamadı. Sabah olunca çevreyi aradılar. Gündüz yaptıkları araştırmada sesin sahibine ilişkin bir iz bulamadılar. Gece geldiğinde ise kız aynı sesi yeniden duydu.\n\nSes birkaç gece yinelenince anne ile kız ona cevap vermeye karar verdi. Kız, görünmeyen sesin sahibini görmek istediğini söyledi. Kayalardan gelen ses yeniden duyulunca ona gelmesini söyledi. Bunun ardından oyuklardan sıcak sular fışkırdı ve mağaraya dolan sular kızı içine aldı. Efsaneye göre bu mağara, Ilıca’daki Boyalık Hamamı oldu.",
+    "notesPatch": {
+      "vocabulary": [
+        "uğultu",
+        "kayalık",
+        "iz",
+        "yinelenmek",
+        "derinlik",
+        "oyuk"
+      ],
+      "wordCount": 132,
+      "structure": "Yer, kişiler ve gece duyulan sesle başlayan; sesin tekrarı ve karşılık verilmesiyle gelişen; sıcak suların ortaya çıkışı ve mağaranın hamam olmasıyla sonuçlanan yerel efsanenin kısaltılmış ana anlatısı.",
+      "limits": "Kaynakta kızın sıcak suların içinde kalması korunmuştur; mutlu bir son uydurulmamıştır. Hamamda geçen ikinci, ayrı rivayet bu metne alınmamıştır. Efsane, sıcak suyun bilimsel oluşum açıklaması değildir. Tam sonuç gösterildiğinde devam tahmini sorusu kullanılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Anne, kız, kayalık yer ve gece-gündüz sırası belirlenebilir."
+        },
+        {
+          "component": "T.O.5.8/b",
+          "evidence": "Kızın korkusu ve araştırma isteği yakın ipuçlarıyla yorumlanabilir."
+        }
+      ],
+      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "treatment": "Kaynak efsanenin sesin duyulmasından sıcak suyun ortaya çıkışına kadar uzanan ana anlatısının kısa özeti; olay sırası ve kaynak sonucu korunmuştur. Birebir alıntı değildir.",
+      "sourceTitle": "Sarıkız Harlek Efsanesi — sıcak suyun ortaya çıkışı"
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "uğultu",
+        "form": "uğultu"
+      },
+      {
+        "word": "kayalık",
+        "form": "kayalık"
+      },
+      {
+        "word": "iz",
+        "form": "iz"
+      },
+      {
+        "word": "yinelenmek",
+        "form": "yinelenince"
+      },
+      {
+        "word": "derinlik",
+        "form": "derinliklerinden"
+      },
+      {
+        "word": "oyuk",
+        "form": "oyuklardan"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N001",
+    "previousText": "Bir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+    "text": "Bir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+    "notesPatch": {
+      "vocabulary": [
+        "akıntı",
+        "kıyı",
+        "kapılmak",
+        "tuzak",
+        "gürültü",
+        "sokmak"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "akıntı",
+        "form": "akıntısına"
+      },
+      {
+        "word": "kıyı",
+        "form": "kıyısına"
+      },
+      {
+        "word": "kapılmak",
+        "form": "kapılınca"
+      },
+      {
+        "word": "tuzak",
+        "form": "tuzağını"
+      },
+      {
+        "word": "gürültü",
+        "form": "gürültü"
+      },
+      {
+        "word": "sokmak",
+        "form": "soktu"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N002",
+    "previousText": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+    "text": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+    "notesPatch": {
+      "vocabulary": [
+        "deri",
+        "dikiş",
+        "ustalık",
+        "geçim",
+        "saklanmak",
+        "sürdürmek"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "deri",
+        "form": "deri"
+      },
+      {
+        "word": "dikiş",
+        "form": "Dikişleri"
+      },
+      {
+        "word": "ustalık",
+        "form": "ustalıkla"
+      },
+      {
+        "word": "geçim",
+        "form": "geçimini"
+      },
+      {
+        "word": "saklanmak",
+        "form": "saklanıp"
+      },
+      {
+        "word": "sürdürmek",
+        "form": "sürdürdü"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N003",
+    "previousText": "Yeni giysilere çok düşkün bir kralın ülkesine iki sahtekâr geldi. Kendilerini dokumacı olarak tanıttılar. Yapacakları kumaşı, görevine uygun olmayanların ve akılsızların göremeyeceğini söylediler. Kral onlara para verdi. Adamlar boş tezgâhlarda çalışıyormuş gibi davranırken verilen iplikleri kendilerine ayırdı.\n\nKumaşa bakmaya giden görevliler hiçbir şey göremedi. Ancak görevlerine uygun bulunmamaktan korktukları için kumaşı övdüler. Kral da boş tezgâhı görünce aynı korkuyu yaşadı ve hayranlığını dile getirdi. Sahtekârlar giysiyi tamamladıklarını söyleyip onu giydiriyormuş gibi yaptılar. Kral, yeni giysileriyle halkın önüne çıktığını sanarak yürüyüşe başladı.\n\nSokaktakiler de hiçbir şey görmedikleri hâlde giysileri beğendiklerini söylüyordu. Bir çocuk, kralın üzerinde giysi bulunmadığını dile getirdi. Sözü önce fısıltıyla, sonra yüksek sesle tekrarlandı. Kral onların haklı olduğunu anladı; yine de yürüyüşü sürdürdü. Görevliler, gerçekte bulunmayan giysinin eteğini taşıyormuş gibi yapmaya devam etti.",
+    "text": "Yeni giysilere çok düşkün bir kralın ülkesine iki sahtekâr geldi. Kendilerini dokumacı olarak tanıttılar. Yapacakları kumaşı, görevine uygun olmayanların ve akılsızların göremeyeceğini söylediler. Kral onlara para verdi. Adamlar boş tezgâhlarda çalışıyormuş gibi davranırken verilen iplikleri kendilerine ayırdı.\n\nKumaşa bakmaya giden görevliler hiçbir şey göremedi. Ancak görevlerine uygun bulunmamaktan korktukları için kumaşı övdüler. Kral da boş tezgâhı görünce aynı korkuyu yaşadı ve hayranlığını dile getirdi. Sahtekârlar giysiyi tamamladıklarını söyleyip onu giydiriyormuş gibi yaptılar. Kral, yeni giysileriyle halkın önüne çıktığını sanarak yürüyüşe başladı.\n\nSokaktakiler de hiçbir şey görmedikleri hâlde giysileri beğendiklerini söylüyordu. Bir çocuk, kralın üzerinde giysi bulunmadığını dile getirdi. Sözü önce fısıltıyla, sonra yüksek sesle tekrarlandı. Kral onların haklı olduğunu anladı; yine de yürüyüşü sürdürdü. Görevliler, gerçekte bulunmayan giysinin eteğini taşıyormuş gibi yapmaya devam etti.",
+    "notesPatch": {
+      "vocabulary": [
+        "sahtekâr",
+        "dokumacı",
+        "tezgâh",
+        "övmek",
+        "hayranlık",
+        "fısıltı"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "sahtekâr",
+        "form": "sahtekâr"
+      },
+      {
+        "word": "dokumacı",
+        "form": "dokumacı"
+      },
+      {
+        "word": "tezgâh",
+        "form": "tezgâhlarda"
+      },
+      {
+        "word": "övmek",
+        "form": "övdüler"
+      },
+      {
+        "word": "hayranlık",
+        "form": "hayranlığını"
+      },
+      {
+        "word": "fısıltı",
+        "form": "fısıltıyla"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N004",
+    "previousText": "Roberta, Peter ve Phyllis, demiryolunun üzerindeki yamaçta ağaçların yerinden kaydığını gördü. Taşlarla toprak rayların üzerine yığılmıştı. Peter yaklaşan treni düşündü. İstasyona haber vermek için yeterli zaman yoktu. Treni, makinistin engeli görebileceği yerden önce uyarmaları gerekiyordu.\n\nKızların kırmızı giysilerinden parçalar kesip dallara tutturdular. Hazırladıkları bayraklarla, yığını gizleyen dönemeçten önce beklemeye başladılar. Trenin sesi yaklaşınca bayrakları salladılar. Roberta trenin durmayacağından korksa da işaret vermeyi sürdürdü. Lokomotif sonunda yavaşlayıp durdu. Peter ile Phyllis görevlilere raylardaki engeli anlattı.\n\nRoberta heyecandan bayılmıştı. Makinist onu vagona taşıdı; tren istasyona geri dönerken kız kendine geldi. İstasyondakiler çocukların zamanında davranmasını övdü. Roberta ise herkesin ilgisinden uzaklaşıp eve dönmek istiyordu. Üç kardeş, yolcuların ve görevlilerin alkışları arasında oradan ayrıldı.",
+    "text": "Roberta, Peter ve Phyllis, demiryolunun üzerindeki yamaçta ağaçların yerinden kaydığını gördü. Taşlarla toprak rayların üzerine yığılmıştı. Peter yaklaşan treni düşündü. İstasyona haber vermek için yeterli zaman yoktu. Treni, makinistin engeli görebileceği yerden önce uyarmaları gerekiyordu.\n\nKızların kırmızı giysilerinden parçalar kesip dallara tutturdular. Hazırladıkları bayraklarla, yığını gizleyen dönemeçten önce beklemeye başladılar. Trenin sesi yaklaşınca bayrakları salladılar. Roberta trenin durmayacağından korksa da işaret vermeyi sürdürdü. Lokomotif sonunda yavaşlayıp durdu. Peter ile Phyllis görevlilere raylardaki engeli anlattı.\n\nRoberta heyecandan bayılmıştı. Makinist onu vagona taşıdı; tren istasyona geri dönerken kız kendine geldi. İstasyondakiler çocukların zamanında davranmasını övdü. Roberta ise herkesin ilgisinden uzaklaşıp eve dönmek istiyordu. Üç kardeş, yolcuların ve görevlilerin alkışları arasında oradan ayrıldı.",
+    "notesPatch": {
+      "vocabulary": [
+        "yamaç",
+        "ray",
+        "dönemeç",
+        "lokomotif",
+        "makinist",
+        "engel"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "yamaç",
+        "form": "yamaçta"
+      },
+      {
+        "word": "ray",
+        "form": "rayların"
+      },
+      {
+        "word": "dönemeç",
+        "form": "dönemeçten"
+      },
+      {
+        "word": "lokomotif",
+        "form": "Lokomotif"
+      },
+      {
+        "word": "makinist",
+        "form": "Makinist"
+      },
+      {
+        "word": "engel",
+        "form": "engeli"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N005",
+    "previousText": "Annem bir kış sabahı saçlarımı okşayarak beni uyandırdı. Odamdaki küçük gece kandili hâlâ yanıyordu. Daha gece olduğunu sanıyordum. Terliklerimi giyip annemin odasına geçtim. Soba gürül gürül yanıyor, Pervin ılık su hazırlıyordu. Annem yanıma küçük bir iskemle koydu. Ona oturup abdest alırken yapmam gerekenleri annem hatırlattı.\n\nSonra annemin yanında ilk sabah namazımı kıldım. Daha önce öğrettiklerini yeniden söyledi ve yanlışlarımı düzeltti. Namaz bitince ona nasıl dua edeceğimi sordum. Annem bana sade sözlerle anlattı. Seccadeyi topladıktan sonra uykum olup olmadığını sordu. Cevap vermeyince kitabımı getirmemi istedi.\n\nOdamdan kitabımı alıp geri döndüm ve dersimi yanlış yapmadan okudum. Annem saçlarımı okşayıp beni kendi yatağına yatırdı; okula gitmeme daha vakit vardı. Pencerenin yanında Kur’an okumaya başladı. Ben onun sesini dinlerken dışarıdaki gökyüzü yavaş yavaş aydınlanıyordu.",
+    "text": "Annem bir kış sabahı saçlarımı okşayarak beni uyandırdı. Odamdaki küçük gece kandili hâlâ yanıyordu. Daha gece olduğunu sanıyordum. Terliklerimi giyip annemin odasına geçtim. Soba gürül gürül yanıyor, Pervin ılık su hazırlıyordu. Annem yanıma küçük bir iskemle koydu. Ona oturup abdest alırken yapmam gerekenleri annem hatırlattı.\n\nSonra annemin yanında ilk sabah namazımı kıldım. Daha önce öğrettiklerini yeniden söyledi ve yanlışlarımı düzeltti. Namaz bitince ona nasıl dua edeceğimi sordum. Annem bana sade sözlerle anlattı. Seccadeyi topladıktan sonra uykum olup olmadığını sordu. Cevap vermeyince kitabımı getirmemi istedi.\n\nOdamdan kitabımı alıp geri döndüm ve dersimi yanlış yapmadan okudum. Annem saçlarımı okşayıp beni kendi yatağına yatırdı; okula gitmeme daha vakit vardı. Pencerenin yanında Kur’an okumaya başladı. Ben onun sesini dinlerken dışarıdaki gökyüzü yavaş yavaş aydınlanıyordu.",
+    "notesPatch": {
+      "vocabulary": [
+        "kandil",
+        "ılık",
+        "iskemle",
+        "seccade",
+        "sade",
+        "hatırlatmak"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "kandil",
+        "form": "kandili"
+      },
+      {
+        "word": "ılık",
+        "form": "ılık"
+      },
+      {
+        "word": "iskemle",
+        "form": "iskemle"
+      },
+      {
+        "word": "seccade",
+        "form": "Seccadeyi"
+      },
+      {
+        "word": "sade",
+        "form": "sade"
+      },
+      {
+        "word": "hatırlatmak",
+        "form": "hatırlattı"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N006",
+    "previousText": "Nasreddin Hoca, elinde yoğurt mayasıyla gölün kenarına geldi. Kaşığına aldığı mayayı suya dökmeye başladı. Onu görenler hayretle ne yaptığını sordu. Hoca, göle yoğurt mayası kattığını söyledi.\n\nİçlerinden biri böyle büyük bir gölün yoğurda dönüşemeyeceğini düşünerek itiraz etti. Gölün maya tutup tutmayacağını sorduğunda Hoca gülerek karşılık verdi: “Ya tutarsa?”",
+    "text": "Nasreddin Hoca, elinde yoğurt mayasıyla gölün kenarına geldi. Kaşığına aldığı mayayı suya dökmeye başladı. Onu görenler hayretle ne yaptığını sordu. Hoca, göle yoğurt mayası kattığını söyledi.\n\nİçlerinden biri böyle büyük bir gölün yoğurda dönüşemeyeceğini düşünerek itiraz etti. Gölün maya tutup tutmayacağını sorduğunda Hoca gülerek karşılık verdi: “Ya tutarsa?”",
+    "notesPatch": {
+      "vocabulary": [
+        "maya",
+        "hayret",
+        "itiraz",
+        "dönüşmek",
+        "tutmak",
+        "katmak"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "maya",
+        "form": "mayasıyla"
+      },
+      {
+        "word": "hayret",
+        "form": "hayretle"
+      },
+      {
+        "word": "itiraz",
+        "form": "itiraz"
+      },
+      {
+        "word": "dönüşmek",
+        "form": "dönüşemeyeceğini"
+      },
+      {
+        "word": "tutmak",
+        "form": "tutup"
+      },
+      {
+        "word": "katmak",
+        "form": "kattığını"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N007",
+    "previousText": "Ben yürürem yana yana\nAşk boyadı beni kana\nNe âkilem ne divane\nGel gör beni aşk neyledi\n\nGâh eserim yeller gibi\nGâh tozarım yollar gibi\nGâh çağlarım seller gibi\nGel gör beni aşk neyledi",
+    "text": "Ben yürürem yana yana\nAşk boyadı beni kana\nNe âkilem ne divane\nGel gör beni aşk neyledi\n\nGâh eserim yeller gibi\nGâh tozarım yollar gibi\nGâh çağlarım seller gibi\nGel gör beni aşk neyledi",
+    "notesPatch": {
+      "vocabulary": [
+        "yürümek",
+        "divane",
+        "esmek",
+        "tozmak",
+        "çağlamak",
+        "gâh"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "yürümek",
+        "form": "yürürem"
+      },
+      {
+        "word": "divane",
+        "form": "divane"
+      },
+      {
+        "word": "esmek",
+        "form": "eserim"
+      },
+      {
+        "word": "tozmak",
+        "form": "tozarım"
+      },
+      {
+        "word": "çağlamak",
+        "form": "çağlarım"
+      },
+      {
+        "word": "gâh",
+        "form": "Gâh"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N008",
+    "previousText": "Can, Elif, Mete ve Pamuk Tavşan, yaz tatilinde deniz kıyısına gitti. Sahilde çadır kurup kumla oynarken Pamuk, otların arasında eski bir sandık buldu. Kilidin yanlış yerde durduğunu fark ederek sandığı açtılar. İçinden bir harita çıktı. Çocuklar, üzerindeki gemi ve işaretlerden bir hazineye ulaşabileceklerini düşündü.\n\nGakgak Karga haritayı kapıp uçtu. Çocuklar peşinden koşarken karga bir ağaca kondu ve haritayı yere bıraktı. Mete haritayı aldı. Haritadaki tek ağacı sahildeki palmiyeyle karşılaştırdılar; sonra kayalıklara ilerlediler. Orada sandığı daha önce bulmuş olan sınıf öğretmenleriyle karşılaştılar. Öğretmen, hazırladığı haritanın onları dondurma sürprizine götürdüğünü açıkladı.\n\nÇocuklar dondurma alıp serinledi. Pamuk kendi dondurmasını yerken karga yine ortaya çıktı ve onu kaptı. Pamuk, dondurmasını geri getirmesini istedi. Böylece hazine arayışıyla başlayan gün, öğretmenlerinin sürprizi ve karganın yeni yaramazlığıyla sona erdi.",
+    "text": "Can, Elif, Mete ve Pamuk Tavşan, yaz tatilinde deniz kıyısına gitti. Sahilde çadır kurup kumla oynarken Pamuk, otların arasında eski bir sandık buldu. Kilidin yanlış yerde durduğunu fark ederek sandığı açtılar. İçinden bir harita çıktı. Çocuklar, üzerindeki gemi ve işaretlerden bir hazineye ulaşabileceklerini düşündü.\n\nGakgak Karga haritayı kapıp uçtu. Çocuklar peşinden koşarken karga bir ağaca kondu ve haritayı yere bıraktı. Mete haritayı aldı. Haritadaki tek ağacı sahildeki palmiyeyle karşılaştırdılar; sonra kayalıklara ilerlediler. Orada sandığı daha önce bulmuş olan sınıf öğretmenleriyle karşılaştılar. Öğretmen, hazırladığı haritanın onları dondurma sürprizine götürdüğünü açıkladı.\n\nÇocuklar dondurma alıp serinledi. Pamuk kendi dondurmasını yerken karga yine ortaya çıktı ve onu kaptı. Pamuk, dondurmasını geri getirmesini istedi. Böylece hazine arayışıyla başlayan gün, öğretmenlerinin sürprizi ve karganın yeni yaramazlığıyla sona erdi.",
+    "notesPatch": {
+      "vocabulary": [
+        "sandık",
+        "kilit",
+        "hazine",
+        "palmiye",
+        "kayalık",
+        "kapmak"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "sandık",
+        "form": "sandık"
+      },
+      {
+        "word": "kilit",
+        "form": "Kilidin"
+      },
+      {
+        "word": "hazine",
+        "form": "hazineye"
+      },
+      {
+        "word": "palmiye",
+        "form": "palmiyeyle"
+      },
+      {
+        "word": "kayalık",
+        "form": "kayalıklara"
+      },
+      {
+        "word": "kapmak",
+        "form": "kapıp"
+      }
+    ]
+  },
+  {
+    "id": "maarif-local-literature-v2-N009",
+    "previousText": "Alper Tüydeş’in doğayı fotoğraflama ilgisi, dedesinin ona karne hediyesi olarak verdiği küçük bir fotoğraf makinesiyle başladı. Babası, avcılık yerine canlıları korumasını destekledi. Tüydeş fotoğraf çekmeye yöneldikçe canlıların yaşadığı güçlükleri fark etti ve gördüklerini insanlara anlatmaya çalıştı.\n\nBir leylek festivali için Eskikaraağaç köyüne gittiğinde balıkçılara, leyleklerle ilgili ilginç bir hikâye bilip bilmediklerini sordu. Adem Amca, her sabah kayığına bir leylek geldiğini söyledi. Bu söz köydekileri de şaşırttı; daha önce bu buluşmaya tanık olmamışlardı. Tüydeş, ertesi sabah kendisini çağıran balıkçının yanına koştu.\n\nLeyleği kayığın üzerinde görünce fotoğraflarını çekti. Bu buluşmanın her yıl aynı dönemde tekrarlandığını öğrendi. Fotoğrafları basın ve sosyal medya aracılığıyla paylaşınca Yaren Leylek ile balıkçının dostluğu daha çok kişi tarafından duyuldu.",
+    "text": "Alper Tüydeş’in doğayı fotoğraflama ilgisi, dedesinin ona karne hediyesi olarak verdiği küçük bir fotoğraf makinesiyle başladı. Babası, avcılık yerine canlıları korumasını destekledi. Tüydeş fotoğraf çekmeye yöneldikçe canlıların yaşadığı güçlükleri fark etti ve gördüklerini insanlara anlatmaya çalıştı.\n\nBir leylek festivali için Eskikaraağaç köyüne gittiğinde balıkçılara, leyleklerle ilgili ilginç bir hikâye bilip bilmediklerini sordu. Adem Amca, her sabah kayığına bir leylek geldiğini söyledi. Bu söz köydekileri de şaşırttı; daha önce bu buluşmaya tanık olmamışlardı. Tüydeş, ertesi sabah kendisini çağıran balıkçının yanına koştu.\n\nLeyleği kayığın üzerinde görünce fotoğraflarını çekti. Bu buluşmanın her yıl aynı dönemde tekrarlandığını öğrendi. Fotoğrafları basın ve sosyal medya aracılığıyla paylaşınca Yaren Leylek ile balıkçının dostluğu daha çok kişi tarafından duyuldu.",
+    "notesPatch": {
+      "vocabulary": [
+        "avcılık",
+        "güçlük",
+        "festival",
+        "tanık",
+        "basın",
+        "aracılık"
+      ]
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "avcılık",
+        "form": "avcılık"
+      },
+      {
+        "word": "güçlük",
+        "form": "güçlükleri"
+      },
+      {
+        "word": "festival",
+        "form": "festivali"
+      },
+      {
+        "word": "tanık",
+        "form": "tanık"
+      },
+      {
+        "word": "basın",
+        "form": "basın"
+      },
+      {
+        "word": "aracılık",
+        "form": "aracılığıyla"
+      }
+    ]
+  }
+]

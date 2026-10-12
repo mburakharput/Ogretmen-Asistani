@@ -57,11 +57,16 @@ export default function KayitliRaporlar() {
   }, []);
 
   useEffect(() => {
-    const cleanup = loadLegacy();
-    window.addEventListener("focus", loadLegacy);
+    let cleanup = () => {};
+    const refresh = () => {
+      cleanup();
+      cleanup = loadLegacy();
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
     return () => {
       cleanup();
-      window.removeEventListener("focus", loadLegacy);
+      window.removeEventListener("focus", refresh);
     };
   }, [loadLegacy]);
 

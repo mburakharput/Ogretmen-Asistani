@@ -1,14 +1,16 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useEffectEvent,useRef,useState} from "react";
 import {classes} from "../../data/school";
 import usePreparationPreference from "../../sinavlar/usePreparationPreference";
 import useSavedExams from "../../sinavlar/useSavedExams";
 import {teachingKey,validClassTeachingRecords,type ClassTeachingRecords} from "../../sinavlar/teaching-outcomes-model";
 import {validScope,yearKey,type PlanScope} from "../../planlama/plan-scope";
 import {validAnnualPlanIndex,type AnnualPlanIndex} from "../../planlama/tum-yil/annual-panel-model";
+import {officialGradeFiveOutcomes} from "../../sinavlar/meb-2026-official-catalog";
 import curriculum from "../../sinavlar/meb-turkce-katalog.json";
-import {assessmentOptions,autoFieldLabels,buildMaarifReport,hashText,mergeAuto,methodOptions,monthNames,monthRange,monthScope,recommendMethodsAndAssessments,type AutoSelection} from "./maarif-auto-report";
+import {assessmentOptions,autoFieldLabels,buildMaarifReport,hashText,lastWorkingDay,mergeAuto,methodOptions,monthNames,monthRange,monthScope,recommendMethodsAndAssessments,type AutoSelection} from "./maarif-auto-report";
 import type {ToolDocument} from "./tool-model";
+import {reportContent} from "./draft-guidance";
 
 function parseSavedSel(text:string|undefined):AutoSelection|null{
  if(!text)return null;
@@ -39,10 +41,10 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
  const [notice,setNotice]=useState("");
 
  const scope=monthScope(plan,draft.year,monthIndex);
- const outcomeList=curriculum.outcomes.filter(o=>o.grade===grade);
+ const outcomeList=grade===5?officialGradeFiveOutcomes:curriculum.outcomes.filter(o=>o.grade===grade);
 
  const range=monthRange(draft.year,monthIndex);
- const monthExams=exams.filter(e=>e.date>=range.start&&e.date<=range.end&&e.classId.startsWith(`${grade}-`));
+ const monthExams=exams.filter(e=>e.date>=range.start&&e.date<=range.end&&e.classId===draft.classId);
  const rec=recommendMethodsAndAssessments(scope.outcomes,scope.weeks,monthExams);
 
  const parsedSel=parseSavedSel(draft.fields.autoSel);
@@ -53,9 +55,10 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
   assessments:rec.assessments,
  };
 
- function run(base:ToolDocument,selection:AutoSelection,force:string[]=[],targetPlanId=planId){
+ function run(base:ToolDocument,selection:AutoSelection,force:string[]=[],targetPlanId=planId,fillEmptyOnly=false){
   const input={
    grade,
+   classId:base.classId,
    className:classes.find(c=>c.id===base.classId)?.name??"",
    year:base.year,
    month:monthIndex,
@@ -66,25 +69,30 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
    selection
   };
   const result=buildMaarifReport(input);
-  const merged=mergeAuto(base.fields,result.fields,force);
+  const generated=fillEmptyOnly?Object.fromEntries(Object.entries(result.fields).filter(([key])=>!reportContent(key,base.fields[key]||"").trim())):result.fields;
+  const merged=mergeAuto(base.fields,generated,force);
   const sig={...merged.sig};
   const curRows=JSON.stringify(base.rows);
   const emptyRows=base.rows.every(r=>r.every(c=>!c.trim()));
-  const rowsFree=emptyRows||(base.fields.autoSig&&JSON.parse(base.fields.autoSig||"{}").rows===hashText(curRows))||force.includes("rows");
+  const rowsFree=!fillEmptyOnly&&(emptyRows||(base.fields.autoSig&&JSON.parse(base.fields.autoSig||"{}").rows===hashText(curRows))||force.includes("rows"));
   let rows=base.rows;
-  if(rowsFree&&result.rows.length){
+  if(rowsFree){
    rows=result.rows;
    sig.rows=hashText(JSON.stringify(rows));
-  }else if(result.rows.length&&JSON.stringify(result.rows)!==curRows){
+  }else if(!fillEmptyOnly&&result.rows.length&&JSON.stringify(result.rows)!==curRows){
    merged.protectedKeys.push("rows");
   }
+  const autoDate=lastWorkingDay(base.year,monthIndex);
+  const dateFree=!fillEmptyOnly&&base.fields.dateManual!=="true";
   update({
    ...base,
+   date:dateFree?autoDate:base.date,
    rows,
    fields:{
     ...merged.fields,
     grade:String(grade),
     month:monthNames[monthIndex-1],
+    autoDate:dateFree?autoDate:(base.fields.autoDate||""),
     autoPlan:targetPlanId,
     autoSel:JSON.stringify(selection),
     autoSig:JSON.stringify(sig),
@@ -102,9 +110,13 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
  const docIdRef=useRef<string|null>(null);
  const lastKeyRef=useRef<string|null>(null);
 
- useEffect(()=>{
+ const refreshSelection=useEffectEvent(()=>{
   const docId=draft.id;
   const currentKey=`${docId}:${draft.classId}:${draft.year}:${monthIndex}:${planId}`;
+
+  if(!archive.ready || (planId&&!source.ready)){
+   return;
+  }
 
   if(planId&&!plan&&plans.some(p=>p.fileId===planId)){
    return;
@@ -117,10 +129,10 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
    docIdRef.current=docId;
    lastKeyRef.current=currentKey;
 
-   const isNewBlank=!draft.updatedAt&&!draft.fields.autoSig&&!draft.fields.themes?.trim()&&!draft.fields.outcomes?.trim();
-   if(isNewBlank&&(plan||plans.length===0)){
+   const isNewBlank=!reportContent("themes",draft.fields.themes||"").trim()&&!reportContent("outcomes",draft.fields.outcomes||"").trim();
+   if(plan||isNewBlank&&plans.length===0){
     queueMicrotask(()=>{
-     run(draft,sel,[],planId);
+     run(draft,sel,[],planId,!isNewBlank);
     });
    }
    return;
@@ -130,7 +142,7 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
    lastKeyRef.current=currentKey;
    const newScope=monthScope(plan,draft.year,monthIndex);
    const newRange=monthRange(draft.year,monthIndex);
-   const newMonthExams=exams.filter(e=>e.date>=newRange.start&&e.date<=newRange.end&&e.classId.startsWith(`${grade}-`));
+   const newMonthExams=exams.filter(e=>e.date>=newRange.start&&e.date<=newRange.end&&e.classId===draft.classId);
    const newRec=recommendMethodsAndAssessments(newScope.outcomes,newScope.weeks,newMonthExams);
    const nextSel:AutoSelection={
     themes:newScope.themes.map(t=>t.id),
@@ -142,7 +154,8 @@ export default function MaarifAutoPanel({draft,update}:{draft:ToolDocument;updat
     run(draft,nextSel,[],planId);
    });
   }
- },[draft.id,draft.classId,draft.year,draft.fields.month,draft.fields.autoPlan,planId,plan,plans.length]);
+ });
+ useEffect(()=>{refreshSelection();},[draft.id,draft.classId,draft.year,monthIndex,planId,plan,plans.length,archive.ready,source.ready]);
 
  const toggle=(k:keyof AutoSelection,id:string)=>{
   const next={...sel,[k]:sel[k].includes(id)?sel[k].filter(x=>x!==id):[...sel[k],id]};

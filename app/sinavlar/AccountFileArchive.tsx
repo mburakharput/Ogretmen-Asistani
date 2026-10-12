@@ -1,20 +1,21 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useCallback,useEffect,useRef,useState} from "react";
 import {useEditExitGuard} from "./edit-exit-guard";
-import {FILE_ACCEPT,fileError,type AccountFile} from "./account-files";
+import Link from "next/link";
+import {FILE_ACCEPT,fileError,type AccountFile,type FileCategory} from "./account-files";
 const primary="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40";
 const secondary="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 disabled:opacity-40";
-export default function AccountFileArchive(){
+export default function AccountFileArchive({scope="exam"}:{scope?:FileCategory}){
  const [files,setFiles]=useState<AccountFile[]>([]),[selected,setSelected]=useState<File[]>([]),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[message,setMessage]=useState(""),[error,setError]=useState("");
  const input=useRef<HTMLInputElement>(null),alive=useRef(true);
  useEditExitGuard(selected.length>0||busy,()=>setSelected([]),"files");
- async function refresh(){
+ const refresh=useCallback(async()=>{
   setLoading(true);setError("");
-  try{const response=await fetch("/api/hesap-dosya",{cache:"no-store",signal:AbortSignal.timeout(20000)}),body=await response.json();if(!response.ok)throw Error(body.error||"Dosya listesi açılamadı.");if(alive.current)setFiles(body.files);}
+  try{const response=await fetch("/api/hesap-dosya?scope="+scope,{cache:"no-store",signal:AbortSignal.timeout(20000)}),body=await response.json();if(!response.ok)throw Error(body.error||"Dosya listesi açılamadı.");if(alive.current)setFiles(body.files);}
   catch(cause){if(alive.current)setError(cause instanceof Error?cause.message:"Dosya listesi açılamadı.");}
   finally{if(alive.current)setLoading(false);}
- }
- useEffect(()=>{alive.current=true;void refresh();return()=>{alive.current=false;};},[]);
+ },[scope]);
+ useEffect(()=>{alive.current=true;queueMicrotask(()=>{if(alive.current)void refresh();});return()=>{alive.current=false;};},[refresh]);
  async function upload(){
   if(busy||!selected.length)return;
   setBusy(true);setError("");setMessage("");
@@ -22,7 +23,7 @@ export default function AccountFileArchive(){
   try{
    for(const file of selected){
     if(alive.current)setMessage(`${completed+1}/${selected.length}: ${file.name} yükleniyor…`);
-    const form=new FormData();form.set("file",file);
+    const form=new FormData();form.set("file",file);form.set("category",scope);
     const response=await fetch("/api/hesap-dosya",{method:"POST",body:form,signal:AbortSignal.timeout(60000)}),body=await response.json();
     if(!response.ok)throw Error(body.error||"Dosya yüklenemedi.");
     completed++;
@@ -33,7 +34,7 @@ export default function AccountFileArchive(){
   finally{if(alive.current)setBusy(false);}
  }
  return <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5">
-  <div><h2 className="text-lg font-bold">Dosya arşivim</h2><p className="mt-2 text-sm text-slate-600">Belgelerini ve görsellerini hesabına kaydet, başka bilgisayardan indir. Dosyalar hesabına özeldir. Buraya yüklemek dosyadan soru ayırmaz veya fotoğraftan puan okumaz.</p></div>
+  <div><h2 className="text-lg font-bold">{scope==="exam"?"Sınav dosyalarım":scope==="plan"?"Plan dosyalarım":scope==="reading"?"Okuma dosyalarım":"Belge dosyalarım"}</h2><p className="mt-2 text-sm text-slate-600">{scope==="exam"?"Yazılı kâğıtlarını, cevap anahtarlarını ve sınavla ilgili dosyalarını sakla.":scope==="plan"?"Ders ve yıllık plan dosyalarını sakla.":scope==="reading"?"Kitap ve okuma çalışmalarına ait dosyaları sakla.":"Dilekçe, tutanak ve diğer evrak dosyalarını sakla."}</p><div className="mt-3 flex flex-wrap gap-3 text-sm"><Link className="text-blue-700 underline" href="/planlama/dosya-arsivi">Plan dosyaları</Link><Link className="text-blue-700 underline" href="/evraklar/dosya-arsivi">Belge dosyaları</Link><Link className="text-blue-700 underline" href="/rehberlik/okuma-dosyalari">Okuma dosyaları</Link></div></div>
   <div className="space-y-3 rounded-xl bg-blue-50 p-4">
    <p id="file-help" className="text-sm">PDF, Word (DOCX), UTF-8 metin (TXT), JPG, PNG ve WEBP yükleyebilirsin. Her dosya en fazla 4 MB olabilir.</p>
    <label className="block text-sm font-semibold">Arşive eklenecek dosyalar<input ref={input} type="file" multiple accept={FILE_ACCEPT} aria-describedby="file-help" disabled={busy} className="mt-2 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:font-semibold file:text-white" onChange={event=>{const incoming=Array.from(event.target.files||[]),invalid=incoming.map(file=>fileError(file.name,file.size)).find(Boolean);setMessage("");setError(invalid||"");setSelected(invalid?[]:incoming);}}/></label>

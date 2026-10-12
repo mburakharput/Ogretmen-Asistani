@@ -98,8 +98,10 @@
  .app-shell .ui-page-header :where(p, span)[class*="text-blue-"], .app-shell .ui-page-header :where(p, span)[class*="text-white"] { color: #61708a !important; }
  .app-shell main h2 { color: #24324b; font-size: 18px; line-height: 1.4; font-weight: 650; }
  .app-shell main h3 { color: #24324b; font-size: 15px; line-height: 1.5; font-weight: 650; }
- .ui-section-menu { display: grid; gap: 18px; }
- .ui-menu-group { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+ .ui-section-menu { display: grid; gap: 18px; min-width: 0; }
+ .ui-menu-groups { display: grid; gap: 18px; min-width: 0; }
+ .ui-menu-search { min-width: 0; }
+ .ui-menu-group { min-width: 0; break-inside: avoid; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: white; }
  .app-shell .ui-menu-group-title { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #edf0f6; font-size: 15px; font-weight: 650; }
  .ui-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
  .app-shell .ui-menu-option {
@@ -145,8 +147,9 @@
 }
 
 @media screen and (min-width: 1100px) {
- .ui-section-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
- .ui-menu-group:only-child { grid-column: 1 / -1; }
+ .ui-menu-groups { display: block; columns: 2; column-gap: 18px; }
+ .ui-menu-groups > .ui-menu-group { margin-bottom: 18px; }
+ .ui-menu-groups > .ui-menu-group:only-child { column-span: all; margin-bottom: 0; }
 }
 
 /* Compact spacing is limited to the home dashboard. */
@@ -154,3 +157,29 @@
 .app-shell .home-dashboard .ui-page-header { padding: 16px !important; margin-bottom: 16px; }
 .home-dashboard .ui-page-description { margin-top: 6px; font-size: 13px; }
 .home-dashboard .ui-page-header-icon { width: 40px; height: 40px; }
+
+/* Reading bank: matching type menus, titles and disclosure borders. */
+.reading-theme { --reading-accent:#475569; --reading-ink:#334155; --reading-border:#cbd5e1; --reading-soft:#f1f5f9; }
+.reading-theme[data-reading-genre="information"] { --reading-accent:#0f766e; --reading-ink:#115e59; --reading-border:#99d5cc; --reading-soft:#effaf7; }
+.reading-theme[data-reading-genre="story"] { --reading-accent:#b45309; --reading-ink:#92400e; --reading-border:#f1c38b; --reading-soft:#fff8ed; }
+.reading-theme[data-reading-genre="poem"] { --reading-accent:#7e22ce; --reading-ink:#6b21a8; --reading-border:#d8b4fe; --reading-soft:#faf5ff; }
+.app-shell main .reading-text-bank .reading-main-title { color:var(--reading-ink); font-size:22px; line-height:1.35; }
+.app-shell main .reading-type-tab { min-height:44px !important; padding:10px 16px; border:1px solid var(--reading-border); border-radius:12px; background:var(--reading-soft); color:var(--reading-ink); font-size:14px; font-weight:600; line-height:1.4; }
+.app-shell main .reading-type-tab[aria-pressed="true"] { background:var(--reading-accent); border-color:var(--reading-accent); color:white; }
+.reading-type-tab:focus-visible { outline:2px solid var(--reading-accent); outline-offset:3px; }
+.reading-text-card { border-color:var(--reading-border); background:white; min-width:0; }
+.app-shell main .reading-card-title { display:block; border:1px solid var(--reading-border); border-left:4px solid var(--reading-accent); border-radius:10px; background:var(--reading-soft); color:var(--reading-ink); padding:12px 14px; font-size:16px; line-height:1.5; overflow-wrap:anywhere; }
+.reading-text-preview { border-color:var(--reading-border); background:#fcfdff; scrollbar-gutter:stable; }
+.app-shell main .reading-theme .reading-themed-disclosure { border-color:var(--reading-border) !important; }
+.app-shell main .reading-theme .reading-themed-disclosure > .ui-disclosure-title { background:var(--reading-soft) !important; color:var(--reading-ink) !important; min-height:52px; padding:14px 16px; font-size:14px; line-height:1.5; }
+.app-shell main .reading-theme .reading-themed-disclosure[open] > .ui-disclosure-title { border-bottom-color:var(--reading-border) !important; }
+.reading-theme .reading-themed-disclosure > .ui-disclosure-title::after { color:var(--reading-accent); }
+@media (max-width:640px) { .app-shell main .reading-type-tab { padding:9px 12px; font-size:13px; } .app-shell main .reading-text-bank .reading-main-title { font-size:20px; } }
+
+.app-shell main .reading-subtype-tab { min-height:44px; padding:10px 14px; border:1px solid hsl(var(--subtype-hue) 45% 72%); border-radius:12px; background:hsl(var(--subtype-hue) 65% 95%); color:hsl(var(--subtype-hue) 65% 25%); font-size:14px; font-weight:600; line-height:1.4; }
+.app-shell main .reading-subtype-tab[aria-pressed="true"] { background:hsl(var(--subtype-hue) 65% 32%) !important; border-color:hsl(var(--subtype-hue) 65% 32%) !important; color:white !important; }
+.app-shell main .reading-subtype-tab[data-subtype="all"] { border-color:#cbd5e1; background:#f1f5f9; color:#334155 !important; }
+.app-shell main .reading-subtype-tab[data-subtype="all"][aria-pressed="true"] { border-color:#475569; background:#475569; color:white !important; }
+.app-shell main .reading-subtype-tab:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.app-shell main .reading-subtype-tab:disabled { opacity:.5; }
+

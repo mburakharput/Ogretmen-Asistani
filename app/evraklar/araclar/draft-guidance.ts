@@ -30,10 +30,16 @@ const guides:Record<string,string>={
 };
 /** Fills preparation prompts only: never invents participants, observations or results. */
 export function preparedGuidance(d:ToolDocument):ToolDocument{
+ if(["maarif-aylik","kutlama","pano"].includes(d.kind))return d;
  const fields={...d.fields};
  for(const f of teacherTools[d.kind].fields){
   if(fields[f.key]?.trim()||f.type!=="textarea"||["body","choice","parent","signers","poem","slogans"].includes(f.key))continue;
   fields[f.key]=guides[f.key]||`${f.label}: […]\nTarih / sorumlu: […]\nDayanak, kaynak veya izleme bilgisi: […]`;
  }
  return {...d,fields};
+}
+
+/** Exact old preparation prompts are editor help, never printable report content. */
+export function reportContent(key:string,value:string):string{
+ return value.replace(/\r\n/g,"\n").trim()===guides[key]?.trim()?"":value;
 }

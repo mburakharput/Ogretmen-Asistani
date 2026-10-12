@@ -1,5 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
 import {
  buildMaarifReport,
  hashText,
@@ -95,17 +97,19 @@ test("skill-based method and assessment recommendations reflect active skills an
  assert.ok(examRec.assessments.includes("kisa-sinav"));
 });
 
-test("report separates planned from actual, generates rich text, and does not invent achievement",()=>{
+test("report uses month-specific scope without inventing completed activities or technical failure text",()=>{
  const r=buildMaarifReport(base);
- assert.match(r.fields.themes,/Planlanan kapsam/);
- assert.match(r.fields.themes,/Gerçekleşen kapsam/);
- assert.match(r.fields.themes,/yıllık plan takvimi esas alınarak taslak olarak oluşturulmuştur/);
+ assert.match(r.fields.themes,/Ekim ayı Türkçe dersi planlamasında .* çalışmalar yapıldı/);
+ assert.doesNotMatch(r.fields.themes,/Planlanan kapsam|yıllık plan,/);
+ assert.doesNotMatch(r.fields.themes,/Gerçekleşen kapsam/);
  assert.ok(r.needsActual.length>0);
- assert.match(r.fields.assessment,/öğretmen gözlem kayıtlarıyla somutlaştırılacaktır/);
- assert.match(r.fields.skills,/Okuma:/);
- assert.match(r.fields.literacy,/Söz varlığı:/);
- assert.match(r.fields.support,/Öğrenme çıktısına ulaşmakta güçlük yaşayan/);
- assert.match(r.fields.next,/Kasım ayı için planlanan temalar/);
+ assert.match(r.fields.skills,/Okuma alanındaki/);
+ assert.match(r.fields.support,/destekleme çalışmaları/);
+ assert.match(r.fields.next,/Kasım ayının çalışma başlıkları/);
+ assert.match(r.fields.family,/Ekim ayı için veli ve zümre/);
+ assert.match(r.fields.challenges,/Ekim ayında/);
+ assert.doesNotMatch(Object.values(r.fields).join(" "),/alınamadı|bulunamadı|kayıt yok|uygulanmıştır|sağlanmıştır|pekiştirilmiştir|yürütülmüştür/);
+ assert.ok(r.rows.every(row=>row[3].trim()&&!/başarılı oldu|gözlendi|tespit edildi/.test(row[3])));
 });
 
 test("teacher records appear as actual coverage and unverified themes are flagged",()=>{
@@ -113,7 +117,8 @@ test("teacher records appear as actual coverage and unverified themes are flagge
   ...base,
   records:[{outcome:"T.O.5.1",status:"done",date:"2026-10-14",note:""}]
  });
- assert.match(r.fields.themes,/Tamamlanan çıktılar: T\.O\.5\.1 \(2026-10-14\)/);
+ assert.ok(r.rows.some(row=>row[2].includes("T.O.5.1")));
+ assert.doesNotMatch(r.fields.themes,/\(|Tamamlanan çıktılar/);
 
  const nov=buildMaarifReport({...base,month:11});
  assert.ok(nov.warnings.some(w=>w.includes("doğrulanmamış")));
@@ -124,9 +129,10 @@ test("clearing selections explicitly results in empty outcome scope rather than 
   ...base,
   selection:{themes:[],outcomes:[],methods:[],assessments:[]}
  });
- assert.match(cleared.fields.outcomes,/öğrenme çıktısı seçilmedi/);
- assert.match(cleared.fields.methods,/Yöntem seçilmedi/);
- assert.match(cleared.fields.assessment,/Değerlendirme aracı seçilmedi/);
+ assert.equal(cleared.fields.outcomes,"");
+ assert.equal(cleared.fields.methods,"");
+ assert.equal(cleared.fields.assessment,"");
+ assert.equal(cleared.rows.length,0);
 });
 
 test("non-grade-5 grades never receive official process components",()=>{
@@ -147,4 +153,71 @@ test("regeneration keeps teacher-edited sections unless forced",()=>{
 
  assert.equal(mergeAuto(edited,{support:"başka taslak"},["support"]).fields.support,"başka taslak");
  assert.notEqual(hashText("a"),hashText("b"));
+});
+
+test("every calendar month excludes unrelated dated evidence and preserves its own scope",()=>{
+ for(let month=1;month<=12;month++){
+  const scope=monthScope(plan,base.year,month);
+  const report=buildMaarifReport({...base,month,records:[{outcome:"T.O.5.1",status:"done",date:"2026-09-12",note:"EYLÜL GÖZLEMİ"}]});
+  assert.deepEqual(report.outcomes,scope.outcomes);
+  assert.doesNotMatch(Object.values(report.fields).join(" "),/alınamadı|bulunamadı|kayıt yok|taslak olarak oluşturulmuştur/);
+  if(month!==9)assert.doesNotMatch(Object.values(report.fields).join(" "),/EYLÜL GÖZLEMİ/);
+ }
+});
+test("only the selected class exam and latest in-month teaching record enter the report",()=>{
+ const r=buildMaarifReport({...base,classId:"5-a",exams:[{title:"A ŞUBESİ",date:"2026-10-20",classId:"5-a"},{title:"B ŞUBESİ",date:"2026-10-20",classId:"5-b"}],records:[{outcome:"T.O.5.1",status:"done",date:"2026-10-10",note:"İlk çalışma"},{outcome:"T.O.5.1",status:"in-progress",date:"2026-10-15",note:"Tekrar gerekiyor"}]});
+ assert.match(r.fields.assessment,/A ŞUBESİ/);
+ assert.doesNotMatch(r.fields.assessment,/B ŞUBESİ/);
+ assert.match(r.fields.next,/İşlenişi devam eden/);
+ assert.doesNotMatch(r.fields.themes,/Tamamlanan çıktılar/);
+ assert.match(r.fields.assessment,/Tekrar gerekiyor/);
+});
+test("an explicit monthly plan with more than forty outcomes is not silently cut off",()=>{
+ const codes=Array.from({length:45},(_,i)=>`T.O.5.${i+1}`);
+ const full={...plan,themes:[{...plan.themes[0],outcomes:codes}],weeks:[{...plan.weeks[1],explicit:true,outcomes:codes}]};
+ const r=buildMaarifReport({...base,plan:full});
+ assert.match(r.fields.outcomes,/T\.O\.5\.45/);
+});
+
+test("all ten ready reports preserve outcome sections and have distinct review criteria without fabricated approvals",()=>{
+ const html=readFileSync(resolve(process.cwd(),"public/raporlar/maarif-aylik.html"),"utf8");
+ const articles=html.match(/<article\b[\s\S]*?<\/article>/g)||[];
+ assert.equal(articles.length,10);
+ const criteria:string[]=[];
+ for(const article of articles){
+  assert.match(article,/T\.[DOKY]\.5\.\d+/);
+  assert.doesNotMatch(article,/alınamadı|bulunamadı|otomatik|varsayıl|başarı artışı|<div class="signature-date">\d/);
+  const text=article.match(/<h2>Gözlem ve Ölçme Değerlendirme<\/h2><p>(.*?)<\/p>/)?.[1];
+  assert.ok(text);
+  criteria.push(text);
+ }
+ assert.equal(new Set(criteria).size,10);
+});
+
+ test("report dates use last working day in the month and academic year",async()=>{
+ const {lastWorkingDay}=await import("./maarif-auto-report");
+ assert.equal(lastWorkingDay("2026–2027",10),"2026-10-30");
+ assert.equal(lastWorkingDay("2026–2027",1),"2027-01-29");
+ assert.equal(lastWorkingDay("2026–2027",8),"2027-08-31");
+ assert.equal(lastWorkingDay("2025–2026",8),"2026-08-31");
+ assert.equal(lastWorkingDay("2024–2025",8),"2025-08-29");
+ });
+
+test("official output titles remain available when generic catalog lacks them",async()=>{
+ const {officialGradeFiveOutcomes}=await import("../../sinavlar/meb-2026-official-catalog");
+ const result=buildMaarifReport({...base,outcomes:[]});
+ for(const code of result.outcomes){
+  const official=officialGradeFiveOutcomes.find(o=>o.code===code);
+  if(official)assert.ok(result.fields.outcomes.includes(official.title));
+ }
+ assert.doesNotMatch(result.fields.outcomes,/· Öğrenme çıktısı\[/);
+});
+
+test("weekly rows summarize skills and supply evidence and follow-up",()=>{
+ const result=buildMaarifReport(base);
+ assert.ok(result.rows.length>0);
+ for(const row of result.rows){
+  assert.ok(row[3].trim());assert.ok(row[4].trim());
+  assert.doesNotMatch(row[1],/T\.[DOYK]\.5\./);
+ }
 });

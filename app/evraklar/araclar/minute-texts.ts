@@ -1,0 +1,52 @@
+import {timeAt,during} from "./time-language";
+import {formalText} from "./formal-language";
+import {locationIn} from "./location-language";
+import {studentReference} from "./document-student";
+import type {ReadyText} from './ready-texts';
+const sentence=(text:string)=>{const s=text.trim().replace(/[.!?]+$/u,'');return s?s[0].toLocaleUpperCase('tr-TR')+s.slice(1)+'.':'';};
+export const minuteTextIds=['davranis','ders','cihaz','ayrilma','esya-zarar','kopya','sinava-girmeme','sinav-teslim','veli-gelmeme','ulasamama','bildirim','teslim','kayip','ariza','serbest'] as const;
+export function naturalMinuteBody(t:ReadyText|undefined,title:string,date:string,v:Record<string,string>){
+ const a=v.detail0?.trim()||'',b=v.detail1?.trim()||'',c=v.detail2?.trim()||'';
+ const when=/^\d{4}-\d{2}-\d{2}$/.test(date)?date.split('-').reverse().join('.'):date||'';
+ const placeInput=v.place?.trim()||'';
+ const embeddedTime=/\s+((?:teneffüs|ders|öğle arası)\s+(?:esnasında|sırasında))$/iu.exec(placeInput);
+ const place=embeddedTime?placeInput.slice(0,embeddedTime.index):placeInput;
+ let context:string,extra='';
+ switch(t?.id){
+ case 'davranis':context=during(a);{const source=b.replace(/;\s*kaynak ayrıca yazılacak.*$/iu,'').trim();extra=/^doğrudan gözlem$/iu.test(source)?'Olaya doğrudan tanık olunmuştur.':source?`Olay ${source.replace(/^(Görevli|Doğrudan|Nöbetçi)(?=\s)/u,m=>m.toLocaleLowerCase('tr-TR'))} üzerine öğrenilmiştir.`:'';}break;
+ case 'ders':context=`${a} kapsamında${b?` ${during(b)}`:''}`;break;
+ case 'cihaz':context=`${b?b+' alanında ':''}${a} kullanımıyla ilgili olarak`;break;
+ case 'ayrilma':context=`${timeAt(a)} öğrencinin okuldan ayrılma durumuyla ilgili olarak`;extra=b?`Tespitte ${b} bilgisi esas alınmıştır.`:'';break;
+ case 'esya-zarar':context=`${a} üzerindeki hasarla ilgili olarak`;extra=b?`Eşyanın kayıt veya demirbaş numarası ${b} olarak belirtilmiştir.`:'';break;
+ case 'kopya':context=during(a);extra=b?`Olayla ilgili sınav evrakı ${b} olarak belirtilmiştir.`:'';break;
+ case 'sinava-girmeme':context=`${a} sınavına katılımla ilgili olarak`;extra=b?`Katılım bilgisi ${b} üzerinden kontrol edilmiştir.`:'';break;
+ case 'sinav-teslim':context=`${a} sınavına ait${b?' '+b:''} evrakın teslimi sırasında`;extra=c?`Teslim eden ve teslim alan kişiler ${c} olarak belirtilmiştir.`:'';break;
+ case 'veli-gelmeme':context=`${a} için planlanan veli görüşmesinde`;extra=b?`Görüşmeye ilişkin davet bilgisi ${b} şeklindedir.`:'';break;
+ case 'ulasamama':context=`${a} tarihlerinde${b?' '+b+' yoluyla':''} veliye ulaşılmaya çalışıldığında`;break;
+ case 'bildirim':context=`${a} bildirimi için${b?' '+b+' yoluyla':''} yapılan girişimde`;break;
+ case 'teslim':context=`${a} malzemesinin${b?' '+b+' tarafından':''}${c?' '+c+' adlı kişiye':''} teslimi sırasında`;break;
+ case 'kayip':context=`${a} özelliklerini taşıyan eşya hakkında`;extra=b?`Eşyanın son görüldüğü veya bulunduğu yer ve zaman ${b} olarak belirtilmiştir.`:'';break;
+ case 'ariza':context=`${a} için${b?' '+b+' bakımından':''} yapılan kontrolde`;break;
+ case 'serbest':context=`${a} hakkında`;break;
+ default:context=`${title} kapsamında`;
+ }
+ const peopleList=v.involved?.trim()?v.involved.trim().split('\n').filter(Boolean).map(line=>line.replace(/^(.+?) · (.+?) · okul no (.+)$/u,(_,name:string,group:string,no:string)=>studentReference(name,no,group))):[];
+ const people=peopleList.join('; ');
+ const studentSubjects=peopleList.filter(p=>p.includes(' adlı öğrenci'));
+ const commonClass=studentSubjects[0]?.match(/^(.+? sınıfından )/)?.[1]||'';
+ const grouped=commonClass&&studentSubjects.every(p=>p.startsWith(commonClass))?studentSubjects.map(p=>p.slice(commonClass.length)):studentSubjects;
+ const subject=studentSubjects.length>1?(commonClass&&studentSubjects.every(p=>p.startsWith(commonClass))?commonClass:'')+grouped.map(p=>p.replace(' adlı öğrenci','')).slice(0,-1).join(', ')+' ve '+grouped.at(-1)!.replace(' adlı öğrenci','')+' adlı öğrenciler':studentSubjects[0]||'';
+
+ if(!a)context='';
+ const facts=formalText(v.facts||'');
+ // Preserve proper names and the teacher's wording; only lowercase generic sentence openings.
+ let connectedFacts=facts.replace(/^(Öğrenci|Öğrencinin|Öğrenciler|Yapılan|İlgili|Toplam|Telefon|Görüşme|Ders|Sınav|Veli|Cam|Kırılan|Evrak|Malzeme|Sınıf)(?=\s)/u,m=>m.toLocaleLowerCase('tr-TR'));
+ if(embeddedTime)context=embeddedTime[1];
+ const usesSubject=!!subject&&/^öğrenci(?:ler)?(?=\s)/iu.test(connectedFacts);
+ if(usesSubject)connectedFacts=connectedFacts.replace(/^öğrenci(?:ler)?(?=\s)/iu,subject);
+ const location=locationIn(place);
+ const opening=`${when?when+" tarihinde":""}${v.time?.trim()?` ${timeAt(v.time)}`:''}, ${location} ${context}${people&&!usesSubject?', '+people+' ile ilgili olarak':''} ${connectedFacts}`;
+ const statements=v.statements?.trim()?formalText(v.statements):'';
+ const actions=v.actions?.trim()?`Bunun üzerine ${formalText(v.actions).replace(/^(Ders|Öğrenci|Öğrencinin|İlgili|Veli|Yapılan|Kırılan|Cam|Evrak|Malzeme|Sınıf)(?=\s)/u,m=>m.toLocaleLowerCase('tr-TR'))}`:'';
+ return [[sentence(opening.replace(/\s+/g,' ').replace(/^,\s*/,'')),extra,sentence(statements),sentence(actions)].filter(Boolean).join(' '),'İşbu tutanak tarafımızca düzenlenmiştir.'].join('\n\n');
+}

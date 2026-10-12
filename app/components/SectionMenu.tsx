@@ -1,4 +1,5 @@
 "use client";
+import {useState} from "react";
 import Link from "./OriginLink";
 import AppIcon, { iconTone } from "./AppIcon";
 export type SectionMenuItem = { id: string; title: string; description?: string; href?: string; icon?: string; unavailable?: boolean };
@@ -6,8 +7,14 @@ export type SectionMenuGroup = { title?: string; items: SectionMenuItem[] };
 export default function SectionMenu({groups, activeId, onSelect, label = "Bölüm menüsü"}: {
  groups: SectionMenuGroup[]; activeId?: string | null; onSelect?: (id: string) => void; label?: string;
 }) {
+ const [query,setQuery]=useState("");
+ const text=query.trim().toLocaleLowerCase("tr-TR");
+ const filtered=groups.map(g=>({...g,items:g.items.filter(i=>!text||`${g.title||""} ${i.title} ${i.description||""}`.toLocaleLowerCase("tr-TR").includes(text))})).filter(g=>g.items.length>0);
+ const searchable=groups.reduce((n,g)=>n+g.items.length,0)>6;
  return <nav aria-label={label} className="ui-section-menu">
-  {groups.map((group, index) => <section key={group.title ?? index} className="ui-menu-group">
+  {searchable&&<div className="ui-panel ui-menu-search"><label className="block text-sm font-medium">Bu bölümde ara<input type="search" className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3" value={query} onChange={e=>setQuery(e.target.value)} placeholder="İşlem veya belge adı…"/></label>{text&&<p role="status" className="mt-2 text-sm">{filtered.reduce((n,g)=>n+g.items.length,0)} sonuç</p>}</div>}
+  {!filtered.length&&<p role="status" className="ui-panel ui-menu-search">Aramanızla eşleşen işlem yok. Farklı bir kelime deneyin.</p>}
+  <div className="ui-menu-groups">{filtered.map((group, index) => <section key={group.title ?? index} className="ui-menu-group">
    {group.title && <h2 className="ui-menu-group-title">{group.title}</h2>}
    <div className="ui-menu-grid">
     {group.items.map(item => {
@@ -18,7 +25,7 @@ export default function SectionMenu({groups, activeId, onSelect, label = "Bölü
      return <button key={item.id} type="button" disabled={item.unavailable || !onSelect} onClick={() => onSelect?.(item.id)} className={className} aria-pressed={active}>{content}</button>;
     })}
    </div>
-  </section>)}
+  </section>)}</div>
  </nav>;
 }
 

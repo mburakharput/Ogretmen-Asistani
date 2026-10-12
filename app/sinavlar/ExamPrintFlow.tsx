@@ -3,7 +3,7 @@
 import useAccountPreference from "./useAccountPreference";
 import {printPreferenceKey,printedGroup} from "./print-preferences";
 import {useEditExitGuard} from "./edit-exit-guard";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import ExamPaper, {
   type PaperLayout,
   type PassagePosition,
@@ -16,6 +16,7 @@ type Props = {
   school: string;
   className: string;
   students: Student[];
+  studentNotice?: ReactNode;
 };
 
 type GroupName = "A" | "B";
@@ -70,6 +71,7 @@ export default function ExamPrintFlow({
   school,
   className,
   students,
+  studentNotice,
 }: Props) {
   const [stage, setStage] = useState<
     "blank" | "students" | "personal"
@@ -181,6 +183,8 @@ export default function ExamPrintFlow({
         ready ? "" : "exam-flow-invalid"
       }`}
     >
+      {stage!=="blank"&&!answers&&<div className="print:hidden">{studentNotice}</div>}
+
       <section className="exam-ui rounded-2xl border bg-white p-5">
         <h2 className="text-lg font-bold">
           {personal

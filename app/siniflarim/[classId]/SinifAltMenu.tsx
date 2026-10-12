@@ -18,7 +18,7 @@ export default function SinifAltMenu({section}:{section:"students"|"analysis"|"b
   groups[0].items.push({id:"homework-class",title:"Ödev Kontrolü",href:"/sinif-taslaklar/odev-kontrol?sinif="+classId,icon:"documents"});if(schoolClass.guidance)groups.push({title:"Rehberlik ve sınıf yönetimi",items:[
    {id:"guidance",title:"Sınıf yönetimi",description:"Rehberlik sınıfına ait çalışma alanını aç.",href:"/rehberlik/sinif-yonetimi",icon:"guidance"},
    {id:"file",title:"Rehberlik dosyası",description:"Plan ve rapor menüsünü aç.",href:"/rehberlik/dosya",icon:"documents"},
-   {id:"seating",title:"Oturma Planı",href:"/rehberlik/sinif-yonetimi/oturma-plani",icon:"classes"},{id:"duty",title:"Nöbet Listesi",href:"/rehberlik/sinif-yonetimi/nobet-cizelgesi",icon:"guidance"},{id:"homework",title:"Ödev Kontrolü",href:"/rehberlik/sinif-yonetimi/odev-kontrol",icon:"documents"},{id:"parents-table",title:"Veli Bilgileri Çizelgesi",href:"/rehberlik/sinif-yonetimi/veli-cizelgesi",icon:"guidance"},...["Karne Görüşleri","Veli Görüşmeleri","Kura & Grup"].map((title,i)=>({id:"future-"+i,title,unavailable:true,icon:"guidance"})),
+   {id:"seating",title:"Oturma Planı",href:"/rehberlik/sinif-yonetimi/oturma-plani",icon:"classes"},{id:"duty",title:"Nöbet Listesi",href:"/rehberlik/sinif-yonetimi/nobet-cizelgesi",icon:"guidance"},{id:"homework",title:"Ödev Kontrolü",href:"/rehberlik/sinif-yonetimi/odev-kontrol",icon:"documents"},{id:"parents-table",title:"Veli Bilgileri Çizelgesi",href:"/rehberlik/sinif-yonetimi/veli-cizelgesi",icon:"guidance"},{id:"karne-gorusleri",title:"Karne Görüşleri",description:"Güncel puan ve gözlemlerden dönemlik öğretmen görüşü önerileri.",href:`/e-okul/karne-gorusleri?sinif=${encodeURIComponent(classId)}`,icon:"transfer"},{id:"gelisim-duzeyleri",title:"Gelişim Düzeyleri",description:"Tema ve çıktı analizinden öneri al veya kendin değerlendir; e-Okul’a işle.",href:`/e-okul/gelisim-duzeyleri?sinif=${encodeURIComponent(classId)}`,icon:"transfer"},{id:"veli-gorusmeleri",title:"Veli Görüşmesi ve Ziyaret Formları",description:"Veli görüşme tutanağı, ev ziyareti ve veliye ulaşamama belgeleri.",href:"/evraklar/tutanak-dilekce/veli-gorusme",icon:"documents"},
   ]});
  }
  if(section==="analysis")groups=[{items:[
@@ -40,6 +40,10 @@ export default function SinifAltMenu({section}:{section:"students"|"analysis"|"b
   {id:"saved",title:"Kayıtlı sınavlar",description:"Sınav merkezindeki kayıtlı sınavlarını aç.",href:"/sinavlar/exams",icon:"documents"},
   {id:"grades",title:"Puan girişi ve analiz",description:"İşlem yapacağın sınıfın sınavını seçerek puan gir.",href:"/sinavlar/grades",icon:"exam"},
   {id:"class-results",title:"Bu sınıfın sınav sonuçları",description:"Yalnız bu sınıfa ait sonuçları incele.",href:base+"/basari-analizi/sonuclar",icon:"exam"},
+ ]},{title:"e-Okul not ve tarih aktarımı",items:[
+  {id:"eokul-sync",title:"Not ve sınav tarihi aktarımı",description:"Sınav notlarını ve proje tarihlerini e-Okul ile iki yönde aktar; ilgili sınıf otomatik seçilir.",href:`/e-okul/esitle?sinif=${encodeURIComponent(classId)}`,icon:"transfer"},
+  {id:"eokul-grades",title:"Hızlı ders notu girişi",description:"Yazılı, dinleme ve konuşma puanlarını hazırla; e-Okul’a aktar.",href:`/e-okul/not-girisi?sinif=${encodeURIComponent(classId)}`,icon:"transfer"},
+  {id:"eokul-activity",title:"Ders etkinliğine katılım",description:"Değerlendirme ölçeği ve üç katılım puanını e-Okul’a işle.",href:`/e-okul/ders-ici-etkinlik?sinif=${encodeURIComponent(classId)}`,icon:"transfer"},
  ]}];
  return <main className="mx-auto max-w-7xl space-y-6 p-5 md:p-8"><PageHeader title={`${schoolClass.name} · ${titles[section]}`} icon={section==="books"?"book":section==="students"?"classes":"exam"} description="Yapmak istediğin işlemi seç." actions={<ReturnLink fallbackHref={base} className="ui-button ui-button-secondary">← Sınıfa dön</ReturnLink>}/><SectionMenu groups={groups} label={titles[section]+" alt menüsü"}/></main>;
 }

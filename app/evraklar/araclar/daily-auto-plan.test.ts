@@ -1,0 +1,31 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {buildDailyPlan,applyDailyPlan,lessonHours,dailySections} from "./daily-auto-plan";
+import {officialGradeFiveOutcomes} from "../../sinavlar/meb-2026-official-catalog";
+import {newToolDocument,validToolDocument,validToolArchive} from "./tool-model";
+import {toolHtml} from "./tool-html";
+import type {PlanScope} from "../../planlama/plan-scope";
+const plan:PlanScope={version:1,fileId:"f",grade:5,year:"2026-2027",revision:"r",warnings:[],themes:[{id:"t",title:"OYUN DÜNYASI",outcomes:["T.O.5.1","T.K.5.1","T.Y.5.1"],verified:true,warning:""}],weeks:[{id:"w",number:6,start:"2026-10-19",end:"2026-10-23",themeIds:["t"],text:"BİR GÜZEL HEDİYE",hours:"6",outcomes:[],explicit:false},{id:"next",number:7,start:"2026-10-26",end:"2026-10-30",themeIds:["t"],text:"MUSTAFA",hours:"2",outcomes:["T.D.5.1"],explicit:true}]};
+const doc=()=>({...newToolDocument("gunluk",{schoolName:"Örnek Ortaokulu",teacherName:"Öğretmen",academicYear:plan.year}),classId:"5-a",year:plan.year});
+test("five reference sections and full official outputs are populated",()=>{const b=buildDailyPlan(plan,plan.weeks[0]);for(const g of dailySections)for(const key of g.keys)assert.ok(b.fields[key]?.trim(),key);assert.match(b.fields.outcomes,/a\)/);assert.ok(b.fields.applications.length>400);assert.equal(b.rows.length,6);assert.equal(b.fields.reflection,"");assert.ok(validToolDocument(applyDailyPlan(doc(),plan,plan.weeks[0]).document));});
+test("next week uses explicit scope, new dates and text without losing edits",()=>{const first=applyDailyPlan(doc(),plan,plan.weeks[0]).document;const changed={...first,fields:{...first.fields,adaptation:"Öğretmenin özel desteği",reflection:"Ders sonrası gerçek gözlem"}};const next=applyDailyPlan(changed,plan,plan.weeks[1]);assert.equal(next.document.date,"2026-10-26");assert.match(next.document.fields.content,/MUSTAFA/);assert.doesNotMatch(next.document.fields.outcomes,/T.O.5.1/);assert.equal(next.document.fields.adaptation,changed.fields.adaptation);assert.equal(next.document.fields.reflection,changed.fields.reflection);assert.ok(next.protectedKeys.includes("adaptation"));assert.match(next.document.rows.at(-1)![2],/öz|gözden|Öğrenci/);assert.equal(next.document.rows.length,2);});
+test("manual dates and rows survive regeneration unless forced",()=>{const first=applyDailyPlan(doc(),plan,plan.weeks[0]).document;first.date="2026-10-21";first.rows[0][2]="Özel etkinlik";const next=applyDailyPlan(first,plan,plan.weeks[1]);assert.equal(next.document.date,"2026-10-21");assert.equal(next.document.rows[0][2],"Özel etkinlik");assert.notEqual(applyDailyPlan(first,plan,plan.weeks[1],true).document.rows[0][2],"Özel etkinlik");});
+test("invalid duration and other class/year do not leak",()=>{assert.equal(lessonHours("a) halk oyunları"),6);assert.equal(lessonHours("0"),6);assert.equal(lessonHours("12 ders saati"),12);const other={...doc(),year:"2025-2026"};assert.equal(applyDailyPlan(other,plan,plan.weeks[0]).document,other);});
+test("old daily documents remain valid; report keeps reference section order with compact paragraphs",()=>{assert.ok(validToolDocument(doc()));const d=applyDailyPlan(doc(),plan,plan.weeks[0]).document;const html=toolHtml(d);let last=-1;for(const g of dailySections){const index=html.indexOf(g.title);assert.ok(index>last,g.title);last=index;}assert.ok(!html.includes("<table"));assert.match(html,/font-size:10.5pt/);assert.match(html,/text-indent:8mm/);assert.match(html,/UYGUNDUR/);assert.match(html,/BİR GÜZEL HEDİYE/);assert.ok(!html.includes("Ders sonrası değerlendirme</h3>"));});
+test("Oyun Durdu uses the first two references' distinct component profile",()=>{const w={...plan.weeks[0],text:"OYUN DURDU! (DİNLEME/İZLEME)"};const b=buildDailyPlan(plan,w);assert.match(b.fields.conceptual,/KB2.5/);assert.match(b.fields.dispositions,/E3.11/);assert.match(b.fields.components,/OB7/);assert.match(b.fields.interdisciplinary,/Müzik/);assert.match(b.fields.applications,/Tema ile yaşantıların/);});
+test("previous manual plans keep their initial date and chosen title",()=>{const d=doc();d.fields.theme="Öğretmenin teması";d.title="Özel günlük plan";d.date="2026-10-22";const result=applyDailyPlan(d,plan,plan.weeks[0]).document;assert.equal(result.date,d.date);assert.equal(result.title,d.title);assert.equal(applyDailyPlan(result,plan,plan.weeks[1]).document.date,d.date);});
+
+test("detailed teaching survives automatic merge beyond 8000 characters without repeated practice",()=>{
+ const codes=["T.D.5.1","T.O.5.1","T.O.5.2","T.O.5.3","T.D.5.3","T.O.5.4","T.D.5.4","T.O.5.5","T.D.5.5","T.O.5.6","T.O.5.7","T.D.5.13","T.O.5.15","T.D.5.17","T.O.5.20","T.K.5.1","T.K.5.7","T.K.5.8","T.K.5.17","T.K.5.20","T.Y.5.1","T.Y.5.2","T.Y.5.3","T.Y.5.6","T.Y.5.13","T.Y.5.16"].filter(code=>officialGradeFiveOutcomes.some(o=>o.code===code));
+ const w={...plan.weeks[0],number:1,text:"OYUN DURDU! (DİNLEME/İZLEME)",explicit:true,outcomes:codes};const p={...plan,weeks:[w]};const built=buildDailyPlan(p,w);const generated=applyDailyPlan(doc(),p,w).document;
+ assert.ok(built.fields.applications.length>10646);assert.equal(generated.fields.applications,built.fields.applications);assert.ok(generated.fields.applications.endsWith("yazılmaz."));
+ for(const code of codes)assert.equal(generated.fields.applications.split(code+" ·").length-1,1,code);
+ const paragraphs=generated.fields.applications.split("\n\n").filter(p=>p.length>200);assert.equal(new Set(paragraphs).size,paragraphs.length);
+ assert.ok(validToolDocument(generated));assert.ok(validToolArchive({version:1,documents:[generated]},"gunluk"));
+ assert.match(built.fields.bridge,/İlk haftada/);assert.doesNotMatch(built.fields.bridge,/Önceki haftanın/);
+ const second=applyDailyPlan(generated,p,w).document;assert.equal(second.fields.applications,generated.fields.applications);
+});
+
+test("daily header applies to the grade without branch and uppercases school name",()=>{
+ const d=applyDailyPlan(doc(),plan,plan.weeks[0]).document;const html=toolHtml(d);assert.match(html,/ÖRNEK ORTAOKULU/);assert.match(html,/5\. SINIF TÜRKÇE DERSİ GÜNLÜK PLANI/);assert.ok(!html.includes("5/A"));assert.ok(!html.includes("Sınıf/Şube"));
+});

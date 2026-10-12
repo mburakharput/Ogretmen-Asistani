@@ -1,0 +1,16 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {criteriaFor,suggestLevel,themeCodes,validDevelopmentDraft} from "./development-model";
+import type {Exam} from "../sinavlar/model";
+import type {PlanScope} from "../planlama/plan-scope";
+const c=criteriaFor(["T.D.5.4"])[0];
+const exam={classId:"5-a",year:"2026-2027",date:"2026-10-10",title:"Dinleme",scenario:{subject:"Türkçe"},questions:[{id:"q",outcome:c.code,points:10}],grades:{rows:[{student:{id:"s",class_id:"5-a"},absent:false,scores:{q:8},listening:100,speaking:100}]}} as unknown as Exam;
+const suggest=(exams:Exam[],criterion=c)=>suggestLevel(criterion,exams,"s","5-a","2026–2027","2026-10-01","2026-10-31");
+test("four editable draft descriptions; unknown outcomes are omitted",()=>{assert.equal(c.options.length,4);assert.equal(c.source,"teacher-draft");assert.deepEqual(criteriaFor(["UNKNOWN"]),[]);});
+test("matching question evidence gives a draft recommendation",()=>{const result=suggest([exam]);assert.equal(result.level,4);assert.equal(result.percent,80);});
+test("absence and missing scores are not zero achievement",()=>{const absent=structuredClone(exam);absent.grades!.rows[0].absent=true;assert.equal(suggest([absent]).level,null);const missing=structuredClone(exam);missing.grades!.rows[0].scores={};assert.equal(suggest([missing]).level,null);});
+test("class, year and date scope exclude unrelated exams",()=>{assert.equal(suggest([{...exam,classId:"5-b"},{...exam,year:"2025-2026"},{...exam,date:"2026-09-01"}]).level,null);});
+test("listening and speaking totals do not imply outcome evidence",()=>{const other=structuredClone(exam);other.questions[0].outcome="T.O.5.1";assert.equal(suggest([other]).level,null);});
+test("process management requires observation even with matching scores",()=>{const process=criteriaFor(["T.D.5.1"])[0];assert.equal(process.source,"previous-year");const matched=structuredClone(exam);matched.questions[0].outcome=process.code;assert.equal(suggest([matched],process).level,null);});
+test("theme scope is unique and excludes other themes",()=>{const plan={themes:[{id:"a",outcomes:[c.code]}],weeks:[{themeIds:["a"],outcomes:[c.code,"T.D.5.5"]},{themeIds:["b"],outcomes:["T.O.5.1"]}]} as PlanScope;assert.deepEqual(themeCodes(plan,"a"),[c.code,"T.D.5.5"]);});
+test("draft validation rejects unsupported levels and invalid notes",()=>{assert.equal(validDevelopmentDraft({version:1,rows:{s:{level:4,note:"Gözlem"}}}),true);assert.equal(validDevelopmentDraft({version:1,rows:{s:{level:5,note:""}}}),false);assert.equal(validDevelopmentDraft({version:1,rows:[]}),false);});

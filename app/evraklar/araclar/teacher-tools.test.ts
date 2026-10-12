@@ -51,7 +51,7 @@ test("expanding a saved document preserves all teacher text and is idempotent",(
 test("preparation guidance fills blanks without inventing or replacing observations",()=>{
  const d=newToolDocument("maarif-aylik",profile);d.fields.assessment="Öğretmenin gerçek bulgusu";
  const next=preparedGuidance(d);assert.equal(next.fields.assessment,d.fields.assessment);
- assert.match(next.fields.support,/\[…\]/);assert.equal(d.fields.support,"");assert.deepEqual(preparedGuidance(next),next);
+ assert.equal(next.fields.support,"");assert.equal(d.fields.support,"");assert.deepEqual(preparedGuidance(next),next);
 });
 test("exports escape text and use the selected monthly grade",()=>{
  const d=newToolDocument("maarif-aylik",profile);d.fields.grade="8";d.fields.themes='<script>alert("x")</script>';
@@ -82,4 +82,14 @@ test("BEP export includes the chosen report, subjects and behavior supports",()=
  const d=newToolDocument("bep",profile);d.fields.grade="7";d.fields.diagnoses="Rapordaki ifade";d.fields.subjects="Türkçe\nMatematik";d.fields.behavior="Görsel akış kullanılacak";
  const html=toolHtml(d);for(const value of ["7. sınıf","Rapordaki ifade","Matematik","Görsel akış kullanılacak"])assert.ok(html.includes(value));
  assert.match(html,/A4 landscape/);
+});
+
+test("monthly reports never print old preparation prompts but preserve real teacher text",()=>{
+ const d=newToolDocument("maarif-aylik",profile);
+ d.fields.outcomes="Çıktı kodu ve adı → seçilen süreç bileşeni → hedeflenen öğrenci davranışı. Yıllık planla eşleşmesini kontrol edin.";
+ d.fields.family="12 Ekim tarihinde iki veliyle öğrencilerin okuma düzeni üzerine görüştüm.";
+ const html=toolHtml(d);
+ assert.doesNotMatch(html,/eşleşmesini kontrol edin|hedeflenen öğrenci davranışı/);
+ assert.match(html,/12 Ekim tarihinde iki veliyle/);
+ assert.equal(preparedGuidance(d).fields.skills,"");
 });

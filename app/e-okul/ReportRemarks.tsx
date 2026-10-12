@@ -14,7 +14,7 @@ import {downloadWord,downloadExcel} from "../components/FormExports";
 import {validSync,type SyncData} from "./sync-model";
 const emptyRow=():RemarkRow=>({observation:"",actualAverage:"",text:"",fingerprint:"",selected:false,variant:0});
 const esc=(v:string)=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-export default function ReportRemarks(){const [classId,setClassId]=useState(teacher.guidanceClassId),[term,setTerm]=useState("1");return <RemarksClass key={classId+term} classId={classId} term={term} onClass={setClassId} onTerm={setTerm}/>;}
+export default function ReportRemarks({initialClassId=teacher.guidanceClassId}:{initialClassId?:string}){const [classId,setClassId]=useState(initialClassId),[term,setTerm]=useState("1");return <RemarksClass key={classId+term} classId={classId} term={term} onClass={setClassId} onTerm={setTerm}/>;}
 function RemarksClass({classId,term,onClass,onTerm}:{classId:string;term:string;onClass:(s:string)=>void;onTerm:(s:string)=>void}){
  const profile=useAccountProfile(),yearKey=profile.academicYear.replace(/\D/g,""),roster=useClassData(classId),examStore=useAccountExamStore(),activity=useAccountPreference<ActivityDraft>(`eokul-activity:${yearKey}:${classId}:${term}`),saved=useAccountPreference<RemarksDraft>(`report-remarks:${yearKey}:${classId}:${term}`);
  const imported=useAccountPreference<SyncData>(`eokul-sync:${yearKey}:${classId}:${term}`);

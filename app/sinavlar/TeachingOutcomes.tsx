@@ -1,4 +1,5 @@
 "use client";
+import {useSearchParams} from "next/navigation";
 import { useMemo, useState } from "react";
 import DateInput from "../components/DateInput";
 import TeachingAreaGroups from "./TeachingAreaGroups";
@@ -35,7 +36,9 @@ type Form = { status: TeachingStatus; date: string; note: string };
 
 export default function TeachingOutcomes({ classes, year }: { classes: SchoolClass[]; year: string }) {
   const gradeFive = classes.filter((item) => item.grade === 5);
-  const [classId, setClassId] = useState(gradeFive[0]?.id ?? "");
+  const incoming=useSearchParams();
+  const initialClass=incoming.get("classId")||incoming.get("sinif");
+  const [classId, setClassId] = useState(gradeFive.find(c=>c.id===initialClass)?.id||gradeFive[0]?.id||"");
   const [query, setQuery] = useState("");
   const [skill, setSkill] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | TeachingStatus>("all");
@@ -138,7 +141,7 @@ export default function TeachingOutcomes({ classes, year }: { classes: SchoolCla
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="Şube seçimi">
         {gradeFive.map((item) => (
-          <button key={item.id} type="button" aria-pressed={item.id === classId} onClick={() => { setClassId(item.id); setEditing(""); setMessage(""); }}
+          <button key={item.id} type="button" aria-pressed={item.id === classId} onClick={() => { setClassId(item.id);const query=new URLSearchParams(window.location.search);query.set("classId",item.id);window.history.replaceState(window.history.state,"",window.location.pathname+"?"+query.toString()); setEditing(""); setMessage(""); }}
             className={`rounded-xl border-2 px-4 py-2 text-sm font-semibold ${item.id === classId ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white"}`}>{item.name}</button>
         ))}
       </div>

@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
+import {useSearchParams} from "next/navigation";
+import {preparationQuery} from "./preparation-navigation";
 import MebScenarioImport from "./MebScenarioImport";
 import type {Scenario} from "./model";
 import ScenarioExamGroups from "./ScenarioExamGroups";
 import LegacyScenarioCatalog from "./LegacyScenarioCatalog";
-import { useEffect,useState,type ReactNode } from "react";
+import { useState,type ReactNode } from "react";
 import { AppDisclosure, DisclosureTitle } from "../components/AppDisclosure";
 import { officialGradeFiveOutcomes } from "./meb-2026-official-catalog";
 import useAccountPreference from "./usePreparationPreference";
@@ -42,10 +44,10 @@ const blank = (year: string): ScenarioDraft => ({
 });
 
 export default function MebScenarioCatalog({ year, existing,legacyRecords,legacyDisabled,onLegacyImport,legacyManualEditor,onGradeChange }: { year: string; existing: ExistingScenarioInput[];legacyRecords:Scenario[];legacyDisabled:boolean;onLegacyImport:(rows:Scenario[])=>boolean|Promise<boolean>;legacyManualEditor:ReactNode;onGradeChange:(grade:number)=>boolean }) {
+ const preparation=preparationQuery(new URLSearchParams(useSearchParams().toString()));
   const [grade,setGrade]=useState(5);
-  const [selectedScenario,setSelectedScenario]=useState("");
+  const [selectedScenario,setSelectedScenario]=useState(preparation.get("scenarioId")||"");
   const [expandedScenario,setExpandedScenario]=useState("");
-  useEffect(()=>{setSelectedScenario(new URLSearchParams(window.location.search).get("scenarioId")||"");},[]);
   function selectScenario(record:ScenarioRecord){setSelectedScenario(record.id);const q=new URLSearchParams(window.location.search);q.set("scenarioId",record.id);q.set("year",record.year);q.set("term",String(record.term));q.set("examNumber",String(record.examNumber));q.delete("questionScope");window.history.replaceState(window.history.state,"","/sinavlar/meb-senaryolari?"+q.toString());}
   const store = useAccountPreference<ScenarioCatalog>(scenarioCatalogKey);
   const invalid = store.ready && store.value !== null && !validScenarioCatalog(store.value);
@@ -217,7 +219,7 @@ export default function MebScenarioCatalog({ year, existing,legacyRecords,legacy
                   </AppDisclosure>
                 )}
                 <div className="flex flex-wrap gap-2">
-                  {record.verification==="verified" && <Link className="ui-button ui-button-primary" href={"/sinavlar/kapsam-kontrolu?"+new URLSearchParams({scenarioId:record.id,year:record.year,term:String(record.term),examNumber:String(record.examNumber)}).toString()}>Bu senaryoyla kapsamı seç →</Link>}
+                  {record.verification==="verified" && <Link className="ui-button ui-button-primary" href={"/sinavlar/kapsam-kontrolu?"+new URLSearchParams({...Object.fromEntries(preparation),scenarioId:record.id,year:record.year,term:String(record.term),examNumber:String(record.examNumber)}).toString()}>Bu senaryoyla kapsamı seç →</Link>}
                   <button type="button" className="ui-button ui-button-secondary" disabled={!!draft || store.busy} onClick={() => { setDraft(draftOf(record)); setEditingId(record.id); setReason(""); setMessage(""); }}>Düzenle</button>
                   {record.verification !== "verified" && <button type="button" className="ui-button ui-button-primary" disabled={store.busy || !!officialScenarioSourceError(record.sourceUrl)} onClick={() => void verify(record.id)}>Kaynakla karşılaştırdım, doğrula</button>}
                 </div>

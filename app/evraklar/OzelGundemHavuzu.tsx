@@ -34,8 +34,7 @@ export default function OzelGundemHavuzu({
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setMessage("");
+    queueMicrotask(()=>{if(active){setLoading(true);setMessage("");}});
 
     async function load() {
       try {

@@ -1,18 +1,17 @@
-export type NavItem = { icon: string; label: string; href: string; children?: NavItem[] };
+export type NavItem = { icon: string; label: string; href: string; children?: NavItem[]; hidden?: boolean };
 export type NavGroup = { title: string; items: NavItem[] };
 export const navGroups: NavGroup[] = [
  { title: "Bugün", items: [
   { icon: "home", label: "Ana Panel", href: "/" },
-  { icon: "calendar", label: "Takvim", href: "/takvim" },
+  { icon: "calendar", label: "Asistanım", href: "/asistanim" },
  ]},
  { title: "Derslerim", items: [
-  { icon: "classes", label: "Sınıflarım", href: "/siniflarim" },
   { icon: "plan", label: "Planlama", href: "/planlama", children: [{ icon: "outcomes", label: "Tüm yıl öğrenme çıktıları", href: "/planlama/tum-yil" }] },
   { icon: "exam", label: "Sınav Merkezi", href: "/sinavlar" },
-  { icon: "transfer", label: "e-Okul Merkezi", href: "/e-okul" },
  ]},
  { title: "Rehberlik ve raporlar", items: [
   { icon: "guidance", label: "Rehberlik & Sınıf Yönetimi", href: "/rehberlik" },
+  { icon: "classes", label: "Sınıflarım", href: "/siniflarim", hidden: true },
   { icon: "maarif", label: "Maarif Modeli", href: "/maarif" },
  ]},
  { title: "Belgeler ve etkinlikler", items: [

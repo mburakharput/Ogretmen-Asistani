@@ -16,7 +16,7 @@ type Reply={ok:boolean;error?:string;candidates?:Target[]};
 function send(id:string,message:unknown):Promise<Reply>{return sendToEokul<Reply>(id,message);}
 
 const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-export default function ActivityGrades(){const [classId,setClassId]=useState(teacher.guidanceClassId),[term,setTerm]=useState("1");return <ActivityClass key={classId+term} classId={classId} term={term} onClass={setClassId} onTerm={setTerm}/>;}
+export default function ActivityGrades({initialClassId=teacher.guidanceClassId}:{initialClassId?:string}){const [classId,setClassId]=useState(initialClassId),[term,setTerm]=useState("1");return <ActivityClass key={classId+term} classId={classId} term={term} onClass={setClassId} onTerm={setTerm}/>;}
 function ActivityClass({classId,term,onClass,onTerm}:{classId:string;term:string;onClass:(s:string)=>void;onTerm:(s:string)=>void}){
  const roster=useClassData(classId),account=useAccountPreference<ActivityDraft>(`eokul-activity:${school.academicYear.replace(/\D/g,"")}:${classId}:${term}`);
  const [localDraft,setDraft]=useState<ActivityDraft>({version:1,ratings:{},scores:{}}),[dirty,setDirty]=useState(false),[student,setStudent]=useState(""),[slot,setSlot]=useState("0"),[targets,setTargets]=useState<Target[]>([]),[targetIndex,setTargetIndex]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);

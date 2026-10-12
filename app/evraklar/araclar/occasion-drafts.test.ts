@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {newToolDocument} from "./tool-model";
-import {occasionDraft} from "./occasion-drafts";
+import {occasionDraft,occasionDefaultDate} from "./occasion-drafts";
 import {categoryOf,occasionProfiles} from "./occasion-profiles";
 import {officialDays} from "../../data/social-activities";
 import {toolHtml} from "./tool-html";
@@ -27,4 +27,32 @@ test("school, year, date and chosen assignees fill the program",()=>{
 test("catalog categories cover every day and profiles never copy long third-party text",()=>{
  for(const d of officialDays)assert.ok(categoryOf(d.id));
  for(const p of Object.values(occasionProfiles))assert.ok(p.poem.split("\n").length<=4);
+});
+
+test("fixed observance dates follow the academic year and role fields survive saving",()=>{
+ assert.equal(occasionDefaultDate("15","2026–2027"),"2026-10-29");
+ const d=program(15,{presenter1:"Ada",presenter2:"Can",speaker:"Mina",poemReader:"Efe",coordinator:"Öğretmen",time:"09:00",place:"Bahçe"});
+ const saved=JSON.parse(JSON.stringify(d));
+ for(const [key,value] of Object.entries({presenter1:"Ada",presenter2:"Can",speaker:"Mina",poemReader:"Efe",coordinator:"Öğretmen",time:"09:00",place:"Bahçe"}))assert.equal(saved.fields[key],value);
+});
+test("10 November speaking starts after the 09.05 ceremony rather than overlapping it",()=>{
+ const d=program(19,{time:"09:00"});
+ assert.match(d.rows.find(r=>r[1].includes("konuşması"))![0],/^09\.08/);
+});
+
+test("all programs have detailed topic-specific spoken text and omit preparation notes and class header",()=>{
+ const texts=new Set<string>();
+ for(const day of officialDays){
+  const d=program(day.id,{presenter1:"Ada",presenter2:"Can",speaker:"Mina",poemReader:"Efe",coordinator:"Öğretmen"});
+  assert.ok(d.rows.length>=8,day.title);
+  const spoken=d.rows.map(r=>r[3]).join(" ");
+  assert.ok(spoken.length>2000,day.title);
+  assert.match(spoken,/Ada:/);assert.match(spoken,/Can:/);
+  texts.add(d.fields.speech);
+  const html=toolHtml({...d,fields:{...d.fields,materials:"TEKNİK HAZIRLIK NOTU",evaluation:"PROGRAM SONU KONTROL NOTU"}});
+  assert.doesNotMatch(html,/TEKNİK HAZIRLIK NOTU|PROGRAM SONU KONTROL NOTU|Materyal|kaynak önerisi/);
+  assert.match(html,/Sunucu metni/);
+  assert.doesNotMatch(html.match(/<p class="meta">.*?<\/p>/)?.[0]||"",/5\/A|5-A/);
+ }
+ assert.equal(texts.size,officialDays.length);
 });

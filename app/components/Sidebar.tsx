@@ -25,7 +25,7 @@ export default function Sidebar() {
  const links = (mobile = false) => navGroups.map(group => <div key={group.title} className="mb-5" role="group" aria-label={group.title}>
   <p className="nav-group-title">{group.title}</p>
   <div className={mobile ? "grid gap-1 sm:grid-cols-2" : "space-y-1"}>
-   {group.items.map(item => <div key={item.href} className={mobile ? "contents" : ""}>{entry(item)}{item.children && active(item.href) && item.children.map(c => entry(c, true))}</div>)}
+   {group.items.filter(item => !item.hidden).map(item => <div key={item.href} className={mobile ? "contents" : ""}>{entry(item)}{item.children && active(item.href) && item.children.map(c => entry(c, true))}</div>)}
    {group.title === "Hesabım" && pathname !== "/giris" && <SignOutButton/>}
   </div>
  </div>);

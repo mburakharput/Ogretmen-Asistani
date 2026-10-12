@@ -1,3 +1,13 @@
 {
-    "search.useGlobalIgnoreFiles": true
+    "search.useGlobalIgnoreFiles": true,
+    "chat.tools.terminal.autoApprove": {
+        "/^git add \\.gitignore docs/meb-2026-kaynak-pdf\\.md; git status --short; git commit -m \"docs: keep MEB source PDF local and document how to obtain it\"; git push origin calisma/2026-10-09-sinav-alt-beceriler; git log --oneline -2; git status --short$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^cd app\\\\sinavlar; \\(Get-Content grade5-question-variety-pilot\\.ts\\)\\.Count; \\(Get-Content grade5-question-skill-resolution\\.ts\\)\\.Count; \\(Get-Content grade5-question-variety-pilot\\.test\\.ts\\)\\.Count; \\(Get-Content grade5-question-skill-resolution\\.test\\.ts\\)\\.Count; node -e \"const c=require\\('\\./meb-2026-grade5-official-catalog\\.json'\\);console\\.log\\(Object\\.keys\\(c\\)\\);for\\(const o of c\\.outcomes\\.filter\\(o=>/\\^T\\\\\\.O\\\\\\.5\\\\\\.\\[1-5\\]\\$/\\.test\\(o\\.code\\)\\)\\)\\{console\\.log\\(JSON\\.stringify\\(o,null,1\\)\\)\\}\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
 }

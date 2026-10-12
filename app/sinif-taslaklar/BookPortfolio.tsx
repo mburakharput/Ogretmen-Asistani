@@ -468,6 +468,7 @@ async function upload(
 
   const data=new FormData();
   data.append('file',file);
+  data.set('category','reading');
 
   const response=await fetch(
     '/api/hesap-dosya',

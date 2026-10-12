@@ -1,4 +1,6 @@
 "use client";
+import {preparationStages,preparationQuery} from "./preparation-navigation";
+import OriginLink from "../components/OriginLink";
 import {wordingIssue} from "./short-question-wording";
 import QuestionCoverage from "./QuestionCoverage";
 import QuestionPoolReview from "./QuestionPoolReview";
@@ -152,7 +154,7 @@ export default function ExamCenter({
   const pathname=usePathname(),router=useRouter();
   const section=pathname.split("/")[2]||"home";
   const tab=section==="scenarios"?"meb-senaryolari":section;
-  const setTab=(id:string)=>{const current=new URLSearchParams(window.location.search),origin=current.get("from") || "/sinavlar";const target=new URL(id==="home"?"/sinavlar":withReturnOrigin(`/sinavlar/${id}`,origin),window.location.origin);for(const key of ["classId","year","term","examNumber","examDate","scenarioId","questionScope"]){const value=current.get(key);if(value)target.searchParams.set(key,value);}router.push(target.pathname+target.search);};
+  const setTab=(id:string)=>{const current=new URLSearchParams(window.location.search),origin=current.get("from") || "/sinavlar";const target=new URL(id==="home"?"/sinavlar":withReturnOrigin(`/sinavlar/${id}`,origin),window.location.origin);for(const key of ["classId","year","term","examNumber","examDate","scenarioId","questionScope"]){const value=current.get(key);if(value)target.searchParams.set(key,value);}if(preparationStages.includes(id)){const q=preparationQuery(current,{classId,year,term,examNumber:number,examDate:date});q.forEach((value,key)=>target.searchParams.set(key,value));}router.push(target.pathname+target.search);};
   const [question, setQuestion] = useState<Question>(blankQuestion);
   const [scenario, setScenario] = useState<Scenario>(blankScenario);
   const [requirements, setRequirements] = useState("");
@@ -186,7 +188,7 @@ export default function ExamCenter({
   useEditExitGuard(!!scenario.title.trim()||!!requirements.trim(),()=>{setScenario(blankScenario());setRequirements("");},"scenarios");
   useEditExitGuard(gradesDirty,()=>{setGradesDirty(false);setGradingId(null);},"exams");
   function closePoolEditor(){if(!requestEditExit("pool"))return;setQuestion(blankQuestion());setPoolEditorOpen(false);setExitRevision(r=>({...r,pool:(r.pool||0)+1}));}
-  function navigateTab(id:string){if(id===tab)return;if(!requestEditExit(tab==="grades"?"exams":tab))return;setExitRevision(r=>({...r,[tab]:(r[tab]||0)+1}));setPoolEditorOpen(false);setQuestion(blankQuestion());setScenario(blankScenario());setRequirements("");setGradesDirty(false);setGradingId(null);setPhotoExamId(null);setAnalysisId(null);setPreview(null);setTab(id);setMessage("");}
+  function navigateTab(id:string){if(id===tab)return;if(!requestEditExit(tab))return;setExitRevision(r=>({...r,[tab]:(r[tab]||0)+1}));setPoolEditorOpen(false);setQuestion(blankQuestion());setScenario(blankScenario());setRequirements("");setGradesDirty(false);setGradingId(null);setPhotoExamId(null);setAnalysisId(null);setPreview(null);setTab(id);setMessage("");}
   const formDraft=useLocalDraft("center-forms",{version:1,question,scenario,requirements,tab,poolEditorOpen},value=>{
     const data=value as Record<string,unknown>;if(!data||data.version!==1||!data.question||!data.scenario)throw Error("Form taslağı geçersiz");
     const q=data.question as Question,sc=data.scenario as Scenario;if(typeof q.text!=="string"||typeof sc.title!=="string")throw Error("Form taslağı geçersiz");
@@ -531,11 +533,11 @@ function deleteAllQuestions() {
     }
   }
 
-  const flow = ["altyapi", "texts", "import", "pool", "islenen-ciktilar", "meb-senaryolari", "kapsam-kontrolu", "wizard", "exams", "grades"];
+  const flow = ["islenen-ciktilar", "meb-senaryolari", "kapsam-kontrolu", "wizard", "exams", "grades"];
   const flowIndex = flow.indexOf(tab);
   const nextTab = flowIndex >= 0 ? flow[flowIndex + 1] : undefined;
   const tabs = [
-  ["home", "Genel bakış"],
+  ["home", "Sınav Merkezi"],
   ["import", "Sınav yükle"],
   ["pool", "Soru havuzu"],
   ["texts", "Metin havuzu"],
@@ -544,7 +546,7 @@ function deleteAllQuestions() {
   ["meb-senaryolari", "MEB Senaryoları"],
   ["kapsam-kontrolu", "Sınav Kapsamı Kontrolü"],
   ["backups", "Yedekler"],
-  ["files", "Dosya arşivim"],
+  ["files", "Sınav dosyalarım"],
   ["scenarios", "Senaryolar"],
   ["wizard", "Sınav hazırla"],
   ["exams", "Sınavlarım"],
@@ -595,28 +597,12 @@ function deleteAllQuestions() {
       <div className="exam-ui mx-auto max-w-6xl space-y-6">
         <PageHeader title={tab === "home" ? "Sınav Merkezi" : (tabs.find(([id])=>id===tab)?.[1] || "Sınav Merkezi")} icon="exam" meta={year + " · Öğretmen çalışma alanı"}
  description="Sorularını biriktir, senaryo dağılımını belirle, sınıfına özel sınavını hazırla."
- actions={<button type="button" className="ui-button ui-button-primary" onClick={() => { navigateTab("wizard"); setStep(0); }}>Yeni sınav hazırla</button>}/>
+ actions={<button type="button" className="ui-button ui-button-primary" onClick={() => { navigateTab("islenen-ciktilar"); setStep(0); }}>Yeni sınav hazırla</button>}/>
 
 
         <AccountSaveStatus {...account} />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">
-  <p role={studentError ? "alert" : "status"}>
-    {studentError ||
-      `Öğrenci listesi hazır: ${students.length} öğrenci.`}
-  </p>
 
-  <button
-  type="button"
-  disabled={studentsBusy}
-  onClick={() => void reloadStudents()}
-  className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
->
-  {studentsBusy
-    ? "Öğrenciler yükleniyor…"
-    : "🔄 Öğrenci listesini yeniden yükle"}
-</button>
-</div>
 
         {message && (
           <p
@@ -628,18 +614,23 @@ function deleteAllQuestions() {
         )}
 
         <div className="flex flex-wrap items-center gap-2" aria-label="Çalışma adımları arasında geçiş">
-          {flowIndex > 0 ? <button type="button" className="ui-button ui-button-secondary" onClick={()=>navigateTab(flow[flowIndex - 1])}>← Geri</button> : <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab==="grades"?"exams":tab))event.preventDefault();}}>← Geri</ReturnLink>}
+          {tab !== "home" ? <button type="button" className="ui-button ui-button-secondary" onClick={()=>navigateTab("home")}>← Geri</button> : <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab))event.preventDefault();}}>← Geri</ReturnLink>}
           {nextTab && <button type="button" className="ui-button ui-button-primary max-w-full whitespace-normal" onClick={()=>navigateTab(nextTab)}>İleri → {tabs.find(([id])=>id===nextTab)?.[1]}</button>}
         </div>
         {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><a className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</a></div>}
         {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
  groups={[
-  {title: "Genel", ids: ["home", "backups", "files"]},
+  {title: "Dosya ve yedekler", ids: ["backups", "files"]},
   {title: "Soru hazırlama", ids: ["import", "pool", "texts", "altyapi"]},
   {title: "Sınav hazırlama akışı", ids: ["islenen-ciktilar", "meb-senaryolari", "kapsam-kontrolu", "wizard"]},
   {title: "Sınavlar ve geçmiş", ids: ["exams"]},
   {title: "Not ve analiz", ids: ["grades"]},
  ].map(group => ({title: group.title, items: tabs.filter(([id]) => group.ids.includes(id)).map(([id, title]) => ({id, title, icon: "exam"}))}))}/>}
+        {tab === "home" && <SectionMenu label="e-Okul not ve tarih aktarımı" groups={[{title:"e-Okul aktarımı",items:[
+          {id:"eokul-sync",title:"Not ve sınav tarihi aktarımı",description:"Sınav notlarını ve proje tarihlerini e-Okul ile iki yönde aktar.",href:"/e-okul/esitle",icon:"transfer"},
+          {id:"eokul-grades",title:"Hızlı ders notu girişi",description:"Yazılı, dinleme ve konuşma puanlarını hazırla; e-Okul’a aktar.",href:"/e-okul/not-girisi",icon:"transfer"},
+          {id:"eokul-activity",title:"Ders etkinliğine katılım",description:"Değerlendirme ölçeği ve üç katılım puanını e-Okul’a işle.",href:"/e-okul/ders-ici-etkinlik",icon:"transfer"},
+        ]}]}/>}
 
 
         {["islenen-ciktilar","meb-senaryolari","kapsam-kontrolu","wizard"].includes(tab) && <PreparationNavigation active={tab} onNavigate={navigateTab}/>}
@@ -736,37 +727,6 @@ function deleteAllQuestions() {
         ) : (
           <>
             {tab === "files" && <AccountFileArchive />}
-            {tab === "home" && (
-              <>
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {[
-                    ["Sorular", store.questions.length],
-                    [
-                      "Onaylı sorular",
-                      store.questions.filter(
-                        (item) => item.approved
-                      ).length,
-                    ],
-                    ["Hazırlanan sınavlar", store.exams.length],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="rounded-2xl border border-slate-200 bg-white p-6"
-                    >
-                      <p className="text-sm text-slate-500">
-                        {label}
-                      </p>
-                      <strong className="mt-2 block text-3xl">
-                        {value}
-                      </strong>
-                    </div>
-                  ))}
-                </div>
-
-
-              </>
-            )}
-
             <section
   hidden={tab !== "import"}
   className="space-y-5"
@@ -1116,7 +1076,7 @@ function deleteAllQuestions() {
                     </button>
                   </div>
                 </div>
-<div hidden={poolEditorOpen}><QuestionCoverage questions={store.questions}/><QuestionPoolReview store={store} disabled={!loaded||locked||account.saving||account.pending} onSave={persist}/><QuestionPoolList questions={store.questions} disabled={!loaded||locked} onDelete={deleteQuestion} onDeleteAll={deleteAllQuestions} onEdit={item=>{if(poolEditorOpen)return;if(question.text.trim()&&JSON.stringify(question)!==JSON.stringify(store.questions.find(q=>q.id===question.id))&&!window.confirm("Açık taslağı bırakıp bu soru düzenlensin mi?"))return;setQuestion(structuredClone(item));setPoolEditorOpen(true);document.getElementById("question-pool-top")?.scrollIntoView({behavior:"smooth",block:"start"});}}/></div>
+<div hidden={poolEditorOpen}><QuestionCoverage questions={store.questions} year={year} disabled={!loaded||locked||account.saving||account.pending} onAdd={incoming=>persist({...store,questions:[...store.questions,...incoming.filter(q=>!store.questions.some(old=>old.id===q.id))]})}/><QuestionPoolReview store={store} disabled={!loaded||locked||account.saving||account.pending} onSave={persist}/><QuestionPoolList questions={store.questions} disabled={!loaded||locked} onDelete={deleteQuestion} onDeleteAll={deleteAllQuestions} onEdit={item=>{if(poolEditorOpen)return;if(question.text.trim()&&JSON.stringify(question)!==JSON.stringify(store.questions.find(q=>q.id===question.id))&&!window.confirm("Açık taslağı bırakıp bu soru düzenlensin mi?"))return;setQuestion(structuredClone(item));setPoolEditorOpen(true);document.getElementById("question-pool-top")?.scrollIntoView({behavior:"smooth",block:"start"});}}/></div>
 </section></EditScope>
 
             <EditScope scope="texts"><div hidden={tab!=="texts"}><ReadingTextBank key={restoreRevision+":"+(exitRevision.texts||0)} store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div></EditScope>
@@ -1257,6 +1217,7 @@ function deleteAllQuestions() {
 
       {["wizard","exams"].includes(tab) && preview && !gradingId && !photoExamId && !analysisId && (
   <section id="exam-paper-preview" className="w-full scroll-mt-5">
+
     <div className="mb-3 flex items-center justify-between gap-3 print:hidden"><h2 className="font-bold">Çıktı önizle · {preview.title}</h2><button type="button" className={secondary} onClick={()=>setPreview(null)}>Önizlemeyi kapat</button></div>
   <ExamPrintFlow
     key={`${preview.id}:${preview.createdAt}`}
@@ -1268,6 +1229,23 @@ function deleteAllQuestions() {
       )?.name ?? preview.classId
     }
     students={classStudents}
+    studentNotice={        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">
+  <p role={studentError ? "alert" : "status"}>
+    {studentError ||
+      `Öğrenci listesi hazır: ${students.length} öğrenci.`}
+  </p>
+
+  <button
+  type="button"
+  disabled={studentsBusy}
+  onClick={() => void reloadStudents()}
+  className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+>
+  {studentsBusy
+    ? "Öğrenciler yükleniyor…"
+    : "🔄 Öğrenci listesini yeniden yükle"}
+</button>
+</div>}
   />
   </section>
 )}

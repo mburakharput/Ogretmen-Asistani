@@ -5,7 +5,7 @@ export default function usePreparationPreference<T>(key: string | null) {
   const [state, setState] = useState<{ key: string; value: T | null; ready: boolean; revision: number; userId: string }>({ key: "", value: null, ready: false, revision: 0, userId: "" });
   const [busy, setBusy] = useState(false), [message, setMessage] = useState("");
   const saving = useRef(false), activeKey = useRef(key), sequence = useRef(0);
-  activeKey.current = key;
+  useEffect(() => { activeKey.current = key; }, [key]);
   useEffect(() => {
     if (key === null) return;
     const preferenceKey = key;
@@ -44,5 +44,5 @@ export default function usePreparationPreference<T>(key: string | null) {
     } catch (error) { if (activeKey.current === snapshot.key) setMessage(error instanceof Error ? error.message : "Kayıt kaydedilemedi."); return false; }
     finally { saving.current = false; setBusy(false); }
   }
-  return { value: state.key === key ? state.value : null, ready, busy, message, save };
+  return { value: state.key === key ? state.value : null, userId: state.key === key ? state.userId : "", ready, busy, message, save };
 }

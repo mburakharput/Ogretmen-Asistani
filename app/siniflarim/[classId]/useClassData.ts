@@ -27,6 +27,7 @@ type Book = {
 };
 
 export default function useClassData(classId: string) {
+  const [loadedClass,setLoadedClass]=useState("");
   const [students, setStudents] = useState<Student[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
 
@@ -147,17 +148,18 @@ export default function useClassData(classId: string) {
       clearTimeout(timeout);
 
       if (active.current === controller) {
+        setLoadedClass(classId);
         setLoading(false);
       }
     }
   }, [classId]);
 
   useEffect(() => {
-    setStudents([]);
-    setBooks([]);
-    void reload();
+    let mounted=true;
+    queueMicrotask(()=>{if(mounted){setStudents([]);setBooks([]);void reload();}});
 
     return () => {
+      mounted=false;
       active.current?.abort();
       active.current = null;
     };
@@ -171,11 +173,11 @@ export default function useClassData(classId: string) {
   }, [reload]);
 
   return {
-    students,
-    books,
-    error,
-    bookError,
-    loading,
+    students:loadedClass===classId?students:[],
+    books:loadedClass===classId?books:[],
+    error:loadedClass===classId?error:null,
+    bookError:loadedClass===classId?bookError:null,
+    loading:loadedClass!==classId||loading,
     reload,
   };
 }

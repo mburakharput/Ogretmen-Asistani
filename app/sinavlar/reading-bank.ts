@@ -1,6 +1,7 @@
 import {validQuestionImage} from "./question-layout";
 import type {Question,SharedPassage} from "./model";
-export type ReadingText={image?:SharedPassage["image"];imagePosition?:"side"|"above";imageWidth?:number;id:string;title:string;text:string;source:string;author:string;grade:number;genre:"story"|"information"|"poem";tags:string;createdAt:string};
+export type ReadingPreparationNotes={treatment:string;sourceTitle:string;sourcePublisher:string;sourceUrl:string;sourceDate:string;sourceInspection:string;vocabulary:string[];structure:string;candidates:{component:string;evidence:string}[];limits:string;readiness:string;wordCount:number;teacherApproved:boolean};
+export type ReadingText={subtype?:string;preparationNotes?:ReadingPreparationNotes;image?:SharedPassage["image"];imagePosition?:"side"|"above";imageWidth?:number;id:string;title:string;text:string;source:string;author:string;grade:number;genre:"story"|"information"|"poem";tags:string;createdAt:string};
 export function readingTextError(value:ReadingText):string {
  if(value&&typeof value=== "object"){
   if(typeof value.title!=="string"||!value.title.trim())return "Metnin başlığı boş. Üstteki Metnin başlığı alanını doldur.";
@@ -11,6 +12,8 @@ export function readingTextError(value:ReadingText):string {
   if(value.source.length>1000)return "Kaynak alanı en fazla 1.000 karakter olabilir.";
  }
  if(!value||typeof value!=="object"||![value.id,value.title,value.text,value.source,value.createdAt].every(v=>typeof v==="string"&&v.trim())||value.title.length>200||value.text.length<80||value.text.length>20000||value.source.length>1000||![value.author,value.tags].every(v=>typeof v==="string"&&v.length<=1000)||!["story","information","poem"].includes(value.genre)||!Number.isInteger(value.grade)||value.grade<5||value.grade>8||!Number.isFinite(Date.parse(value.createdAt)))return "Metnin başlığını, kaynağını ve 80–20.000 karakterlik metnini kontrol et.";
+ if(value.subtype!==undefined&&(typeof value.subtype!=="string"||value.subtype.length>100))return "Metnin alt türünü kontrol et.";
+ if(value.preparationNotes!==undefined){const n=value.preparationNotes;if(!n||typeof n!=="object"||![n.treatment,n.sourceTitle,n.sourcePublisher,n.sourceUrl,n.sourceDate,n.sourceInspection,n.structure,n.limits,n.readiness].every(x=>typeof x==="string"&&x.length<=3000)||!Array.isArray(n.vocabulary)||n.vocabulary.length>100||n.vocabulary.some(x=>typeof x!=="string"||x.length>200)||!Array.isArray(n.candidates)||n.candidates.length>100||n.candidates.some(c=>!c||typeof c.component!=="string"||c.component.length>100||typeof c.evidence!=="string"||c.evidence.length>3000)||!Number.isInteger(n.wordCount)||n.wordCount<0||typeof n.teacherApproved!=="boolean")return "Metnin soru hazırlama notlarını kontrol et.";}
  if(value.image&&!validQuestionImage(value.image)||value.imagePosition!==undefined&&!["side","above"].includes(value.imagePosition)||value.imageWidth!==undefined&&(!Number.isFinite(value.imageWidth)||value.imageWidth<35||value.imageWidth>150))return "Metin görselini ve yerleşimini kontrol et.";
  return "";
 }

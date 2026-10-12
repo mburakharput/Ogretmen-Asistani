@@ -1,7 +1,18 @@
 export const FILE_BUCKET = "account-files";
 export const MAX_FILE_BYTES = 4 * 1024 * 1024;
 export const FILE_ACCEPT = ".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp";
-export type AccountFile = {id:string;name:string;size:number;created_at:string};
+export type FileCategory="exam"|"plan"|"reading"|"document";
+export type AccountFile = {id:string;name:string;size:number;created_at:string;category?:FileCategory};
+export function fileCategory(name:string,path=""):FileCategory {
+ const folder=path.split("/")[1];
+ if(["exam","plan","reading","document"].includes(folder))return folder as FileCategory;
+ const label=name.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+ if(/dilekce|tutanak|tutanag|rehberlik|maarif.*rapor|kulup/.test(label))return "document";
+ if(/plan/.test(label))return "plan";
+ if(/kitap|okuma.*dosya|portfolyo/.test(label))return "reading";
+ if(/sinav|yazili|cevap.?anahtar|soru|senaryo|rubrik/.test(label))return "exam";
+ return "document";
+}
 export function fileType(name:string): string | undefined {
   const extension = name.toLowerCase().split(".").pop();
   return ({pdf:"application/pdf",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",txt:"text/plain",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"} as Record<string,string>)[extension || ""];
