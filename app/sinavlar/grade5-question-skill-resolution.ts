@@ -1,4 +1,5 @@
 import legacyProfiles from "./grade5-outcome-skills.json";
+import {reviewedReadingSkills,reviewedReadingTasks} from './reviewed-reading-catalog';
 import {
   teacherDesignedGradeFiveSkills,
   teacherDesignedGradeFiveTaskDesigns,
@@ -72,6 +73,7 @@ function pilotSkillsForIds(ids: string[]) {
 }
 
 export function resolveSkillsForOutcome(outcomeCode: string): SkillResolution {
+  if (outcomeCode.startsWith('T.O.5.')) return {outcomeCode,layer:'pilot',selectedSkills:reviewedReadingSkills.filter(s=>s.outcomeCode===outcomeCode),relatedPilotSkillIds:[],suppressedBaseSkillIds:[],reason:'pilot-preferred'};
   const pilot = gradeFivePilotSkills.filter((skill) => skill.outcomeCode === outcomeCode);
   const base = teacherDesignedGradeFiveSkills.filter((skill) => skill.outcomeCode === outcomeCode);
   if (pilot.length) {
@@ -105,6 +107,8 @@ export function resolveSkillsForOutcome(outcomeCode: string): SkillResolution {
 }
 
 export function resolveSkillId(skillId: string): SkillResolution {
+  const reviewed = reviewedReadingSkills.find(s=>s.id===skillId);
+  if(reviewed) return {requestedId:skillId,outcomeCode:reviewed.outcomeCode,layer:'pilot',selectedSkills:[reviewed],relatedPilotSkillIds:[reviewed.id],suppressedBaseSkillIds:[],reason:'pilot-direct'};
   const directPilot = gradeFivePilotSkills.find((skill) => skill.id === skillId);
   if (directPilot) {
     return {
@@ -196,6 +200,7 @@ export function resolveSkillId(skillId: string): SkillResolution {
 }
 
 export function resolveTaskTemplatesForOutcome(outcomeCode: string): ResolvedTaskTemplate[] {
+  if(outcomeCode.startsWith('T.O.5.')) return reviewedReadingTasks.filter(t=>t.outcomeCode===outcomeCode).map(template=>({layer:'pilot' as const,template}));
   const pilotSkills = gradeFivePilotSkills.filter((skill) => skill.outcomeCode === outcomeCode);
   if (pilotSkills.length) {
     const skillIds = new Set(pilotSkills.map((skill) => skill.id));
@@ -209,6 +214,7 @@ export function resolveTaskTemplatesForOutcome(outcomeCode: string): ResolvedTas
 }
 
 export function resolveTaskTemplatesForSkill(skillId: string): ResolvedTaskTemplate[] {
+  if(skillId.startsWith('reviewed-reading-skill:')) return reviewedReadingTasks.filter(t=>t.pilotSkillId===skillId).map(template=>({layer:'pilot' as const,template}));
   const resolution = resolveSkillId(skillId);
   if (resolution.layer === "legacy" && resolution.relation === "subset-of") {
     const legacy = legacySkills.find((skill) => skill.id === skillId);
@@ -236,4 +242,12 @@ export function resolveTaskTemplatesForSkill(skillId: string): ResolvedTaskTempl
       .map((template) => ({ layer: "base" as const, template }));
   }
   return [];
+}
+
+// Compatibility lookup for reading old account records only; never a generation fallback.
+export function historicalTaskBinding(outcomeCode:string,taskId:string):ResolvedTaskTemplate|undefined {
+  const pilot=gradeFivePilotTaskDrafts.find(t=>t.outcomeCode===outcomeCode&&t.id===taskId);
+  if(pilot)return {layer:'pilot',template:pilot};
+  const base=teacherDesignedGradeFiveTaskDesigns.find(t=>t.outcomeCode===outcomeCode&&t.id===taskId);
+  return base?{layer:'base',template:base}:undefined;
 }

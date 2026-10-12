@@ -20,7 +20,8 @@ export function validateSkillResult(raw:unknown,skillId:string,passage:ReadingTe
  if(!item.supported){if(typeof item.reason!=="string"||!item.reason.trim()||item.reason.length>500)throw Error("Uygun olmayan becerinin gerekçesi eksik.");return {skillId,supported:false,reason:item.reason.trim(),questionType:"",prompt:"",answer:"",criteria:[],evidence:""};}
  if(!generationTypes(skillId,taskId).some(t=>t.id===item.questionType))throw Error("Soru türü seçilen kurguya uygun değil.");
  for(const [key,max] of [["prompt",1500],["answer",2500],["evidence",1500]] as const){if(typeof item[key]!=="string"||!item[key]!.trim()||item[key]!.length>max)throw Error("Soru, cevap veya metin dayanağı eksik.");}
- if(taskId&&wordingIssue(item.prompt!))throw Error(wordingIssue(item.prompt!));
+ if(taskId?.startsWith('reviewed-reading:')){if(item.prompt!.trim().length>600||/Yeni bağlam:|Ürününüz|belirtilen alt beceri/u.test(item.prompt!))throw Error('Soru yönergesi gereksiz uzun veya tasarım etiketi içeriyor.');}
+ else if(taskId&&wordingIssue(item.prompt!))throw Error(wordingIssue(item.prompt!));
  if(!Array.isArray(item.criteria)||!item.criteria.length||item.criteria.length>4||item.criteria.some(c=>typeof c!=="string"||!c.trim()||c.length>500))throw Error("Puanlama ölçütleri geçersiz.");
  const normalize=(s:string)=>s.replace(/\s+/g," ").trim();
  if(item.evidence!.trim().length<8||!normalize(passage.text).includes(normalize(item.evidence!)))throw Error("Üretilen dayanak kaynak metinde bulunamadı.");

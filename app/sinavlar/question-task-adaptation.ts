@@ -1,14 +1,15 @@
 import type { Question, Store } from "./model";
 import { compactReviewedWording } from "./short-question-wording";
 import { reviewQuestion } from "./question-pool-review";
-import { resolveTaskTemplatesForSkill, resolveTaskTemplatesForOutcome } from "./grade5-question-skill-resolution";
+import { resolveTaskTemplatesForSkill, resolveTaskTemplatesForOutcome, historicalTaskBinding } from "./grade5-question-skill-resolution";
 import { questionTypeCatalog } from "./outcome-skill-catalog";
 
 export function taskBindings(q: Question) {
   const available = resolveTaskTemplatesForOutcome(q.outcome);
-  return (q.taskTemplateIds || []).map(id => available.find(item => item.template.id === id));
+  return (q.taskTemplateIds || []).map(id => available.find(item => item.template.id === id) || historicalTaskBinding(q.outcome,id));
 }
 export function paperTaskEligible(q: Question) {
+  if(q.grade===5&&q.outcome.startsWith('T.O.5.')&&!q.taskTemplateIds?.some(id=>id.startsWith('reviewed-reading:')))return false;
   if (!q.taskTemplateIds?.length) return true; // Historical exams and 6–8 records retain their original contract.
   return taskBindings(q).every(item => item?.template.ordinaryPaperQuestionEligible);
 }

@@ -1,0 +1,27 @@
+# Metin havuzundan soru üretimi
+
+Okuma üretimi eski sabit kurgu kayıtları yerine 2026-10-13 içerik incelemesindeki 245 aday kaydı kullanır. Bunlar geçerlik/güvenirliği kanıtlanmış soru veya bağımsız 245 soru mekanizması değildir. Koşullu adaylar otomatik üretime kapalıdır. Ek kaynak, görsel, kişinin kendi deneyimi veya henüz gösterilmemiş başlangıç gibi materyal gerektiren adaylar yalnız tam metinle üretilmez. 5.2 uygulamaya ayrılmıştır.
+
+## Akış
+
+1. Kayıtlı metin ve alt bileşen/kurgu seçimi doğrulanır. Eski aday etiketleri üretim seçeneklerini daraltan tek kaynak değildir.
+2. Yerel model, seçilen kurgunun gerekli ilişkisini ve metindeki dayanaklarını inceler. Uygun değilse gerekçeyle durur. Dayanakların kaynak metinde gerçekten bulunması ayrıca kodla kontrol edilir.
+3. Uygun metinden soru, örnek cevap/alternatifler, ölçütler ve alıntı üretilir. Örnek kurgudaki kişi/olay/sayı metne taşınmaz. Kısa cevap veya gerektiğinde kısa alt sorular kullanılabilir.
+4. Ayrı model çağrısında hedef davranış, metin dayanağı, soru–cevap tutarlılığı, ölçüt uyumu ve sade dil kontrol edilir. Eksik/olumsuz kontrol veya metinde olmayan dayanak taslağın dönmesini engeller.
+5. Kullanıcı soru, cevap ve ölçütleri görür; düzenleyebilir. Düzenleme otomatik kontrol kaydını geçersiz kılar. Kontrol edilerek kaydedilen soru onaysız taslaktır; son onay soru havuzunda öğretmene aittir.
+
+Aynı metin/soru tekrarları yeni kapsam sayılmaz. Alt bileşen bazında taslak, onaylı soru ve onaylı soru bulunan kurgu sayıları ayrı gösterilir. Bu sayılar tek başına yeterlilik veya çeşitlilik kanıtı değildir.
+
+## Kayıtlar ve geçiş
+
+`reviewed-reading-blueprints.json` güncel adayların düzeltilmiş yönergelerini ve ortak kurallarını taşır. `reviewed-reading-catalog.ts` bunları resmî bileşenlere bağlar. `reading-generation-pipeline.ts` üç aşamalı üretimi uygular. Eski kurgular aktif okuma seçeneklerinden ve eski sabit üretim uç noktasından çıkarılmıştır; tarihsel kayıtları okuyabilmek için uyumluluk çözümlemesi korunur. Eski sorular yeni kapsamın dayanağı sayılmaz; kayıtlı kullanıcı soruları silinmez veya yeni etiketlere otomatik dönüştürülmez.
+
+İçe aktarma betiği, ilk incelemenin düzeltilmiş kayıtlarını Markdown çalışma klasöründen alır. Varsayılan yerel yol `../../kurgu-calismasi`; başka yerdeki çalışma dosyaları için `node scripts/import-reviewed-reading-blueprints.mjs <klasör>` kullanılır. 245 benzersiz kayıt ve her resmî bileşen için beş aday kontrolü yapılır. Betik başlık/adet bütünlüğünü denetler, pedagojik çeşitliliği kanıtlamaz.
+
+## Doğrulama ve sınırlar
+
+İlk geliştirme kontrolünde sekiz model taklitli davranış testi, TypeScript kontrolü ve değişen dosyaların lint kontrolü çalıştırıldı. Gerçek modelle üretim denenmedi: servis çalışmıyordu, başlatma girişimi oturum izin politikası tarafından reddedildi. Kullanıcı gerçek denemeyi kendisi yapacağını bildirdi; bundan sonra ek test çalıştırılmadı.
+
+İçerik incelemesi aynı yerel modele ayrı çağrıdır, farklı bağımsız uzman değildir. Metinde alıntının bulunması kodla doğrulanır; ilişkinin anlamsal doğruluğu ve ölçme niteliği model/öğretmen kontrolüne bağlıdır. Son öğretmen onayı kaldırılmadı. Kaynak eşleştirme, gerçek metin uygunluğu, koşullu adaylar ve kurgu çeşitliliği boşlukları sürer.
+
+Bu aşama tek kayıtlı metin üzerindeki üretim altyapısıdır; havuzun tamamını otomatik tarayıp her alt bileşen için yeterli çeşitlilikte soru doldurma ve ek materyalli/süreç görevleri ayrı geliştirme gerektirir. Yerel model ile ilk kullanıcı denemesi için “Karınca ile Güvercin”, T.O.5.13/b, “Yer–olay ilişkisi” seçilebilir. Örnek beklenen bağlantı akıntıya kapılma–boğulma tehlikesidir. Üretimin bunu bulması ve öğretmen onayı olmadan sınava girmemesi kontrol edilir.

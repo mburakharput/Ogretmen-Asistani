@@ -5,6 +5,7 @@ import type { QuestionImage, QuestionLayout } from "./question-layout";
 import { validQuestionImage } from "./question-layout";
 import { crossword, puzzleError } from "./question-puzzle";
 import { paperTaskEligible, taskBindings } from "./question-task-adaptation";
+import type {GenerationReview} from './reading-generation-pipeline';
 export type SharedPassage = {
   image?: QuestionImage;
   imagePosition?: "side" | "above";
@@ -27,6 +28,7 @@ export type Question = {
   adaptation?: { version: "2026-10-10"; adaptedAt: string; previousQuestion: Question };
   readingTextId?: string;
   pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
+  generationReview?: GenerationReview;
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
   text: string;
