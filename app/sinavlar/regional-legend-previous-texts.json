@@ -1,0 +1,122 @@
+[
+  {
+    "id": "regional-legend-kizkalesi-v1",
+    "title": "Kızkalesi Efsanesi",
+    "text": "Mersin’in Erdemli kıyısındaki Kızkalesi için eski bir efsane anlatılır. Bir kral, kızının geleceğini merak ederek bir falcıya danışır. Falcı, prensesin bir yılanın sokmasıyla yaşamını yitireceğini söyler.\n\nKral, kızını korumak amacıyla denizdeki adacıkta bir kale yaptırır ve onu buraya yerleştirir. Böylece tehlikenin kızına ulaşamayacağını düşünür. Bir gün kaleye üzüm dolu bir sepet gönderir.\n\nSepete saklanan yılan, üzümlerle birlikte kaleye ulaşır ve prensesi sokar. Kralın aldığı önlem, korktuğu sonucu engelleyemez. Bu olay, kaleyle ilgili halk anlatısının sonudur; kalenin tarihini kanıtlayan bir belge değildir.",
+    "source": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü · https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim halk anlatısı; bu kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Efsane",
+    "tags": "Erdemli / Mersin; halk anlatısı, kültürel miras",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynak temelli kısa yeniden anlatım; doğrudan alıntı değildir. Yeni tarih veya diyalog eklenmedi.",
+      "sourceTitle": "Kızkalesi Efsanesi",
+      "sourcePublisher": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi",
+      "sourceDate": "2025-11-19",
+      "sourceInspection": "Resmî kaynak sayfası 2026-10-14 tarihinde incelendi.",
+      "vocabulary": [
+        "adacık",
+        "önlem",
+        "danışmak"
+      ],
+      "structure": "Üç paragraf; durum, olayın gelişmesi ve sonuç.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kişi, mekân ve olay akışı bulunur."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Kaynakta davranış ve sonuç arasında açık bağlantı bulunur."
+        }
+      ],
+      "limits": "Tarihsel veya tıbbi gerçeklik iddiası kurulmaz. Kesin yıl olmadığı için tarihli sıralama kurgusuna bağlanmaz. Açık tanım bulunmadığından tanımdan kavram üretimine uygun sayılmaz.",
+      "readiness": "Kısa okuma metni ve iki soru taslağı hazır; öğretmen incelemesi bekleniyor.",
+      "wordCount": 81,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "regional-legend-sahmeran-tarsus-v1",
+    "title": "Şahmeran ve Cemşab",
+    "text": "Tarsus çevresindeki bir efsanede Cemşab, arkadaşlarıyla bir mağarada bal bulur. Arkadaşları onu aşağı indirir; daha fazla pay almak isteyerek mağarada bırakırlar. Cemşab, duvardan sızan ışığın geldiği açıklığı genişletince gizli bir bahçeye ulaşır.\n\nBurada yılanların kraliçesi Şahmeran’la tanışır. Zamanla aralarında güven oluşur. Ailesini özleyen Cemşab, ayrılırken bu gizli yerin konumunu açıklamamaya söz verir.\n\nDaha sonra hükümdar hastalanır. Vezir, çarenin Şahmeran’da olduğunu ileri sürer. Baskıya uğrayan Cemşab, saklı yeri gösterir. Şahmeran’ın yaşamı sona erer; hükümdar iyileşir. Bu anlatı, verilen söz ile sonradan yaşanan olaylar arasındaki çatışmayı taşır; gerçek bir tedavi bilgisi değildir.",
+    "source": "Türkiye Kültür Portalı · Türk Söylence Sözlüğü / Deniz Karakurt · https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/sahmeran-tarsus · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim halk anlatısı; bu kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Efsane",
+    "tags": "Tarsus / Mersin; halk anlatısı, kültürel miras",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynak temelli kısa yeniden anlatım; doğrudan alıntı değildir. Yeni tarih veya diyalog eklenmedi.",
+      "sourceTitle": "Şahmeran ve Cemşab",
+      "sourcePublisher": "Türkiye Kültür Portalı · Türk Söylence Sözlüğü / Deniz Karakurt",
+      "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/sahmeran-tarsus",
+      "sourceDate": "2023-02-06",
+      "sourceInspection": "Resmî kaynak sayfası 2026-10-14 tarihinde incelendi.",
+      "vocabulary": [
+        "mağara",
+        "konum",
+        "baskı"
+      ],
+      "structure": "Üç paragraf; durum, olayın gelişmesi ve sonuç.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kişi, mekân ve olay akışı bulunur."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Kaynakta davranış ve sonuç arasında açık bağlantı bulunur."
+        }
+      ],
+      "limits": "Tarihsel veya tıbbi gerçeklik iddiası kurulmaz. Kesin yıl olmadığı için tarihli sıralama kurgusuna bağlanmaz. Açık tanım bulunmadığından tanımdan kavram üretimine uygun sayılmaz.",
+      "readiness": "Kısa okuma metni ve iki soru taslağı hazır; öğretmen incelemesi bekleniyor.",
+      "wordCount": 90,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "regional-legend-lokman-misis-v1",
+    "title": "Lokman Hekim’in Kaybolan Defteri",
+    "text": "Çukurova’da anlatılan bir efsaneye göre Lokman Hekim, bitkilerin dilini anlar ve onlardan ilaç hazırlarmış. Bölgenin bereketini görünce Misis’e yerleşmiş. İnsanların isteği üzerine, ölümsüzlük sağlayacağı söylenen bir bitkiyi aramaya başlamış.\n\nBir çınarın altında dinlenirken aradığı bitkinin sesini duymuş. Bitkiyi bulmuş; hazırlama bilgisini defterine kaydetmiş ve dönüş yoluna çıkmış.\n\nCeyhan üzerindeki Misis Köprüsü’nde durup notlarına bakarken defteri ve bitki suya düşmüş. İkisini de kaybedince hazırlamak istediği ilaca yeniden ulaşamamış. Efsane, arayışın bir kayıpla sonuçlanmasını anlatır. Bitkilerin konuşması ve ölümsüzlük, bu halk anlatısının olağanüstü unsurlarıdır; bilimsel sağlık bilgisi olarak okunmaz.",
+    "source": "Adana İl Kültür ve Turizm Müdürlüğü · https://adana.ktb.gov.tr/TR-219098/efsaneler.html · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim halk anlatısı; bu kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Efsane",
+    "tags": "Misis / Adana; halk anlatısı, kültürel miras",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynak temelli kısa yeniden anlatım; doğrudan alıntı değildir. Yeni tarih veya diyalog eklenmedi.",
+      "sourceTitle": "Lokman Hekim’in Kaybolan Defteri",
+      "sourcePublisher": "Adana İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://adana.ktb.gov.tr/TR-219098/efsaneler.html",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Resmî kaynak sayfası 2026-10-14 tarihinde incelendi.",
+      "vocabulary": [
+        "bereket",
+        "arayış",
+        "olağanüstü"
+      ],
+      "structure": "Üç paragraf; durum, olayın gelişmesi ve sonuç.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kişi, mekân ve olay akışı bulunur."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Kaynakta davranış ve sonuç arasında açık bağlantı bulunur."
+        }
+      ],
+      "limits": "Tarihsel veya tıbbi gerçeklik iddiası kurulmaz. Kesin yıl olmadığı için tarihli sıralama kurgusuna bağlanmaz. Açık tanım bulunmadığından tanımdan kavram üretimine uygun sayılmaz.",
+      "readiness": "Kısa okuma metni ve iki soru taslağı hazır; öğretmen incelemesi bekleniyor.",
+      "wordCount": 87,
+      "teacherApproved": false
+    }
+  }
+]

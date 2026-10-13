@@ -25,10 +25,12 @@ export type Question = {
   expectedAnswerFormat?: string;
   name?: string;
   taskTemplateIds?: string[];
+  questionVariationId?: import("./question-variations").QuestionVariationId;
   adaptation?: { version: "2026-10-10"; adaptedAt: string; previousQuestion: Question };
   readingTextId?: string;
   pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
   generationReview?: GenerationReview;
+  generationModel?: string;
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
   text: string;

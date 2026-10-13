@@ -15,11 +15,12 @@ import {useAccountProfile} from "../components/AccountProfile";
 import useAccountExamStore from "./useAccountExamStore";
 import AccountSaveStatus from "./AccountSaveStatus";
 import {EditScope,useEditExitGuard,requestEditExit,useBrowserExitWarning} from "./edit-exit-guard";
-import QuestionPoolList from "./QuestionPoolList";
+
+import {questionEditorTypes} from "./question-editor-types";
+import QuestionFromText from "./QuestionFromText";
 import QuestionPromptTemplates from "./QuestionPromptTemplates";
 import {resolveSkillsForOutcome} from "./grade5-question-skill-resolution";
 import {
-  questionTypeCatalog,
   officialReferenceFor,
 } from "./outcome-skill-catalog";
 
@@ -364,7 +365,7 @@ function deleteAllQuestions() {
       questionType: undefined,
       expectedAnswerFormat: undefined,
       name: undefined,
-      taskTemplateIds: undefined,
+      taskTemplateIds: undefined,questionVariationId:undefined,
       pedagogicalReview: undefined,
       approved: false,
     }));
@@ -556,41 +557,10 @@ function deleteAllQuestions() {
   const classificationSkills =
     question.grade === 5 &&
     question.subject.trim().toLocaleLowerCase("tr-TR") === "türkçe"
-      ? resolveSkillsForOutcome(question.outcome.trim()).selectedSkills.map(skill=>({...skill,name:"name" in skill?skill.name:skill.measurableBehavior,questionTypeIds:questionTypeCatalog.map(type=>type.id),suitableTextFeatures:[]}))
+      ? resolveSkillsForOutcome(question.outcome.trim()).selectedSkills.map(skill=>({...skill,name:"name" in skill?skill.name:skill.measurableBehavior,suitableTextFeatures:[]}))
       : [];
-  const selectedSkillIds = new Set(question.skillIds || []);
-  const outcomeQuestionTypes = Array.from(
-    new Map(
-      classificationSkills
-        .flatMap((skill) => questionTypeCatalog.filter(type=>skill.questionTypeIds.includes(type.id)))
-        .map((type) => [type.id, type])
-    ).values()
-  );
-  const recommendedQuestionTypes = outcomeQuestionTypes.filter((type) =>
-    classificationSkills.some(
-      (skill) =>
-        selectedSkillIds.has(skill.id) &&
-        skill.questionTypeIds.includes(type.id)
-    )
-  );
-  const alternativeQuestionTypes = outcomeQuestionTypes.filter(
-    (type) => !recommendedQuestionTypes.some((recommended) => recommended.id === type.id)
-  );
-  const answerFormats = [
-    ...new Set(outcomeQuestionTypes.map((type) => type.expectedAnswerFormat)),
-  ];
-  if (
-    question.expectedAnswerFormat &&
-    !answerFormats.includes(question.expectedAnswerFormat)
-  ) {
-    answerFormats.unshift(question.expectedAnswerFormat);
-  }
-  const knownQuestionType = questionTypeCatalog.find(
-    (type) => type.id === question.questionType
-  );
-  const questionTypeIsAvailable = outcomeQuestionTypes.some(
-    (type) => type.id === question.questionType
-  );
+  const outcomeQuestionTypes = questionEditorTypes(question);
+  const answerFormats = [...new Set(outcomeQuestionTypes.filter(type => !question.questionType || type.id === question.questionType).map(type => type.expectedAnswerFormat))];
 
   return (
     <main className="min-h-screen p-5 md:p-8">
@@ -769,7 +739,7 @@ function deleteAllQuestions() {
 </section>
 
 <EditScope key={"pool:"+(exitRevision.pool||0)} scope="pool"><section id="question-pool-top" hidden={tab !== "pool"} className="space-y-5">
-<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"><div><h2 className="text-lg font-bold">Soru havuzu</h2><p className="mt-1 text-sm">Soruları bul, ayrıntılarını aç veya düzenle.</p></div><div className="flex flex-wrap gap-2">{poolEditorOpen?<button type="button" className={secondary} onClick={closePoolEditor}>← Soru listesine dön</button>:<><button type="button" className={button} disabled={!loaded||locked} onClick={()=>{if(!requestEditExit("pool"))return;setQuestion(blankQuestion());setPoolEditorOpen(true);setExitRevision(r=>({...r,pool:(r.pool||0)+1}));}}>+ Yeni soru</button>{(question.id||question.text.trim()||question.sharedPassage||question.images?.length)&&<button type="button" className={secondary} onClick={()=>setPoolEditorOpen(true)}>Taslağa dön</button>}</>}</div></div>
+<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"><div><h2 className="text-lg font-bold">Soru havuzu</h2><p className="mt-1 text-sm">Soruları bul, ayrıntılarını aç veya düzenle.</p></div><div className="flex flex-wrap gap-2">{poolEditorOpen?<button type="button" className={secondary} onClick={closePoolEditor}>← Soru listesine dön</button>:<>{(question.id||question.text.trim()||question.sharedPassage||question.images?.length)&&<button type="button" className={secondary} onClick={()=>setPoolEditorOpen(true)}>Taslağa dön</button>}</>}</div></div>
 <div hidden={poolEditorOpen}><AppDisclosure className="rounded-xl border bg-white p-4"><DisclosureTitle className="cursor-pointer font-semibold">5. sınıf başlangıç soru paketi</DisclosureTitle><div className="mt-3">
 <Grade5BankSeed
   existing={[...store.questions,...(store.removedQuestions||[]).map(entry=>entry.question)]}
@@ -797,7 +767,8 @@ function deleteAllQuestions() {
                   <h2 className="text-lg font-bold">
                     {question.id ? "Soruyu düzenle" : "Soru ekle"}
                   </h2>
-<QuestionPromptTemplates question={question} disabled={!loaded||locked} onApply={(text,binding)=>setQuestion({...question,...binding,text,layout:undefined,answer:"",rubric:"",approved:false,pedagogicalReview:undefined})}/>
+<QuestionPromptTemplates question={question} disabled={!loaded||locked} onApply={(text,binding)=>{setQuestion(current=>({...current,...binding,questionVariationId:undefined,questionType:undefined,expectedAnswerFormat:undefined,text:binding?"":text,layout:undefined,answer:"",rubric:"",approved:false,pedagogicalReview:undefined}));requestAnimationFrame(()=>{const field=document.getElementById("question-editor-text-source");field?.scrollIntoView({behavior:"smooth",block:"center"});field?.focus({preventScroll:true});});}}/>
+{!question.id&&question.taskTemplateIds?.length&&<div id="question-editor-text-source" tabIndex={-1} className="my-4"><QuestionFromText key={question.taskTemplateIds.join("|")} question={question} store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div>}
 <QuestionMediaEditor key={question.id || "new-question"} question={question} disabled={!loaded || locked}
   onChange={patch => setQuestion(current => ({ ...current, ...patch, approved: false }))} />
 <QuestionAnswerAssistant
@@ -885,6 +856,9 @@ function deleteAllQuestions() {
                                     return {
                                       ...current,
                                       skillIds: nextIds.length ? nextIds : undefined,
+                                      taskTemplateIds: undefined,questionVariationId:undefined,
+                                      questionType: undefined,
+                                      expectedAnswerFormat: undefined,
                                       approved: false,
                                     };
                                   })
@@ -905,10 +879,10 @@ function deleteAllQuestions() {
                     ) : null}
 
                     <Field title="Soru türü">
-                      <select
+                      <select id="question-editor-type"
                         className={input}
                         value={question.questionType || ""}
-                        disabled={!outcomeQuestionTypes.length && !question.questionType}
+                        disabled={!outcomeQuestionTypes.length}
                         onChange={(event) => {
                           const type = outcomeQuestionTypes.find(
                             (item) => item.id === event.target.value
@@ -922,27 +896,9 @@ function deleteAllQuestions() {
                         }}
                       >
                         <option value="">
-                          {outcomeQuestionTypes.length ? "Soru türü seç…" : "Tanımlı soru türü yok"}
+                          {outcomeQuestionTypes.length ? "Soru türü seç…" : "Önce alt beceri ve kurgu seç…"}
                         </option>
-                        {!questionTypeIsAvailable && question.questionType && (
-                          <option value={question.questionType}>
-                            {knownQuestionType?.name || question.questionType} · mevcut seçim
-                          </option>
-                        )}
-                        {recommendedQuestionTypes.length > 0 && (
-                          <optgroup label="Seçili alt becerilere göre önerilen · öğretmen taslağı">
-                            {recommendedQuestionTypes.map((type) => (
-                              <option key={type.id} value={type.id}>{type.name}</option>
-                            ))}
-                          </optgroup>
-                        )}
-                        {alternativeQuestionTypes.length > 0 && (
-                          <optgroup label={recommendedQuestionTypes.length ? "Diğer türler · öğretmen taslağı" : "Tanımlı türler · öğretmen taslağı"}>
-                            {alternativeQuestionTypes.map((type) => (
-                              <option key={type.id} value={type.id}>{type.name}</option>
-                            ))}
-                          </optgroup>
-                        )}
+                        {outcomeQuestionTypes.map(type => <option key={type.id} value={type.id}>{type.name}</option>)}
                       </select>
                     </Field>
 
@@ -1076,7 +1032,7 @@ function deleteAllQuestions() {
                     </button>
                   </div>
                 </div>
-<div hidden={poolEditorOpen}><QuestionCoverage questions={store.questions} year={year} disabled={!loaded||locked||account.saving||account.pending} onAdd={incoming=>persist({...store,questions:[...store.questions,...incoming.filter(q=>!store.questions.some(old=>old.id===q.id))]})}/><QuestionPoolReview store={store} disabled={!loaded||locked||account.saving||account.pending} onSave={persist}/><QuestionPoolList questions={store.questions} disabled={!loaded||locked} onDelete={deleteQuestion} onDeleteAll={deleteAllQuestions} onEdit={item=>{if(poolEditorOpen)return;if(question.text.trim()&&JSON.stringify(question)!==JSON.stringify(store.questions.find(q=>q.id===question.id))&&!window.confirm("Açık taslağı bırakıp bu soru düzenlensin mi?"))return;setQuestion(structuredClone(item));setPoolEditorOpen(true);document.getElementById("question-pool-top")?.scrollIntoView({behavior:"smooth",block:"start"});}}/></div>
+<div hidden={poolEditorOpen}><QuestionCoverage onNew={outcome=>{if(!requestEditExit("pool"))return;setQuestion({...blankQuestion(),program:year,outcome});setPoolEditorOpen(true);setExitRevision(r=>({...r,pool:(r.pool||0)+1}));document.getElementById("question-pool-top")?.scrollIntoView({behavior:"smooth",block:"start"});}} onDelete={deleteQuestion} onEdit={item=>{if(poolEditorOpen)return;if(question.text.trim()&&JSON.stringify(question)!==JSON.stringify(store.questions.find(q=>q.id===question.id))&&!window.confirm("Açık taslağı bırakıp bu soru düzenlensin mi?"))return;setQuestion(structuredClone(item));setPoolEditorOpen(true);document.getElementById("question-pool-top")?.scrollIntoView({behavior:"smooth",block:"start"});}} questions={store.questions} year={year} disabled={!loaded||locked||account.saving||account.pending} onAdd={incoming=>persist({...store,questions:[...store.questions,...incoming.filter(q=>!store.questions.some(old=>old.id===q.id))]})}/><AppDisclosure className="rounded-xl border p-3"><DisclosureTitle>Havuz yönetimi</DisclosureTitle><button type="button" className={secondary} disabled={!loaded||locked||!store.questions.length} onClick={deleteAllQuestions}>Havuzun tamamını sil</button></AppDisclosure><QuestionPoolReview store={store} disabled={!loaded||locked||account.saving||account.pending} onSave={persist}/></div>
 </section></EditScope>
 
             <EditScope scope="texts"><div hidden={tab!=="texts"}><ReadingTextBank key={restoreRevision+":"+(exitRevision.texts||0)} store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div></EditScope>

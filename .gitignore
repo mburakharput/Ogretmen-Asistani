@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# Local teacher examples and training exports
+/local-learning/
+
 # next.js
 /.next/
 /out/

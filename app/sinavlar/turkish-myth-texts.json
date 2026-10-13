@@ -1,0 +1,239 @@
+[
+  {
+    "id": "maarif-local-turkish-v1-O011",
+    "title": "Ergenekon’dan Çıkış",
+    "text": "Bir savaşın ardından Kıyan ile Negüz, ailelerini yanlarına alıp dağlara sığınmışlar. Dar bir yoldan geçerek yüksek dağların arasında gizli bir vadiye ulaşmışlar. Vadide su, otlak ve meyve ağaçları varmış. Buraya Ergenekon adını vermişler.\n\nYıllar geçmiş; aileler çoğalmış, sürüler büyümüş. Sonunda vadi herkese dar gelmeye başlamış. İnsanlar dışarı çıkacak bir geçit aramışlar, ama çevrelerini saran dağlarda yol bulamamışlar.\n\nBir demirci, dağın bir bölümünde demir olduğunu görmüş. Burayı eriterek yol açabileceklerini söylemiş. İnsanlar odun ve kömür taşımış, ateşi yakıp körüklerle harlamışlar. Demir eriyince dağda sürülerin de geçebileceği bir açıklık oluşmuş. İnsanlar eşyalarını toplamış; hayvanlarıyla birlikte bu yoldan çıkıp yeniden geniş topraklara ulaşmışlar.",
+    "source": "Türk Dili ve Edebiyatı · Ergenekon Destanı · https://www.turkedebiyati.org/ergenekon-destani/ · Kaynak temelli yeniden anlatım",
+    "author": "Anonim destan geleneği; kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Destan",
+    "tags": "Türk mitolojisi; destan, sözlü kültür",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Seçilen destan bölümünün doğal hikâye diliyle kısa yeniden anlatımı; doğrudan alıntı değildir. Sonunda ana fikir veya ders açıklaması yoktur.",
+      "sourceTitle": "Ergenekon Destanı",
+      "sourcePublisher": "Türk Dili ve Edebiyatı eğitim platformu (turkedebiyati.org)",
+      "sourceUrl": "https://www.turkedebiyati.org/ergenekon-destani/",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "İlgili olay bölümü incelendi; farklı rivayetlerden ek olay alınmadı.",
+      "vocabulary": [
+        "vadi",
+        "otlak",
+        "sürü",
+        "geçit",
+        "körük",
+        "harlamak"
+      ],
+      "structure": "Üç paragraf; olayla başlayan, gelişme ve sonuçla biten hikâye anlatımı.",
+      "candidates": [
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "otlak sürülerle, geçit çıkış arayışıyla, körük ateşi harlamakla ilişkilidir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Kıyan, Negüz, aileleri ve demirci; dağlarla çevrili Ergenekon; yıllar süren çoğalma."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kıyan, Negüz, aileleri ve demirci; dağlarla çevrili Ergenekon; yıllar süren çoğalma."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Nüfus ve sürülerin büyümesi çıkış arayışını doğurur; demircinin önerisiyle dağda yol açılır."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Vadi, demirci ve geçit sözcükleri metnin başlıca aşamalarına bağlanabilir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Vadi, demirci ve geçit sözcükleri metnin başlıca aşamalarına bağlanabilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Vadiye sığınma → çoğalma → geçit arama → demiri eritme → vadiden çıkış."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Nüfus ve sürülerin büyümesi çıkış arayışını doğurur; demircinin önerisiyle dağda yol açılır."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Vadiye sığınma → çoğalma → geçit arama → demiri eritme → vadiden çıkış."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Vadiye sığınma → çoğalma → geçit arama → demiri eritme → vadiden çıkış."
+        }
+      ],
+      "limits": "Destan bölümü tarihsel belge değildir. Kesin takvim yılları ve açık kavram tanımları eklenmedi. Sonraki çıkarımların öğretmen tarafından incelenmesi gerekir.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 100,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "turkish-myth-oguz-kurt-v1",
+    "title": "Oğuz Kağan ve Yol Gösteren Kurt",
+    "text": "Oğuz Kağan, ordusuyla uzun bir yolculuğa çıkmış. Buz Dağı’nın eteklerine vardıklarında çadırlar kurulmuş. Oğuz Kağan çadırına girip dinlenmiş.\n\nSabah olduğunda çadırın içine parlak bir ışık dolmuş. Işığın içinden gök tüylü, gök yeleli bir kurt çıkmış. Kurt, Oğuz Kağan’ın önünde yürüyüp ona yol göstereceğini söylemiş. Oğuz Kağan çadırları toplatmış; askerleriyle birlikte kurdun ardından yola koyulmuş.\n\nKurt önde ilerlemiş, ordu onu izleyerek yeni yerlere ulaşmış. Yolculukları sırasında İtil Irmağı’nın kıyısına gelmişler. Uluğ Ordu Bey, karşıya geçebilmek için ağaçlardan bir sal yapmış. Oğuz Kağan bu buluşu beğenmiş. Askerler salı kullanarak ırmağın öte yakasına geçmişler.",
+    "source": "Türk Dili ve Edebiyatı · Oğuz Kağan Destanı — İslâmiyet öncesi rivayet, yol gösteren kurt bölümü · https://www.turkedebiyati.org/oguz-kagan-destani/ · Kaynak temelli yeniden anlatım",
+    "author": "Anonim destan geleneği; kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Destan",
+    "tags": "Türk mitolojisi; destan, sözlü kültür",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Seçilen destan bölümünün doğal hikâye diliyle kısa yeniden anlatımı; doğrudan alıntı değildir. Sonunda ana fikir veya ders açıklaması yoktur.",
+      "sourceTitle": "Oğuz Kağan Destanı — İslâmiyet öncesi rivayet, yol gösteren kurt bölümü",
+      "sourcePublisher": "Türk Dili ve Edebiyatı eğitim platformu (turkedebiyati.org)",
+      "sourceUrl": "https://www.turkedebiyati.org/oguz-kagan-destani/",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "İlgili olay bölümü incelendi; farklı rivayetlerden ek olay alınmadı.",
+      "vocabulary": [
+        "etek",
+        "yele",
+        "ordu",
+        "sal",
+        "kıyı",
+        "buluş"
+      ],
+      "structure": "Üç paragraf; olayla başlayan, gelişme ve sonuçla biten hikâye anlatımı.",
+      "candidates": [
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "etek dağla, yele kurtla, sal ağaçlar ve ırmağı geçme işiyle kullanılır."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Oğuz Kağan, kurt, askerler ve Uluğ Ordu Bey; Buz Dağı ve İtil Irmağı."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Oğuz Kağan, kurt, askerler ve Uluğ Ordu Bey; Buz Dağı ve İtil Irmağı."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Kurt yol gösterir; Uluğ Ordu Bey’in salı askerlerin ırmağı geçmesini sağlar."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Kurt, yolculuk ve sal sözcüklerinin olayla bağlantıları açıklanabilir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Kurt, yolculuk ve sal sözcüklerinin olayla bağlantıları açıklanabilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Konaklama → kurdun görünmesi → kurdu izleme → ırmakta sal yapma → karşıya geçme."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Kurt yol gösterir; Uluğ Ordu Bey’in salı askerlerin ırmağı geçmesini sağlar."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Konaklama → kurdun görünmesi → kurdu izleme → ırmakta sal yapma → karşıya geçme."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Konaklama → kurdun görünmesi → kurdu izleme → ırmakta sal yapma → karşıya geçme."
+        }
+      ],
+      "limits": "Destan bölümü tarihsel belge değildir. Kesin takvim yılları ve açık kavram tanımları eklenmedi. Sonraki çıkarımların öğretmen tarafından incelenmesi gerekir.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 91,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "turkish-myth-uygur-tree-v1",
+    "title": "Işığın Geldiği Ağaç",
+    "text": "Uygurların yurdunda Hulin adında bir dağ varmış. Tuğla ve Selenge ırmakları bu dağın çevresinden akarmış. İki ırmağın arasında yaşayan insanlar, bir gece gökten inen ışığın bir ağacın üzerine düştüğünü görmüşler.\n\nO günden sonra ağacın gövdesinde bir şişkinlik belirmiş. Işık uzun süre ağacın üzerinde kalmış. İnsanlar oraya gelip bu değişikliği izlemişler. Derken gövde yarılmış; içinden beş çocuk çıkmış.\n\nHalk çocukları yanına alıp büyütmüş. Çocuklar zamanla yetişkin olmuşlar. En küçükleri Buğu Han adıyla anılmış. Daha sonra ülkenin hükümdarı olmuş; ağacın içinden çıkan beş çocuktan biri, halkın başına geçmiş.",
+    "source": "Türk Dili ve Edebiyatı · Göç Destanı — ağacın içinden çıkan beş çocuk bölümü · https://www.turkedebiyati.org/goc-destani/ · Kaynak temelli yeniden anlatım",
+    "author": "Anonim destan geleneği; kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Destan",
+    "tags": "Türk mitolojisi; destan, sözlü kültür",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Seçilen destan bölümünün doğal hikâye diliyle kısa yeniden anlatımı; doğrudan alıntı değildir. Sonunda ana fikir veya ders açıklaması yoktur.",
+      "sourceTitle": "Göç Destanı — ağacın içinden çıkan beş çocuk bölümü",
+      "sourcePublisher": "Türk Dili ve Edebiyatı eğitim platformu (turkedebiyati.org)",
+      "sourceUrl": "https://www.turkedebiyati.org/goc-destani/",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "İlgili olay bölümü incelendi; farklı rivayetlerden ek olay alınmadı.",
+      "vocabulary": [
+        "gövde",
+        "şişkinlik",
+        "hükümdar",
+        "yurt",
+        "yetişkin",
+        "belirmek"
+      ],
+      "structure": "Üç paragraf; olayla başlayan, gelişme ve sonuçla biten hikâye anlatımı.",
+      "candidates": [
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "gövde ağaçla, şişkinlik gövdedeki değişimle, hükümdar ülkenin başına geçmekle açıklanabilir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Halk, beş çocuk ve Buğu Han; Hulin Dağı çevresi ile iki ırmak arasındaki ağaç."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Halk, beş çocuk ve Buğu Han; Hulin Dağı çevresi ile iki ırmak arasındaki ağaç."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Ağaçtan çıkan çocukları halk büyütür; en küçük çocuğun hükümdarlığı başlangıçtaki olağanüstü olayla ilişkilendirilir."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Işık, ağaç ve Buğu Han sözcüklerinin anlatıdaki rolleri gösterilebilir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Işık, ağaç ve Buğu Han sözcüklerinin anlatıdaki rolleri gösterilebilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Işığın gelişi → gövdenin değişmesi → beş çocuğun çıkması → büyümeleri → Buğu Han’ın hükümdarlığı."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Ağaçtan çıkan çocukları halk büyütür; en küçük çocuğun hükümdarlığı başlangıçtaki olağanüstü olayla ilişkilendirilir."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Işığın gelişi → gövdenin değişmesi → beş çocuğun çıkması → büyümeleri → Buğu Han’ın hükümdarlığı."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Işığın gelişi → gövdenin değişmesi → beş çocuğun çıkması → büyümeleri → Buğu Han’ın hükümdarlığı."
+        }
+      ],
+      "limits": "Destan bölümü tarihsel belge değildir. Kesin takvim yılları ve açık kavram tanımları eklenmedi. Sonraki çıkarımların öğretmen tarafından incelenmesi gerekir.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 86,
+      "teacherApproved": false
+    }
+  }
+]

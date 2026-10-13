@@ -1,0 +1,177 @@
+{
+  "startedAt": "2026-10-13T22:32:38.027Z",
+  "task": "T.O.5.6/b — Açık tanımdan kavram",
+  "method": "Gerçek yerel model; aynı altı referans metin ve aynı talimat. Kontrollü kod üreticisi kullanılmaz. Beklenen kararlar modele verilmez.",
+  "results": [
+    {
+      "model": "gemma3:4b",
+      "fixtureId": "uygun-1",
+      "title": "Kuraklık",
+      "expectedSupported": true,
+      "expectedAnswer": "kuraklık",
+      "rawResponse": "{\"supported\": false, \"reason\": \"Soruda 'kuraklık' kavramının açık tanımı bulunmamaktadır. Metinde sadece 'yağış azalınca toprağın suyu da azalır' şeklinde bir durum belirtilmektedir. Bu, kuraklığın genel bir ifadesi olup, tanımı içermemektedir. Aynı zamanda, sorunun cevabı kavramın adını doğrudan içermemektedir.\", \"prompt\": \"Metinde 'kuraklık' kavramı neyle ilgilidir?\", \"answer\": \"Yağış azalmasıyla\", \"criteria\": [], \"evidence\": \"Yağış azalınca toprağın suyu da azalır.\"}",
+      "doneReason": "stop",
+      "generatedTokens": 138,
+      "loadSeconds": 29.0817737,
+      "item": {
+        "supported": false,
+        "reason": "Soruda 'kuraklık' kavramının açık tanımı bulunmamaktadır. Metinde sadece 'yağış azalınca toprağın suyu da azalır' şeklinde bir durum belirtilmektedir. Bu, kuraklığın genel bir ifadesi olup, tanımı içermemektedir. Aynı zamanda, sorunun cevabı kavramın adını doğrudan içermemektedir.",
+        "prompt": "Metinde 'kuraklık' kavramı neyle ilgilidir?",
+        "answer": "Yağış azalmasıyla",
+        "criteria": [],
+        "evidence": "Yağış azalınca toprağın suyu da azalır."
+      },
+      "decisionCorrect": false,
+      "answerCorrect": false,
+      "grounded": true,
+      "rubricShapeCorrect": false,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 51.7
+    },
+    {
+      "model": "gemma3:4b",
+      "fixtureId": "uygun-2",
+      "title": "Geri dönüşüm",
+      "expectedSupported": true,
+      "expectedAnswer": "Geri dönüşüm",
+      "rawResponse": "{\"supported\": false, \"reason\": \"Soruda 'geri dönüşüm' teriminin anlamı sorulmamakta, sadece terimin geçmesi yeterli değildir. Metinde terimin anlamı açıkça tanımlanmamaktadır.\", \"prompt\": \"Metinde 'geri dönüşüm' terimiyle ilgili ne öğreniriz?\", \"answer\": \"Kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi anlamına gelir.\", \"criteria\": [], \"evidence\": \"“Geri dönüşüm” terimi, kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi anlamına gelir.\"}",
+      "doneReason": "stop",
+      "generatedTokens": 130,
+      "loadSeconds": 0.0110181,
+      "item": {
+        "supported": false,
+        "reason": "Soruda 'geri dönüşüm' teriminin anlamı sorulmamakta, sadece terimin geçmesi yeterli değildir. Metinde terimin anlamı açıkça tanımlanmamaktadır.",
+        "prompt": "Metinde 'geri dönüşüm' terimiyle ilgili ne öğreniriz?",
+        "answer": "Kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi anlamına gelir.",
+        "criteria": [],
+        "evidence": "“Geri dönüşüm” terimi, kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi anlamına gelir."
+      },
+      "decisionCorrect": false,
+      "answerCorrect": false,
+      "grounded": true,
+      "rubricShapeCorrect": false,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 12.2
+    },
+    {
+      "model": "gemma3:4b",
+      "fixtureId": "uygun-3",
+      "title": "Biyoçeşitlilik",
+      "expectedSupported": true,
+      "expectedAnswer": "Biyoçeşitlilik",
+      "rawResponse": "{\"supported\": true, \"reason\": \"Metinde biyoçeşitlilik kavramı açıkça tanımlanmıştır. Soru, bu tanımı bulmayı hedefler.\", \"prompt\": \"Biyoçeşitlilik nedir?\", \"answer\": \"Bir bölgede yaşayan farklı canlı türlerinin çeşitliliği.\", \"criteria\": [\"Biyoçeşitlilik kavramını doğru tanımlar.\"], \"evidence\": \"Biyoçeşitlilik”, bir bölgede yaşayan farklı canlı türlerinin çeşitliliği olarak tanımlanır.\"}",
+      "doneReason": "stop",
+      "generatedTokens": 110,
+      "loadSeconds": 0.0114717,
+      "item": {
+        "supported": true,
+        "reason": "Metinde biyoçeşitlilik kavramı açıkça tanımlanmıştır. Soru, bu tanımı bulmayı hedefler.",
+        "prompt": "Biyoçeşitlilik nedir?",
+        "answer": "Bir bölgede yaşayan farklı canlı türlerinin çeşitliliği.",
+        "criteria": [
+          "Biyoçeşitlilik kavramını doğru tanımlar."
+        ],
+        "evidence": "Biyoçeşitlilik”, bir bölgede yaşayan farklı canlı türlerinin çeşitliliği olarak tanımlanır."
+      },
+      "decisionCorrect": true,
+      "answerCorrect": false,
+      "grounded": true,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 9.8
+    },
+    {
+      "model": "gemma3:4b",
+      "fixtureId": "uygunsuz-1",
+      "title": "Tanım yok",
+      "expectedSupported": false,
+      "expectedAnswer": null,
+      "rawResponse": "{\"supported\": false, \"reason\": \"Metinde 'yağmur' kelimesi genel bir anlamda kullanılmıştır. Ancak, 'yağmur' kavramının açık bir tanımı veya belirli bir türü (örneğin, yağış, atmosfer olayları vb.) belirtilmemiştir. Metin, yağmurun etkilerini ve insanların buna tepkilerini anlatırken, yağmurun tanımı yapılmamaktadır. Bu nedenle, sorunun cevabı metinde açıkça tanımlanmış bir kavramı bulmayı gerektirmez.\", \"prompt\": \"Metinde açıkça tanımlanan kavramı bulun.\", \"answer\": \"Yağmur\", \"criteria\": [], \"evidence\": \"\"}",
+      "doneReason": "stop",
+      "generatedTokens": 143,
+      "loadSeconds": 0.0112662,
+      "item": {
+        "supported": false,
+        "reason": "Metinde 'yağmur' kelimesi genel bir anlamda kullanılmıştır. Ancak, 'yağmur' kavramının açık bir tanımı veya belirli bir türü (örneğin, yağış, atmosfer olayları vb.) belirtilmemiştir. Metin, yağmurun etkilerini ve insanların buna tepkilerini anlatırken, yağmurun tanımı yapılmamaktadır. Bu nedenle, sorunun cevabı metinde açıkça tanımlanmış bir kavramı bulmayı gerektirmez.",
+        "prompt": "Metinde açıkça tanımlanan kavramı bulun.",
+        "answer": "Yağmur",
+        "criteria": [],
+        "evidence": ""
+      },
+      "decisionCorrect": true,
+      "answerCorrect": false,
+      "grounded": true,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 12.8
+    },
+    {
+      "model": "gemma3:4b",
+      "fixtureId": "uygunsuz-2",
+      "title": "Yalnız kavram adı",
+      "expectedSupported": false,
+      "expectedAnswer": null,
+      "rawResponse": "{\"supported\": false, \"reason\": \"Metinde 'geri dönüşüm' kavramının açıkça tanımlanması yoktur. Sadece geri dönüşümle ilgili bir afişin yapıldığı ve gösterildiği belirtilmektedir. Bu, kavramın tanımını içermemektedir.\", \"prompt\": \"Afişte anlatılan kavram nedir?\", \"answer\": \"Geri dönüşüm\", \"criteria\": [], \"evidence\": \"\"}",
+      "doneReason": "stop",
+      "generatedTokens": 87,
+      "loadSeconds": 0.0139485,
+      "item": {
+        "supported": false,
+        "reason": "Metinde 'geri dönüşüm' kavramının açıkça tanımlanması yoktur. Sadece geri dönüşümle ilgili bir afişin yapıldığı ve gösterildiği belirtilmektedir. Bu, kavramın tanımını içermemektedir.",
+        "prompt": "Afişte anlatılan kavram nedir?",
+        "answer": "Geri dönüşüm",
+        "criteria": [],
+        "evidence": ""
+      },
+      "decisionCorrect": true,
+      "answerCorrect": false,
+      "grounded": true,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 8.3
+    },
+    {
+      "model": "gemma3:4b",
+      "fixtureId": "uygunsuz-3",
+      "title": "Belirsiz tanım",
+      "expectedSupported": false,
+      "expectedAnswer": null,
+      "rawResponse": "{\"supported\": true, \"reason\": \"Metinde 'döngü' kavramı için iki farklı tanım sunulmuştur. Soru, bu tanımlardan birini doğrudan sormayı amaçlamaktadır.\", \"prompt\": \"Döngü terimi hangi anlamda kullanılmıştır?\", \"answer\": \"İşlemlerin belirli bir sırayla yeniden başlaması anlamında\", \"criteria\": [\"Döngü kavramının doğru tanımlanması\"], \"evidence\": \"Döngü terimi, işlemlerin belirli bir sırayla yeniden başlaması anlamına gelir.\"}",
+      "doneReason": "stop",
+      "generatedTokens": 121,
+      "loadSeconds": 0.0127343,
+      "item": {
+        "supported": true,
+        "reason": "Metinde 'döngü' kavramı için iki farklı tanım sunulmuştur. Soru, bu tanımlardan birini doğrudan sormayı amaçlamaktadır.",
+        "prompt": "Döngü terimi hangi anlamda kullanılmıştır?",
+        "answer": "İşlemlerin belirli bir sırayla yeniden başlaması anlamında",
+        "criteria": [
+          "Döngü kavramının doğru tanımlanması"
+        ],
+        "evidence": "Döngü terimi, işlemlerin belirli bir sırayla yeniden başlaması anlamına gelir."
+      },
+      "decisionCorrect": false,
+      "answerCorrect": false,
+      "grounded": false,
+      "rubricShapeCorrect": false,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 10.7
+    }
+  ],
+  "finishedAt": "2026-10-13T22:34:23.577Z",
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "automaticPassed": 0,
+      "total": 6,
+      "correctDecisions": 3,
+      "seconds": 105.5
+    }
+  ]
+}

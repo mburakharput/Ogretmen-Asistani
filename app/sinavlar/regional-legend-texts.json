@@ -1,0 +1,239 @@
+[
+  {
+    "id": "regional-legend-kizkalesi-v1",
+    "title": "Kızkalesi Efsanesi",
+    "text": "Vaktiyle, Mersin kıyılarında bir kral yaşarmış. Biricik kızını çok sever, onun başına bir kötülük gelmesinden korkarmış. Günün birinde kızının geleceğini öğrenmek için bir falcı çağırmış. Falcının söylediklerini duyunca yüzü solmuş: Kızını bir yılan sokacakmış.\n\nKral, bu sözü aklından çıkaramamış. Kızını yılanlardan uzak tutabileceği bir yer aramış. Sonunda denizin ortasındaki küçük adacığa bir kale yaptırmış. Kızını da bu kaleye yerleştirmiş. Artık denizi aşan hiçbir yılanın ona ulaşamayacağını düşünüyormuş.\n\nBir gün kral, kızına üzüm dolu bir sepet göndermiş. Sepet kaleye götürülmüş; fakat üzümlerin arasına saklanan yılanı kimse fark etmemiş. Prenses üzümleri almak için elini uzattığında yılan ortaya çıkıp onu sokmuş. Kralın denizin ortasına yaptırdığı kalede, biricik kızı hayatını kaybetmiş.",
+    "source": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü · https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim halk anlatısı; bu kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Efsane",
+    "tags": "Erdemli / Mersin; halk anlatısı, kültürel miras",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynak temelli yeniden anlatım; doğrudan alıntı değildir. Ana fikir veya çıkarılacak ders anlatıcı tarafından açıklanmaz.",
+      "sourceTitle": "Kızkalesi Efsanesi",
+      "sourcePublisher": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi",
+      "sourceDate": "2025-11-19",
+      "sourceInspection": "Resmî kaynak sayfası 2026-10-14 tarihinde incelendi.",
+      "vocabulary": [
+        "biricik",
+        "kale",
+        "adacık",
+        "solmak",
+        "yerleştirmek",
+        "saklanmak"
+      ],
+      "structure": "Giriş, gelişme ve olayın sonucuyla kapanış; doğal geçmiş zaman anlatımı.",
+      "candidates": [
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "biricik sözcüğü kızla, adacık denizle, yüzü solmak kötü haberle birlikte kullanılır."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Kral, kızı ve falcı; kıyı, adacık ve kale; yılanın üzüm sepetiyle kaleye ulaşması."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kral, kızı ve falcı; kıyı, adacık ve kale; yılanın üzüm sepetiyle kaleye ulaşması."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Kralın kızını korumak için kale yaptırması ile yılanın sepetin içinde gelmesi arasındaki ilişki."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Kale, yılan ve üzüm sepeti olayın dönüm noktalarını temsil eder."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Kale, yılan ve üzüm sepeti olayın dönüm noktalarını temsil eder."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Falcının haberi → kalenin yapılması → üzüm sepetinin gelişi → prensesin ölümü."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Kralın kızını korumak için kale yaptırması ile yılanın sepetin içinde gelmesi arasındaki ilişki."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Falcının haberi → kalenin yapılması → üzüm sepetinin gelişi → prensesin ölümü."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Falcının haberi → kalenin yapılması → üzüm sepetinin gelişi → prensesin ölümü."
+        }
+      ],
+      "limits": "Tarihsel veya tıbbi gerçeklik iddiası kurulmaz. Kesin yıl olmadığı için tarihli sıralama kurgusuna bağlanmaz. Açık tanım bulunmadığından tanımdan kavram üretimine uygun sayılmaz. Efsane niteliği ve gerçeklik ayrımı yalnız bu öğretmen notunda tutulur; öğrenci metninin sonunda yorum verilmez.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 107,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "regional-legend-sahmeran-tarsus-v1",
+    "title": "Şahmeran ve Cemşab",
+    "text": "Tarsus’ta Cemşab adında bir genç yaşarmış. Bir gün arkadaşlarıyla bal dolu bir mağara bulmuşlar. Balı çıkarsın diye Cemşab’ı aşağı indirmişler. Sonra daha çok bal kendilerine kalsın isteyip onu orada bırakarak gitmişler.\n\nCemşab mağarada tek başına kalmış. Çıkış ararken duvardaki küçük bir delikten ışık geldiğini görmüş. Bıçağıyla deliği genişletip öte yana geçmiş. Karşısında çiçeklerle, havuzlarla dolu bir bahçe varmış. Burada yılanların kraliçesi Şahmeran’la tanışmış.\n\nCemşab yıllarca bu bahçede yaşamış. Şahmeran ona güvenmiş. Bir gün ailesini çok özlediğini söyleyip ayrılmak istemiş. Şahmeran, yerini kimseye söylememesi koşuluyla gitmesine izin vermiş. Cemşab sözünü tutmuş; uzun süre bu sırrı saklamış.\n\nDerken padişah hastalanmış. Vezir, onu iyileştirmek için Şahmeran’ın bulunması gerektiğini söylemiş. Cemşab’ı sıkıştırıp saklandığı yeri göstermeye zorlamışlar. Şahmeran yakalanmış ve öldürülmüş. Onun söylediği biçimde hazırlanan çareyle padişah iyileşmiş; Cemşab da saraya vezir olmuş.",
+    "source": "Türkiye Kültür Portalı · Türk Söylence Sözlüğü / Deniz Karakurt · https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/sahmeran-tarsus · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim halk anlatısı; bu kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Efsane",
+    "tags": "Tarsus / Mersin; halk anlatısı, kültürel miras",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynak temelli yeniden anlatım; doğrudan alıntı değildir. Ana fikir veya çıkarılacak ders anlatıcı tarafından açıklanmaz.",
+      "sourceTitle": "Şahmeran ve Cemşab",
+      "sourcePublisher": "Türkiye Kültür Portalı · Türk Söylence Sözlüğü / Deniz Karakurt",
+      "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/sahmeran-tarsus",
+      "sourceDate": "2023-02-06",
+      "sourceInspection": "Resmî kaynak sayfası 2026-10-14 tarihinde incelendi.",
+      "vocabulary": [
+        "mağara",
+        "genişletmek",
+        "koşul",
+        "sır",
+        "vezir",
+        "çare"
+      ],
+      "structure": "Giriş, gelişme ve olayın sonucuyla kapanış; doğal geçmiş zaman anlatımı.",
+      "candidates": [
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "koşul ayrılma izniyle, sır saklama davranışıyla, çare hastanın iyileşmesiyle ilişkilendirilir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Cemşab, arkadaşları, Şahmeran, padişah ve vezir; mağara, bahçe ve saray."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Cemşab, arkadaşları, Şahmeran, padişah ve vezir; mağara, bahçe ve saray."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Arkadaşların Cemşab’ı bırakması onu bahçeye götürür; sırrını açıklamaya zorlanması Şahmeran’ın yakalanmasına yol açar."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Mağara, sır ve Şahmeran sözcükleri olayın temel bağlantılarını gösterir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Mağara, sır ve Şahmeran sözcükleri olayın temel bağlantılarını gösterir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Mağarada bırakılma → bahçeye geçiş → koşullu ayrılış → sırrın açığa çıkması → Şahmeran’ın ölümü ve padişahın iyileşmesi."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Arkadaşların Cemşab’ı bırakması onu bahçeye götürür; sırrını açıklamaya zorlanması Şahmeran’ın yakalanmasına yol açar."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Mağarada bırakılma → bahçeye geçiş → koşullu ayrılış → sırrın açığa çıkması → Şahmeran’ın ölümü ve padişahın iyileşmesi."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Mağarada bırakılma → bahçeye geçiş → koşullu ayrılış → sırrın açığa çıkması → Şahmeran’ın ölümü ve padişahın iyileşmesi."
+        }
+      ],
+      "limits": "Tarihsel veya tıbbi gerçeklik iddiası kurulmaz. Kesin yıl olmadığı için tarihli sıralama kurgusuna bağlanmaz. Açık tanım bulunmadığından tanımdan kavram üretimine uygun sayılmaz. Efsane niteliği ve gerçeklik ayrımı yalnız bu öğretmen notunda tutulur; öğrenci metninin sonunda yorum verilmez.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 128,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "regional-legend-lokman-misis-v1",
+    "title": "Lokman Hekim’in Kaybolan Defteri",
+    "text": "Lokman Hekim, diyar diyar gezer, bitkilerden ilaç hazırlarmış. Söylendiğine göre otların, çiçeklerin dilini de bilirmiş. Yolu Çukurova’ya düşünce burada yetişen bitkileri görmüş ve Misis’e yerleşmiş. Hastalanan insanlar ona gelir, o da onlara yardım edermiş.\n\nBir gün insanlar, ölümün de çaresini bulmasını istemişler. Lokman Hekim yollara düşmüş; Çukurova’yı adım adım dolaşmış. Bir çınarın altında dinlenirken bir ses duymuş. Ses, uzun zamandır aradığı bitkiden geliyormuş. Hemen yanına gitmiş. Bitkiyi nasıl kullanacağını öğrenip defterine yazmış, ardından onu kopararak Misis’e doğru yola çıkmış.\n\nCeyhan Nehri üzerindeki Misis Köprüsü’ne varınca durmuş. Defterini açıp notlarına bakarken bir anda hem defteri hem bitki elinden uçup suya düşmüş. Lokman Hekim artık elinde ne bitkiyi ne de onunla ilgili notları bulabilmiş. O günden sonra otlar ve çiçekler de onunla bir daha konuşmamış.",
+    "source": "Adana İl Kültür ve Turizm Müdürlüğü · https://adana.ktb.gov.tr/TR-219098/efsaneler.html · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim halk anlatısı; bu kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Efsane",
+    "tags": "Misis / Adana; halk anlatısı, kültürel miras",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynak temelli yeniden anlatım; doğrudan alıntı değildir. Ana fikir veya çıkarılacak ders anlatıcı tarafından açıklanmaz.",
+      "sourceTitle": "Lokman Hekim’in Kaybolan Defteri",
+      "sourcePublisher": "Adana İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://adana.ktb.gov.tr/TR-219098/efsaneler.html",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Resmî kaynak sayfası 2026-10-14 tarihinde incelendi.",
+      "vocabulary": [
+        "diyar",
+        "yerleşmek",
+        "çınar",
+        "not",
+        "koparmak",
+        "dolaşmak"
+      ],
+      "structure": "Giriş, gelişme ve olayın sonucuyla kapanış; doğal geçmiş zaman anlatımı.",
+      "candidates": [
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "diyar gezmekle, çınar altında dinlenmekle, not deftere yazmakla birlikte verilir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Lokman Hekim, insanlar ve konuşan bitki; Çukurova, Misis, çınarın altı ve köprü."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Lokman Hekim, insanlar ve konuşan bitki; Çukurova, Misis, çınarın altı ve köprü."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "İnsanların isteği arayışı başlatır; köprüde bitki ile defterin kaybı bulunan çarenin kullanılamamasına yol açar."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Bitki, defter ve köprü sözcükleri arayış, buluş ve kayıp aşamalarını karşılar."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Bitki, defter ve köprü sözcükleri arayış, buluş ve kayıp aşamalarını karşılar."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Misis’e yerleşme → çare arama → bitkinin sesini duyma → not alma → köprüde kayıp."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: İnsanların isteği arayışı başlatır; köprüde bitki ile defterin kaybı bulunan çarenin kullanılamamasına yol açar."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Misis’e yerleşme → çare arama → bitkinin sesini duyma → not alma → köprüde kayıp."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Misis’e yerleşme → çare arama → bitkinin sesini duyma → not alma → köprüde kayıp."
+        }
+      ],
+      "limits": "Tarihsel veya tıbbi gerçeklik iddiası kurulmaz. Kesin yıl olmadığı için tarihli sıralama kurgusuna bağlanmaz. Açık tanım bulunmadığından tanımdan kavram üretimine uygun sayılmaz. Efsane niteliği ve gerçeklik ayrımı yalnız bu öğretmen notunda tutulur; öğrenci metninin sonunda yorum verilmez.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 123,
+      "teacherApproved": false
+    }
+  }
+]

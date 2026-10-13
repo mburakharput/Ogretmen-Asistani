@@ -7,6 +7,7 @@ import type { Question } from "./model";
 import { inferQuestionLayout, makeQuestionImage } from "./question-layout";
 import type { QuestionLayout } from "./question-layout";
 import { crossword, puzzleError } from "./question-puzzle";
+import {availableQuestionVariations} from "./question-variations";
 
 type Props = { question: Question; onChange: (patch: Partial<Question>) => void; disabled?: boolean };
 
@@ -17,6 +18,8 @@ export default function QuestionMediaEditor({ question, onChange, disabled }: Pr
     kind: "standard", prompt: question.text, entries: [], imageLayout: "auto",
   } satisfies QuestionLayout;
   const images = question.images || [];
+  const variations=availableQuestionVariations(question);
+  const selectedVariation=variations.find(v=>v.id===question.questionVariationId)?.id||"standard";
   function update(patch: Partial<QuestionLayout>) {
     onChange({ layout: { ...layout, ...patch }, approved: false });
   }
@@ -36,19 +39,15 @@ export default function QuestionMediaEditor({ question, onChange, disabled }: Pr
   return <fieldset disabled={disabled || busy} className="space-y-3 rounded-xl border border-violet-200 bg-violet-50 p-4">
     <legend className="px-1 font-semibold">Soru görünümü ve görseller</legend>
     <PassageMediaEditor key={question.id || "reading"} question={question} disabled={disabled || busy} onApply={onChange} />
-    <VocabularyPuzzleWizard question={question} disabled={disabled || busy} onApply={patch=>onChange({...patch,approved:false})} />
-    <label className="block text-sm">Soru düzeni
-      <select className="mt-1 w-full rounded-lg border bg-white p-2" value={layout.kind}
-        onChange={e => update({ kind: e.target.value as QuestionLayout["kind"] })}>
-        <option value="standard">Normal soru / görselli soru</option>
-        <option value="word-meanings">Sözcük verilmiş — anlamını yaz</option>
-        <option value="definition-words">Anlam verilmiş — sözcüğü bul</option>
-        <option value="text-types">Birden fazla metin — türlerini yaz</option>
-        <option value="puzzle-rows">Bulmaca — soldan sağa</option>
-        <option value="puzzle-columns">Bulmaca — yukarıdan aşağıya</option>
-        <option value="puzzle-crossword">Çengel bulmaca — kesişen sözcükler</option>
+    {variations.some(v=>v.id.startsWith("puzzle-"))&&question.text&&<VocabularyPuzzleWizard question={question} disabled={disabled || busy} onApply={patch=>onChange({...patch,approved:false})} />}
+    <label className="block text-sm">Soru varyasyonu · isteğe bağlı
+      <select className="mt-1 w-full rounded-lg border bg-white p-2" value={selectedVariation} disabled={disabled||busy||!variations.length}
+        onChange={e => onChange({questionVariationId:e.target.value as Question["questionVariationId"],layout:undefined,approved:false})}>
+        {!variations.length&&<option value="standard">Önce alt bileşen ve kurgu seç…</option>}
+        {variations.map(variation=><option key={variation.id} value={variation.id}>{variation.name}</option>)}
       </select>
     </label>
+    <p className="text-xs text-slate-600">{variations.find(v=>v.id===selectedVariation)?.instruction} Varyasyon hedef beceriyi değiştirmez. Metin gerekli örnekleri içermiyorsa üretim yapılmaz.</p>
     {layout.kind !== "standard" && <>
       <label className="block text-sm">Kâğıtta gösterilecek yönerge
         <textarea className="mt-1 w-full rounded-lg border bg-white p-2" rows={2} value={layout.prompt}

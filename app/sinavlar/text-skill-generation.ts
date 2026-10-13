@@ -31,6 +31,11 @@ export function validateSkillResult(raw:unknown,skillId:string,passage:ReadingTe
   if(taskId.startsWith('reviewed-reading:T.O.5.13:b:')&&/^(?:boğulma tehlikesi(?:dir)?|tehlike|kurtulma|kurtuluş)[.!]?$/iu.test(item.answer!.trim()))throw Error('Cevap yalnız sonucu adlandırıyor; hikâye unsurları arasındaki bağlantıyı açıklamıyor.');
  }
  const normalize=(s:string)=>s.replace(/\s+/g," ").trim();
+ if(taskId?.startsWith('reviewed-reading:')&&item.criteria!.some(criterion=>criterion.includes('?')||normalize(criterion).toLocaleLowerCase('tr-TR')===normalize(item.prompt!).toLocaleLowerCase('tr-TR')))throw Error('Puanlama ölçütü soru kökünü tekrar ediyor; öğrenci cevabında aranacak somut davranışı yaz.');
+ if(taskId==='reviewed-reading:T.O.5.6:b:5'){
+  if(!/ana (?:düşünce|fikir)|temel (?:düşünce|fikir)|açıkça.*(?:mesaj|düşünce)/iu.test(item.prompt!))throw Error('Açık ana düşünce kurgusu kişi veya olay sorusuna dönüştürüldü; metinde açıkça ifade edilen ana düşünceyi sor.');
+  if(!normalize(item.answer!).includes(' '))throw Error('Açık ana düşünce cevabı yalnız kişi veya sonuç adı olamaz; metindeki açık düşünceyi tam ifade et.');
+ }
  if(item.evidence!.trim().length<8||!normalize(passage.text).includes(normalize(item.evidence!)))throw Error("Üretilen dayanak kaynak metinde bulunamadı.");
  return {...item,skillId,supported:true,reason:""} as SkillResult;
 }

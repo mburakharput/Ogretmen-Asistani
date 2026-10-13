@@ -13,7 +13,7 @@ const skillNames=new Map(outcomeSkillCatalog.map(skill=>[skill.id,skill.name]));
 const questionTypeNames=new Map(questionTypeCatalog.map(type=>[type.id,type.name]));
 const outcomeGroups=[{label:"Okuma",prefix:"T.O."},{label:"Dinleme/İzleme",prefix:"T.D."},{label:"Konuşma",prefix:"T.K."},{label:"Yazma",prefix:"T.Y."}];
 function skillLabel(id:string,code:string){const skill=resolveSkillsForOutcome(code).selectedSkills.find(s=>s.id===id);return skill?.measurableBehavior||skillNames.get(id)||id;}
-export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onDeleteAll}:{questions:Question[];disabled:boolean;onEdit:(q:Question)=>void;onDelete:(id:string)=>void;onDeleteAll:()=>void}) {
+export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onDeleteAll,grouped=false}:{grouped?:boolean;questions:Question[];disabled:boolean;onEdit:(q:Question)=>void;onDelete:(id:string)=>void;onDeleteAll:()=>void}) {
  const [search,setSearch]=useState(""),[grade,setGrade]=useState(""),[area,setArea]=useState(""),[outcome,setOutcome]=useState(""),[status,setStatus]=useState(""),[page,setPage]=useState(1);
  const grades=[...new Set(questions.map(q=>q.grade))].sort((a,b)=>a-b);
  const outcomes=[...new Set(questions.filter(q=>!grade||String(q.grade)===grade).map(q=>q.outcome))].sort((a,b)=>a.localeCompare(b,"tr",{numeric:true}));
@@ -21,7 +21,7 @@ export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onD
  const filtered=questions.filter(q=>(!grade||String(q.grade)===grade)&&(!area||q.outcome.startsWith(area))&&(!outcome||q.outcome===outcome)&&(!status||q.approved===(status==="approved"))&&`${q.text} ${q.outcome} ${q.subject}`.toLocaleLowerCase("tr").includes(search.trim().toLocaleLowerCase("tr")));
  const pages=Math.max(1,Math.ceil(filtered.length/10)),current=Math.min(page,pages),start=(current-1)*10;
  return <div className="space-y-4">
-  <div className="rounded-2xl border border-slate-200 bg-white p-4">
+  {!grouped&&<div className="rounded-2xl border border-slate-200 bg-white p-4">
    <p className="mb-3 text-sm text-slate-600">Havuzda {questions.length} soru · Filtreye uygun {filtered.length} soru</p>
    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
     <input aria-label="Soru havuzunda ara" className={control} placeholder="Soru veya kazanım ara…" value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/>
@@ -30,7 +30,7 @@ export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onD
     <select aria-label="Kazanım filtresi" className={control} value={outcome} disabled={!area} onChange={e=>{setOutcome(e.target.value);setPage(1);}}><option value="">{area?"Tüm çıktılar":"Önce dil becerisi seç"}</option>{areaOutcomes.map(code=><option key={code} value={code}>{code}{officialGradeFiveOutcomes.find(item=>item.code===code)?.title?` · ${officialGradeFiveOutcomes.find(item=>item.code===code)?.title}`:""}</option>)}</select>
     <select aria-label="Onay durumu filtresi" className={control} value={status} onChange={e=>{setStatus(e.target.value);setPage(1);}}><option value="">Tüm durumlar</option><option value="approved">Onaylı</option><option value="pending">İnceleme bekliyor</option></select>
    </div>
-  </div>
+  </div>}
   <div className="grid gap-3 md:grid-cols-2">
    {filtered.slice(start,start+10).map(q=><article key={q.id} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
     <div className="flex flex-wrap items-center justify-between gap-2 text-xs"><span className="font-semibold text-blue-800">{q.grade}. sınıf · {q.outcome} · {q.points} puan</span><span className={q.approved?"text-emerald-700":"text-amber-700"}>{q.approved?"Onaylı":"İnceleme bekliyor"}</span></div>
@@ -50,6 +50,6 @@ export default function QuestionPoolList({questions,disabled,onEdit,onDelete,onD
   </div>
   {!filtered.length&&<p className="rounded-xl bg-slate-50 p-6 text-center text-slate-600">{questions.length?"Bu filtrelere uygun soru bulunamadı.":"Henüz soru yok. Yeni soru düğmesiyle ekleyebilirsin."}</p>}
   {filtered.length>0&&<nav aria-label="Soru listesi sayfaları" className="flex flex-wrap items-center justify-center gap-3"><button className={control} disabled={current===1} onClick={()=>setPage(current-1)}>← Önceki</button><span className="text-sm">{current} / {pages} · {start+1}–{Math.min(start+10,filtered.length)}. sorular</span><button className={control} disabled={current===pages} onClick={()=>setPage(current+1)}>Sonraki →</button></nav>}
-  <AppDisclosure className="rounded-xl border border-slate-200 p-3 text-sm"><DisclosureTitle className="cursor-pointer text-slate-600">Havuz yönetimi</DisclosureTitle><button type="button" disabled={disabled||!questions.length} onClick={onDeleteAll} className="mt-3 rounded-xl border border-red-200 px-3 py-2 text-red-700 disabled:opacity-40">Havuzun tamamını sil</button></AppDisclosure>
+  {!grouped&&<AppDisclosure className="rounded-xl border border-slate-200 p-3 text-sm"><DisclosureTitle className="cursor-pointer text-slate-600">Havuz yönetimi</DisclosureTitle><button type="button" disabled={disabled||!questions.length} onClick={onDeleteAll} className="mt-3 rounded-xl border border-red-200 px-3 py-2 text-red-700 disabled:opacity-40">Havuzun tamamını sil</button></AppDisclosure>}
  </div>;
 }

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "regional-legend-kizkalesi-v1-sample-1-v2",
+    "readingTextId": "regional-legend-kizkalesi-v1",
+    "taskId": "reviewed-reading:T.O.5.13:a:2",
+    "componentId": "T.O.5.13/a",
+    "outcome": "T.O.5.13",
+    "question": "Metne göre kral, kızını korumak için yaptırdığı kaleyi nereye kurdurmuştur?",
+    "answer": "Denizdeki adacığa.",
+    "criteria": [
+      {
+        "criterion": "Kalenin denizdeki adacıkta olduğunu belirtme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir. Sorulmayan bilgiye puan verilmez.",
+    "evidence": "Sonunda denizin ortasındaki küçük adacığa bir kale yaptırmış.",
+    "teacherApproved": false
+  },
+  {
+    "id": "regional-legend-kizkalesi-v1-sample-2-v2",
+    "readingTextId": "regional-legend-kizkalesi-v1",
+    "taskId": "reviewed-reading:T.O.5.13:b:2",
+    "componentId": "T.O.5.13/b",
+    "outcome": "T.O.5.13",
+    "question": "Kralın gönderdiği üzüm sepeti, prensesin başına gelen olayda nasıl bir rol oynamıştır?",
+    "answer": "Sepete saklanan yılanın kaleye ulaşmasını sağlamıştır.",
+    "criteria": [
+      {
+        "criterion": "Sepeti, yılanın kaleye ulaşmasıyla ilişkilendirme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir. Sorulmayan bilgiye puan verilmez.",
+    "evidence": "Sepet kaleye götürülmüş; fakat üzümlerin arasına saklanan yılanı kimse fark etmemiş.",
+    "teacherApproved": false
+  },
+  {
+    "id": "regional-legend-sahmeran-tarsus-v1-sample-1-v2",
+    "readingTextId": "regional-legend-sahmeran-tarsus-v1",
+    "taskId": "reviewed-reading:T.O.5.13:a:2",
+    "componentId": "T.O.5.13/a",
+    "outcome": "T.O.5.13",
+    "question": "Cemşab, Şahmeran’la nerede tanışmıştır?",
+    "answer": "Mağaradaki açıklıktan ulaştığı gizli bahçede.",
+    "criteria": [
+      {
+        "criterion": "Tanışma yerini gizli bahçe olarak belirtme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir. Sorulmayan bilgiye puan verilmez.",
+    "evidence": "Karşısında çiçeklerle, havuzlarla dolu bir bahçe varmış. Burada yılanların kraliçesi Şahmeran’la tanışmış.",
+    "teacherApproved": false
+  },
+  {
+    "id": "regional-legend-sahmeran-tarsus-v1-sample-2-v2",
+    "readingTextId": "regional-legend-sahmeran-tarsus-v1",
+    "taskId": "reviewed-reading:T.O.5.13:b:3",
+    "componentId": "T.O.5.13/b",
+    "outcome": "T.O.5.13",
+    "question": "Arkadaşlarının Cemşab’ı mağarada bırakması, onun Şahmeran’la tanışmasına nasıl yol açmıştır?",
+    "answer": "Mağarada kalan Cemşab ışığın geldiği açıklığı genişletmiş, gizli bahçeye ulaşarak Şahmeran’la tanışmıştır.",
+    "criteria": [
+      {
+        "criterion": "Mağarada kalma, açıklıktan bahçeye ulaşma ve tanışma arasındaki bağı açıklama",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir. Sorulmayan bilgiye puan verilmez.",
+    "evidence": "Bıçağıyla deliği genişletip öte yana geçmiş. Karşısında çiçeklerle, havuzlarla dolu bir bahçe varmış.",
+    "teacherApproved": false
+  },
+  {
+    "id": "regional-legend-lokman-misis-v1-sample-1-v2",
+    "readingTextId": "regional-legend-lokman-misis-v1",
+    "taskId": "reviewed-reading:T.O.5.13:a:2",
+    "componentId": "T.O.5.13/a",
+    "outcome": "T.O.5.13",
+    "question": "Lokman Hekim, defterini ve bitkiyi nerede kaybetmiştir?",
+    "answer": "Ceyhan üzerindeki Misis Köprüsü’nde.",
+    "criteria": [
+      {
+        "criterion": "Kaybın gerçekleştiği yeri Misis Köprüsü olarak belirtme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir. Sorulmayan bilgiye puan verilmez.",
+    "evidence": "Ceyhan Nehri üzerindeki Misis Köprüsü’ne varınca durmuş.",
+    "teacherApproved": false
+  },
+  {
+    "id": "regional-legend-lokman-misis-v1-sample-2-v2",
+    "readingTextId": "regional-legend-lokman-misis-v1",
+    "taskId": "reviewed-reading:T.O.5.13:b:2",
+    "componentId": "T.O.5.13/b",
+    "outcome": "T.O.5.13",
+    "question": "Lokman Hekim’in hazırlamak istediği ilaca yeniden ulaşamamasının nedeni nedir?",
+    "answer": "Hazırlama bilgisini yazdığı defteri ve bitkiyi suya düşürerek kaybetmesi.",
+    "criteria": [
+      {
+        "criterion": "Defter ve bitkinin kaybını hazırlama bilgisine ve malzemeye ulaşamamayla ilişkilendirme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir. Sorulmayan bilgiye puan verilmez.",
+    "evidence": "Defterini açıp notlarına bakarken bir anda hem defteri hem bitki elinden uçup suya düşmüş.",
+    "teacherApproved": false
+  }
+]

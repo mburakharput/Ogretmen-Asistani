@@ -607,41 +607,78 @@
   {
     "id": "maarif-local-text-v1-O009",
     "title": "Doğuran Kazan",
-    "text": "Nasreddin Hoca, bir gün komşusundan bir kazan ödünç aldı. İşi bitince kazanın içine küçük bir tencere koyup ikisini birlikte geri götürdü. Komşusu küçük tencereyi görünce bunun ne olduğunu sordu. Hoca, kazanın doğurduğunu söyledi. Komşu, eline geçen küçük tencereyi alıp bu açıklamayı kabul etti.\n\nBir süre sonra Hoca aynı kazanı yeniden istedi. Komşusu kazanın yine kazanç getireceğini düşünerek onu verdi. Fakat günler geçtiği hâlde kazan geri gelmedi. Önce bekleyen komşu, sonunda Hoca’nın kapısını çaldı ve kazanını istedi. Hoca bu kez kazanın öldüğünü söyleyince komşusu öfkelendi.\n\nKomşu, bir kazanın nasıl ölebileceğini sorarak itiraz etti. Hoca ise kazanının doğurduğuna inanırken şimdi öldüğüne neden inanmadığını sordu.",
+    "text": "Nasreddin Hoca bir gün komşusundan bir kazan ödünç almış. Geri götürürken içine küçük bir tencere koymuş. Komşusu tencereyi görünce sormuş:\n— Hoca, bu da nereden çıktı?\n— Senin kazan doğurdu, demiş Hoca.\nKomşusu bir şey demeden kazanı da tencereyi de almış.\n\nBir süre sonra Hoca kazanı yine ödünç istemiş. Komşusu da vermiş. Bir gün geçmiş, beş gün geçmiş; kazan bir türlü geri gelmemiş. Sonunda komşu Hoca’nın kapısını çalmış:\n— Hoca, bizim kazan nerede kaldı?\n— Başın sağ olsun komşu, kazan öldü.\n\nKomşusu öfkelenip itiraz etmiş:\n— Hiç kazan ölür mü?\nHoca da cevap vermiş:\n— Kazanın doğurduğuna inandın da öldüğüne niye inanmıyorsun?",
     "source": "Project Gutenberg · The Turkish Jester — kazan anlatısı · https://www.gutenberg.org/files/16244/16244-h/16244-h.htm",
     "author": "Nasreddin Hoca geleneği; eski kaynak çevirmeni: George Borrow",
     "grade": 5,
     "genre": "story",
     "subtype": "Fıkra",
-    "tags": "; Gülmece, aynı mantığın iki farklı durumda farklı kabul edilmesine dayanır.",
+    "tags": "Türk edebiyatı; Nasreddin Hoca; Fıkra",
     "createdAt": "2026-10-12T12:00:00.000Z",
     "preparationNotes": {
-      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "treatment": "Kaynak olay örgüsü ve son cevap korunarak konuşmalarla doğal Türkçe yeniden anlatım hazırlandı. Birebir çeviri değildir; açıklayıcı ders cümlesi öğrenci metnine eklenmedi.",
       "sourceTitle": "The Turkish Jester — kazan anlatısı",
       "sourcePublisher": "Project Gutenberg",
       "sourceUrl": "https://www.gutenberg.org/files/16244/16244-h/16244-h.htm",
       "sourceDate": "",
       "sourceInspection": "Kaynak bölüm incelendi.",
       "vocabulary": [
+        "kazan",
+        "tencere",
         "ödünç",
-        "itiraz",
-        "kazanç",
         "öfkelenmek",
-        "açıklama"
+        "itiraz",
+        "inanmak"
       ],
-      "structure": "Gülmece, aynı mantığın iki farklı durumda farklı kabul edilmesine dayanır.",
+      "structure": "İlk ödünç alış → küçük tencereyle geri verme → ikinci ödünç alış → bekleme → kapıda son konuşma.",
       "candidates": [
         {
-          "component": "T.O.5.9/b",
-          "evidence": "İki açıklamaya verilen farklı tepkiler birlikte yorumlanabilir."
+          "component": "T.O.5.5/a",
+          "evidence": "Ödünç almak geri götürmekle; itiraz etmek “Hiç kazan ölür mü?” sorusuyla; öfkelenmek komşunun tepkisiyle açıklanabilir. Kazan ile tencere aynı olayda iki ayrı kap olarak kullanılır."
         },
         {
-          "component": "T.Y.5.11/b",
-          "evidence": "Komşunun görüşündeki tutarsızlık metne dayanarak açıklanabilir."
+          "component": "T.O.5.5/b",
+          "evidence": "Belirtilen bağlam ipuçlarından anlam tahmin edilebilir. Ödünç almak geri götürmekle; itiraz etmek “Hiç kazan ölür mü?” sorusuyla; öfkelenmek komşunun tepkisiyle açıklanabilir. Kazan ile tencere aynı olayda iki ayrı kap olarak kullanılır."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Kişilerin yaptıkları ve söyledikleri açık bilgi olarak sorulabilir. Hoca ve komşusu; Hoca’nın kapısı; kazanı ödünç alma, tencereyle geri verme ve ikinci alışta geri vermeme olayları. Zaman belirli bir tarih değil, “bir süre sonra” ve günlerin geçmesiyle anlatılır."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Komşunun kazanın doğurduğuna itiraz etmeyip öldüğüne itiraz etmesi iki karşılaşma birlikte okunarak yorumlanabilir. Hoca’nın son sorusunun hangi tutarsızlığı gösterdiği metne dayandırılmalıdır."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Hoca ve komşusu; Hoca’nın kapısı; kazanı ödünç alma, tencereyle geri verme ve ikinci alışta geri vermeme olayları. Zaman belirli bir tarih değil, “bir süre sonra” ve günlerin geçmesiyle anlatılır."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "İlk alışta tencerenin kabul edilmesi, son konuşmadaki doğurma ve ölme karşılaştırmasının dayanağıdır."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Kazan, doğurmak ve ölmek sözcükleri fıkranın iki karşılaşmasını ve son cevabını birbirine bağlar."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin olay ve son konuşmayla bağlantısı açıklanabilir. Kazan, doğurmak ve ölmek sözcükleri fıkranın iki karşılaşmasını ve son cevabını birbirine bağlar."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Kısa başlangıç, konuşmaların gelişimi ve beklenmeyen son cevap ayırt edilebilir. İlk ödünç alış → küçük tencereyle geri verme → ikinci ödünç alış → bekleme → kapıda son konuşma."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Son cevabın önceki olay veya soruyla bağlantısı açıklanabilir. İlk alışta tencerenin kabul edilmesi, son konuşmadaki doğurma ve ölme karşılaştırmasının dayanağıdır."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Son cevabın etkisini koruyarak olaylar kendi cümleleriyle kısaca özetlenebilir. İlk ödünç alış → küçük tencereyle geri verme → ikinci ödünç alış → bekleme → kapıda son konuşma."
         }
       ],
-      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "limits": "Komşunun açgözlülüğü ya da Hoca’nın amacı metinde açık bilgi gibi sorulmamalıdır; yorum iki konuşmaya dayandırılmalıdır. Son sözden sonra hazır ders veya ana fikir eklenmedi. Ödünç ve itiraz bağlamdan anlam tahminine uygundur; kazan ve tencere için ipuçları daha sınırlıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Sözcük adaylarının bağlam ipuçları aynı güçte değildir. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
       "wordCount": 102,
       "teacherApproved": false
     }
@@ -1102,30 +1139,62 @@
       "sourceDate": "",
       "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
       "vocabulary": [
-        "sarp",
-        "yenilgi",
-        "yurt",
-        "barınak",
+        "vadi",
+        "otlak",
+        "sürü",
         "geçit",
-        "sığınmak"
+        "körük",
+        "harlamak"
       ],
       "structure": "Sığınma, çoğalma, yeni sorun ve çıkış; destan özeti.",
       "candidates": [
         {
+          "component": "T.O.5.5/a",
+          "evidence": "otlak sürülerle, geçit çıkış arayışıyla, körük ateşi harlamakla ilişkilidir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Kıyan, Negüz, aileleri ve demirci; dağlarla çevrili Ergenekon; yıllar süren çoğalma."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kıyan, Negüz, aileleri ve demirci; dağlarla çevrili Ergenekon; yıllar süren çoğalma."
+        },
+        {
           "component": "T.O.5.13/b",
-          "evidence": "Koruyucu kayaların sonradan engel oluşu olay akışını etkiliyor."
+          "evidence": "Nüfus ve sürülerin büyümesi çıkış arayışını doğurur; demircinin önerisiyle dağda yol açılır."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Vadi, demirci ve geçit sözcükleri metnin başlıca aşamalarına bağlanabilir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Vadi, demirci ve geçit sözcükleri metnin başlıca aşamalarına bağlanabilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: Vadiye sığınma → çoğalma → geçit arama → demiri eritme → vadiden çıkış."
         },
         {
           "component": "T.O.5.16/b",
-          "evidence": "Sığınma, çoğalma ve çıkış bölümleri neden-sonuçla bağlanıyor."
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Nüfus ve sürülerin büyümesi çıkış arayışını doğurur; demircinin önerisiyle dağda yol açılır."
         },
         {
-          "component": "T.Y.5.10/c",
-          "evidence": "Temel olaylar zaman sırasıyla kısa özetlenebilir."
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: Vadiye sığınma → çoğalma → geçit arama → demiri eritme → vadiden çıkış."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: Vadiye sığınma → çoğalma → geçit arama → demiri eritme → vadiden çıkış."
         }
       ],
       "limits": "Destanın tarihsel ayrıntıları kesin tarih bilgisi gibi sorulmaz. Anlatı kültürel miras örneğidir. Teknik bir demir eritme deneyi veya uygulanabilir işlem tarifi değildir.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
       "wordCount": 87,
       "teacherApproved": false
     }
@@ -1182,7 +1251,7 @@
     "title": "Boğaç Han’ın Adı",
     "text": "Bayındır Han, Oğuz beylerini bir ziyafette bir araya getirirdi. Dirse Han’ın oğlu da yiğitliğiyle dikkat çeken bir çocuktu. Meydandaki boğayla karşılaşmasında gösterdiği cesaretin ardından beyler onun çevresinde toplandı. Başarısını beğendiler ve Dede Korkut’un gelerek çocuğa bir ad vermesini istediler.\n\nDede Korkut, çocuğu babasının yanına götürdü. Dirse Han’a oğlunun erdemini ve yiğitliğini anlattı. Ona beylik, at ve güzel giysiler verilmesini istedi.\n\nDede Korkut, boğayla karşılaşmasından dolayı çocuğa Boğaç adını verdi. Dirse Han da oğluna beylik verdi.",
     "genre": "story",
-    "subtype": "Destansı hikâye",
+    "subtype": "Destan",
     "author": "Dede Korkut anlatı geleneği",
     "grade": 5,
     "source": "MEB OGM Materyal · Türk Dili ve Edebiyatı 10, Beceri Temelli, s. 127 — Dirse Han Oğlu Boğaç Han · https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/10/turkdiliveedebiyati/files/basic-html/page127.html",
@@ -1320,7 +1389,7 @@
   {
     "id": "maarif-local-turkish-v1-O016",
     "title": "Sarıkız’ın Duyduğu Ses",
-    "text": "Kütahya yöresinde anlatılan bir efsaneye göre yaşlı bir kadınla sarı saçlı kızı, kayalık bir yerde yaşardı. Kızın çok sevdiği sarı bir ineği vardı. Onun yemini ve suyunu kendi eliyle verirdi. Bir gece ineğine saman götürdüğünde kayaların derinliklerinden gelen bir uğultu duydu.\n\nKız, sesin kendisine seslendiğini fark edince korktu ve annesinin yanına koştu. Olanları anlattı; fakat ikisi de bu görünmeyen sesin ne olduğunu anlayamadı. Sabah olunca çevreyi aradılar. Gündüz yaptıkları araştırmada sesin sahibine ilişkin bir iz bulamadılar. Gece geldiğinde ise kız aynı sesi yeniden duydu.\n\nSes birkaç gece yinelenince anne ile kız ona cevap vermeye karar verdi. Kız, görünmeyen sesin sahibini görmek istediğini söyledi. Kayalardan gelen ses yeniden duyulunca ona gelmesini söyledi. Bunun ardından oyuklardan sıcak sular fışkırdı ve mağaraya dolan sular kızı içine aldı. Efsaneye göre bu mağara, Ilıca’daki Boyalık Hamamı oldu.",
+    "text": "Kütahya’da, kayaların arasındaki bir mağarada yaşlı bir kadınla sarı saçlı kızı yaşarmış. Sarıkız’ın çok sevdiği sarı bir ineği varmış. Sabah akşam onun yemini, suyunu kendi eliyle verirmiş. Bir gece ineğine saman götürmek için samanlığa girmiş. Tam o sırada kayaların derinliklerinden bir uğultu gelmiş.\n\nSarıkız durup kulak vermiş. Sesin kendisine seslendiğini anlayınca irkilmiş, annesinin yanına koşmuş. Annesi onu sakinleştirmiş; ardından kız duyduklarını anlatmış. İkisi de sesin nereden geldiğini bir türlü çözememiş. Sabah olunca kaya kovuklarını, köşeyi bucağı aramışlar. Hiçbir şey bulamamışlar.\n\nErtesi gece Sarıkız samanlığa gidince aynı sesi yine duymuş. Annesi yanına geldiğinde ses kesilmiş. Üçüncü gece, sesin sahibini görmek için ona cevap vermeye karar vermişler. Sarıkız karanlıkta bekleyip kulak vermiş. Uğultu yeniden yükselince, korka korka sesin sahibini gelmeye çağırmış.\n\nBirden kayaların oyuklarından sıcak sular fışkırmış. Sular mağaraya dolup Sarıkız’ı içine almış. O mağara da Ilıca’daki Boyalık Hamamı olmuş.",
     "genre": "story",
     "subtype": "Efsane",
     "author": "Anonim; Kütahya/Ilıca yöresi",
@@ -1329,34 +1398,70 @@
     "tags": "Türk edebiyatı; Efsane",
     "createdAt": "2026-10-12T12:00:00.000Z",
     "preparationNotes": {
-      "treatment": "Kaynak efsanenin sesin duyulmasından sıcak suyun ortaya çıkışına kadar uzanan ana anlatısının kısa özeti; olay sırası ve kaynak sonucu korunmuştur. Birebir alıntı değildir.",
+      "treatment": "Kaynak efsanenin ilk anlatısı doğal efsane diliyle yeniden anlatıldı. Sarıkız’ın sıcak suların içinde kalması ve Boyalık Hamamı sonucu korundu; ikinci hamam anlatısı eklenmedi. Birebir alıntı değildir.",
       "sourceTitle": "Sarıkız Harlek Efsanesi — sıcak suyun ortaya çıkışı",
       "sourcePublisher": "Kültür ve Turizm Bakanlığı Kültür Portalı",
       "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/kutahya/kulturatlasi/sarikiz-harlek-efsanes",
       "sourceDate": "",
       "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
       "vocabulary": [
+        "kovuk",
+        "samanlık",
         "uğultu",
-        "kayalık",
-        "iz",
-        "yinelenmek",
-        "derinlik",
-        "oyuk"
+        "irkilmek",
+        "oyuk",
+        "fışkırmak"
       ],
       "structure": "Yer, kişiler ve gece duyulan sesle başlayan; sesin tekrarı ve karşılık verilmesiyle gelişen; sıcak suların ortaya çıkışı ve mağaranın hamam olmasıyla sonuçlanan yerel efsanenin kısaltılmış ana anlatısı.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Anne, kız, kayalık yer ve gece-gündüz sırası belirlenebilir."
+          "component": "T.O.5.5/a",
+          "evidence": "kovuk ve oyuk kayalarla; samanlık ineğin yemiyle; irkilmek beklenmedik sesle; fışkırmak suyun aniden çıkışıyla kullanılır."
         },
         {
-          "component": "T.O.5.8/b",
-          "evidence": "Kızın korkusu ve araştırma isteği yakın ipuçlarıyla yorumlanabilir."
+          "component": "T.O.5.5/b",
+          "evidence": "Bu bağlam ipuçlarından hareketle seçilen sözcüğün anlamı tahmin edilebilir; yalnız sözlük tanımını ezberden istemek bu bileşeni ölçmez."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen kişi, yer ve eylemler doğrudan bilgi sorularına uygundur: Sarıkız, annesi ve görünmeyen ses; kaya kovukları, samanlık ve mağara; gece ile gündüz."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Sarıkız, annesi ve görünmeyen ses; kaya kovukları, samanlık ve mağara; gece ile gündüz."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Gece duyulan ses korkuyu ve gündüz arayışını doğurur; kızın çağrısını sıcak suların çıkışı izler."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Uğultu, samanlık ve sıcak su sözcükleri olayın başlangıcı, yeri ve sonucuyla ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin metindeki olaylara hangi bağlantıyla karşılık geldiği açıklatılabilir: Uğultu, samanlık ve sıcak su sözcükleri olayın başlangıcı, yeri ve sonucuyla ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Başlangıç, olayın ilerleyişi ve sonuç bölümleri belirlenebilir: İneğe bakma → sesi duyma → annesine anlatma → gündüz arama → sese cevap verme → sıcak suyun çıkışı."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Bu bölümlerin birbirini nasıl hazırladığı açıklanabilir: Gece duyulan ses korkuyu ve gündüz arayışını doğurur; kızın çağrısını sıcak suların çıkışı izler."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Özet öncesinde ana olaylar ve sıraları incelenebilir: İneğe bakma → sesi duyma → annesine anlatma → gündüz arama → sese cevap verme → sıcak suyun çıkışı."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Öğrenci bu olay zincirini kendi cümleleriyle, sırasını koruyarak özetleyebilir: İneğe bakma → sesi duyma → annesine anlatma → gündüz arama → sese cevap verme → sıcak suyun çıkışı."
         }
       ],
       "limits": "Kaynakta kızın sıcak suların içinde kalması korunmuştur; mutlu bir son uydurulmamıştır. Hamamda geçen ikinci, ayrı rivayet bu metne alınmamıştır. Efsane, sıcak suyun bilimsel oluşum açıklaması değildir. Tam sonuç gösterildiğinde devam tahmini sorusu kullanılmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 132,
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 138,
       "teacherApproved": false
     }
   },
@@ -1626,16 +1731,16 @@
   {
     "id": "maarif-local-literature-v2-N006",
     "title": "Göle Maya Çalmak",
-    "text": "Nasreddin Hoca, elinde yoğurt mayasıyla gölün kenarına geldi. Kaşığına aldığı mayayı suya dökmeye başladı. Onu görenler hayretle ne yaptığını sordu. Hoca, göle yoğurt mayası kattığını söyledi.\n\nİçlerinden biri böyle büyük bir gölün yoğurda dönüşemeyeceğini düşünerek itiraz etti. Gölün maya tutup tutmayacağını sorduğunda Hoca gülerek karşılık verdi: “Ya tutarsa?”",
+    "text": "Nasreddin Hoca bir gün elinde yoğurt mayasıyla gölün kıyısına gitmiş. Kaşığı mayaya daldırıp gölün suyuna dökmeye başlamış. Hoca’yı görenler hayretle durmuşlar:\n— Ne yapıyorsun Hoca?\n— Göle maya çalıyorum.\n\nİçlerinden biri dayanamayıp sormuş:\n— Koca göl maya tutar mı hiç?\nHoca gülümseyerek cevap vermiş:\n— Ya tutarsa?",
     "source": "Vikikaynak · Göle Maya Çalmak — kaynak notlu fıkra metni · https://tr.wikisource.org/wiki/G%C3%B6le_Maya_%C3%87almak",
     "author": "Nasreddin Hoca’ya atfedilen anonim fıkra",
     "grade": 5,
     "genre": "story",
     "subtype": "Fıkra",
-    "tags": "Türk edebiyatı · geleneksel; maya, hayret, itiraz, dönüşmek, tutmak, katmak",
+    "tags": "Türk edebiyatı; Nasreddin Hoca; Fıkra",
     "createdAt": "2026-10-12T11:00:00.000Z",
     "preparationNotes": {
-      "treatment": "Kaynak notlu fıkra sürümünün kısa yeniden anlatımı; yalnız son cevap kısa doğrudan alıntıdır.",
+      "treatment": "Kaynak olay örgüsü ve son cevap korunarak konuşmalarla doğal Türkçe yeniden anlatım hazırlandı. Birebir çeviri değildir; açıklayıcı ders cümlesi öğrenci metnine eklenmedi.",
       "sourceTitle": "Göle Maya Çalmak — kaynak notlu fıkra metni",
       "sourcePublisher": "Vikikaynak",
       "sourceUrl": "https://tr.wikisource.org/wiki/G%C3%B6le_Maya_%C3%87almak",
@@ -1643,30 +1748,62 @@
       "sourceInspection": "Erişilebilir fıkra sürümü bütünüyle okundu. Göle maya dökme, sorular ve son cevap korundu; nasihat açıklaması metnin gövdesine alınmadı.",
       "vocabulary": [
         "maya",
+        "kıyı",
+        "kaşık",
         "hayret",
-        "itiraz",
-        "dönüşmek",
-        "tutmak",
-        "katmak"
+        "çalmak",
+        "tutmak"
       ],
-      "structure": "Kısa bir durum, çevredekilerin sorusu ve beklenmeyen cevapla kapanan fıkra. Özgün kısa yapısı gereksiz olaylarla uzatılmadı.",
+      "structure": "Göl kıyısına geliş → mayayı dökme → ne yaptığına ilişkin soru → mayanın tutmasına ilişkin soru → beklenmeyen son cevap.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Hoca, çevredekiler, göl kenarı ve maya dökme ile cevap verme olayları bulunabilir."
-        },
-        {
-          "component": "T.O.5.8/b",
-          "evidence": "Mayanın tutması ifadesi, gölün yoğurda dönüşmesiyle ilişkilendirilerek yakın bağlamda açıklanabilir."
+          "component": "T.O.5.5/a",
+          "evidence": "Maya çalmak, mayayı kaşıkla suya dökmekle birlikte verilir; çalmak burada hırsızlık anlamında değildir. Maya tutmak, gölün mayalanması sorusuyla ilişkilidir. Hayret çevredekilerin durup soru sormasıyla gösterilir; kıyı ve kaşık için bağlam ipuçları sınırlıdır."
         },
         {
           "component": "T.O.5.5/b",
-          "evidence": "Hayret ve itiraz sözcükleri çevredekilerin soruları ve düşünceleriyle ilişkilendirilebilir."
+          "evidence": "Belirtilen bağlam ipuçlarından anlam tahmin edilebilir. Maya çalmak, mayayı kaşıkla suya dökmekle birlikte verilir; çalmak burada hırsızlık anlamında değildir. Maya tutmak, gölün mayalanması sorusuyla ilişkilidir. Hayret çevredekilerin durup soru sormasıyla gösterilir; kıyı ve kaşık için bağlam ipuçları sınırlıdır."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Kişilerin yaptıkları ve söyledikleri açık bilgi olarak sorulabilir. Hoca, onu görenler ve soru soran kişi; göl kıyısı; mayayı suya dökme ve karşılıklı konuşma. Belirli tarih veya ayrıntılı zaman bilgisi yoktur."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Soru soran kişinin bunun olmayacağını düşündüğü, “Koca göl maya tutar mı hiç?” sözüne dayandırılabilir. Hoca’nın “Ya tutarsa?” cevabının bu beklentiyle karşıtlığı yorumlanabilir; tek bir zorunlu ahlâk sonucu aranmaz."
+        },
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Hoca, onu görenler ve soru soran kişi; göl kıyısı; mayayı suya dökme ve karşılıklı konuşma. Belirli tarih veya ayrıntılı zaman bilgisi yoktur."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Hoca’nın göle maya dökmesi çevredekilerin sorularını doğurur; son cevap “maya tutar mı?” sorusuna karşılık gelir."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Göl, maya ve tutmak sözcüklerinin Hoca’nın yaptığı iş ve son cevapla ilişkisi açıklanabilir."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Seçilen anahtar sözcüklerin olay ve son konuşmayla bağlantısı açıklanabilir. Göl, maya ve tutmak sözcüklerinin Hoca’nın yaptığı iş ve son cevapla ilişkisi açıklanabilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Kısa başlangıç, konuşmaların gelişimi ve beklenmeyen son cevap ayırt edilebilir. Göl kıyısına geliş → mayayı dökme → ne yaptığına ilişkin soru → mayanın tutmasına ilişkin soru → beklenmeyen son cevap."
+        },
+        {
+          "component": "T.O.5.16/b",
+          "evidence": "Son cevabın önceki olay veya soruyla bağlantısı açıklanabilir. Hoca’nın göle maya dökmesi çevredekilerin sorularını doğurur; son cevap “maya tutar mı?” sorusuna karşılık gelir."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Son cevabın etkisini koruyarak olaylar kendi cümleleriyle kısaca özetlenebilir. Göl kıyısına geliş → mayayı dökme → ne yaptığına ilişkin soru → mayanın tutmasına ilişkin soru → beklenmeyen son cevap."
         }
       ],
-      "limits": "Fıkra kısa olduğu için yapay olay ve ders cümlesi eklenmedi. Bilimsel mayalanma deneyi veya tek doğru ahlâk yorumu diye sorulmaz. Kaynak sayfasının dayandığı 2010 tarihli tez nüshası ayrıca doğrulanmadı; kullanılan sayfa sürümü kaynak olarak gösterildi.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlde, fiiller mastar biçiminde verildi. Soru tasarımı için inceleme adayı.",
-      "wordCount": 48,
+      "limits": "Kısa fıkra söz varlığını artırmak için uzatılmadı. Maya çalmak ve maya tutmak anlamları bağlamla sorulabilir; bilimsel mayalanma bilgisi istenmez. Son cevap tek bir doğru nasihate indirgenmez. Kaynak sayfasının dayandığı tez ayrıca doğrulanmadı; kullanılan sayfa kaynak olarak korundu.",
+      "readiness": "Metne dayalı soru hazırlama adayları incelendi; öğretmen onayı bekleniyor. Sözcük adaylarının bağlam ipuçları aynı güçte değildir. Aynı yanıt farklı çıktılar için ayrı başarı kanıtı sayılmamalıdır.",
+      "wordCount": 47,
       "teacherApproved": false
     }
   },

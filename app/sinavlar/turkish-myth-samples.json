@@ -1,0 +1,116 @@
+[
+  {
+    "id": "maarif-local-turkish-v1-O011-sample-1",
+    "readingTextId": "maarif-local-turkish-v1-O011",
+    "taskId": "reviewed-reading:T.O.5.13:a:2",
+    "componentId": "T.O.5.13/a",
+    "outcome": "T.O.5.13",
+    "question": "Kıyan ile Negüz, aileleriyle birlikte nereye sığınmışlardır?",
+    "answer": "Yüksek dağlar arasındaki Ergenekon vadisine.",
+    "criteria": [
+      {
+        "criterion": "Sığınılan yeri dağlar arasındaki Ergenekon vadisi olarak belirtme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir; yalnız sorulan davranış puanlanır.",
+    "evidence": "Dar bir yoldan geçerek yüksek dağların arasında gizli bir vadiye ulaşmışlar.",
+    "teacherApproved": false
+  },
+  {
+    "id": "maarif-local-turkish-v1-O011-sample-2",
+    "readingTextId": "maarif-local-turkish-v1-O011",
+    "taskId": "reviewed-reading:T.O.5.13:b:2",
+    "componentId": "T.O.5.13/b",
+    "outcome": "T.O.5.13",
+    "question": "Demircinin önerisi, insanların vadiden çıkmasını nasıl sağlamıştır?",
+    "answer": "Dağın demir bulunan bölümünü eriterek geçebilecekleri bir yol açmalarını sağlamıştır.",
+    "criteria": [
+      {
+        "criterion": "Demiri eritme önerisini dağda çıkış yolu açılmasıyla ilişkilendirme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir; yalnız sorulan davranış puanlanır.",
+    "evidence": "Demir eriyince dağda sürülerin de geçebileceği bir açıklık oluşmuş.",
+    "teacherApproved": false
+  },
+  {
+    "id": "turkish-myth-oguz-kurt-v1-sample-1",
+    "readingTextId": "turkish-myth-oguz-kurt-v1",
+    "taskId": "reviewed-reading:T.O.5.13:a:2",
+    "componentId": "T.O.5.13/a",
+    "outcome": "T.O.5.13",
+    "question": "Oğuz Kağan, kurt ortaya çıkmadan önce çadırını nerede kurdurmuştur?",
+    "answer": "Buz Dağı’nın eteklerinde.",
+    "criteria": [
+      {
+        "criterion": "Çadırın kurulduğu yeri Buz Dağı’nın etekleri olarak belirtme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir; yalnız sorulan davranış puanlanır.",
+    "evidence": "Buz Dağı’nın eteklerine vardıklarında çadırlar kurulmuş.",
+    "teacherApproved": false
+  },
+  {
+    "id": "turkish-myth-oguz-kurt-v1-sample-2",
+    "readingTextId": "turkish-myth-oguz-kurt-v1",
+    "taskId": "reviewed-reading:T.O.5.13:b:2",
+    "componentId": "T.O.5.13/b",
+    "outcome": "T.O.5.13",
+    "question": "Uluğ Ordu Bey’in yaptığı sal, yolculuğun sürmesini nasıl sağlamıştır?",
+    "answer": "Askerlerin İtil Irmağı’nın karşı kıyısına geçmesini sağlamıştır.",
+    "criteria": [
+      {
+        "criterion": "Sal yapımını ordunun ırmağı geçebilmesiyle ilişkilendirme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir; yalnız sorulan davranış puanlanır.",
+    "evidence": "Askerler salı kullanarak ırmağın öte yakasına geçmişler.",
+    "teacherApproved": false
+  },
+  {
+    "id": "turkish-myth-uygur-tree-v1-sample-1",
+    "readingTextId": "turkish-myth-uygur-tree-v1",
+    "taskId": "reviewed-reading:T.O.5.13:a:2",
+    "componentId": "T.O.5.13/a",
+    "outcome": "T.O.5.13",
+    "question": "Işığın düştüğü ağacı gören insanlar hangi iki ırmağın arasında yaşamaktadır?",
+    "answer": "Tuğla ve Selenge ırmakları arasında.",
+    "criteria": [
+      {
+        "criterion": "Tuğla ve Selenge ırmaklarını birlikte belirtme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir; yalnız sorulan davranış puanlanır.",
+    "evidence": "Tuğla ve Selenge ırmakları bu dağın çevresinden akarmış.",
+    "teacherApproved": false
+  },
+  {
+    "id": "turkish-myth-uygur-tree-v1-sample-2",
+    "readingTextId": "turkish-myth-uygur-tree-v1",
+    "taskId": "reviewed-reading:T.O.5.13:b:5",
+    "componentId": "T.O.5.13/b",
+    "outcome": "T.O.5.13",
+    "question": "Ağacın gövdesinin yarılması, anlatıda hangi yeni olayın başlamasını sağlamıştır?",
+    "answer": "Beş çocuğun ortaya çıkmasını ve halk tarafından büyütülmesini.",
+    "criteria": [
+      {
+        "criterion": "Gövdenin yarılmasını çocukların ortaya çıkmasıyla ilişkilendirme",
+        "points": 10
+      }
+    ],
+    "acceptedAnswers": [],
+    "scoringNote": "Anlamca eş değer cevaplar kabul edilir; yalnız sorulan davranış puanlanır.",
+    "evidence": "Derken gövde yarılmış; içinden beş çocuk çıkmış.",
+    "teacherApproved": false
+  }
+]

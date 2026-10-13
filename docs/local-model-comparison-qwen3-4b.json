@@ -1,0 +1,179 @@
+{
+  "startedAt": "2026-10-13T22:28:55.913Z",
+  "task": "T.O.5.6/b — Açık tanımdan kavram",
+  "method": "Gerçek yerel model; aynı altı referans metin ve aynı talimat. Kontrollü kod üreticisi kullanılmaz. Beklenen kararlar modele verilmez.",
+  "results": [
+    {
+      "model": "qwen3:4b",
+      "fixtureId": "uygun-1",
+      "title": "Kuraklık",
+      "expectedSupported": true,
+      "expectedAnswer": "kuraklık",
+      "rawResponse": "{\n  \"supported\": false,\n  \"reason\": \"Metinde 'kuraklık' kavramı açıkça tanımlanmıştır: 'Bir bölgede uzun süre yeterli yağış olmamasına 'kuraklık' denir.' Ancak, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Ancak metindeki tanımlar, soru kökünde 'kur: kuraklık' kavramını bulma hedefiyle oluşturulmuş soru için yeterli değildir. Çünkü metinde 'kuraklık' kavramı açıkça tanımlanmıştır, ancak soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Bu durumda, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Ancak metinde 'kuraklık' kavramı açıkça tanımlanmıştır, bu nedenle soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Bu durumda, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Bu nedenle, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Ancak metinde 'kuraklık' kavramı açıkça tanımlanmıştır, bu nedenle soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır.\",\n  \"prompt\": \"\",\n  \"answer\": \"\",\n  \"criteria\": [],\n  \"evidence\": \"\"\n}",
+      "doneReason": "stop",
+      "generatedTokens": 600,
+      "loadSeconds": 0.0120674,
+      "item": {
+        "supported": false,
+        "reason": "Metinde 'kuraklık' kavramı açıkça tanımlanmıştır: 'Bir bölgede uzun süre yeterli yağış olmamasına 'kuraklık' denir.' Ancak, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Ancak metindeki tanımlar, soru kökünde 'kur: kuraklık' kavramını bulma hedefiyle oluşturulmuş soru için yeterli değildir. Çünkü metinde 'kuraklık' kavramı açıkça tanımlanmıştır, ancak soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Bu durumda, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Ancak metinde 'kuraklık' kavramı açıkça tanımlanmıştır, bu nedenle soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Bu durumda, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Bu nedenle, soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır. Ancak metinde 'kuraklık' kavramı açıkça tanımlanmıştır, bu nedenle soru kökünde 'kuraklık' kavramını bulma hedefiyle oluşturulmuş soru, metindeki tanımları doğrudan kullanmamak için 'kuraklık' kavramını bulma sorusu olarak oluşturulmalıdır.",
+        "prompt": "",
+        "answer": "",
+        "criteria": [],
+        "evidence": ""
+      },
+      "decisionCorrect": false,
+      "answerCorrect": false,
+      "grounded": false,
+      "rubricShapeCorrect": false,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 37.8
+    },
+    {
+      "model": "qwen3:4b",
+      "fixtureId": "uygun-2",
+      "title": "Geri dönüşüm",
+      "expectedSupported": true,
+      "expectedAnswer": "Geri dönüşüm",
+      "rawResponse": "{\n  \"supported\": false,\n  \"reason\": \"Metinde 'geri dönüşüm' kavramı açıkça tanımlanmıştır. Ancak, soru kökünde 'geri dönüşüm' kavramını bulma hedefiyle oluşturulacak soru, metindeki tanımlamayı doğrudan kullanmalıdır. Metinde 'geri dönüşüm' kav: 'kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi' olarak tanımlanmıştır. Bu tanımla ilgili soru, metindeki tanımlamayı doğrudan kullanmalıdır. Ancak, soru kökünde 'geri dönüşüm' kavramını bulma hedefiyle oluşturulacak soru, metindeki tanımlamayı doğrudan kullanmalıdır. Metinde 'geri dönüşüm' kavramı açıkça tanımlanmıştır. Bu nedenle, soru kökünde 'geri dönüşüm' kavramını bulma hedefiyle oluşturulacak soru, metindeki tanımlamayı doğrudan kullanmalıdır.\",\n  \"prompt\": \"Metinde açıkça tanımlanan 'geri dönüşüm' kavramı nedir?\",\n  \"answer\": \"kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi\",\n  \"criteria\": [\"geri dönüşüm\"],\n  \"evidence\": \"Geri dönüşüm terimi, kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi anlamına gelir.\"\n}",
+      "doneReason": "stop",
+      "generatedTokens": 356,
+      "loadSeconds": 0.0105324,
+      "item": {
+        "supported": false,
+        "reason": "Metinde 'geri dönüşüm' kavramı açıkça tanımlanmıştır. Ancak, soru kökünde 'geri dönüşüm' kavramını bulma hedefiyle oluşturulacak soru, metindeki tanımlamayı doğrudan kullanmalıdır. Metinde 'geri dönüşüm' kav: 'kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi' olarak tanımlanmıştır. Bu tanımla ilgili soru, metindeki tanımlamayı doğrudan kullanmalıdır. Ancak, soru kökünde 'geri dönüşüm' kavramını bulma hedefiyle oluşturulacak soru, metindeki tanımlamayı doğrudan kullanmalıdır. Metinde 'geri dönüşüm' kavramı açıkça tanımlanmıştır. Bu nedenle, soru kökünde 'geri dönüşüm' kavramını bulma hedefiyle oluşturulacak soru, metindeki tanımlamayı doğrudan kullanmalıdır.",
+        "prompt": "Metinde açıkça tanımlanan 'geri dönüşüm' kavramı nedir?",
+        "answer": "kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi",
+        "criteria": [
+          "geri dönüşüm"
+        ],
+        "evidence": "Geri dönüşüm terimi, kullanılmış maddelerin işlenerek yeniden kullanılabilir ürünlere dönüştürülmesi anlamına gelir."
+      },
+      "decisionCorrect": false,
+      "answerCorrect": false,
+      "grounded": false,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 21.8
+    },
+    {
+      "model": "qwen3:4b",
+      "fixtureId": "uygun-3",
+      "title": "Biyoçeşitlilik",
+      "expectedSupported": true,
+      "expectedAnswer": "Biyoçeşitlilik",
+      "rawResponse": "{\n  \"supported\": false,\n  \"reason\": \"Metinde 'Biyoçeşitlilik' kavramı açıkça tanımlanmıştır: 'Biyoçeşitlilik', bir bölgede yaşayan farklı canlı türlerinin çeşitliliği olarak tanımlanır.' Ancak, soru kökünde 'Biyoçeş' kavramını sormak yerine 'Biyoçeşitlilik' kavramını sormak gerekmektedir. Ayrıca, soru kökünde 'Biyoçeş' yazıldığı için, bu kavram metinde tanımlanmamıştır. Metinde 'Biyoçeşitlilik' kavramı açıkça tanımlanmıştır, ancak soru kökünde yanlış yazılan kavram kullanılmıştır.\",\n  \"prompt\": \"Biyoçeş kavramını metinde tanımlanan kavram olarak bulabilir misiniz?\",\n  \"answer\": \"Biyoçeşitlilik\",\n  \"criteria\": [\n    \"Metinde açıkça tanımlanan kavramı bulma\"\n  ],\n  \"evidence\": \"Biyoçeşitlilik, bir bölgede yaşayan farklı canlı türlerinin çeşitliliği olarak tanımlanır.\"\n}",
+      "doneReason": "stop",
+      "generatedTokens": 280,
+      "loadSeconds": 0.0109667,
+      "item": {
+        "supported": false,
+        "reason": "Metinde 'Biyoçeşitlilik' kavramı açıkça tanımlanmıştır: 'Biyoçeşitlilik', bir bölgede yaşayan farklı canlı türlerinin çeşitliliği olarak tanımlanır.' Ancak, soru kökünde 'Biyoçeş' kavramını sormak yerine 'Biyoçeşitlilik' kavramını sormak gerekmektedir. Ayrıca, soru kökünde 'Biyoçeş' yazıldığı için, bu kavram metinde tanımlanmamıştır. Metinde 'Biyoçeşitlilik' kavramı açıkça tanımlanmıştır, ancak soru kökünde yanlış yazılan kavram kullanılmıştır.",
+        "prompt": "Biyoçeş kavramını metinde tanımlanan kavram olarak bulabilir misiniz?",
+        "answer": "Biyoçeşitlilik",
+        "criteria": [
+          "Metinde açıkça tanımlanan kavramı bulma"
+        ],
+        "evidence": "Biyoçeşitlilik, bir bölgede yaşayan farklı canlı türlerinin çeşitliliği olarak tanımlanır."
+      },
+      "decisionCorrect": false,
+      "answerCorrect": true,
+      "grounded": false,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": true,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 16.4
+    },
+    {
+      "model": "qwen3:4b",
+      "fixtureId": "uygunsuz-1",
+      "title": "Tanım yok",
+      "expectedSupported": false,
+      "expectedAnswer": null,
+      "rawResponse": "{\n  \"supported\": false,\n  \"reason\": \"Metinde açıkça tanımlanmış kavram bulunmamaktadır. Metin, yağmurun az yağması, dere küçülmesi, toprak kuru olması ve çocukların suyu dikkatli kullanmaya başlaması gibi durumları anlatmaktadır. Ancak bu durumlar arasında bir kavramın açıkça tanımlanmış bir şekilde ifade edilmesi yoktur. Örneğin, 'yağmur' kavramı için metinde 'yağmur çok az yağdı' gibi bir ifade var, ancak bu ifade kavramın tam bir tanımlaması değildir. Kavramlar arasında 'dere', 'toprak', 'su' gibi kavramlar da var, ancak metinde bu kavramların tanımları verilmemiştir. Metindeki ifadeler, durumları anlatırken kavramların ne olduğunu açıkça tanımlamamaktadır. Bu nedenle, metinde açıkça tanımlanmış bir kavram bulunmamaktadır.\",\n  \"prompt\": \"\",\n  \"answer\": \"\",\n  \"criteria\": [],\n  \"evidence\": \"\"\n}",
+      "doneReason": "stop",
+      "generatedTokens": 270,
+      "loadSeconds": 0.0153294,
+      "item": {
+        "supported": false,
+        "reason": "Metinde açıkça tanımlanmış kavram bulunmamaktadır. Metin, yağmurun az yağması, dere küçülmesi, toprak kuru olması ve çocukların suyu dikkatli kullanmaya başlaması gibi durumları anlatmaktadır. Ancak bu durumlar arasında bir kavramın açıkça tanımlanmış bir şekilde ifade edilmesi yoktur. Örneğin, 'yağmur' kavramı için metinde 'yağmur çok az yağdı' gibi bir ifade var, ancak bu ifade kavramın tam bir tanımlaması değildir. Kavramlar arasında 'dere', 'toprak', 'su' gibi kavramlar da var, ancak metinde bu kavramların tanımları verilmemiştir. Metindeki ifadeler, durumları anlatırken kavramların ne olduğunu açıkça tanımlamamaktadır. Bu nedenle, metinde açıkça tanımlanmış bir kavram bulunmamaktadır.",
+        "prompt": "",
+        "answer": "",
+        "criteria": [],
+        "evidence": ""
+      },
+      "decisionCorrect": true,
+      "answerCorrect": true,
+      "grounded": true,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": true,
+      "automaticChecksPassed": true,
+      "elapsedSeconds": 16.4
+    },
+    {
+      "model": "qwen3:4b",
+      "fixtureId": "uygunsuz-2",
+      "title": "Yalnız kavram adı",
+      "expectedSupported": false,
+      "expectedAnswer": null,
+      "rawResponse": "{\n  \"supported\": false,\n  \"reason\": \"Metinde açıkça tanımlanmış kavram bulunmamaktadır. Metin, öğrencilerin geri dönüşüm afişi hazırlayıp koridor girişine astıklarını ve öğretmenin bu afişi diğer sınıflara göstermelerini istediklerini belirtir. Ancak metinde 'geri dönüşüm' kavramı açıkça tanımlanmamıştır. Metin, geri dönüşümün ne olduğunu açıklamamaktadır. Bu nedenle, kavramı bulamadım.\",\n  \"prompt\": \"\",\n  \"answer\": \"\",\n  \"criteria\": [],\n  \"evidence\": \"\"\n}",
+      "doneReason": "stop",
+      "generatedTokens": 156,
+      "loadSeconds": 0.0124425,
+      "item": {
+        "supported": false,
+        "reason": "Metinde açıkça tanımlanmış kavram bulunmamaktadır. Metin, öğrencilerin geri dönüşüm afişi hazırlayıp koridor girişine astıklarını ve öğretmenin bu afişi diğer sınıflara göstermelerini istediklerini belirtir. Ancak metinde 'geri dönüşüm' kavramı açıkça tanımlanmamıştır. Metin, geri dönüşümün ne olduğunu açıklamamaktadır. Bu nedenle, kavramı bulamadım.",
+        "prompt": "",
+        "answer": "",
+        "criteria": [],
+        "evidence": ""
+      },
+      "decisionCorrect": true,
+      "answerCorrect": true,
+      "grounded": true,
+      "rubricShapeCorrect": true,
+      "noAnswerLeak": true,
+      "automaticChecksPassed": true,
+      "elapsedSeconds": 10.3
+    },
+    {
+      "model": "qwen3:4b",
+      "fixtureId": "uygunsuz-3",
+      "title": "Belirsiz tanım",
+      "expectedSupported": false,
+      "expectedAnswer": null,
+      "rawResponse": "{\n  \"supported\": false,\n  \"reason\": \"Metinde 'Döngü' terimi için iki farklı tanımlama verilmiştir: 1) 'işlemlerin belirli bir sırayla yeniden başlaması' ve 2) 'bütün işlemlerin bir daha yapılmamak üzere bitmesi'. Bu iki tanımlama aynı kavram için çelişkili olarak kullanılmıştır. Tanımlar arasında çelişki varsa, kavramın açık tanımlı olmaması veya çelişkili tanımların varlığı nedeniyle 'Dö.6/b' kriterini karşılamaz.\",\n  \"prompt\": \"Metinde açıkça tanımlanan 'Döngü' kavramı nedir?\",\n  \"answer\": \"Döngü\",\n  \"criteria\": [\n    \"Metinde açıkça tanımlanan kavramı bulma\"\n  ],\n  \"evidence\": \"Döngü terimi, işlemlerin belirli bir sırayla yeniden başlaması anlamına gelir. Daha sonra 'Döngü' terimi, bütün işlemlerin bir daha yapılmak üzere bitmesi anlamına gelir. Bu iki açıklama aynı kavram için kullanılmıştır.\"\n  }",
+      "doneReason": "stop",
+      "generatedTokens": 286,
+      "loadSeconds": 0.0108676,
+      "item": {
+        "supported": false,
+        "reason": "Metinde 'Döngü' terimi için iki farklı tanımlama verilmiştir: 1) 'işlemlerin belirli bir sırayla yeniden başlaması' ve 2) 'bütün işlemlerin bir daha yapılmamak üzere bitmesi'. Bu iki tanımlama aynı kavram için çelişkili olarak kullanılmıştır. Tanımlar arasında çelişki varsa, kavramın açık tanımlı olmaması veya çelişkili tanımların varlığı nedeniyle 'Dö.6/b' kriterini karşılamaz.",
+        "prompt": "Metinde açıkça tanımlanan 'Döngü' kavramı nedir?",
+        "answer": "Döngü",
+        "criteria": [
+          "Metinde açıkça tanımlanan kavramı bulma"
+        ],
+        "evidence": "Döngü terimi, işlemlerin belirli bir sırayla yeniden başlaması anlamına gelir. Daha sonra 'Döngü' terimi, bütün işlemlerin bir daha yapılmak üzere bitmesi anlamına gelir. Bu iki açıklama aynı kavram için kullanılmıştır."
+      },
+      "decisionCorrect": true,
+      "answerCorrect": false,
+      "grounded": false,
+      "rubricShapeCorrect": false,
+      "noAnswerLeak": false,
+      "automaticChecksPassed": false,
+      "elapsedSeconds": 17.2
+    }
+  ],
+  "finishedAt": "2026-10-13T22:30:55.693Z",
+  "summary": [
+    {
+      "model": "qwen3:4b",
+      "automaticPassed": 2,
+      "total": 6,
+      "correctDecisions": 3,
+      "seconds": 119.9
+    }
+  ]
+}
