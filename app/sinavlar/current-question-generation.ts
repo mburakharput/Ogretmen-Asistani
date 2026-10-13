@@ -1,22 +1,30 @@
 import { officialGradeFiveOutcomes } from "./meb-2026-official-catalog";
-import { resolveSkillsForOutcome, resolveTaskTemplatesForSkill } from "./grade5-question-skill-resolution";
+import { resolveSkillsForOutcome, resolveTaskTemplatesForSkill, type ResolvedTaskTemplate } from "./grade5-question-skill-resolution";
 import { responseFormats } from "./grade5-question-variety-catalog";
 import type { Question } from "./model";
 
 export const vocabularyOutcomes = ["T.O.5.5", "T.O.5.20", "T.Y.5.13"];
+type GenerationSkill={id:string;outcomeCode:string;name:string;measurableBehavior:string;suitableTextFeatures:string[]};
+// Catalogs are immutable during a page lifetime; a save must not rebuild them.
+let generationSkillsCache:GenerationSkill[]|undefined;
+let generationSkillIds:Set<string>|undefined;
+const generationTaskCache=new Map<string,Map<string,ResolvedTaskTemplate>>();
 export function taskComponents(skillId:string){
  return [...new Set(resolveTaskTemplatesForSkill(skillId).flatMap(t=>t.layer==="pilot"?t.template.sourceProcessComponentIds:t.template.processComponentIds))];
 }
-export function currentGenerationSkills() {
-  return officialGradeFiveOutcomes.filter(o => o.assessmentContext === "written").flatMap(o =>
+export function currentGenerationSkills():GenerationSkill[] {
+  return generationSkillsCache ??= officialGradeFiveOutcomes.filter(o => o.assessmentContext === "written").flatMap(o =>
     resolveSkillsForOutcome(o.code).selectedSkills.map(s => ({
       id: s.id, outcomeCode: o.code, name: s.measurableBehavior, measurableBehavior: s.measurableBehavior,
       suitableTextFeatures: resolveTaskTemplatesForSkill(s.id).map(t => t.layer === "pilot" ? t.template.material.specification : t.template.material.requirement),
     })));
 }
 export function generationTask(skillId: string, taskId: string) {
-  if (!currentGenerationSkills().some(s => s.id === skillId)) throw Error("Güncel alt beceri bulunamadı.");
-  const task = resolveTaskTemplatesForSkill(skillId).find(t => t.template.id === taskId);
+  generationSkillIds ??= new Set(currentGenerationSkills().map(s=>s.id));
+  if (!generationSkillIds.has(skillId)) throw Error("Güncel alt beceri bulunamadı.");
+  let tasks=generationTaskCache.get(skillId);
+  if(!tasks){tasks=new Map(resolveTaskTemplatesForSkill(skillId).map(task=>[task.template.id,task]));generationTaskCache.set(skillId,tasks);}
+  const task = tasks.get(taskId);
   if (!task) throw Error("Kurgu seçilen alt beceriye ait değil.");
   return task;
 }

@@ -45,3 +45,7 @@ Eski üç çağrılı akış ve ilk test sonuçları yukarıda tarihsel kayıt o
 Üretim yönergesi, ilişki sorusunda yalnız sonuç etiketi yerine metne bağlı bağlantıyı açıklayan kısa cevap ister. Ölçütlerde üretim alan adları ve talimatları öğrenci başarısı gibi kabul edilmez. Bilinen genel talimat tekrarları ve 5.13/b için çıplak sonuç etiketleri kodla reddedilir; bu dar kontrol tüm anlamsal hataları yakaladığı iddiası taşımaz.
 
 Alıntının kaynakta bulunmaması, talimatı tekrar eden ölçüt veya bilinen eksik ilişki cevabında en fazla bir düzeltme çağrısı yapılır. Tekrar hatalı çıktı kabul edilmez; sınırsız yeniden deneme yoktur. Normal geçerli çıktı tek çağrıda kalır. Dayanak bulunmaması, tek başına alt bileşenin metne uygun olmadığını göstermez. Model denemesi/test çalıştırılmadı.
+
+## Kaydetme ekranının beklemesi
+
+Sabit üretim beceri/kurguları sayfa ömrü boyunca önbelleğe alınır; her uygunluk/cevap türü kontrolünde tüm katalog yeniden kurulmaz. Metne ait seçenekler ve kapsam tablosu ilgili React verisi değiştiğinde hesaplanır. Yerel kayıt doğrulaması, kapasite sınırı ve hesaba ait kalıcı koruma kopyası korunur. Başarılı yerel yazımdan sonra ekran durumu güncellenir; ortak kopya ve bulut isteğinin başlatılması sonraki göreve bırakılır. Bulut sonuç/revizyon/çakışma kontrolleri sürer; son bulut kaydı gelmeden aktarım tamamlanmış sayılmaz. Kullanıcı denemesi/performans testi çalıştırılmadı.
