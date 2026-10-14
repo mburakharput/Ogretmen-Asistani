@@ -2244,140 +2244,140 @@
   },
   {
     "id": "maarif-local-history-v1-O001",
-    "title": "Ankara’da Yeni Bir Merkez",
-    "text": "1919’un son günlerinde Mustafa Kemal Paşa ve Temsil Heyeti üyeleri, Millî Mücadele’yi yürütmek için Ankara’ya geldi. Bu geliş, şehirde büyük bir sevinçle karşılandı. Ankara halkı heyeti coşkuyla karşıladı. Ertesi gün Mustafa Kemal Paşa, Ankaralılara yurdun düşman işgalinden kurtarılması için çalışacaklarını anlattı.\\n\\nAnkara’nın önemi bu gelişle daha da arttı. Şehir, Millî Mücadele’nin yönetildiği merkez hâline geldi. Bir süre sonra Türkiye Büyük Millet Meclisi burada açıldı; bağımsızlık için alınan kararlar ve hazırlıklar Ankara’dan yürütüldü.\\n\\nAnkara’ya geliş, uzun yolculuğun bitişinden fazlasıydı. Mücadele için insanların bir araya geldiği, haberlerin ve kararların buluştuğu yeni bir başlangıçtı. Bir şehrin merkez olması, orada yaşayanların ortak bir amaç çevresinde buluşmasıyla da güçlenmişti.",
-    "source": "Millî Eğitim Bakanlığı; Atatürk Ansiklopedisi · Atatürk’ün Ankara’ya Gelişi · https://ataturkansiklopedisi.gov.tr/detay/385/Mustafa-Kemal-Pa%C5%9Fa%E2%80%99n%C4%B1n-Ankara%E2%80%99ya-Geli%C5%9Fi-%2827-Aral%C4%B1k-1919%29",
-    "author": "Resmî tarih kaynağına dayalı kısa anlatım; yeniden anlatım.",
+    "title": "Seymenlerin Karşıladığı Gün",
+    "text": "27 Aralık 1919 sabahı, dokuz günlük yolculuğun ardından Mustafa Kemal Paşa ve Temsil Heyeti Ankara’ya yaklaştı. Ankaralıların bir bölümü onları karşılamak için Beynam ormanlarına kadar gitmişti. Dikmen sırtlarına uzanan yolda atlı Seymenler sıralanıyordu. Saat 11.00’e doğru heyet Ankara’ya ulaştığında, şehirde büyük bir karşılama vardı. O gün Ankara’da son büyük Seymen Alayı kurulmuştu.\\n\\nSeymenler, Ankara’nın geleneksel yiğitlik ve dayanışma topluluklarıydı. Bu karşılamada yalnızca bir tören yapılmıyordu: Ankaralılar, Millî Mücadele’yi yürüten heyetin yanında olduklarını gösteriyordu.\\n\\nMustafa Kemal Paşa ve arkadaşları için bu manzara, yolculuğun sonunda halkın desteğini görmek demekti. Ankara da bundan sonra Millî Mücadele’nin yönetildiği merkezlerden biri oldu. Atlı Seymenlerin sıralandığı o gün, bir şehrin bağımsızlık mücadelesine nasıl omuz verdiğini gösteren unutulmaz bir karşılamaya dönüştü.",
+    "source": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi · Mustafa Kemal Paşa’nın Ankara’ya Gelişi (27 Aralık 1919); Seymen Alayı · https://ataturkansiklopedisi.gov.tr/detay/4899",
+    "author": "Resmî kaynakta aktarılan tarihî anlatıya dayalı çocuklara yönelik yeniden anlatım.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Tarihî anlatı",
-    "tags": "Atatürk; Millî Mücadele; tarihî olay; çocuklara yönelik kaynak temelli anlatı",
+    "subtype": "Tarihî anekdot anlatısı",
+    "tags": "Atatürk; Millî Mücadele; tarihî anekdot; insan hikâyesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta doğrulanabilen bilgilere dayalı, çocuklar için hazırlanmış özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
-      "sourceTitle": "Atatürk’ün Ankara’ya Gelişi",
-      "sourcePublisher": "Millî Eğitim Bakanlığı; Atatürk Ansiklopedisi",
-      "sourceUrl": "https://ataturkansiklopedisi.gov.tr/detay/385/Mustafa-Kemal-Pa%C5%9Fa%E2%80%99n%C4%B1n-Ankara%E2%80%99ya-Geli%C5%9Fi-%2827-Aral%C4%B1k-1919%29",
-      "sourceDate": "Kaynaklarda 27 Aralık 1919; erişim 2026-10-14",
-      "sourceInspection": "MEB kronolojisindeki 27 Aralık 1919 tarihi ve Ankara halkının karşılamasına ilişkin resmî anlatım incelendi; 2026-10-14.",
+      "treatment": "Resmî kaynakta aktarılan tarihî anlatıya dayalı, çocuklar için hazırlanmış özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Mustafa Kemal Paşa’nın Ankara’ya Gelişi (27 Aralık 1919); Seymen Alayı",
+      "sourcePublisher": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi",
+      "sourceUrl": "https://ataturkansiklopedisi.gov.tr/detay/4899",
+      "sourceDate": "Yayın tarihleri farklı; erişim 2026-10-14",
+      "sourceInspection": "Atatürk Ansiklopedisi’nde Ankara’ya gelişin saati, Beynam’dan karşılamaya giden Ankaralılar ve yol boyunca sıralanan Seymenler hakkındaki anlatım incelendi; Seymen Alayı maddesiyle karşılaştırıldı; 2026-10-14.",
       "vocabulary": [
         "Temsil Heyeti",
+        "Seymen",
+        "alay",
         "karşılama",
-        "mücadele",
-        "merkez",
-        "bağımsızlık"
+        "dayanışma"
       ],
-      "structure": "Ankara’ya geliş ve karşılanma; ardından şehrin Millî Mücadele merkezi hâline gelişinin açıklanması.",
+      "structure": "Dokuz günlük yolculuğun sonundaki görsel karşılama sahnesi; Seymenlerin rolü ve bu karşılamanın anlamı.",
       "candidates": [
         {
           "component": "T.O.5.13/a",
-          "evidence": "Kişi, yer, zaman ve Ankara’ya geliş olayı metinde doğrudan belirtiliyor."
+          "evidence": "Kişiler, Ankara çevresindeki yerler, 27 Aralık 1919 tarihi ve karşılama olayı metinde bulunuyor."
         },
         {
           "component": "T.O.5.13/b",
-          "evidence": "Temsil Heyeti’nin Ankara’ya gelişi ile şehrin mücadele merkezi olması arasındaki ilişki açıklanıyor."
+          "evidence": "Seymenlerin karşılama töreni, Ankara halkının Millî Mücadele’ye desteğini gösteriyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Geliş, karşılanma ve Ankara’nın merkez hâline gelmesi kronolojik sırayla veriliyor."
+          "evidence": "Yolculuğun sonu, karşılanma ve karşılamanın anlamı olay sırasına göre veriliyor."
         }
       ],
-      "limits": "Tarih ve karşılanma bilgisi resmî kronolojiyle sınırlandırıldı. Kaynakta bulunmayan çocuk karakteri, konuşma veya sahne eklenmedi. Soru, Ankara’nın daha sonraki gelişimini bu metnin dışında varsaymamalıdır.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
-      "wordCount": 102,
+      "limits": "Saat ve yolculuk ayrıntıları Atatürk Ansiklopedisi maddesine dayalıdır. Seymen Alayı’nın halk desteği anlamı kaynağa dayalı açıklamadır; Atatürk’e söylenmiş kaynakta geçmeyen söz ya da uydurma diyalog eklenmedi.",
+      "readiness": "Tarihî anekdot anlatımı olarak soru hazırlama adayı; öğretmen onayı bekliyor. Özellikle kaynakta rivayet olarak belirtilen ayrıntılar, olgusal bilgi sorusu yapılmamalıdır.",
+      "wordCount": 112,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-history-v1-O002",
-    "title": "Sakarya’da Savunma Kararı",
-    "text": "1921’de Kütahya ve Eskişehir çevresindeki çarpışmalardan sonra Türk ordusu Sakarya Irmağı’nın doğusuna çekildi. Yeni bir savunma hazırlığı başladı. Cephedeki birlikler, karşılaştıkları koşullara göre yer değiştirerek mücadele edecekti.\\n\\nMustafa Kemal Paşa, 26 Ağustos’ta savunmanın tek bir çizgiye bağlı kalmaması gerektiğini anlatan emrini verdi: “Hattı müdafaa yoktur, sathı müdafaa vardır. O satıh bütün vatandır.” Buradaki düşünce, savunmanın yalnızca bir çizgide yapılmaması; vatanın her bölümünde sürdürülmesiydi.\\n\\nSakarya Meydan Muharebesi 22 gün sürdü ve 13 Eylül 1921’de sona erdi. Bu karar, askerlerin değişen cephe koşullarında savunmayı sürdürmesine yön veren önemli bir anlayışı gösteriyordu. Büyük bir savaşın sonucu, yalnızca tek bir noktada değil, günler boyunca verilen ortak mücadeleyle şekillendi.",
-    "source": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi · Sakarya Meydan Muharebesi · https://ataturkansiklopedisi.gov.tr/detay/216/Sakarya-Meydan-Muharebesi-%2823-A%C4%9Fustos-13-Eyl%C3%BCl-1921%29-",
-    "author": "Resmî tarih kaynağına dayalı kısa anlatım; yeniden anlatım.",
+    "title": "Nezahet Baysel ve Ona Verilen Tüfek",
+    "text": "Nezahet Baysel, Kurtuluş Savaşı yıllarında babası Hafız Halit Paşa’nın görev yaptığı 70. Alay’la birlikte cephelerde bulundu. TBMM’nin arşiv ve Meclis kayıtlarına dayandırdığı yaşam öyküsünde, küçük Nezahet’in giydiği üniforma ve cephedeki hizmeti anlatılır. Kullanılan silahlar ona ağır gelince, kaynakta Akhisar sırtlarında kendisine bir tüfek hediye edildiği aktarılır.\\n\\nNezahet’in adı, gösterdiği hizmetler nedeniyle Meclis kayıtlarına da girdi. TBMM’nin aktardığına göre, 30 Ocak 1921’de kendisine İstiklal Madalyası verilmesi kararlaştırıldı. Fakat savaşın yoğunluğu içinde karar uygulanamadı; madalya Nezahet hayattayken kendisine ulaşmadı.\\n\\nYıllar sonra, 2013’te madalya ve beratı torunlarına teslim edildi. Böylece cephede babasının yanında bulunan genç Nezahet’in öyküsü, Meclis’te alınan kararın gecikmeli tamamlanmasıyla yeniden hatırlandı. Bir tüfek ve yıllar sonra ulaşan bir madalya, onun mücadelesini anlatan iki önemli iz oldu.",
+    "source": "Türkiye Büyük Millet Meclisi · Kurtuluş Savaşı Kahramanı Nezahet Baysel’e İstiklal Madalyası · https://www.tbmm.gov.tr/Haber/Detay?Id=e47c36bf-2e31-48bf-9b48-b462b34fdd11",
+    "author": "Resmî kaynakta aktarılan tarihî anlatıya dayalı çocuklara yönelik yeniden anlatım.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Tarihî anlatı",
-    "tags": "Atatürk; Millî Mücadele; tarihî olay; çocuklara yönelik kaynak temelli anlatı",
+    "subtype": "Tarihî anekdot anlatısı",
+    "tags": "Atatürk; Millî Mücadele; tarihî anekdot; insan hikâyesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta doğrulanabilen bilgilere dayalı, çocuklar için hazırlanmış özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
-      "sourceTitle": "Sakarya Meydan Muharebesi",
-      "sourcePublisher": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi",
-      "sourceUrl": "https://ataturkansiklopedisi.gov.tr/detay/216/Sakarya-Meydan-Muharebesi-%2823-A%C4%9Fustos-13-Eyl%C3%BCl-1921%29-",
-      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
-      "sourceInspection": "Atatürk Ansiklopedisi’ndeki Sakarya’ya çekilme, 26 Ağustos emri, savaşın süresi ve bitiş tarihi bilgileri incelendi; 2026-10-14.",
+      "treatment": "Resmî kaynakta aktarılan tarihî anlatıya dayalı, çocuklar için hazırlanmış özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Kurtuluş Savaşı Kahramanı Nezahet Baysel’e İstiklal Madalyası",
+      "sourcePublisher": "Türkiye Büyük Millet Meclisi",
+      "sourceUrl": "https://www.tbmm.gov.tr/Haber/Detay?Id=e47c36bf-2e31-48bf-9b48-b462b34fdd11",
+      "sourceDate": "2013-10-30; erişim 2026-10-14",
+      "sourceInspection": "TBMM’nin 2013 tarihli haberinde, yaşam öyküsünün Meclis tutanakları ve arşiv belgelerine dayandırıldığı; cephede babasının yanında bulunması, silahın kendisine hediye edilmesi, 1921 madalya kararı ve 2013’te torunlarına teslim bilgileri incelendi; 2026-10-14.",
       "vocabulary": [
-        "savunma",
+        "alay",
+        "üniforma",
         "cephe",
-        "emir",
-        "mücadele",
-        "koşul"
+        "karar",
+        "berat",
+        "gecikmeli"
       ],
-      "structure": "Ordunun Sakarya’nın doğusuna çekilmesi; savunma anlayışını açıklayan emir; savaşın süresi ve sonucu.",
+      "structure": "Cephede babasının yanında bulunması ve tüfek anlatısı; Meclis’in madalya kararı; kararın yıllar sonra tamamlanması.",
       "candidates": [
         {
           "component": "T.O.5.13/a",
-          "evidence": "Zaman, yer, Mustafa Kemal Paşa’nın emri ve Sakarya Muharebesi’nin süresi metinde yer alıyor."
+          "evidence": "Nezahet Baysel, Hafız Halit Paşa, 70. Alay ve 1921/2013 tarihleri metinde yer alıyor."
         },
         {
           "component": "T.O.5.13/b",
-          "evidence": "Savunmanın tek çizgi yerine geniş bir alanda sürdürülmesi düşüncesi açıklanıyor."
+          "evidence": "Savaş yıllarındaki hizmeti nedeniyle alınan madalya kararı ile madalyanın yıllar sonra teslimi arasında ilişki kuruluyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Geri çekilme, emir ve muharebenin sona ermesi kronolojik biçimde sıralanıyor."
+          "evidence": "Cephe yılları, Meclis kararı ve 2013’teki teslim kronolojik sırada aktarılıyor."
         }
       ],
-      "limits": "Tarihsel emir kısa biçimde alıntılandı ve ardından çocukların anlayacağı şekilde açıklandı. Kaynak dışı savaş sahnesi, asker diyaloğu veya kesin kayıp sayısı eklenmedi. Soru askerî terimleri metin dışı bilgiyle açıklatmaya yönelmemelidir.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
-      "wordCount": 102,
+      "limits": "TBMM haberinde yaşla ilgili farklı ifadeler bulunduğundan kesin yaş belirtilmedi. Tüfek ve cephe anlatısı TBMM’nin 2013 retrospektif haberine atfedilerek sunuluyor; özgün anı veya doğrudan tanıklık gibi gösterilmiyor. Madalyanın 1921’de fiilen teslim edildiği söylenmiyor.",
+      "readiness": "Tarihî anekdot anlatımı olarak soru hazırlama adayı; öğretmen onayı bekliyor. Özellikle kaynakta rivayet olarak belirtilen ayrıntılar, olgusal bilgi sorusu yapılmamalıdır.",
+      "wordCount": 114,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-history-v1-O003",
-    "title": "Nezahat’in Adı Meclis Kayıtlarında",
-    "text": "Kurtuluş Savaşı yıllarında Nezahat Baysel, babası Hafız Halit Bey’in görev yaptığı birlikte bulundu. Onun adı, savaş sırasında gösterdiği hizmet nedeniyle Türkiye Büyük Millet Meclisi kayıtlarına girdi. TBMM’nin aktardığına göre Meclis, 30 Ocak 1921’de Nezahat’a İstiklal Madalyası verilmesini uygun gördü.\\n\\nAncak savaşın güç koşulları içinde madalya o gün kendisine ulaştırılamadı. Aradan yıllar geçti. 2013’te madalya ve beratı, Nezahat Baysel’in torunlarına teslim edildi. Böylece uzun süre bekleyen bu takdir, ailesine ulaştı.\\n\\nNezahat’ın hikâyesi, bir çocuğun adının Meclis kayıtlarına nasıl geçtiğini ve tarihî belgelerin geçmişteki insanların emeğini bugüne nasıl taşıyabildiğini gösteriyor. Onun yaşıyla ilgili kaynaklarda farklı bilgiler bulunduğundan, bu anlatıda kesin bir yaş belirtilmiyor.",
-    "source": "Türkiye Büyük Millet Meclisi · Millî Mücadele’nin Çocuk Kahramanı Nezahat Baysel · https://www.tbmm.gov.tr/Haber/Detay?Id=e47c36bf-2e31-48bf-9b48-b462b34fdd11",
-    "author": "Resmî tarih kaynağına dayalı kısa anlatım; yeniden anlatım.",
+    "title": "Şerife Bacı’nın Kağnısındaki Cephane",
+    "text": "Kurtuluş Savaşı sırasında İnebolu’ya ulaşan cephanenin cepheye taşınması gerekiyordu. Kastamonu çevresinden insanlar, kağnılarla bu yükü karlı ve zorlu yollardan taşıyordu. Şerife Bacı da öküzlerini kağnısına koşup cephane taşıyanların arasına katıldı. Yolculuk günler sürdü.\\n\\nKastamonu’daki kışlaya yaklaştığı bir kış gecesi, Şerife Bacı soğukta hayatını kaybetti. Kağnısındaki cephane ise cepheye ulaştırılmak üzereydi. Yerel anlatıda, yanında küçük bebeği bulunduğu ve üzerindeki örtüyü mermiler ıslanmasın diye cephaneye örttüğü söylenir. Bu ayrıntı, Millî Eğitim Bakanlığının Cide İlçe Millî Eğitim Müdürlüğü sayfasında da rivayet olarak aktarılır.\\n\\nŞerife Bacı’nın hikâyesi, savaşın yalnız cephede yaşanmadığını hatırlatır. Cephane taşıyan insanlar da büyük bir sorumluluk üstlenmişti. Onun kağnısı, cephedeki mücadeleyle bu zorlu yollarda verilen emeği birbirine bağlıyordu.",
+    "source": "Millî Eğitim Bakanlığı · Kastamonu Cide İlçe Millî Eğitim Müdürlüğü · Öğrencimiz “İstiklal Yolunda Şehit Şerife Bacı” Konulu Şiir Yarışmasında İl İkincisi Oldu — Şerife Bacı ve İstiklal Yolu bölümü · https://cide.meb.gov.tr/www/ogrencimiz-quotistiklal-yolunda-sehit-serife-baciquot-konulu-siir-yarismasinda-il-ikincisi-oldu/icerik/991",
+    "author": "Resmî kaynakta aktarılan tarihî anlatıya dayalı çocuklara yönelik yeniden anlatım.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Tarihî anlatı",
-    "tags": "Atatürk; Millî Mücadele; tarihî olay; çocuklara yönelik kaynak temelli anlatı",
+    "subtype": "Tarihî anekdot anlatısı",
+    "tags": "Atatürk; Millî Mücadele; tarihî anekdot; insan hikâyesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta doğrulanabilen bilgilere dayalı, çocuklar için hazırlanmış özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
-      "sourceTitle": "Millî Mücadele’nin Çocuk Kahramanı Nezahat Baysel",
-      "sourcePublisher": "Türkiye Büyük Millet Meclisi",
-      "sourceUrl": "https://www.tbmm.gov.tr/Haber/Detay?Id=e47c36bf-2e31-48bf-9b48-b462b34fdd11",
-      "sourceDate": "2013-10-30; erişim 2026-10-14",
-      "sourceInspection": "TBMM’nin Nezahat Baysel hakkındaki retrospektif haberinde Meclis kararı ve 2013’te madalya ile beratın torunlarına teslim edilmesi bilgileri incelendi; 2026-10-14.",
+      "treatment": "Resmî kaynakta aktarılan tarihî anlatıya dayalı, çocuklar için hazırlanmış özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Öğrencimiz “İstiklal Yolunda Şehit Şerife Bacı” Konulu Şiir Yarışmasında İl İkincisi Oldu — Şerife Bacı ve İstiklal Yolu bölümü",
+      "sourcePublisher": "Millî Eğitim Bakanlığı · Kastamonu Cide İlçe Millî Eğitim Müdürlüğü",
+      "sourceUrl": "https://cide.meb.gov.tr/www/ogrencimiz-quotistiklal-yolunda-sehit-serife-baciquot-konulu-siir-yarismasinda-il-ikincisi-oldu/icerik/991",
+      "sourceDate": "2021-06-28; erişim 2026-10-14",
+      "sourceInspection": "MEB Cide İlçe Millî Eğitim Müdürlüğü sayfasındaki Şerife Bacı, cephane taşıma yolculuğu ve İstiklal Yolu anlatısı incelendi; bebek ve örtü ayrıntısının kaynakta açıkça “rivayete göre” sunulduğu not edildi; 2026-10-14.",
       "vocabulary": [
-        "birlik",
-        "kayıt",
-        "uygun görmek",
-        "madalya",
-        "berat",
-        "takdir"
+        "kağnı",
+        "cephane",
+        "kışla",
+        "rivayet",
+        "sorumluluk"
       ],
-      "structure": "Savaş yıllarındaki hizmet; TBMM’de alınan karar; madalya ve beratın yıllar sonra aileye teslimi.",
+      "structure": "Cephane taşıma gereksinimi; Şerife Bacı’nın yolculuğu; olayın cephe gerisi mücadelesindeki anlamı.",
       "candidates": [
         {
           "component": "T.O.5.13/a",
-          "evidence": "Nezahat Baysel, TBMM, 30 Ocak 1921 kararı ve 2013’teki teslim olayı belirtiliyor."
+          "evidence": "Şerife Bacı, İnebolu-Kastamonu hattı, kış koşulları ve cephane taşıma olayı metinde veriliyor."
         },
         {
           "component": "T.O.5.13/b",
-          "evidence": "Savaş koşullarında teslim edilemeyen madalyanın yıllar sonra torunlarına verilmesi olaylar arasındaki bağı kuruyor."
+          "evidence": "Cepheye cephane taşınması ile cephedeki mücadelenin sürmesi arasındaki bağlantı açıklanıyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Savaş yılları, Meclis kararı ve 2013’teki teslim kronolojik sırada aktarılıyor."
+          "evidence": "Cephanenin taşınma gereksinimi, Şerife Bacı’nın yolculuğu ve olayın anlamı sıralanıyor."
         }
       ],
-      "limits": "Nezahat’ın yaşı farklı kaynaklarda değiştiği için belirtilmedi. Birinci el anı veya doğrudan konuşma gibi sunulmayan, TBMM retrospektif haberine dayalı kısa tarihî anlatıdır. Madalyanın 1921’de fiilen kendisine verildiği söylenmedi.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
-      "wordCount": 99,
+      "limits": "MEB sayfasındaki bebek ve örtü ayrıntısı kaynakta rivayet olarak aktarılıyor; bu bölüm doğrulanmış doğrudan tanıklık veya birebir konuşma gibi sunulmamalıdır. Kaynaktaki doğrudan alıntı diyalog metne alınmadı.",
+      "readiness": "Tarihî anekdot anlatımı olarak soru hazırlama adayı; öğretmen onayı bekliyor. Özellikle kaynakta rivayet olarak belirtilen ayrıntılar, olgusal bilgi sorusu yapılmamalıdır.",
+      "wordCount": 105,
       "teacherApproved": false
     }
   }
