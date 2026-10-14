@@ -15,7 +15,7 @@ import {generateReviewedReadingQuestion} from '../../sinavlar/reading-generation
 import {readingBlueprint} from '../../sinavlar/reviewed-reading-catalog';
 import {isReadingExampleBasedPilotTask} from '../../sinavlar/reading-example-pilot';
 export const runtime="nodejs";
-export const maxDuration=600;
+export const maxDuration=300;
 export async function POST(request:Request){try{
  const url=new URL(request.url),origin=request.headers.get("origin");
  if(!["localhost","127.0.0.1","[::1]"].includes(url.hostname)||origin&&new URL(origin).host!==url.host)throw Error("Soru üretimini kişisel bilgisayarında aç.");

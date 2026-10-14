@@ -10,7 +10,7 @@ import {generateOllamaJSON} from '../ollama-json';
 import {knownCharacterEffectItems,prepareAutomaticCharacterEffect} from '../../sinavlar/automatic-character-effect';
 import type {CharacterEffectQuestionMode} from '../../sinavlar/character-effect-questions';
 export const runtime='nodejs';
-export const maxDuration=360;
+export const maxDuration=300;
 export async function POST(request:Request){try{
  const url=new URL(request.url),origin=request.headers.get('origin');
  if(!['localhost','127.0.0.1','[::1]'].includes(url.hostname)||origin&&new URL(origin).host!==url.host)throw Error('Yerel üretimi kişisel bilgisayarında aç.');
