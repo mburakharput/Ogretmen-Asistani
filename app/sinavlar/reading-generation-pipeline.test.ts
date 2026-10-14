@@ -8,6 +8,7 @@ import {currentGenerationSkills,generationTask} from './current-question-generat
 import {resolveTaskTemplatesForOutcome} from './grade5-question-skill-resolution';
 import {paperTaskEligible} from './question-task-adaptation';
 import type {Question} from './model';
+import {readingExampleBasedPilotExamples,isReadingExampleBasedPilotTask} from './reading-example-pilot';
 const passage=preparedReadingTexts.find(p=>p.title==='Karınca ile Güvercin')!;
 const quote='Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı.';
 const skillId='reviewed-reading-skill:T.O.5.13/b',taskId='reviewed-reading:T.O.5.13:b:1';
@@ -60,4 +61,28 @@ test('coverage separates approvals, excludes old questions and deduplicates repe
  row=reviewedReadingCoverage([{...q,approved:true},{...q,taskTemplateIds:['old-task']}]).find(r=>r.componentId==='T.O.5.13/b')!;
  assert.equal(row.approved,1);assert.equal(row.approvedBlueprints,1);
  assert.equal(paperTaskEligible({grade:5,outcome:'T.O.5.13',taskTemplateIds:['old-task']} as Question),false);
+});
+
+test('five-scenario example pilot uses a validated plan, short-answer exemplar and separate review',async()=>{
+ assert.equal(readingExampleBasedPilotExamples.length,5);
+ assert.ok(readingExampleBasedPilotExamples.every(example=>example.responseFormat==='short-open'&&!('distractors' in example)));
+ assert.ok(readingExampleBasedPilotExamples.every(example=>example.evidence.length>=8&&example.passageText.includes(example.evidence)));
+ assert.ok(isReadingExampleBasedPilotTask(taskId));
+ const replies=[
+  {supported:true,reason:'Metinde ilişki açık.',relation:'Akıntı tehlikeye yol açıyor.',evidence:[quote]},
+  draft,
+  {checks:{...checks},reason:'Soru hedef ilişkiyi ölçüyor.',evidence:[quote]}
+ ];
+ const stages:string[]=[];const prompts:string[]=[];
+ const result=await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async(prompt,options)=>{stages.push(options?.stage||'generation');prompts.push(prompt);return replies.shift();}});
+ assert.deepEqual(stages,['plan','generation','review']);
+ assert.match(prompts[1],/ÖRNEK TEMELLİ KLASİK SORU ÖRNEĞİ/);
+ assert.match(prompts[1],/Çeldirici veya seçenek üretme/);
+ assert.equal(result.generationReview?.status,'automated-checks-passed');
+});
+test('example pilot stops before generation when the plan cannot ground the target relation',async()=>{
+ const stages:string[]=[];
+ const result=await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async(_prompt,options)=>{stages.push(options?.stage||'generation');return {supported:false,reason:'Metinde hedef ilişki görünmüyor.',relation:'',evidence:[]};}});
+ assert.deepEqual(stages,['plan']);
+ assert.equal(result.supported,false);
 });
