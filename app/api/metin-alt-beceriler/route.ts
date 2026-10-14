@@ -41,7 +41,7 @@ export async function POST(request:Request){try{
   const pilotTask=isReadingExampleBasedPilotTask(body.taskTemplateId);
   const reviewerModel=selectedModel==='qwen3:4b'?'gemma3:4b':'qwen3:4b';
   const item=await generateReviewedReadingQuestion({passage,skillId:skill.id,taskId:body.taskTemplateId,questionType:types[0].id,questionVariationId:variation.id,detailedReview:body.detailedReview===true,model:async (prompt,options)=>{
-   const stageName=options?.stage==='repair'?'Hatalı çıktının düzeltilmesi':options?.stage==='review'?'Ek içerik incelemesi':'Uygunluk ve soru üretimi';
+   const stageName=options?.stage==='plan'?'Metin ve kurgu uygunluk planı':options?.stage==='repair'?'Hatalı çıktının düzeltilmesi':options?.stage==='review'?'Ek içerik incelemesi':'Uygunluk ve soru üretimi';
    const requestModel=pilotTask&&options?.stage==='review'?reviewerModel:selectedModel;
    try{return await generateOllamaJSON({model:requestModel,stream:false,think:false,keep_alive:'30m',format:options?.schema||'json',options:{temperature:0,num_predict:options?.maxTokens||900,num_ctx:prompt.length<6000?4096:prompt.length<12000?8192:16384},prompt},AbortSignal.any([request.signal,AbortSignal.timeout(360000)]),stageName);
    }catch(error){if(error instanceof Error&&error.name==='TimeoutError')throw Error(stageName+' aşamasında yerel model ve yeniden deneme süresi doldu. Model hazırken yeniden deneyiniz.');throw error;}
