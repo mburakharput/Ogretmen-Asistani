@@ -1959,5 +1959,287 @@
       "wordCount": 111,
       "teacherApproved": false
     }
+  },
+  {
+    "id": "maarif-local-text-v1-O017",
+    "title": "Silifke’de Keklikleri Sazına Toplayan Ozan",
+    "text": "Silifke yakınlarında bir Yörük obasına sazıyla bir ozan konuk olmuş. Oba beyi, ozanın ustalığını sınamak için ondan sazına keklik kondurmasını istemiş. Başaramazsa obadan ayrılacağını söylemiş. Ozan, yakındaki bir ardıç ağacına yaslanıp sazını çalmaya başlamış. Ezgiler arasında keklik sesini andıran ötüşler de çıkarmış. Çevredeki keklikler bu seslere yaklaşmış; bazıları sazın üzerine, bazıları ozanın omzuna konmuş. Bey, gördükleri karşısında ozanın ustalığını kabul etmiş. Ona mal ve davar armağan etmiş. Obadakiler, müziği ve doğayı bir araya getiren bu konuğun hikâyesini yıllarca anlatmış.",
+    "source": "Türkiye Kültür Portalı · Mersin Folkloruna Genel Bir Bakış · Kaynak temelli kısa yeniden anlatım",
+    "author": "Anonim yöre anlatısı; kısa uyarlama Öğretmen Asistanı için hazırlandı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Halk hikâyesi",
+    "tags": "Silifke / Mersin; ozan; keklik; doğa ve müzik",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Resmî kültür derlemesindeki anlatıya dayalı özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Mersin Folkloruna Genel Bir Bakış",
+      "sourcePublisher": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/mersin-folkloruna-genel-bir-bakis",
+      "sourceDate": "2013-01-26; güncelleme 2020-12-07",
+      "sourceInspection": "Kültür Portalı sayfasında Silifke’deki keklik konduran ozan anlatısı incelendi; 2026-10-14.",
+      "vocabulary": [
+        "oba",
+        "ozan",
+        "ustalık",
+        "ardıç",
+        "ötüş",
+        "armağan"
+      ],
+      "structure": "Bir isteğin sınamaya dönüşmesi, ozanın çabası ve sonucu; yerel halk anlatısı.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kişiler, Yörük obası ve olayın sırası metinde açıkça bulunuyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Ozanın saz çalıp keklik gibi ötmesi, kekliklerin yaklaşmasına ve beyin onu ödüllendirmesine yol açıyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Konuk olma ve isteğin sunulması giriş; ozanın çalması gelişme; kekliklerin gelmesi ve ödül sonuç bölümünü oluşturuyor."
+        }
+      ],
+      "limits": "Kaynakta aktarılmayan ad, kesin tarih veya ek olay eklenmedi. Bu anlatı yerel sözlü kültür aktarımıdır; tarihî olay gibi sunulmamalı. Soru, metinde yer almayan bir öğüt veya geleneksel sonuç varsaymamalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 79,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-text-v1-B013",
+    "title": "Kıyıdaki Kalenin Geçmişi",
+    "text": "Kızkalesi, Mersin’in Erdemli ilçesinde, kıyıdan yaklaşık 600 metre açıkta küçük bir adacık üzerinde yer alır. Korykos Antik Kenti’nin deniz kalesi olarak bilinen yapı, karadaki yerleşimin karşısında yükselir. Kale üzerindeki bir yazıttan, yapının 1199 yılında I. Leon tarafından yaptırıldığı anlaşılır. Daha sonra, 1361’de Kıbrıs Krallığı kaleyi ele geçirmiştir. Romalı tarihçi Strabon da Roma döneminde korsanların kaleyi barınak olarak kullandığını aktarır. Böylece aynı yapı, farklı dönemlerde değişen güçlerin ve insanların kullanımına girmiştir. Kızkalesi’ni incelerken tarihî bilgilerle onun çevresinde anlatılan efsaneleri ayırmak gerekir. Bu metin kalenin konumu ve geçmişiyle ilgili bilgilere dayanır.",
+    "source": "Türkiye Kültür Portalı · Kız Kalesi – Mersin · Kaynak temelli özgün kısa bilgilendirme metni",
+    "author": "Öğretmen Asistanı için kaynaklara dayalı kısa bilgilendirme metni.",
+    "grade": 5,
+    "genre": "information",
+    "subtype": "Bilgilendirici metin",
+    "tags": "Erdemli / Mersin; Korykos; kale; tarihî bilgi ve kronoloji",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Resmî kaynakta verilen tarihî ve coğrafi bilgilere dayalı özgün özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Kız Kalesi – Mersin",
+      "sourcePublisher": "Türkiye Kültür Portalı · Kültür ve Turizm Bakanlığı",
+      "sourceUrl": "https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Kültür Portalı sayfasındaki kale konumu, yazıt ve tarihsel kullanım bilgileri incelendi; 2026-10-14.",
+      "vocabulary": [
+        "adacık",
+        "yazıt",
+        "yaptırmak",
+        "ele geçirmek",
+        "barınak",
+        "dönem"
+      ],
+      "structure": "Konum ve yapı tanıtımı; yazıtla desteklenen kronoloji ve tarihsel kullanım.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Konum, yaklaşık kıyı uzaklığı, 1199 tarihi ve I. Leon bilgisi doğrudan veriliyor."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Korykos, yazıt ve kale sözcükleri metnin temel içeriğini yansıtıyor."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Öğrenci anahtar sözcükleri konum, yazıt ve tarih bilgileriyle ilişkilendirebilir."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Konum tanıtımından yazıt ve farklı dönemlerdeki kullanım bilgilerine ilerleyen bölümler ayırt edilebilir."
+        }
+      ],
+      "limits": "Kaynakta yer alan yaklaşık 600 metre ve 1199/1361 tarihleri aynen sınırlandırıldı; ek mimari ayrıntı veya kaynakta olmayan kesinlik eklenmedi. Efsane, tarihî kanıt gibi değerlendirilmemeli; bu metindeki bilgi soruları tarihsel bölümle sınırlı kalmalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 89,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-text-v1-B014",
+    "title": "Göksu Deltasında Yaşam",
+    "text": "Göksu Deltası, Göksu Irmağı’nın Silifke ile Taşucu arasında Akdeniz’e döküldüğü yerde oluşan kıyı ovasıdır. Irmakların taşıdığı kum ve toprağın kıyıda birikmesi, zamanla delta biçimindeki alanları oluşturur. Göksu Deltası’nın sulak bölümleri, sazlıkları ve kıyı çevresi pek çok canlıya yaşam alanı sağlar. Kuşlar bu bölgeyi yalnızca göç sırasında geçip gitmez; bazı türler burada kışlar, bazıları da yuva kurup yavrular. Göç dönemlerinde beslenme ve dinlenme alanı olarak deltadan yararlanırlar. Göksu Deltası, uluslararası öneme sahip sulak alanları tanıyan Ramsar listesinde yer alır. Bu alanın canlılar için taşıdığı değer, suyun ve doğal çevrenin korunmasıyla yakından ilişkilidir.",
+    "source": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı · Göksu Deltası ÖÇKB; Tarım ve Orman Bakanlığı EKOTABAN · Göksu Deltası Ramsar Alanı",
+    "author": "Öğretmen Asistanı için resmî kaynaklara dayalı kısa bilgilendirme metni.",
+    "grade": 5,
+    "genre": "information",
+    "subtype": "Bilgilendirici metin",
+    "tags": "Silifke / Mersin; delta; sulak alan; kuşların yaşam döngüsü",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Bakanlık kaynaklarındaki coğrafi konum ve kuşların deltayı kullanma bilgilerine dayalı özgün özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Göksu Deltası Özel Çevre Koruma Bölgesi; Göksu Deltası Ramsar Alanı",
+      "sourcePublisher": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Tarım ve Orman Bakanlığı",
+      "sourceUrl": "https://ockb.csb.gov.tr/goksu-deltasi-ozel-cevre-koruma-bolgesi-2749",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Bakanlık sayfası ve EKOTABAN Ramsar alanı kaydı incelendi; 2026-10-14.",
+      "vocabulary": [
+        "delta",
+        "kıyı ovası",
+        "birikmek",
+        "sazlık",
+        "göç",
+        "Ramsar"
+      ],
+      "structure": "Delta oluşumuna ilişkin açıklama; sulak alanın kuşların yaşam döngüsündeki işlevi.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Deltanın konumu, oluşumu, kuşların kışlama ve yuvalanma davranışları doğrudan belirtiliyor."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Delta, sulak alan ve kuş sözcükleri metnin ana içeriğini yansıtıyor."
+        },
+        {
+          "component": "T.O.5.15/b",
+          "evidence": "Anahtar sözcükler deltada kuşlara sağlanan yaşam alanı ve Ramsar niteliğiyle ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.18/a",
+          "evidence": "Irmağın taşıdığı malzemenin kıyıda birikerek delta oluşturması açıklanıyor."
+        },
+        {
+          "component": "T.O.5.18/b",
+          "evidence": "Sulak alanın kuşların kışlaması, yuva kurması, beslenmesi ve dinlenmesiyle ilişkisi açıklanıyor."
+        }
+      ],
+      "limits": "Kuş türü ve sayısına ilişkin değişebilen istatistikler kullanılmadı. Ramsar ifadesi uluslararası sulak alan statüsünü belirtir; metin, statünün tek başına tüm koruma uygulamalarını açıkladığını ileri sürmez. Ekolojik süreçlerle ilgili soru metindeki açıklamayla sınırlı tutulmalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 91,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-turkish-v1-S003",
+    "title": "Mersin Ninnisi — Dört Dize",
+    "text": "Kaşları kara gözleri erik ninni\nAnası köylü babası Yörük ninni\nKaşları var enli enli ninni\nYanağının ucu benli ninni",
+    "source": "Türkiye Kültür Portalı · Mersin Ninnileri · https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/ninniler",
+    "author": "Anonim Mersin halk ninnisi; kaynak: Mersin 2005 Yıllığı",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Halk ninnisi",
+    "tags": "Mersin; anonim sözlü kültür; ninni; tekrar ve dize düzeni",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kaynakta yer alan ninninin ilk dört dizesi aynen seçildi; tam ninninin yerine geçmez.",
+      "sourceTitle": "Mersin Ninnileri",
+      "sourcePublisher": "Türkiye Kültür Portalı; kaynak olarak Mersin 2005 Yıllığı (Şubat 2006)",
+      "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/ninniler",
+      "sourceDate": "2013-01-26; güncelleme 2021-01-07",
+      "sourceInspection": "Kültür Portalı sayfası ve belirttiği Mersin 2005 Yıllığı künyesi incelendi; 2026-10-14.",
+      "vocabulary": [
+        "enli",
+        "benli",
+        "Yörük"
+      ],
+      "structure": "Dört dizelik kısa ninni seçkisi; her dizedeki yinelenen “ninni” sözü söyleyişe ahenk verir.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dört dize ayrı satırlarda verilmiştir; öğrenci dize yapısını belirleyebilir."
+        },
+        {
+          "component": "T.O.5.17/b",
+          "evidence": "Düzyazı paragrafı yerine dizelerin ve tekrarın kullanılması şiirsel söyleyişi görünür kılar."
+        }
+      ],
+      "limits": "Dörtlük, kaynak sayfadaki ninninin yalnızca ilk dört dizesidir. Enli ve benli sözcüklerinin anlamları bu seçkide yeterli bağlamla açıklanmadığından bağlamdan anlam tahmini sorusu için uygun değildir. Sözlü ninni varyantları arasında yazım ve dize farklılıkları olabilir.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 19,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-turkish-v1-S004",
+    "title": "Karacaoğlan’a Atfedilen Dörtlük",
+    "text": "Salınıp bahçeye girdi\nHep çiçekler selam durdu\nMor menevşe boyun eğdi\nGül kızardı hicabından",
+    "source": "Türkiye Kültür Portalı · Mersin Folkloruna Genel Bir Bakış · Karacaoğlan’a atfedilen dörtlük",
+    "author": "Kaynakta Karacaoğlan’a atfedilmiştir; varyant ve atıf ayrıca doğrulanmalıdır.",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Halk şiirinden seçme dörtlük",
+    "tags": "Mersin folkloru; Karacaoğlan; kişileştirme; doğa imgesi",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Kültür Portalı sayfasında Karacaoğlan’a atfedilen dört dize aynen seçildi; aktarım kaynağındaki biçim korundu.",
+      "sourceTitle": "Mersin Folkloruna Genel Bir Bakış",
+      "sourcePublisher": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/mersin-folkloruna-genel-bir-bakis",
+      "sourceDate": "2013-01-26; güncelleme 2020-12-07",
+      "sourceInspection": "Kültür Portalı sayfasındaki dörtlük ve Karacaoğlan atfı incelendi; 2026-10-14.",
+      "vocabulary": [
+        "salınmak",
+        "menevşe",
+        "hicap"
+      ],
+      "structure": "Dört dizelik dörtlük; çiçeklere insana özgü davranışlar yükleyen kişileştirme.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dört dize tek dörtlük olarak ayrılmıştır."
+        },
+        {
+          "component": "T.O.5.17/b",
+          "evidence": "Dize ve dörtlük düzeni şiirsel söyleyişi düzyazıdan ayırır."
+        },
+        {
+          "component": "T.O.5.19/a",
+          "evidence": "Çiçeklerin selam durması, menekşenin boyun eğmesi ve gülün utanıp kızarması kişileştirmedir."
+        },
+        {
+          "component": "T.O.5.19/b",
+          "evidence": "Çiçeklerin davranışları, bahçeye giren kişinin güzelliğinin doğa üzerindeki etkisini canlı biçimde anlatır."
+        }
+      ],
+      "limits": "Dörtlüğün atfı yalnız incelenen aktarım kaynağına dayanmaktadır; farklı derlemelerde varyant veya farklı atıf bulunabilir. “Hicap” sözcüğü metin dışı sözlük desteği olmadan anlam tahmini hedefi yapılmamalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 14,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-turkish-v1-S005",
+    "title": "Aşkın Aldı Benden Beni — Dört Dize",
+    "text": "Aşkın aldı beni benden\nBana seni gerek seni\nBen yanarım dünü günü\nBana seni gerek seni",
+    "source": "Vikikaynak · Aşkın Aldı Benden Beni · Yunus Emre · https://tr.wikisource.org/wiki/A%C5%9Fk%C4%B1n_Ald%C4%B1_Benden_Beni",
+    "author": "Yunus Emre",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Halk şiirinden seçme dörtlük",
+    "tags": "Yunus Emre; tekrar; dize ve dörtlük yapısı; tarihî söyleyiş",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Vikikaynak sayfasındaki dört dize aynen seçildi; aynı eserin farklı aktarım varyantları birleştirilmedi.",
+      "sourceTitle": "Aşkın Aldı Benden Beni",
+      "sourcePublisher": "Vikikaynak · Halk edebiyatı metin aktarımı",
+      "sourceUrl": "https://tr.wikisource.org/wiki/A%C5%9Fk%C4%B1n_Ald%C4%B1_Benden_Beni",
+      "sourceDate": "",
+      "sourceInspection": "Vikikaynak metninin 2022-01-02 tarihli sürümü incelendi; dört dize seçildi ve 2026-10-14 tarihinde kontrol edildi.",
+      "vocabulary": [
+        "aşk",
+        "dün",
+        "gün",
+        "tekrar"
+      ],
+      "structure": "Dört dizelik dörtlük; ikinci ve dördüncü dizelerde yinelenen nakarat.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dört dize ve dörtlük yapısı belirlenebilir."
+        },
+        {
+          "component": "T.O.5.17/b",
+          "evidence": "Tekrarlanan dize, metnin şiirsel düzenini ve vurgusunu görünür kılar."
+        }
+      ],
+      "limits": "Bu seçki Yunus Emre’ye atfedilen şiirin kaynakta yer alan bir varyantıdır; başka aktarım biçimleriyle karıştırılmamalıdır. Tasavvufî arka plan bilgisi ezberletilmemeli; şiirin tamamı bu kısa seçkiden hareketle yorumlatılmamalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 16,
+      "teacherApproved": false
+    }
   }
 ]
