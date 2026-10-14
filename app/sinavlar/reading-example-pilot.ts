@@ -62,7 +62,7 @@ export const readingExampleBasedPilotExamples:readonly ReadingExampleBasedPilotE
     answer:'Öğle sıcağında suladığı toprak akşama kadar kuruduğu için akşam serinleyince sulamıştır.',
     acceptedAnswers:['Gündüz toprağın kuruduğunu gördüğü için akşam sulamıştır.'],
     scoringCriteria:['Akşam serinliği ile sulama davranışı veya toprağın nemli kalması arasındaki metinsel bağı açıklama.'],
-    evidence:'öğle sıcağında suladığı toprağın akşama kadar kuruduğunu'
+    evidence:'Öğle sıcağında suladığı toprağın akşama kadar kuruduğunu'
   },
   {
     taskId:'reviewed-reading:T.O.5.13:b:5',
