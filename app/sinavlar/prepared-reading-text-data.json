@@ -226,6 +226,10 @@
         {
           "component": "T.Y.5.6/c",
           "evidence": "İkinci paragrafta kesilmiş sürümden mantıklı devam yazılabilir."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Karganın taşları birer birer atması suyu yükselterek suya ulaşmasını sağladı; çözüm ile sonuç ilişkisi."
         }
       ],
       "limits": "Tahmin sorusunda son paragraf öğrenciye gösterilmez. Bilinen fabl olması nedeniyle ezber cevap riskine dikkat edilir.",
@@ -273,6 +277,10 @@
         {
           "component": "T.Y.5.7/c",
           "evidence": "Yöntem farklarını ilişkilendiren karşılaştırma paragrafı yazılabilir."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Rüzgârın sert esişi yolcunun pelerinine sarılmasına, Güneşin ısıtması ise pelerini çıkarmasına yol açar."
         }
       ],
       "limits": "Eski sürümdeki akarsuya girme ayrıntısı çıkarıldı. Kişileştirme sorusu ancak sınıf düzeyindeki öğretim kapsamı doğrulanarak yazılır.",
@@ -408,6 +416,10 @@
         {
           "component": "T.O.5.21/c",
           "evidence": "Tencerenin verilmesi, annenin durduramaması ve kızın çözümü olay sırası korunarak özetlenebilir."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Annenin durdurma sözlerini bilmemesi tencerenin taşmasına, kızın doğru sözü söylemesi ise pişirmenin bitmesine yol açar."
         }
       ],
       "limits": "Kaynak masalın ana olayları ve sonucu korunmuştur. Tahmin veya devam yazma sorusunda sonuç paragrafı önceden gösterilmemelidir; tam metin gösterilerek bilinen sonuç tahmin gibi sorulmaz.",
@@ -733,7 +745,7 @@
     "source": "Project Gutenberg · The Autobiography of Charles Darwin — Cambridge/Henslow bölümü · https://www.gutenberg.org/files/2010/2010-h/2010-h.htm",
     "author": "Charles Darwin",
     "grade": 5,
-    "genre": "information",
+    "genre": "story",
     "subtype": "Anı",
     "tags": "; Otobiyografideki bağımsız hatıra bölümünden anı uyarlaması; birinci kişi korunmuştur.",
     "createdAt": "2026-10-12T12:00:00.000Z",
@@ -1108,10 +1120,6 @@
         {
           "component": "T.O.5.17/b",
           "evidence": "Kısa dizeler ve ses benzerlikleri hareketli olay akışını destekliyor."
-        },
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Anlatıcı, geyik ve yolculuğun basamakları şiirde izlenebilir."
         }
       ],
       "limits": "Tam şiir değil başlangıç bölümüdür. Sonuç sorusu, gösterilmeyen devamdan cevap beklememeli. Kaf Dağı masal motifi olarak açıklanmalı. İlkokul etkinliği kopyalanmadı; yalnız kamu malı şiirin kaynakta basılmış bölümü seçildi. Eski veya kültüre özgü sözcüklerde bağlam yeterli değilse sözlük desteği gerekir; her aday yalnız tahminle ölçülmez.",
@@ -1936,10 +1944,6 @@
         {
           "component": "T.O.5.6/b",
           "evidence": "Fotoğrafçılığa başlama, köye gidiş ve fotoğrafın paylaşılma yolları metinde doğrudan verilir."
-        },
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Söyleşi içinde anlatılan olayın kişileri, köy ve kayık, ertesi sabah zamanı ve olay sırası belirlenebilir."
         },
         {
           "component": "T.O.5.5/b",
