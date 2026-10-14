@@ -2380,5 +2380,144 @@
       "wordCount": 105,
       "teacherApproved": false
     }
+  },
+  {
+    "id": "maarif-local-folktale-v1-O001",
+    "title": "Keloğlan, Ese ve Köse’nin Masal Yarışı",
+    "text": "Keloğlan iş ararken sütçü Ese’nin süte su kattığını, değirmenci Köse’nin de müşterilerin unundan eksilttiğini fark etti. İkisi de yakalanmamak için Keloğlan’ın peşine düştü. Üçü, kendilerini köy meydanında kurulan masal yarışmasının ortasında buldu.\\n\\nEse, ineğinin sütüyle gölü doldurduğunu anlattı. Köse de bir çekirgeye un yükleyip orduya yetiştirdiğini söyledi. Sıra Keloğlan’a gelince, köyün kuruyan gölünü Ese’nin su katılmış sütüyle doldurmayı, taşan suyu da Köse’nin dibi delik un çuvalıyla taşımayı anlattı. Herkes gülünce iki adamın hileleri ortaya çıktı. Yarışmayı Keloğlan kazandı; ödül olarak bir eşek aldı.",
+    "source": "Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+    "author": "Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Halk masalı varyantı",
+    "tags": "Keloğlan; Ese; Köse; masal yarışı; mizah ve hilenin ortaya çıkması",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Çocuklara yönelik yayımlanmış çevrimiçi anlatıdan olay örgüsü korunarak hazırlanmış kısa, özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Keloğlan Ese ve Köse Masalı",
+      "sourcePublisher": "Nosy Fox Publishing",
+      "sourceUrl": "https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+      "sourceDate": "2019-10-08; güncelleme 2020-04-24",
+      "sourceInspection": "Yayınevinin çocuk masalı sayfasındaki sütçü Ese, değirmenci Köse ve masal yarışması olay örgüsü incelendi; 2026-10-14.",
+      "vocabulary": [
+        "değirmenci",
+        "eksiltmek",
+        "yarışma",
+        "hile",
+        "ödül"
+      ],
+      "structure": "Keloğlan’ın iki hileyi fark etmesi; kovalamaca sırasında masal yarışmasına katılmaları; Keloğlan’ın mizahi anlatımıyla hilelerin açığa çıkması.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Keloğlan, Ese ve Köse’nin karşılaşmaları ile yarışma olayı sırasıyla anlatılıyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Keloğlan’ın anlattığı masal, Ese ve Köse’nin gerçek davranışlarını ortaya çıkarıyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "İş arama, hileleri fark etme, yarışma ve sonuç bölümleri ayırt edilebilir."
+        }
+      ],
+      "limits": "Bu sayfa çevrimiçi bir çocuk anlatısıdır; sayfada sözlü derleme yeri, anlatıcısı veya ilk basılı kaynağı belirtilmiyor. Bu kayıt doğrulanmış belirli bir yöre varyantı değil, yalnızca bu sayfada yayımlanan varyantın uyarlamasıdır. Hile davranışları örnek davranış gibi sunulmamalı; soru metindeki mizah ve olay örgüsüyle sınırlı kalmalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Varyantın derleme geçmişi sınırlı olduğundan kaynak uyarısı korunmalıdır.",
+      "wordCount": 82,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-folktale-v1-O002",
+    "title": "Nasreddin Hoca ve Düdükler",
+    "text": "Nasreddin Hoca bir gün pazara gitmek üzere yola çıktı. Mahalledeki çocuklar önünü kesip kendilerine düdük almasını istediler. Hoca, çocuklardan yalnızca birinin verdiği parayı cebine koydu ve yoluna devam etti.\\n\\nAkşam döndüğünde çocuklar çevresini sardı; hepsi düdük bekliyordu. Hoca, parasını aldığı çocuğa bir düdük uzattı. Diğerleri de kendi düdüklerini sorunca, Hoca yalnızca parasını veren çocuk için düdük aldığını söyledi.\\n\\nÇocukların ortak isteğiyle Hoca’nın yaptığı alışveriş arasındaki küçük ayrıntı, sonunda beklenmedik bir cevaba dönüştü. Fıkranın nükte noktası, Hoca’nın sözü ile alışverişte kimin gerçekten ödeme yaptığı arasındaki farktır.",
+    "source": "Vikikaynak · Parayı Veren Düdüğü Çalar · https://tr.wikisource.org/wiki/Paray%C4%B1_Veren_D%C3%BCd%C3%BC%C4%9F%C3%BC_%C3%87alar",
+    "author": "Nasreddin Hoca fıkra geleneği; anonim anlatı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Halk fıkrası",
+    "tags": "Nasreddin Hoca; çocuklar; düdük; alışveriş; nükte",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Vikikaynak’ta yer alan anonim fıkra metninden çocuklara uygun özgün kısa yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "Parayı Veren Düdüğü Çalar",
+      "sourcePublisher": "Vikikaynak; kaynakça olarak Zülfikar Bayraktar’ın 2010 tarihli doktora tezine atıf",
+      "sourceUrl": "https://tr.wikisource.org/wiki/Paray%C4%B1_Veren_D%C3%BCd%C3%BC%C4%9F%C3%BC_%C3%87alar",
+      "sourceDate": "Vikikaynak sürümü 2026-04-11; kaynakça: Bayraktar, 2010, s. 221",
+      "sourceInspection": "Anonim fıkra metni ve Vikikaynak sayfasında belirtilen kaynakça incelendi; 2026-10-14.",
+      "vocabulary": [
+        "pazar",
+        "istek",
+        "alışveriş",
+        "ödeme",
+        "nükte"
+      ],
+      "structure": "Çocukların isteği; yalnız bir çocuğun para vermesi; dönüşte düdüğün ona verilmesiyle oluşan mizahi sonuç.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Nasreddin Hoca, çocuklar, pazar yolculuğu ve düdük alma olayı metinde açıkça yer alıyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Yalnızca para veren çocuğa düdük verilmesi, fıkranın beklenmedik cevabını oluşturuyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "İstek, alışveriş ve Hoca’nın dönüşündeki sonuç sırasıyla veriliyor."
+        }
+      ],
+      "limits": "Fıkra anonim halk anlatısıdır; Nasreddin Hoca’nın tarihî yaşamından doğrulanmış bir olay olarak sunulmamalıdır. Farklı anlatım varyantları olabilir. Nükte, para ödemeyen çocukları aşağılayan bir yargıya dönüştürülmemelidir.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru fıkranın anlatımına ve nükteye dayanmalı, Hoca’nın tarihî hayatını sorgulamamalıdır.",
+      "wordCount": 83,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-folktale-v1-O003",
+    "title": "Nasreddin Hoca ve Kürkü",
+    "text": "Nasreddin Hoca bir şölene günlük giysileriyle gitti. Kimse ona yer göstermedi, yemeğe de çağırmadı. Hoca eve dönüp bayramlık giysilerini ve kürkünü giydi; sonra yeniden şölen evine geldi. Bu kez kapıda karşılandı, baş köşeye oturtuldu ve sofranın en güzel yemekleri önüne kondu.\\n\\nHoca her yemek geldiğinde kürkünün ucunu tabağa doğru uzattı. Davetliler bu davranışın nedenini sorunca, Hoca gördüğü ilgiyi kürkünün hak ettiğini düşündüğünü anlattı. Çünkü kürkle geldiğinde herkesin ona gösterdiği ilgi birden değişmişti.\\n\\nFıkranın sonunda Hoca, insanların kendisine mi yoksa güzel giysilerine mi değer verdiğini düşündüren bir nükte yapmış olur.",
+    "source": "EBA · Nasrettin Hoca Hikâyeleri, “Ye Kürküm Ye” · https://f.eba.gov.tr/flippingbook/02-100temel-eser/02-100temel-eser-nasretti-n-hoca-hi-kayeleri-/files/assets/basic-html/page35.html",
+    "author": "Nasreddin Hoca fıkra geleneği; anonim anlatı.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Halk fıkrası",
+    "tags": "Nasreddin Hoca; kürk; şölen; görünüş; mizah ve toplumsal eleştiri",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "EBA’da yayımlanan çocuk kitabındaki anonim fıkradan çocuklara yönelik özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Nasrettin Hoca Hikâyeleri — Ye Kürküm Ye",
+      "sourcePublisher": "Millî Eğitim Bakanlığı Eğitim Bilişim Ağı (EBA)",
+      "sourceUrl": "https://f.eba.gov.tr/flippingbook/02-100temel-eser/02-100temel-eser-nasretti-n-hoca-hi-kayeleri-/files/assets/basic-html/page35.html",
+      "sourceDate": "Dijital nüshada yayın tarihi belirtilmemiş; sayfada 2007 baskı mizanpaj tarihi görülüyor.",
+      "sourceInspection": "EBA’daki Nasrettin Hoca Hikâyeleri kitabının 35. sayfasındaki fıkra incelendi; 2026-10-14.",
+      "vocabulary": [
+        "şölen",
+        "bayramlık",
+        "kürk",
+        "baş köşe",
+        "ilgi",
+        "nükte"
+      ],
+      "structure": "Günlük giysiyle önemsenmeme; kürkle yeniden gelince ağırlanma; kürke yöneltilen mizahi söz.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Hoca’nın şölene iki gelişinde yaşananlar ve davetlilerin davranışları anlatılıyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Giysinin değişmesiyle Hoca’ya gösterilen ilginin değişmesi fıkranın nükteli eleştirisini kuruyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "İlk geliş, eve dönüp kürkü giyme ve şölen evindeki sonuç sıralanıyor."
+        }
+      ],
+      "limits": "Bu, Nasreddin Hoca’ya atfedilen anonim fıkra geleneğinin bir anlatım varyantıdır; tarihî bir olay veya kesin tarihli anı değildir. Kaynaktaki uzun diyalog doğrudan kopyalanmadı. Soru, giysinin toplumsal saygı göstergesi olduğu yönündeki eleştiriyle sınırlı tutulmalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Fıkra varyantları ve anonim anlatı niteliği dikkate alınmalıdır.",
+      "wordCount": 87,
+      "teacherApproved": false
+    }
   }
 ]
