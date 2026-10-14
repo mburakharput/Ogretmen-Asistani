@@ -2270,16 +2270,24 @@
       "structure": "Dokuz günlük yolculuğun sonundaki görsel karşılama sahnesi; Seymenlerin rolü ve bu karşılamanın anlamı.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Kişiler, Ankara çevresindeki yerler, 27 Aralık 1919 tarihi ve karşılama olayı metinde bulunuyor."
+          "component": "T.O.5.6/a",
+          "evidence": "27 Aralık 1919 sabahı, Ankara, Beynam ormanları ve Dikmen sırtları açıkça veriliyor; yer ve zaman ipuçları doğrudan bulunabilir."
         },
         {
-          "component": "T.O.5.13/b",
-          "evidence": "Seymenlerin karşılama töreni, Ankara halkının Millî Mücadele’ye desteğini gösteriyor."
+          "component": "T.O.5.13/a",
+          "evidence": "Mustafa Kemal Paşa, Temsil Heyeti, Ankaralılar ve Seymenler olay kadrosunu oluşturuyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Yolculuğun sonu, karşılanma ve karşılamanın anlamı olay sırasına göre veriliyor."
+          "evidence": "Yolculuğun sonu ve yaklaşma, karşılama olayı, ardından karşılamanın anlamı ayırt edilebilir bölümler oluşturuyor."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Yolculuk ve Ankara’ya yaklaşma durumu, karşılama olayı ve bunun sonucunda Ankara’nın mücadele merkezi oluşu metinde ilişkilendiriliyor."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Yolculuk, karşılama ve olayın anlamı kısa bir özette sıralı biçimde korunabilir."
         }
       ],
       "limits": "Saat ve yolculuk ayrıntıları Atatürk Ansiklopedisi maddesine dayalıdır. Seymen Alayı’nın halk desteği anlamı kaynağa dayalı açıklamadır; Atatürk’e söylenmiş kaynakta geçmeyen söz ya da uydurma diyalog eklenmedi.",
@@ -2317,16 +2325,28 @@
       "structure": "Cephede babasının yanında bulunması ve tüfek anlatısı; Meclis’in madalya kararı; kararın yıllar sonra tamamlanması.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Nezahet Baysel, Hafız Halit Paşa, 70. Alay ve 1921/2013 tarihleri metinde yer alıyor."
+          "component": "T.O.5.6/a",
+          "evidence": "Akhisar, cepheler, 30 Ocak 1921 ve 2013 bilgileri metinde açık yer/zaman ipuçları olarak bulunuyor."
         },
         {
-          "component": "T.O.5.13/b",
-          "evidence": "Savaş yıllarındaki hizmeti nedeniyle alınan madalya kararı ile madalyanın yıllar sonra teslimi arasında ilişki kuruluyor."
+          "component": "T.O.5.13/a",
+          "evidence": "Nezahet Baysel, Hafız Halit Paşa ve olaylarda yer alan diğer kişi/kurumlar metnin kişi kadrosunu oluşturuyor."
+        },
+        {
+          "component": "T.O.5.14/a",
+          "evidence": "Cephedeki hizmet, tüfek anlatısı, madalya kararı ve madalyanın torunlarına teslimi yaşam öyküsünün temel gelişmelerini sıralıyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Cephe yılları, Meclis kararı ve 2013’teki teslim kronolojik sırada aktarılıyor."
+          "evidence": "Cephe dönemi, Meclis kararı ve yıllar sonraki teslim başlangıç, gelişme ve kapanış olarak ayrılabilir."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Cephedeki hizmet, madalya kararı ve gecikmeli teslim arasındaki durum–olay–sonuç bağı metinde açıklanıyor."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Temel gelişmeler ve madalyanın gecikmeli teslimi sıralı, kısa bir özetle aktarılabilir."
         }
       ],
       "limits": "TBMM haberinde yaşla ilgili farklı ifadeler bulunduğundan kesin yaş belirtilmedi. Tüfek ve cephe anlatısı TBMM’nin 2013 retrospektif haberine atfedilerek sunuluyor; özgün anı veya doğrudan tanıklık gibi gösterilmiyor. Madalyanın 1921’de fiilen teslim edildiği söylenmiyor.",
@@ -2363,16 +2383,28 @@
       "structure": "Cephane taşıma gereksinimi; Şerife Bacı’nın yolculuğu; olayın cephe gerisi mücadelesindeki anlamı.",
       "candidates": [
         {
+          "component": "T.O.5.6/a",
+          "evidence": "İnebolu, Kastamonu, Kurtuluş Savaşı dönemi ve kış gecesi açık yer/zaman ipuçları sağlıyor."
+        },
+        {
           "component": "T.O.5.13/a",
-          "evidence": "Şerife Bacı, İnebolu-Kastamonu hattı, kış koşulları ve cephane taşıma olayı metinde veriliyor."
+          "evidence": "Şerife Bacı ve cephane taşıyanlar metnin olay kadrosunu oluşturuyor."
         },
         {
           "component": "T.O.5.13/b",
-          "evidence": "Cepheye cephane taşınması ile cephedeki mücadelenin sürmesi arasındaki bağlantı açıklanıyor."
+          "evidence": "Karlı ve zorlu yol ile kış soğuğu cephane taşıma yolculuğunun güçlüğünü ve Şerife Bacı’nın ölümünü etkiliyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Cephanenin taşınma gereksinimi, Şerife Bacı’nın yolculuğu ve olayın anlamı sıralanıyor."
+          "evidence": "Cephane taşıma gereksinimi, yolculuk ve kışladaki olay, ardından olayın cephe gerisi mücadelesindeki anlamı ayrıştırılabilir."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Cephane taşıma gereksinimi ve yolculuk, Şerife Bacı’nın başına gelen olay ve metnin vardığı sonuçla bağlanıyor."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Taşıma görevi, yolculuk, olay ve anlatılan anlam kısa bir özette korunabilir; bebek/örtü ayrıntısı rivayet olarak işaretlenmelidir."
         }
       ],
       "limits": "MEB sayfasındaki bebek ve örtü ayrıntısı kaynakta rivayet olarak aktarılıyor; bu bölüm doğrulanmış doğrudan tanıklık veya birebir konuşma gibi sunulmamalıdır. Kaynaktaki doğrudan alıntı diyalog metne alınmadı.",
@@ -2409,16 +2441,24 @@
       "structure": "Keloğlan’ın iki hileyi fark etmesi; kovalamaca sırasında masal yarışmasına katılmaları; Keloğlan’ın mizahi anlatımıyla hilelerin açığa çıkması.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Keloğlan, Ese ve Köse’nin karşılaşmaları ile yarışma olayı sırasıyla anlatılıyor."
+          "component": "T.O.5.6/a",
+          "evidence": "Köy meydanı ve yarışma sahnesi açık mekân ipucu veriyor; soru mekânla sınırlı tutulabilir."
         },
         {
-          "component": "T.O.5.13/b",
-          "evidence": "Keloğlan’ın anlattığı masal, Ese ve Köse’nin gerçek davranışlarını ortaya çıkarıyor."
+          "component": "T.O.5.13/a",
+          "evidence": "Keloğlan, Ese ve Köse temel olay kadrosunu oluşturuyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "İş arama, hileleri fark etme, yarışma ve sonuç bölümleri ayırt edilebilir."
+          "evidence": "Hilelerin fark edilmesi ve kovalamaca, yarışma, hilelerin açığa çıkması ve ödül belirgin başlangıç-gelişme-kapanış akışı kuruyor."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Hileleri fark etme durumu, yarışmadaki anlatı olayı ve hilelerin açığa çıkıp Keloğlan’ın kazanmasıyla sonuçlanıyor."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "Hilelerin fark edilmesi, yarışma ve sonucun sırası kısa özette korunabilir."
         }
       ],
       "limits": "Bu sayfa çevrimiçi bir çocuk anlatısıdır; sayfada sözlü derleme yeri, anlatıcısı veya ilk basılı kaynağı belirtilmiyor. Bu kayıt doğrulanmış belirli bir yöre varyantı değil, yalnızca bu sayfada yayımlanan varyantın uyarlamasıdır. Hile davranışları örnek davranış gibi sunulmamalı; soru metindeki mizah ve olay örgüsüyle sınırlı kalmalıdır.",
@@ -2455,16 +2495,24 @@
       "structure": "Çocukların isteği; yalnız bir çocuğun para vermesi; dönüşte düdüğün ona verilmesiyle oluşan mizahi sonuç.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Nasreddin Hoca, çocuklar, pazar yolculuğu ve düdük alma olayı metinde açıkça yer alıyor."
+          "component": "T.O.5.6/a",
+          "evidence": "Pazar yolu/mahalle ve akşam dönüşü açık yer-zaman ipuçları veriyor; soruda bu ipuçlarından biri hedeflenebilir."
         },
         {
-          "component": "T.O.5.13/b",
-          "evidence": "Yalnızca para veren çocuğa düdük verilmesi, fıkranın beklenmedik cevabını oluşturuyor."
+          "component": "T.O.5.13/a",
+          "evidence": "Nasreddin Hoca ve düdük isteyen çocuklar hikâyenin kişi kadrosunu oluşturuyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "İstek, alışveriş ve Hoca’nın dönüşündeki sonuç sırasıyla veriliyor."
+          "evidence": "Çocukların isteği, Hoca’nın yalnız bir çocuktan para alması ve dönüşte düdüğü ona vermesi belirgin olay bölümleri oluşturuyor."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "Çocukların ortak isteği, alışveriş ve yalnız ödeme yapan çocuğa düdük verilmesi arasındaki durum–olay–sonuç bağı açık."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "İstek, ödeme ve düdüğün verilmesi sırası kısa özette korunabilir."
         }
       ],
       "limits": "Fıkra anonim halk anlatısıdır; Nasreddin Hoca’nın tarihî yaşamından doğrulanmış bir olay olarak sunulmamalıdır. Farklı anlatım varyantları olabilir. Nükte, para ödemeyen çocukları aşağılayan bir yargıya dönüştürülmemelidir.",
@@ -2502,16 +2550,24 @@
       "structure": "Günlük giysiyle önemsenmeme; kürkle yeniden gelince ağırlanma; kürke yöneltilen mizahi söz.",
       "candidates": [
         {
-          "component": "T.O.5.13/a",
-          "evidence": "Hoca’nın şölene iki gelişinde yaşananlar ve davetlilerin davranışları anlatılıyor."
+          "component": "T.O.5.6/a",
+          "evidence": "Şölen evi ve eve dönüş açık mekân; ilk geliş ve yeniden geliş olay zamanını belirginleştiriyor."
         },
         {
-          "component": "T.O.5.13/b",
-          "evidence": "Giysinin değişmesiyle Hoca’ya gösterilen ilginin değişmesi fıkranın nükteli eleştirisini kuruyor."
+          "component": "T.O.5.13/a",
+          "evidence": "Nasreddin Hoca ve şölen davetlileri temel olay kadrosunu oluşturuyor."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "İlk geliş, eve dönüp kürkü giyme ve şölen evindeki sonuç sıralanıyor."
+          "evidence": "Günlük giysiyle ilk geliş, kürkle yeniden geliş ve kürke yöneltilen nükte belirgin olay bölümleridir."
+        },
+        {
+          "component": "T.O.5.21/a",
+          "evidence": "İlk gelişte önemsenmeme, kürkle dönüşte ilgi görme ve Hoca’nın nükteyle verdiği sonuç birbirine bağlı."
+        },
+        {
+          "component": "T.O.5.21/c",
+          "evidence": "İki geliş ve kürke yöneltilen nüktenin sırası kısa özette korunabilir."
         }
       ],
       "limits": "Bu, Nasreddin Hoca’ya atfedilen anonim fıkra geleneğinin bir anlatım varyantıdır; tarihî bir olay veya kesin tarihli anı değildir. Kaynaktaki uzun diyalog doğrudan kopyalanmadı. Soru, giysinin toplumsal saygı göstergesi olduğu yönündeki eleştiriyle sınırlı tutulmalıdır.",
