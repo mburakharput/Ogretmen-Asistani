@@ -13,6 +13,8 @@ const passage=preparedReadingTexts.find(p=>p.title==='Karınca ile Güvercin')!;
 const quote='Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı.';
 const skillId='reviewed-reading-skill:T.O.5.13/b',taskId='reviewed-reading:T.O.5.13:b:1';
 const draft={skillId,taskTemplateId:taskId,supported:true,reason:'',questionType:'short-open',prompt:'Irmağın akıntısı, karıncanın yaşadığı tehlikeyi nasıl oluşturmuştur?',answer:'Akıntıya kapıldığı için boğulma tehlikesi yaşamıştır.',criteria:['Akıntıya kapılma ile tehlike arasındaki bağı açıklama'],evidence:quote};
+const nonPilotTaskId='reviewed-reading:T.O.5.13:a:1',nonPilotSkillId='reviewed-reading-skill:T.O.5.13/a';
+const nonPilotDraft={...draft,skillId:nonPilotSkillId,taskTemplateId:nonPilotTaskId,prompt:'Öyküde hangi kişiler vardır?',answer:'Karınca ve güvercin.',criteria:['Öyküdeki kişileri belirtme']};
 const checks=Object.fromEntries(reviewChecks.map(key=>[key,true]));
 test('245 unique reviewed records, five per component, no old reading generation fallback',()=>{
  assert.equal(readingBlueprints.length,245);assert.equal(new Set(readingBlueprints.map(r=>r.id)).size,245);
@@ -36,16 +38,16 @@ test('fabricated grounding and negative or incomplete checks fail closed',()=>{
  assert.throws(()=>validateGenerationReview({checks:{...checks,textGrounding:false},reason:'Cevapta olmayan olay var',evidence:[quote]},passage));
  assert.throws(()=>validateGenerationReview({checks:{targetBehavior:true},reason:'Eksik kontrol',evidence:[quote]},passage));
 });
-test('fast mode uses one generation call and never claims semantic review or teacher approval',async()=>{
- const replies=[draft];
+test('non-pilot fast mode uses one generation call and never claims semantic review or teacher approval',async()=>{
+ const replies=[nonPilotDraft];
  const prompts:string[]=[];
- const result=await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async prompt=>{prompts.push(prompt);return replies.shift();}});
+ const result=await generateReviewedReadingQuestion({passage,skillId:nonPilotSkillId,taskId:nonPilotTaskId,questionType:'short-open',model:async prompt=>{prompts.push(prompt);return replies.shift();}});
  assert.equal(prompts.length,1);assert.match(prompts[0],/Tek adımda/);
  assert.equal(result.generationReview?.status,'structural-checks-passed');assert.equal((result as unknown as {approved?:boolean}).approved,undefined);
 });
-test('negative semantic review rejects structurally valid question',async()=>{
- const replies=[draft,{checks:{...checks,rubricAlignment:false},reason:'Sorulmayan davranış puanlanıyor',evidence:[quote]}];
- await assert.rejects(()=>generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',detailedReview:true,model:async()=>replies.shift()}),/içerik kontrolünden geçmedi/);
+test('negative semantic review rejects structurally valid non-pilot question',async()=>{
+ const replies=[nonPilotDraft,{checks:{...checks,rubricAlignment:false},reason:'Sorulmayan davranış puanlanıyor',evidence:[quote]}];
+ await assert.rejects(()=>generateReviewedReadingQuestion({passage,skillId:nonPilotSkillId,taskId:nonPilotTaskId,questionType:'short-open',detailedReview:true,model:async()=>replies.shift()}),/içerik kontrolünden geçmedi/);
 });
 test('conditional and process tasks never call model',async()=>{
  for(const task of ['reviewed-reading:T.O.5.22:b:1','reviewed-reading:T.O.5.17:a:5']){
