@@ -1,0 +1,401 @@
+{
+  "startedAt": "2026-10-14T19:20:16.111Z",
+  "model": "qwen3:4b",
+  "taskId": "reviewed-reading:T.O.5.13:b:3",
+  "teacherApproved": false,
+  "method": "Üç havuz metni, her biri için iki soru biçimi. İlişkiler asistan tarafından metinden sabitlendi. Model yalnız soruyu yazar; cevap ve ölçütler sabittir. İlişki çıkarma başarısı ölçülmez. Aktif havuza eklenmez.",
+  "results": [
+    {
+      "textId": "maarif-local-literature-v2-N001",
+      "title": "Karınca ile Güvercin",
+      "sourceText": "Bir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+      "variation": "behavior-and-effect",
+      "relation": {
+        "actor": "Güvercin",
+        "action": "Yaprağı karıncanın yakınına bırakması",
+        "affected": "Karınca",
+        "effect": "Yaprağa çıkarak güvenle kıyıya ulaşması"
+      },
+      "evidence": [
+        {
+          "id": "s4",
+          "start": 177,
+          "end": 232,
+          "text": "Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. "
+        },
+        {
+          "id": "s5",
+          "start": 232,
+          "end": 316,
+          "text": "Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n"
+        }
+      ],
+      "teacherApproved": false,
+      "answer": "Güvercin bir yaprağı karıncanın yakınına bırakmıştır. Karınca yaprağa çıkarak güvenle kıyıya ulaşmıştır.",
+      "maxPoints": 10,
+      "criteria": [
+        {
+          "description": "Yaprağı karıncanın yakınına bırakması",
+          "points": 5
+        },
+        {
+          "description": "Yaprağa çıkarak güvenle kıyıya ulaşması",
+          "points": 5
+        }
+      ],
+      "prompt": "5. sınıf için kısa, doğal tek soru yaz. Seçilen biçim: Davranış ve etkisi. Öğrenciden davranışı ve etkisini birlikte iste. Kullanılacak yapı: \"Metne göre [yapan] ne yapmış ve bu davranışı [etkilenen] nasıl etkilemiştir?\". En fazla 18 sözcük. Olayı özetleme, metin cümlelerini kopyalama, cevabı veya ipucunu verme. Ek açıklama yazma. Soru işaretiyle bitir. Yalnız {\"question\":\"...\"} JSON yaz.\nADLAR VE EKLER: {\"actor\":\"Güvercin\",\"actorPossessive\":\"güvercinin\",\"affectedAccusative\":\"karıncayı\"}\nSABİT İLİŞKİ: {\"actor\":\"Güvercin\",\"action\":\"Yaprağı karıncanın yakınına bırakması\",\"affected\":\"Karınca\",\"effect\":\"Yaprağa çıkarak güvenle kıyıya ulaşması\"}\nKAYNAK METİN:\nBir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+      "rawResponse": "{\n  \"question\": \"Metne göre güvercin ne yapmış ve bu davranışı karıncayı nasıl etkilemiştir?\"\n}",
+      "elapsedSeconds": 4.6319457,
+      "question": "Metne göre güvercin ne yapmış ve bu davranışı karıncayı nasıl etkilemiştir?",
+      "wordCount": 11,
+      "assistantDraft": {
+        "question": "Metne göre güvercin ne yapmış ve bu davranışı karıncayı nasıl etkilemiştir?",
+        "answer": "Güvercin bir yaprağı karıncanın yakınına bırakmıştır. Karınca yaprağa çıkarak güvenle kıyıya ulaşmıştır.",
+        "criteria": [
+          {
+            "description": "Yaprağı karıncanın yakınına bırakması",
+            "points": 5
+          },
+          {
+            "description": "Yaprağa çıkarak güvenle kıyıya ulaşması",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantReview": {
+        "rawQuestionUsable": true,
+        "answerExposed": false,
+        "languageCorrection": "Gerekmedi.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N001",
+      "title": "Karınca ile Güvercin",
+      "sourceText": "Bir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+      "variation": "effect-only",
+      "relation": {
+        "actor": "Güvercin",
+        "action": "Yaprağı karıncanın yakınına bırakması",
+        "affected": "Karınca",
+        "effect": "Yaprağa çıkarak güvenle kıyıya ulaşması"
+      },
+      "evidence": [
+        {
+          "id": "s4",
+          "start": 177,
+          "end": 232,
+          "text": "Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. "
+        },
+        {
+          "id": "s5",
+          "start": 232,
+          "end": 316,
+          "text": "Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n"
+        }
+      ],
+      "teacherApproved": false,
+      "answer": "Karınca yaprağa çıkarak güvenle kıyıya ulaşmıştır.",
+      "maxPoints": 10,
+      "criteria": [
+        {
+          "description": "Yaprağa çıkarak güvenle kıyıya ulaşması; davranışı ayrıca yazma şartı yok.",
+          "points": 10
+        }
+      ],
+      "prompt": "5. sınıf için kısa, doğal tek soru yaz. Seçilen biçim: Yalnız etkisi. Öğrenciden yalnız etkiyi iste; ne yaptığını ayrıca sorma. Kullanılacak yapı: \"Metne göre [yapanın] davranışı [etkilenen] nasıl etkilemiştir?\". En fazla 18 sözcük. Olayı özetleme, metin cümlelerini kopyalama, cevabı veya ipucunu verme. Ek açıklama yazma. Soru işaretiyle bitir. Yalnız {\"question\":\"...\"} JSON yaz.\nADLAR VE EKLER: {\"actor\":\"Güvercin\",\"actorPossessive\":\"güvercinin\",\"affectedAccusative\":\"karıncayı\"}\nSABİT İLİŞKİ: {\"actor\":\"Güvercin\",\"action\":\"Yaprağı karıncanın yakınına bırakması\",\"affected\":\"Karınca\",\"effect\":\"Yaprağa çıkarak güvenle kıyıya ulaşması\"}\nKAYNAK METİN:\nBir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+      "rawResponse": "{\n  \"question\": \"Metne göre güvercinin davranışı karıncayı nasıl etkilemiştir?\"\n}",
+      "elapsedSeconds": 4.2136385,
+      "question": "Metne göre güvercinin davranışı karıncayı nasıl etkilemiştir?",
+      "wordCount": 7,
+      "assistantDraft": {
+        "question": "Metne göre güvercinin davranışı karıncayı nasıl etkilemiştir?",
+        "answer": "Karınca yaprağa çıkarak güvenle kıyıya ulaşmıştır.",
+        "criteria": [
+          {
+            "description": "Yaprağa çıkarak güvenle kıyıya ulaşması; davranışı ayrıca yazma şartı yok.",
+            "points": 10
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantReview": {
+        "rawQuestionUsable": true,
+        "answerExposed": false,
+        "languageCorrection": "Gerekmedi.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N002",
+      "title": "Ayakkabıcı ile Küçük Yardımcılar",
+      "sourceText": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+      "variation": "behavior-and-effect",
+      "relation": {
+        "actor": "Küçük yardımcılar",
+        "action": "Kesilmiş derileri dikerek ayakkabıları tamamlamaları",
+        "affected": "Ayakkabıcı",
+        "effect": "İşlerinin düzelmesi"
+      },
+      "evidence": [
+        {
+          "id": "s7",
+          "start": 340,
+          "end": 375,
+          "text": "Bu yardım sürdükçe işleri düzeldi.\n"
+        },
+        {
+          "id": "s9",
+          "start": 458,
+          "end": 556,
+          "text": "Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. "
+        }
+      ],
+      "teacherApproved": false,
+      "answer": "Küçük yardımcılar ayakkabıları dikerek tamamlamıştır. Bu yardım sayesinde ayakkabıcının işleri düzelmiştir.",
+      "maxPoints": 10,
+      "criteria": [
+        {
+          "description": "Kesilmiş derileri dikerek ayakkabıları tamamlamaları",
+          "points": 5
+        },
+        {
+          "description": "İşlerinin düzelmesi",
+          "points": 5
+        }
+      ],
+      "prompt": "5. sınıf için kısa, doğal tek soru yaz. Seçilen biçim: Davranış ve etkisi. Öğrenciden davranışı ve etkisini birlikte iste. Kullanılacak yapı: \"Metne göre [yapan] ne yapmış ve bu davranışı [etkilenen] nasıl etkilemiştir?\". En fazla 18 sözcük. Olayı özetleme, metin cümlelerini kopyalama, cevabı veya ipucunu verme. Ek açıklama yazma. Soru işaretiyle bitir. Yalnız {\"question\":\"...\"} JSON yaz.\nADLAR VE EKLER: {\"actor\":\"Küçük yardımcılar\",\"actorPossessive\":\"küçük yardımcıların\",\"affectedAccusative\":\"ayakkabıcıyı\"}\nSABİT İLİŞKİ: {\"actor\":\"Küçük yardımcılar\",\"action\":\"Kesilmiş derileri dikerek ayakkabıları tamamlamaları\",\"affected\":\"Ayakkabıcı\",\"effect\":\"İşlerinin düzelmesi\"}\nKAYNAK METİN:\nYoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+      "rawResponse": "{\n  \"question\": \"Metne göre küçük yardımcılar ne yapmış ve bu davranışı ayakkabıcı nasıl etkilemiştir?\"\n}",
+      "elapsedSeconds": 4.2883187,
+      "question": "Metne göre küçük yardımcılar ne yapmış ve bu davranışı ayakkabıcı nasıl etkilemiştir?",
+      "wordCount": 12,
+      "assistantDraft": {
+        "question": "Metne göre küçük yardımcılar ne yapmış ve bu davranışı ayakkabıcıyı nasıl etkilemiştir?",
+        "answer": "Küçük yardımcılar ayakkabıları dikerek tamamlamıştır. Bu yardım sayesinde ayakkabıcının işleri düzelmiştir.",
+        "criteria": [
+          {
+            "description": "Kesilmiş derileri dikerek ayakkabıları tamamlamaları",
+            "points": 5
+          },
+          {
+            "description": "İşlerinin düzelmesi",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantReview": {
+        "rawQuestionUsable": false,
+        "answerExposed": false,
+        "languageCorrection": "Ayakkabıcı sözcüğünün belirtme eki eksik; ayakkabıcıyı olarak düzeltildi.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N002",
+      "title": "Ayakkabıcı ile Küçük Yardımcılar",
+      "sourceText": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+      "variation": "effect-only",
+      "relation": {
+        "actor": "Küçük yardımcılar",
+        "action": "Kesilmiş derileri dikerek ayakkabıları tamamlamaları",
+        "affected": "Ayakkabıcı",
+        "effect": "İşlerinin düzelmesi"
+      },
+      "evidence": [
+        {
+          "id": "s7",
+          "start": 340,
+          "end": 375,
+          "text": "Bu yardım sürdükçe işleri düzeldi.\n"
+        },
+        {
+          "id": "s9",
+          "start": 458,
+          "end": 556,
+          "text": "Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. "
+        }
+      ],
+      "teacherApproved": false,
+      "answer": "Ayakkabıcının işleri düzelmiştir.",
+      "maxPoints": 10,
+      "criteria": [
+        {
+          "description": "İşlerinin düzelmesi; davranışı ayrıca yazma şartı yok.",
+          "points": 10
+        }
+      ],
+      "prompt": "5. sınıf için kısa, doğal tek soru yaz. Seçilen biçim: Yalnız etkisi. Öğrenciden yalnız etkiyi iste; ne yaptığını ayrıca sorma. Kullanılacak yapı: \"Metne göre [yapanın] davranışı [etkilenen] nasıl etkilemiştir?\". En fazla 18 sözcük. Olayı özetleme, metin cümlelerini kopyalama, cevabı veya ipucunu verme. Ek açıklama yazma. Soru işaretiyle bitir. Yalnız {\"question\":\"...\"} JSON yaz.\nADLAR VE EKLER: {\"actor\":\"Küçük yardımcılar\",\"actorPossessive\":\"küçük yardımcıların\",\"affectedAccusative\":\"ayakkabıcıyı\"}\nSABİT İLİŞKİ: {\"actor\":\"Küçük yardımcılar\",\"action\":\"Kesilmiş derileri dikerek ayakkabıları tamamlamaları\",\"affected\":\"Ayakkabıcı\",\"effect\":\"İşlerinin düzelmesi\"}\nKAYNAK METİN:\nYoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+      "rawResponse": "{\n  \"question\": \"Metne göre küçük yardımcıların davranışı ayakkabıcı nasıl etkilemiştir?\"\n}",
+      "elapsedSeconds": 4.0271614,
+      "question": "Metne göre küçük yardımcıların davranışı ayakkabıcı nasıl etkilemiştir?",
+      "wordCount": 8,
+      "assistantDraft": {
+        "question": "Metne göre küçük yardımcıların davranışı ayakkabıcıyı nasıl etkilemiştir?",
+        "answer": "Ayakkabıcının işleri düzelmiştir.",
+        "criteria": [
+          {
+            "description": "İşlerinin düzelmesi; davranışı ayrıca yazma şartı yok.",
+            "points": 10
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantReview": {
+        "rawQuestionUsable": false,
+        "answerExposed": false,
+        "languageCorrection": "Ayakkabıcı sözcüğünün belirtme eki eksik; ayakkabıcıyı olarak düzeltildi.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "textId": "prepared-fable-scorpion-frog-v1",
+      "title": "Akrep ile Kurbağa",
+      "sourceText": "Bir akrep, ırmağın kıyısında karşıya geçmenin bir yolunu arıyormuş. Suda yüzen bir kurbağa görünce seslenmiş:\n— Beni sırtına alıp karşı kıyıya götürür müsün?\n\nKurbağa akrebe yaklaşmış ama onu sırtına almaya çekinmiş:\n— Ya beni sokarsan?\n— Seni sokarsam seninle birlikte ben de boğulurum. Yüzme bilmiyorum ki, demiş akrep.\n\nKurbağa biraz düşünmüş. Akrebin söyledikleri aklına yatmış. Onu sırtına alıp karşı kıyıya doğru yüzmeye başlamış. Irmağın ortasına geldiklerinde sırtında keskin bir acı duymuş. Akrep onu sokmuş. Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n\n— Ne yaptın sen? Şimdi ikimiz de boğulacağız! diye seslenmiş kurbağa.\nAkrep, suya batmaya başlarken cevap vermiş:\n— Kendime engel olamadım. Benim huyum böyle.\n\nKurbağa artık yüzemiyormuş. Akreple birlikte suyun altında kaybolmuşlar.",
+      "variation": "behavior-and-effect",
+      "relation": {
+        "actor": "Akrep",
+        "action": "Kurbağayı sokması",
+        "affected": "Kurbağa",
+        "effect": "Gücünün azalması ve artık yüzememesi"
+      },
+      "evidence": [
+        {
+          "id": "s12",
+          "start": 500,
+          "end": 518,
+          "text": "Akrep onu sokmuş. "
+        },
+        {
+          "id": "s13",
+          "start": 518,
+          "end": 569,
+          "text": "Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n"
+        },
+        {
+          "id": "s20",
+          "start": 730,
+          "end": 758,
+          "text": "Kurbağa artık yüzemiyormuş. "
+        }
+      ],
+      "teacherApproved": false,
+      "answer": "Akrep kurbağayı sokmuştur. Zehir yayıldıkça kurbağanın gücü azalmış ve artık yüzememiştir.",
+      "maxPoints": 10,
+      "criteria": [
+        {
+          "description": "Kurbağayı sokması",
+          "points": 5
+        },
+        {
+          "description": "Gücünün azalması ve artık yüzememesi",
+          "points": 5
+        }
+      ],
+      "prompt": "5. sınıf için kısa, doğal tek soru yaz. Seçilen biçim: Davranış ve etkisi. Öğrenciden davranışı ve etkisini birlikte iste. Kullanılacak yapı: \"Metne göre [yapan] ne yapmış ve bu davranışı [etkilenen] nasıl etkilemiştir?\". En fazla 18 sözcük. Olayı özetleme, metin cümlelerini kopyalama, cevabı veya ipucunu verme. Ek açıklama yazma. Soru işaretiyle bitir. Yalnız {\"question\":\"...\"} JSON yaz.\nADLAR VE EKLER: {\"actor\":\"Akrep\",\"actorPossessive\":\"akrebin\",\"affectedAccusative\":\"kurbağayı\"}\nSABİT İLİŞKİ: {\"actor\":\"Akrep\",\"action\":\"Kurbağayı sokması\",\"affected\":\"Kurbağa\",\"effect\":\"Gücünün azalması ve artık yüzememesi\"}\nKAYNAK METİN:\nBir akrep, ırmağın kıyısında karşıya geçmenin bir yolunu arıyormuş. Suda yüzen bir kurbağa görünce seslenmiş:\n— Beni sırtına alıp karşı kıyıya götürür müsün?\n\nKurbağa akrebe yaklaşmış ama onu sırtına almaya çekinmiş:\n— Ya beni sokarsan?\n— Seni sokarsam seninle birlikte ben de boğulurum. Yüzme bilmiyorum ki, demiş akrep.\n\nKurbağa biraz düşünmüş. Akrebin söyledikleri aklına yatmış. Onu sırtına alıp karşı kıyıya doğru yüzmeye başlamış. Irmağın ortasına geldiklerinde sırtında keskin bir acı duymuş. Akrep onu sokmuş. Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n\n— Ne yaptın sen? Şimdi ikimiz de boğulacağız! diye seslenmiş kurbağa.\nAkrep, suya batmaya başlarken cevap vermiş:\n— Kendime engel olamadım. Benim huyum böyle.\n\nKurbağa artık yüzemiyormuş. Akreple birlikte suyun altında kaybolmuşlar.",
+      "rawResponse": "{\n  \"question\": \"Metne göre akrep ne yapmış ve kurbağa nasıl etkilemiştir?\"\n}",
+      "elapsedSeconds": 3.7716441,
+      "question": "Metne göre akrep ne yapmış ve kurbağa nasıl etkilemiştir?",
+      "wordCount": 9,
+      "assistantDraft": {
+        "question": "Metne göre akrep ne yapmış ve bu davranışı kurbağayı nasıl etkilemiştir?",
+        "answer": "Akrep kurbağayı sokmuştur. Zehir yayıldıkça kurbağanın gücü azalmış ve artık yüzememiştir.",
+        "criteria": [
+          {
+            "description": "Kurbağayı sokması",
+            "points": 5
+          },
+          {
+            "description": "Gücünün azalması ve artık yüzememesi",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantReview": {
+        "rawQuestionUsable": false,
+        "answerExposed": false,
+        "languageCorrection": "Akrep ve kurbağanın rolleri cümlede bozulmuş; ekler ve davranış ifadesi düzeltilerek seçilen soru biçimi açıklaştırıldı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "textId": "prepared-fable-scorpion-frog-v1",
+      "title": "Akrep ile Kurbağa",
+      "sourceText": "Bir akrep, ırmağın kıyısında karşıya geçmenin bir yolunu arıyormuş. Suda yüzen bir kurbağa görünce seslenmiş:\n— Beni sırtına alıp karşı kıyıya götürür müsün?\n\nKurbağa akrebe yaklaşmış ama onu sırtına almaya çekinmiş:\n— Ya beni sokarsan?\n— Seni sokarsam seninle birlikte ben de boğulurum. Yüzme bilmiyorum ki, demiş akrep.\n\nKurbağa biraz düşünmüş. Akrebin söyledikleri aklına yatmış. Onu sırtına alıp karşı kıyıya doğru yüzmeye başlamış. Irmağın ortasına geldiklerinde sırtında keskin bir acı duymuş. Akrep onu sokmuş. Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n\n— Ne yaptın sen? Şimdi ikimiz de boğulacağız! diye seslenmiş kurbağa.\nAkrep, suya batmaya başlarken cevap vermiş:\n— Kendime engel olamadım. Benim huyum böyle.\n\nKurbağa artık yüzemiyormuş. Akreple birlikte suyun altında kaybolmuşlar.",
+      "variation": "effect-only",
+      "relation": {
+        "actor": "Akrep",
+        "action": "Kurbağayı sokması",
+        "affected": "Kurbağa",
+        "effect": "Gücünün azalması ve artık yüzememesi"
+      },
+      "evidence": [
+        {
+          "id": "s12",
+          "start": 500,
+          "end": 518,
+          "text": "Akrep onu sokmuş. "
+        },
+        {
+          "id": "s13",
+          "start": 518,
+          "end": 569,
+          "text": "Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n"
+        },
+        {
+          "id": "s20",
+          "start": 730,
+          "end": 758,
+          "text": "Kurbağa artık yüzemiyormuş. "
+        }
+      ],
+      "teacherApproved": false,
+      "answer": "Kurbağanın gücü azalmış ve artık yüzememiştir.",
+      "maxPoints": 10,
+      "criteria": [
+        {
+          "description": "Gücünün azalması ve artık yüzememesi; davranışı ayrıca yazma şartı yok.",
+          "points": 10
+        }
+      ],
+      "prompt": "5. sınıf için kısa, doğal tek soru yaz. Seçilen biçim: Yalnız etkisi. Öğrenciden yalnız etkiyi iste; ne yaptığını ayrıca sorma. Kullanılacak yapı: \"Metne göre [yapanın] davranışı [etkilenen] nasıl etkilemiştir?\". En fazla 18 sözcük. Olayı özetleme, metin cümlelerini kopyalama, cevabı veya ipucunu verme. Ek açıklama yazma. Soru işaretiyle bitir. Yalnız {\"question\":\"...\"} JSON yaz.\nADLAR VE EKLER: {\"actor\":\"Akrep\",\"actorPossessive\":\"akrebin\",\"affectedAccusative\":\"kurbağayı\"}\nSABİT İLİŞKİ: {\"actor\":\"Akrep\",\"action\":\"Kurbağayı sokması\",\"affected\":\"Kurbağa\",\"effect\":\"Gücünün azalması ve artık yüzememesi\"}\nKAYNAK METİN:\nBir akrep, ırmağın kıyısında karşıya geçmenin bir yolunu arıyormuş. Suda yüzen bir kurbağa görünce seslenmiş:\n— Beni sırtına alıp karşı kıyıya götürür müsün?\n\nKurbağa akrebe yaklaşmış ama onu sırtına almaya çekinmiş:\n— Ya beni sokarsan?\n— Seni sokarsam seninle birlikte ben de boğulurum. Yüzme bilmiyorum ki, demiş akrep.\n\nKurbağa biraz düşünmüş. Akrebin söyledikleri aklına yatmış. Onu sırtına alıp karşı kıyıya doğru yüzmeye başlamış. Irmağın ortasına geldiklerinde sırtında keskin bir acı duymuş. Akrep onu sokmuş. Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n\n— Ne yaptın sen? Şimdi ikimiz de boğulacağız! diye seslenmiş kurbağa.\nAkrep, suya batmaya başlarken cevap vermiş:\n— Kendime engel olamadım. Benim huyum böyle.\n\nKurbağa artık yüzemiyormuş. Akreple birlikte suyun altında kaybolmuşlar.",
+      "rawResponse": "{\n  \"question\": \"Metne göre akrep'in kurbağayı nasıl etkilemiştir?\"\n}",
+      "elapsedSeconds": 3.7084073,
+      "question": "Metne göre akrep'in kurbağayı nasıl etkilemiştir?",
+      "wordCount": 6,
+      "assistantDraft": {
+        "question": "Metne göre akrebin davranışı kurbağayı nasıl etkilemiştir?",
+        "answer": "Kurbağanın gücü azalmış ve artık yüzememiştir.",
+        "criteria": [
+          {
+            "description": "Gücünün azalması ve artık yüzememesi; davranışı ayrıca yazma şartı yok.",
+            "points": 10
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantReview": {
+        "rawQuestionUsable": false,
+        "answerExposed": false,
+        "languageCorrection": "Akrep ve kurbağanın rolleri cümlede bozulmuş; ekler ve davranış ifadesi düzeltilerek seçilen soru biçimi açıklaştırıldı.",
+        "teacherApproved": false
+      }
+    }
+  ],
+  "finishedAt": "2026-10-14T19:20:40.886Z",
+  "summary": {
+    "total": 6,
+    "withinWordLimit": 6,
+    "rawQuestionsUsableWithoutCorrection": 2,
+    "languageCorrections": 4,
+    "teacherApproved": false
+  }
+}

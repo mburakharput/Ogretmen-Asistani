@@ -1,3 +1,4 @@
+import {formatTeacherExampleForModel} from './reading-teacher-examples';
 export type ReadingExampleBasedPilotExample = {
   taskId:string;
   title:string;
@@ -33,7 +34,7 @@ export const readingExampleBasedPilotExamples:readonly ReadingExampleBasedPilotE
     title:'Kahramanın davranışı–sonuç ilişkisi',
     genre:'story',
     responseFormat:'short-open',
-    passageText:'Mert masayı pencerenin önüne çok yakın çekti. Pencereyi açınca esen rüzgâr masanın üzerindeki kâğıtları yere savurdu. Mert masayı duvardan uzağa çekince kâğıtlar yerinde kaldı.',
+    passageText:'Mert masayı pencerenin önüne çok yakın çekti. Pencereyi açınca esen rüzgâr masanın üzerindeki kâğıtları yere savurdu. Mert masayı pencerenin uzağına çekince kâğıtlar yerinde kaldı.',
     question:'Mert’in masayı pencereye çok yakın çekmesi neye yol açmıştır?',
     answer:'Pencere açılınca rüzgâr kâğıtları masadan yere savurmuştur.',
     acceptedAnswers:['Masa pencereye yakın olduğu için rüzgâr kâğıtları yere uçurmuştur.'],
@@ -87,6 +88,8 @@ export function isReadingExampleBasedPilotTask(taskId:string){
 }
 
 export function formatReadingExampleBasedPilotExample(taskId:string){
+  const approvedTeachingExample=formatTeacherExampleForModel(taskId);
+  if(approvedTeachingExample)return approvedTeachingExample;
   const example=readingExampleBasedPilotExample(taskId);
   return example?JSON.stringify(example):'';
 }

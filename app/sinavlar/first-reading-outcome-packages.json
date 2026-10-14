@@ -1,0 +1,400 @@
+{
+  "version": "reading-selection-packages-2026-10-15",
+  "outcome": "T.O.5.1",
+  "packages": [
+    {
+      "id": "reading-selection-content-v1",
+      "title": "İçerik ve okuma amacı",
+      "context": "Sonbaharda yaprakların neden renk değiştirdiğini öğrenmek istiyorsun. Aşağıdaki iki basılı metin elinin altında. Beş dakikan var. Gerekirse sınıftaki Türkçe sözlüğü kullanabilirsin.",
+      "materials": [
+        {
+          "label": "A",
+          "title": "Yaprakların Saklı Renkleri",
+          "textId": "maarif-local-text-v1-B001",
+          "sourceText": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
+          "displayText": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir."
+        },
+        {
+          "label": "B",
+          "title": "Gagalar ve Beslenme",
+          "textId": "maarif-local-text-v1-B005",
+          "sourceText": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir.",
+          "displayText": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir."
+        }
+      ],
+      "questions": [
+        {
+          "taskId": "reviewed-reading:T.O.5.1:a:1",
+          "question": "Hangi metin okuma amacına uygundur? İçeriğinden bir bilgiyle açıkla.",
+          "answer": "A metni uygundur. Klorofil azalınca sarı ve turuncu renklerin görünür olduğunu anlatır.",
+          "criteria": [
+            {
+              "criterion": "Okuma amacını A metninin gerçek içeriğiyle ilişkilendirir.",
+              "points": 5
+            },
+            {
+              "criterion": "Metinden bu amacı karşılayan bir bilgiyi dayanak gösterir.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "Yalnız başlığı yazmak tam puan için yeterli değildir.",
+            "B metnini kuşları sevdiği için seçmek bu amaca uygun değildir."
+          ],
+          "acceptedAlternatives": [
+            "Renk veren maddelerle ilgili metindeki başka doğru bilgi de dayanak olabilir."
+          ],
+          "note": ""
+        },
+        {
+          "taskId": "reviewed-reading:T.O.5.1:b:1",
+          "question": "Amacına uygun metni seç. Bir yardımcı kaynağa ihtiyacın varsa belirt.",
+          "answer": "A metni seçilir. Yardımcı kaynak zorunlu değildir; ihtiyaç varsa sınıftaki sözlük seçilebilir.",
+          "criteria": [
+            {
+              "criterion": "Amaca uygun olarak A metnini seçer.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "Yalnız sözlük seçip okunacak metni belirtmemek yeterli değildir."
+          ],
+          "acceptedAlternatives": [
+            "A metni + sözlük",
+            "A metni; yardımcıya ihtiyacım yok."
+          ],
+          "note": "Yardımcı seçimi ihtiyaca bağlıdır; bu örnekte zorunlu veya ayrıca puanlı değildir."
+        }
+      ],
+      "teacherApproved": false,
+      "scope": "Verilen görev koşullarında materyal değerlendirme/seçme davranışına kısmi kanıt; gerçek okuma sürecinin tamamı ölçülmez."
+    },
+    {
+      "id": "reading-selection-language-v1",
+      "title": "Anlama ihtiyacı ve yardım",
+      "context": "Elmanın neden karardığını öğrenmek istiyorsun. “Enzim” ve “protein” sözcüklerini bilmiyorsun; B bölümündeki sözcükleri anlayabiliyorsun. İki basılı bölüm ve sınıftaki bu sözcükleri açıklayan Türkçe sözlük elinin altında.",
+      "materials": [
+        {
+          "label": "A",
+          "title": "Elmanın kararması — tam metin",
+          "textId": "maarif-local-text-v1-B004",
+          "sourceText": "Kestiğimiz elmanın içi önce açık renklidir. Dilimleri bir süre bekletince yüzeyleri kahverengileşir. Kesilen yüzey havadaki oksijenle temas ettiğinde elmanın dokusunda kimyasal tepkimeler başlar. Armut ve muzda da benzer bir değişim görülebilir.\n\nBu süreçte bir enzim görev alır. Enzim, kimyasal tepkimeleri hızlandıran bir proteindir. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur.\n\nKararmayı yavaşlatmanın yollarından biri, kesilen yüzeyin havayla temasını azaltmaktır. Limon suyu da asitli yapısıyla enzimin etkinliğini azaltır. İki yöntem aynı sonucu amaçlar; biri havayla teması, diğeri enzimin çalışmasını etkiler.",
+          "displayText": "Kestiğimiz elmanın içi önce açık renklidir. Dilimleri bir süre bekletince yüzeyleri kahverengileşir. Kesilen yüzey havadaki oksijenle temas ettiğinde elmanın dokusunda kimyasal tepkimeler başlar. Armut ve muzda da benzer bir değişim görülebilir.\n\nBu süreçte bir enzim görev alır. Enzim, kimyasal tepkimeleri hızlandıran bir proteindir. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur.\n\nKararmayı yavaşlatmanın yollarından biri, kesilen yüzeyin havayla temasını azaltmaktır. Limon suyu da asitli yapısıyla enzimin etkinliğini azaltır. İki yöntem aynı sonucu amaçlar; biri havayla teması, diğeri enzimin çalışmasını etkiler."
+        },
+        {
+          "label": "B",
+          "title": "Elmanın kararması — giriş bölümü",
+          "textId": "maarif-local-text-v1-B004",
+          "sourceText": "Kestiğimiz elmanın içi önce açık renklidir. Dilimleri bir süre bekletince yüzeyleri kahverengileşir. Kesilen yüzey havadaki oksijenle temas ettiğinde elmanın dokusunda kimyasal tepkimeler başlar. Armut ve muzda da benzer bir değişim görülebilir.\n\nBu süreçte bir enzim görev alır. Enzim, kimyasal tepkimeleri hızlandıran bir proteindir. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur.\n\nKararmayı yavaşlatmanın yollarından biri, kesilen yüzeyin havayla temasını azaltmaktır. Limon suyu da asitli yapısıyla enzimin etkinliğini azaltır. İki yöntem aynı sonucu amaçlar; biri havayla teması, diğeri enzimin çalışmasını etkiler.",
+          "displayText": "Kestiğimiz elmanın içi önce açık renklidir. Dilimleri bir süre bekletince yüzeyleri kahverengileşir. Kesilen yüzey havadaki oksijenle temas ettiğinde elmanın dokusunda kimyasal tepkimeler başlar. Armut ve muzda da benzer bir değişim görülebilir."
+        }
+      ],
+      "questions": [
+        {
+          "taskId": "reviewed-reading:T.O.5.1:a:2",
+          "question": "Bu bölümleri anlamak için hangi yardıma ihtiyaç duyarsın? Metinden örnek ver.",
+          "answer": "A bölümündeki enzim ve protein sözcükleri için sözlük yardımı gerekir. Verilen duruma göre B bölümünü yardım almadan anlayabilirim.",
+          "criteria": [
+            {
+              "criterion": "İhtiyacı A bölümündeki bilinmeyen sözcüklerle ilişkilendirir.",
+              "points": 5
+            },
+            {
+              "criterion": "Sözlüğün bu ihtiyacı karşılayacağını belirtir; B için gereksiz yardım şartı koymaz.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "İki bölümü de uzun olduğu için zor saymak yeterli değildir.",
+            "Kelimeyi yalnız tanımlamak, yardım ihtiyacını açıklamanın yerine geçmez."
+          ],
+          "acceptedAlternatives": [
+            "“A için sözlük, B için yardım gerekmiyor.” açıklaması tam puan alabilir."
+          ],
+          "note": ""
+        },
+        {
+          "taskId": "reviewed-reading:T.O.5.1:b:2",
+          "question": "Anlama ihtiyacına göre okuyacağın bölümü ve gerekirse yardımcı kaynağı seç.",
+          "answer": "B bölümü yardımcı kullanmadan seçilebilir. Daha ayrıntılı A bölümü de sözlükle seçilebilir.",
+          "criteria": [
+            {
+              "criterion": "Verilen ihtiyaca göre B veya A bölümünü seçer.",
+              "points": 5
+            },
+            {
+              "criterion": "B için yardım gerekmemesi ya da A için sözlük seçimiyle tutarlı bir destek kararı verir.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "A bölümünü seçip bilinmeyen sözcükler için verilen desteği dikkate almamak destek ölçütünü karşılamaz."
+          ],
+          "acceptedAlternatives": [
+            "B, yardımcıya ihtiyacım yok.",
+            "A ve sınıftaki sözlük."
+          ],
+          "note": "Kısa bölüm her öğrenci için otomatik tek doğru değildir; ihtiyaç bilgisi bu görev için açıkça verilmiştir."
+        }
+      ],
+      "teacherApproved": false,
+      "scope": "Verilen görev koşullarında materyal değerlendirme/seçme davranışına kısmi kanıt; gerçek okuma sürecinin tamamı ölçülmez."
+    },
+    {
+      "id": "reading-selection-period-v1",
+      "title": "Bilginin dönemi",
+      "context": "2026–2027 eğitim yılında kitap değişim etkinliğinin nerede yapılacağını öğrenmek istiyorsun. Aşağıdaki duyurular öğretmenin bu görev için hazırladığı örneklerdir; gerçek okul takvimi değildir.",
+      "materials": [
+        {
+          "label": "A",
+          "title": "Geçen yılın duyurusu",
+          "textId": null,
+          "sourceText": "",
+          "displayText": "2025–2026 eğitim yılı: Kitap değişim etkinliği okul bahçesinde yapılacak.",
+          "origin": "teacher-scenario"
+        },
+        {
+          "label": "B",
+          "title": "Bu yılın duyurusu",
+          "textId": null,
+          "sourceText": "",
+          "displayText": "2026–2027 eğitim yılı: Kitap değişim etkinliği okul kütüphanesinde yapılacak.",
+          "origin": "teacher-scenario"
+        }
+      ],
+      "backgroundSources": [
+        {
+          "textId": "maarif-local-text-v1-B009",
+          "sourceText": "18 Kasım Çarşamba günü son dersten sonra okul kütüphanesinde kitap değişim etkinliği yapacağız. Katılmak isteyenler okudukları bir kitabı getirebilir. Kitap getirmeyenler de etkinliğe katılabilir.\n\nKitaplar temiz ve kullanılabilir olmalı. İlk sayfalarda kişisel bilgileriniz yazıyorsa etkinlikten önce kontrol edin. Getirdiğiniz kitap için bir tanıtım kartı hazırlayın. Kartta kitabın adı, yazarı ve okuyacak kişiye öneriniz yer alsın.\n\nKitapları türlerine göre masalara ayıracağız. Seçim yaparken görevli öğretmen yardımcı olacak. Aynı kitabı isteyenler için bir paylaşım sırası belirleyeceğiz. Sorularınızı sınıf temsilciniz aracılığıyla kütüphaneden sorumlu öğretmene iletebilirsiniz."
+        }
+      ],
+      "questions": [
+        {
+          "taskId": "reviewed-reading:T.O.5.1:a:3",
+          "question": "Duyuruların dönemleri, aradığın bilgi için neden önemlidir?",
+          "answer": "Bu yılın yerini öğrenmek istiyorum. A önceki yılın, B bu yılın etkinliğini anlatıyor; önceki yer bilgisi bu yıl için kullanılamaz.",
+          "criteria": [
+            {
+              "criterion": "Aranan bilginin bu eğitim yılıyla ilgili olduğunu belirtir.",
+              "points": 5
+            },
+            {
+              "criterion": "Duyuruların kapsadığı dönem farkını amacıyla ilişkilendirir.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "En yeni tarihli her kaynak her zaman doğrudur.",
+            "Yalnız iki yılı küçükten büyüğe sıralamak yeterli değildir."
+          ],
+          "acceptedAlternatives": [],
+          "note": ""
+        },
+        {
+          "taskId": "reviewed-reading:T.O.5.1:b:3",
+          "question": "Aradığın bilgi için hangi duyuruyu seçersin?",
+          "answer": "B duyurusu; aranan eğitim yılının etkinlik yerini içerir.",
+          "criteria": [
+            {
+              "criterion": "İlgili dönemi kapsayan B duyurusunu seçer.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "A; çünkü bahçeyi daha çok seviyorum."
+          ],
+          "acceptedAlternatives": [
+            "Bu yılın duyurusu."
+          ],
+          "note": "Bu dar seçimde ayrıca yardımcı kaynak zorunlu değildir."
+        }
+      ],
+      "teacherApproved": false,
+      "scope": "Verilen görev koşullarında materyal değerlendirme/seçme davranışına kısmi kanıt; gerçek okuma sürecinin tamamı ölçülmez."
+    },
+    {
+      "id": "reading-selection-layout-v1",
+      "title": "Düzen ve süre",
+      "context": "Klorofilin ne olduğunu bulmak için iki dakikan var. Öğretmen iki basılı materyal hazırlamış. A tek metin ve bölüm başlıklarından oluşuyor. B aynı yaprak metniyle birlikte bir gaga metni içeriyor; içindekiler listesi yok. İkisi de elinin altında.",
+      "materials": [
+        {
+          "label": "A",
+          "title": "Bölümlere ayrılmış çalışma kâğıdı",
+          "textId": "maarif-local-text-v1-B001",
+          "sourceText": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
+          "displayText": "Klorofil\nSonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nRenk değişimi\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nYaprakların dökülmesi\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
+          "sections": [
+            {
+              "heading": "Klorofil",
+              "text": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır."
+            },
+            {
+              "heading": "Renk değişimi",
+              "text": "Yaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar."
+            },
+            {
+              "heading": "Yaprakların dökülmesi",
+              "text": "Mevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir."
+            }
+          ]
+        },
+        {
+          "label": "B",
+          "title": "İçindekiler listesi olmayan metin dosyası",
+          "textId": null,
+          "sourceText": "",
+          "displayText": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir.\n\nSonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
+          "origin": "teacher-arranged-bank-texts",
+          "sourceSnapshots": [
+            {
+              "textId": "maarif-local-text-v1-B005",
+              "sourceText": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir."
+            },
+            {
+              "textId": "maarif-local-text-v1-B001",
+              "sourceText": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "taskId": "reviewed-reading:T.O.5.1:a:4",
+          "question": "Kısa sürede aradığın bilgiye ulaşmana hangi düzen özelliği yardımcı olur?",
+          "answer": "A materyalindeki Klorofil başlığı, ilgili bölümü bulmayı kolaylaştırır.",
+          "criteria": [
+            {
+              "criterion": "Materyalde gerçekten bulunan Klorofil başlığını veya ilgili bölüm düzenini belirtir.",
+              "points": 5
+            },
+            {
+              "criterion": "Bu özelliğin bilgiye kısa sürede ulaşmayla bağlantısını açıklar.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "Grafik var demek; materyallerde grafik yok.",
+            "Yalnız A daha güzel demek."
+          ],
+          "acceptedAlternatives": [],
+          "note": ""
+        },
+        {
+          "taskId": "reviewed-reading:T.O.5.1:b:4",
+          "question": "Verilen sürede hangi materyali seçersin? Kısaca nedenini belirt.",
+          "answer": "Bölüm başlığı nedeniyle A uygun bir seçimdir. B de gerekli tanımı içerir; tanımın bulunduğu yeri göstererek sürede bulabileceğini açıklayan seçim kabul edilir.",
+          "criteria": [
+            {
+              "criterion": "Gerekli tanımı içeren, erişilebilir A veya B materyalini seçer.",
+              "points": 5
+            },
+            {
+              "criterion": "Seçimini verilen süre ve gerçek düzen özelliğiyle ilişkilendirir.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "Yalnız göz gezdirme yönteminin adını yazmak metin seçimi değildir."
+          ],
+          "acceptedAlternatives": [
+            "A; Klorofil başlığı var.",
+            "B; yaprak metninin ilk paragrafında tanımı bulabilirim."
+          ],
+          "note": "İki materyal de gerekli içeriği taşır; başlık avantajı B seçimini kendiliğinden yanlış yapmaz. Destek gerekmiyorsa zorunlu tutulmaz."
+        }
+      ],
+      "teacherApproved": false,
+      "scope": "Verilen görev koşullarında materyal değerlendirme/seçme davranışına kısmi kanıt; gerçek okuma sürecinin tamamı ölçülmez."
+    },
+    {
+      "id": "reading-selection-access-v1",
+      "title": "İlgi, ihtiyaç ve erişim",
+      "context": "Göksu Deltası’ndaki kuşların bölgeyi nasıl kullandığını merak ediyorsun. On dakikan var ve internet bağlantın yok. A ve C basılı olarak yanında; B yalnız internette açılabiliyor. Bilmediğin sözcükler için sınıftaki Türkçe sözlüğü kullanabilirsin.",
+      "materials": [
+        {
+          "label": "A",
+          "title": "Göksu Deltasında Yaşam",
+          "textId": "maarif-local-text-v1-B014",
+          "sourceText": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nGöksu Deltası, uluslararası öneme sahip sulak alanların yer aldığı Ramsar listesine alınmıştır. Bu liste, deltanın uluslararası düzeyde de önem taşıdığını belirtir.",
+          "displayText": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nGöksu Deltası, uluslararası öneme sahip sulak alanların yer aldığı Ramsar listesine alınmıştır. Bu liste, deltanın uluslararası düzeyde de önem taşıdığını belirtir.",
+          "access": "Basılı; yanında"
+        },
+        {
+          "label": "B",
+          "title": "Göksu Deltasında Yaşam",
+          "textId": "maarif-local-text-v1-B014",
+          "sourceText": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nGöksu Deltası, uluslararası öneme sahip sulak alanların yer aldığı Ramsar listesine alınmıştır. Bu liste, deltanın uluslararası düzeyde de önem taşıdığını belirtir.",
+          "displayText": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nGöksu Deltası, uluslararası öneme sahip sulak alanların yer aldığı Ramsar listesine alınmıştır. Bu liste, deltanın uluslararası düzeyde de önem taşıdığını belirtir.",
+          "access": "Yalnız internet; şu an erişilemiyor"
+        },
+        {
+          "label": "C",
+          "title": "Yaren Leylek’in Fotoğrafı",
+          "textId": "maarif-local-literature-v2-N009",
+          "sourceText": "Alper Tüydeş’in fotoğrafa ilgisi, dedesinin karne hediyesi olarak verdiği küçük bir fotoğraf makinesiyle başladı. Babası da avcılık yerine canlıları korumasını destekledi. Tüydeş fotoğraf çektikçe hayvanların yaşadığı güçlükleri gördü ve bunları insanlara anlatmaya çalıştı.\n\nBir leylek festivali için Eskikaraağaç köyüne gitti. Balıkçılara leyleklerle ilgili bir hikâye bilip bilmediklerini sordu. Adem Amca, her sabah kayığına bir leyleğin geldiğini anlattı. Köydekiler şaşırdı; bu buluşmaya hiç tanık olmamışlardı.\n\nErtesi sabah balıkçı onu çağırdı. Tüydeş kayığa koşup leyleğin fotoğraflarını çekti. Buluşmanın her yıl aynı dönemde tekrarlandığını öğrendi. Fotoğrafları basında ve sosyal medyada paylaşınca Yaren Leylek ile balıkçının dostluğu daha çok kişi tarafından duyuldu.",
+          "displayText": "Alper Tüydeş’in fotoğrafa ilgisi, dedesinin karne hediyesi olarak verdiği küçük bir fotoğraf makinesiyle başladı. Babası da avcılık yerine canlıları korumasını destekledi. Tüydeş fotoğraf çektikçe hayvanların yaşadığı güçlükleri gördü ve bunları insanlara anlatmaya çalıştı.\n\nBir leylek festivali için Eskikaraağaç köyüne gitti. Balıkçılara leyleklerle ilgili bir hikâye bilip bilmediklerini sordu. Adem Amca, her sabah kayığına bir leyleğin geldiğini anlattı. Köydekiler şaşırdı; bu buluşmaya hiç tanık olmamışlardı.\n\nErtesi sabah balıkçı onu çağırdı. Tüydeş kayığa koşup leyleğin fotoğraflarını çekti. Buluşmanın her yıl aynı dönemde tekrarlandığını öğrendi. Fotoğrafları basında ve sosyal medyada paylaşınca Yaren Leylek ile balıkçının dostluğu daha çok kişi tarafından duyuldu.",
+          "access": "Basılı; yanında"
+        }
+      ],
+      "questions": [
+        {
+          "taskId": "reviewed-reading:T.O.5.1:a:5",
+          "question": "Bu okuma için materyalde hangi özellikler işine yarar? Verilen koşullara göre açıkla.",
+          "answer": "Göksu Deltası’ndaki kuşların beslenmesi, dinlenmesi veya yuva yapması hakkında bilgi içermeli ve internetsiz erişilebilir olmalı.",
+          "criteria": [
+            {
+              "criterion": "Amaçla ilgili kuşların delta kullanımını içeren gerçek kapsamı belirtir.",
+              "points": 5
+            },
+            {
+              "criterion": "İnternet olmadığı için erişilebilir basılı materyal özelliğini belirtir.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "Yalnız kısa veya güzel olması yeterlidir.",
+            "Her leylek metni Göksu Deltası hakkında istenen bilgiyi verir."
+          ],
+          "acceptedAlternatives": [],
+          "note": ""
+        },
+        {
+          "taskId": "reviewed-reading:T.O.5.1:b:5",
+          "question": "Hangi metni seçersin? Kısaca nedenini yaz. Gerekirse yardımcı kaynağı belirt.",
+          "answer": "A seçilir. B’nin içeriği uygun olsa da verilen koşulda erişilemiyor. C leylek ile balıkçının buluşmasını anlatır, Göksu Deltası’ndaki kullanım biçimlerini açıklamaz. Sözlük ihtiyaca göre seçilebilir.",
+          "criteria": [
+            {
+              "criterion": "İhtiyaç duyulan içeriği taşıyan A metnini seçer.",
+              "points": 5
+            },
+            {
+              "criterion": "Seçimin internetsiz erişimle tutarlı olduğunu belirtir.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "wrongExamples": [
+            "B; içeriği aynı olduğu için internet gereksinimi önemli değildir.",
+            "C; basılı olması tek başına yeterlidir."
+          ],
+          "acceptedAlternatives": [
+            "A ve Türkçe sözlük.",
+            "A; yardımcı kaynağa gerek duymuyorum."
+          ],
+          "note": "Yardımcı kaynak her öğrenci için zorunlu değildir; ihtiyaç varsa mevcut sözlük kabul edilir."
+        }
+      ],
+      "teacherApproved": false,
+      "scope": "Verilen görev koşullarında materyal değerlendirme/seçme davranışına kısmi kanıt; gerçek okuma sürecinin tamamı ölçülmez."
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "startedAt": "2026-10-14T19:12:56.495Z",
+  "model": "qwen3:4b",
+  "taskId": "reviewed-reading:T.O.5.13:b:3",
+  "teacherApproved": false,
+  "method": "Model yalnız soru yazar. Cevap, ölçütler ve dayanak asistanın düzelttiği ilişkiden sabit oluşturulur. Ana üretim akışına ve havuza aktarılmaz.",
+  "results": [
+    {
+      "caseId": "ce-01",
+      "title": "Merdivendeki Kutu",
+      "sourceText": "Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu. Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin yardımının taşıma üzerindeki etkisi açık.",
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutup taşıması",
+        "affected": "Dilan",
+        "effect": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Kutunun diğer ucundan tutup taşıması. Etki: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi.",
+      "lockedCriteria": [
+        {
+          "description": "Tolga tarafından yapılan davranışı belirtir: Kutunun diğer ucundan tutup taşıması.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Dilan üzerindeki şu etkiyle ilişkilendirir: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nDilan ağır kutuyu merdivenden tek başına çıkaramıyordu. Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.\nSABİT İLİŞKİ:\n{\"actor\":\"Tolga\",\"action\":\"Kutunun diğer ucundan tutup taşıması\",\"affected\":\"Dilan\",\"effect\":\"Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre Tolga ne yapmış ve Dilan nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre Tolga ne yapmış ve Dilan nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 3.7533929,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-02",
+      "title": "Sökülen Düğme",
+      "sourceText": "Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Onarım, diğer kişinin yapamadığı işi mümkün kılıyor.",
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikmesi",
+        "affected": "Yağız",
+        "effect": "Önlüğünü ilikleyebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Düğmeyi dikmesi. Etki: Önlüğünü ilikleyebilmesi.",
+      "lockedCriteria": [
+        {
+          "description": "Ninesi tarafından yapılan davranışı belirtir: Düğmeyi dikmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Yağız üzerindeki şu etkiyle ilişkilendirir: Önlüğünü ilikleyebilmesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nYağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı.\nSABİT İLİŞKİ:\n{\"actor\":\"Ninesi\",\"action\":\"Düğmeyi dikmesi\",\"affected\":\"Yağız\",\"effect\":\"Önlüğünü ilikleyebilmesi\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre Ninesi ne yapmış ve Yağız nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre Ninesi ne yapmış ve Yağız nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.4561056,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-03",
+      "title": "Yol Tarifi",
+      "sourceText": "Melis köyde kütüphanenin yolunu bulamamıştı. Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. Melis tarif edilen yolu izleyip kütüphaneye ulaştı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Verilen tarifin izlenmesiyle ulaşma bağlantısı kurulmuş.",
+        "actor": "Fırıncı",
+        "action": "Yolu göstermesi",
+        "affected": "Melis",
+        "effect": "Kütüphaneye ulaşması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Yolu göstermesi. Etki: Kütüphaneye ulaşması.",
+      "lockedCriteria": [
+        {
+          "description": "Fırıncı tarafından yapılan davranışı belirtir: Yolu göstermesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Melis üzerindeki şu etkiyle ilişkilendirir: Kütüphaneye ulaşması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nMelis köyde kütüphanenin yolunu bulamamıştı. Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. Melis tarif edilen yolu izleyip kütüphaneye ulaştı.\nSABİT İLİŞKİ:\n{\"actor\":\"Fırıncı\",\"action\":\"Yolu göstermesi\",\"affected\":\"Melis\",\"effect\":\"Kütüphaneye ulaşması\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre Fırıncı ne yapmış ve Melis nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre Fırıncı ne yapmış ve Melis nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.4438898,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-04",
+      "title": "Islanan Resim",
+      "sourceText": "Onur masadaki su bardağını devirdi. Su, Buse’nin resminin üzerine döküldü. Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Zarar veren davranış da bir kahramanın diğerine etkisidir.",
+        "actor": "Onur",
+        "action": "Su bardağını devirmesi",
+        "affected": "Buse",
+        "effect": "Resminin ıslanıp çizgisinin dağılması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Su bardağını devirmesi. Etki: Resminin ıslanıp çizgisinin dağılması.",
+      "lockedCriteria": [
+        {
+          "description": "Onur tarafından yapılan davranışı belirtir: Su bardağını devirmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Buse üzerindeki şu etkiyle ilişkilendirir: Resminin ıslanıp çizgisinin dağılması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nOnur masadaki su bardağını devirdi. Su, Buse’nin resminin üzerine döküldü. Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.\nSABİT İLİŞKİ:\n{\"actor\":\"Onur\",\"action\":\"Su bardağını devirmesi\",\"affected\":\"Buse\",\"effect\":\"Resminin ıslanıp çizgisinin dağılması\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre Onur ne yapmış ve Buse nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre Onur ne yapmış ve Buse nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.2612448,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-05",
+      "title": "Açılan Geçit",
+      "sourceText": "Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Engelin kaldırılması ile diğer kişinin ilerlemesi bağlı.",
+        "actor": "Bahçıvan",
+        "action": "Kasaları kaldırması",
+        "affected": "Selda",
+        "effect": "Engellenen geçitten geçebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Kasaları kaldırması. Etki: Engellenen geçitten geçebilmesi.",
+      "lockedCriteria": [
+        {
+          "description": "Bahçıvan tarafından yapılan davranışı belirtir: Kasaları kaldırması.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Selda üzerindeki şu etkiyle ilişkilendirir: Engellenen geçitten geçebilmesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nSelda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.\nSABİT İLİŞKİ:\n{\"actor\":\"Bahçıvan\",\"action\":\"Kasaları kaldırması\",\"affected\":\"Selda\",\"effect\":\"Engellenen geçitten geçebilmesi\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre bahçıvan ne yapmış ve Selda nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre bahçıvan ne yapmış ve Selda nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.6751237,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-06",
+      "title": "Saklanan Top",
+      "sourceText": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin katılımını engelleyen davranış açık.",
+        "actor": "Kerem",
+        "action": "Topu saklaması",
+        "affected": "Nalan",
+        "effect": "Topu bulamayarak oyuna katılamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Topu saklaması. Etki: Topu bulamayarak oyuna katılamaması.",
+      "lockedCriteria": [
+        {
+          "description": "Kerem tarafından yapılan davranışı belirtir: Topu saklaması.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Nalan üzerindeki şu etkiyle ilişkilendirir: Topu bulamayarak oyuna katılamaması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nKerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı.\nSABİT İLİŞKİ:\n{\"actor\":\"Kerem\",\"action\":\"Topu saklaması\",\"affected\":\"Nalan\",\"effect\":\"Topu bulamayarak oyuna katılamaması\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre Kerem ne yapmış ve Nalan nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre Kerem ne yapmış ve Nalan nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.2402007,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-07",
+      "title": "Duyulan Uyarı",
+      "sourceText": "Baran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Uyarının duyulması ve davranış değişimi açıkça bağlantılı.",
+        "actor": "İdil",
+        "action": "Durması için seslenmesi",
+        "affected": "Baran",
+        "effect": "Durup yolunu değiştirerek çukurdan uzak durması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Durması için seslenmesi. Etki: Durup yolunu değiştirerek çukurdan uzak durması.",
+      "lockedCriteria": [
+        {
+          "description": "İdil tarafından yapılan davranışı belirtir: Durması için seslenmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Baran üzerindeki şu etkiyle ilişkilendirir: Durup yolunu değiştirerek çukurdan uzak durması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nBaran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.\nSABİT İLİŞKİ:\n{\"actor\":\"İdil\",\"action\":\"Durması için seslenmesi\",\"affected\":\"Baran\",\"effect\":\"Durup yolunu değiştirerek çukurdan uzak durması\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre İdil ne yapmış ve Baran nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre İdil ne yapmış ve Baran nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.3717341,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "caseId": "ce-08",
+      "title": "Bozulan Köprü",
+      "sourceText": "Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu. Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Kişinin davranışı, nesnenin değişimi üzerinden diğer kişiyi etkiliyor.",
+        "actor": "Ela",
+        "action": "Köprünün ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprüden geçirememesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Köprünün ayağını çekmesi. Etki: Arabasını köprüden geçirememesi.",
+      "lockedCriteria": [
+        {
+          "description": "Ela tarafından yapılan davranışı belirtir: Köprünün ayağını çekmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Deniz üzerindeki şu etkiyle ilişkilendirir: Arabasını köprüden geçirememesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için kısa ve doğal tek soru yaz. Hedef davranış ile başka kişideki etkisini birlikte açıklamaktır. Tercih edilen yapı: \"Metne göre [yapan] ne yapmış ve [etkilenen] nasıl etkilenmiştir?\" Adları gerçek ilişkiden al. En fazla 18 sözcük kullan. Metnin cümlelerini, başlangıç durumunu, yapılan davranışı veya sonucu soruya kopyalama. Olayı özetleme; öğrenci bu bilgileri metinden bulacak. \"Açıklayabilir misiniz?\", \"cevabını yaz\" gibi ek ifadeler kullanma. Soruda yalnız yapan ve etkilenen kişiyi belirt; cevabı açığa çıkarma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nEla ve Deniz oyuncak arabaları için bir köprü kurmuştu. Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi.\nSABİT İLİŞKİ:\n{\"actor\":\"Ela\",\"action\":\"Köprünün ayağını çekmesi\",\"affected\":\"Deniz\",\"effect\":\"Arabasını köprüden geçirememesi\"}",
+      "rawResponse": "{\n  \"question\": \"Metne göre Ela ne yapmış ve Deniz nasıl etkilenmiştir?\"\n  }",
+      "question": "Metne göre Ela ne yapmış ve Deniz nasıl etkilenmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 2.2627859,
+      "assistantReview": {
+        "wordCount": 9,
+        "language": "Kısa; davranışı ve etkiyi birlikte soruyor.",
+        "teacherApproved": false
+      }
+    }
+  ],
+  "finishedAt": "2026-10-14T19:13:17.107Z",
+  "summary": {
+    "total": 8,
+    "withinWordLimit": 8,
+    "assistantLanguageReview": "Sekiz soruda hedef korunmuş, cevap soruya eklenmemiş. İki sözcükte büyük harf düzeltmesi gerekli.",
+    "teacherApproved": false
+  }
+}

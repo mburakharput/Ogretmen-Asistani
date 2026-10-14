@@ -1,0 +1,5 @@
+const fs=require('node:fs'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
+const {sourceSentences,characterEffectExtractionPrompt,characterEffectEvidenceSchema}=require('../app/sinavlar/reading-evidence-records.ts');
+const text=require('../app/sinavlar/prepared-reading-text-data.json').find(t=>t.title==='Karınca ile Güvercin').text;
+(async()=>{const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(90000),body:JSON.stringify({model:'qwen3:4b',stream:false,think:false,format:characterEffectEvidenceSchema,keep_alive:'10m',options:{temperature:0,num_ctx:4096,num_predict:700},prompt:characterEffectExtractionPrompt(sourceSentences(text))})});console.log('HTTP '+r.status);console.log((await r.text()).slice(0,2500));})().catch(e=>{console.error(e.message);process.exitCode=1;});

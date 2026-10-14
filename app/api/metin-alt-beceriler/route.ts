@@ -28,6 +28,7 @@ export async function POST(request:Request){try{
  else if(passage.grade===5)await requireExamPreparation(body.preparation,[skill.outcomeCode]);
  if(passage.grade===5&&typeof body.taskTemplateId!=="string")throw Error("Güncel kurgu seçilmelidir.");
  const task=body.taskTemplateId?generationTask(skill.id,body.taskTemplateId):null;
+ if(body.taskTemplateId==='reviewed-reading:T.O.5.13:b:3')throw Error('Bu kurgu için davranış–etki bağlantısını inceleyip iki soru biçiminden birini seçin.');
  const reason=unavailableReason(skill.id,passage,body.taskTemplateId);if(reason)return NextResponse.json({item:{skillId:skill.id,supported:false,reason}});
  const availableTypes=body.purpose==="reading-bank"?readingQuestionOptions(passage).find(option=>option.skill.id===skill.id&&option.task.template.id===body.taskTemplateId)?.formats||[]:generationTypes(skill.id,body.taskTemplateId);
  if(body.questionType&&!availableTypes.some(t=>t.id===body.questionType))throw Error("Seçilen soru türü bu kurguya uygun değil.");

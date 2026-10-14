@@ -1,0 +1,10 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+const {groundedCharacterEffectItems}=require('../app/sinavlar/grounded-character-effect.ts');
+const text='Ada Efe’ye kalemini verdi. Efe kalemle ödevini tamamladı.';
+const record={actor:'Ada',affected:'Efe',actorPossessive:'Ada’nın',affectedAccusative:'Efe’yi',actionQuote:'Ada Efe’ye kalemini verdi.',effectQuote:'Efe kalemle ödevini tamamladı.',reason:'Kalemle tamamlama.'};
+assert.equal(groundedCharacterEffectItems({reason:'',records:[record]},text,'split-behavior-effect').items.length,1);
+assert.equal(groundedCharacterEffectItems({reason:'',records:[{...record,effectQuote:'Yemekleri daha hızlı yedi.'}]},text,'effect-only').items.length,0);
+assert.equal(groundedCharacterEffectItems({reason:'',records:[{...record,affected:'Ada'}]},text,'effect-only').items.length,0);
+assert.equal(groundedCharacterEffectItems({reason:'',records:[]},text,'effect-only').items.length,0);
+console.log('Kaynakta olmayan sonuç, kendi üzerindeki etki ve boş aday listesi kontrolleri geçti.');

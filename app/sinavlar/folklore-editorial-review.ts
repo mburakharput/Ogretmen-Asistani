@@ -4,7 +4,9 @@ import type {Store} from "./model";
 
 export function canonicalReadingSubtype(subtype?:string){
  const key=subtype?.trim().toLocaleLowerCase("tr");
- return key&&["destan","destansı hikâye","destansı hikaye","destan uyarlaması"].includes(key)?"Destan":subtype;
+ if(key&&["destan","destansı hikâye","destansı hikaye","destan uyarlaması"].includes(key))return "Destan";
+ const aliases:Record<string,string>={"halk fıkrası":"Fıkra","halk masalı varyantı":"Masal","tarihî anekdot anlatısı":"Öykü","halk ninnisi":"Şiir","halk şiirinden seçme dörtlük":"Şiir","bilgilendirici metin":"Makale"};
+ return key&&aliases[key]||subtype;
 }
 export function reviewFolkloreStore(store:Store):Store {
  if(!store.passages)return store;
@@ -13,8 +15,14 @@ export function reviewFolkloreStore(store:Store):Store {
 }
 export function reviewFolkloreTexts(texts:ReadingText[]):ReadingText[]{
  return texts.map(saved=>{
-  const patch=patches.find(p=>p.id===saved.id&&p.previousText===saved.text);
-  const revised=patch?{...saved,text:patch.text,subtype:patch.subtype,preparationNotes:patch.preparationNotes}:saved;
+  let revised=saved;
+  const seen=new Set<string>();
+  while(!seen.has(revised.text)){
+   seen.add(revised.text);
+   const patch=patches.find(p=>p.id===revised.id&&p.previousText===revised.text);
+   if(!patch)break;
+   revised={...revised,text:patch.text,subtype:patch.subtype,...("genre" in patch?{genre:patch.genre as ReadingText["genre"]}:{}),preparationNotes:patch.preparationNotes};
+  }
   const subtype=canonicalReadingSubtype(revised.subtype);
   const result=subtype===revised.subtype?revised:{...revised,subtype};
   return JSON.stringify(result)===JSON.stringify(saved)?saved:result as ReadingText;

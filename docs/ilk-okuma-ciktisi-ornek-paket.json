@@ -1,0 +1,51 @@
+{
+  "outcome": "T.O.5.1",
+  "teacherApproved": false,
+  "scope": "Bu iki soru verilen görev durumunun a/b davranışına kısmi kanıttır; öğrencinin gerçek materyal seçme sürecinin tamamını ölçmez.",
+  "context": "Sonbaharda yaprakların neden renk değiştirdiğini öğrenmek istiyorsun. Aşağıdaki iki basılı metin elinin altında. Beş dakikan var. Birini seçip okuyacaksın. Gerekirse sınıftaki Türkçe sözlüğü kullanabilirsin.",
+  "materials": [
+    {
+      "label": "A",
+      "textId": "maarif-local-text-v1-B001",
+      "title": "Yaprakların Saklı Renkleri",
+      "sourceText": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir."
+    },
+    {
+      "label": "B",
+      "textId": "maarif-local-text-v1-B005",
+      "title": "Gagalar ve Beslenme",
+      "sourceText": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir."
+    }
+  ],
+  "questions": [
+    {
+      "taskId": "reviewed-reading:T.O.5.1:a:1",
+      "question": "Hangi metin okuma amacına uygundur? İçeriğinden bir bilgiyle açıkla.",
+      "answer": "A metni uygundur. Klorofilin azalmasıyla yapraklardaki sarı ve turuncu renklerin görünür olduğunu anlatır. B metni kuşların gagaları ve beslenmesi hakkındadır.",
+      "criteria": [
+        {
+          "criterion": "Yaprakların renk değişimini öğrenme amacıyla A metninin içeriğini ilişkilendirir.",
+          "points": 5
+        },
+        {
+          "criterion": "Metinde bulunan bir bilgiyi uygunluk dayanağı olarak belirtir.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10
+    },
+    {
+      "taskId": "reviewed-reading:T.O.5.1:b:1",
+      "question": "Amacına uygun metni seç. Bir yardımcı kaynağa ihtiyacın varsa belirt.",
+      "answer": "A metni seçilir. Yardımcı kaynak zorunlu değildir; bilinmeyen bir sözcük için erişilebilir sözlük istemek de kabul edilir. Klorofil metinde açıklanmıştır.",
+      "criteria": [
+        {
+          "criterion": "Okuma amacıyla tutarlı olarak A metnini seçer.",
+          "points": 10
+        }
+      ],
+      "maxPoints": 10,
+      "notes": "Yardımcı materyal seçimi burada zorunlu veya ayrı puanlı değildir. Erişilebilir yardım varsa öğrencinin ihtiyacına göre kabul edilir; bu soru yardımcı materyal seçimi davranışının tamamını ölçmez."
+    }
+  ]
+}

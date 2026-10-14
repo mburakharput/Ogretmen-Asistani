@@ -1,0 +1,164 @@
+{
+  "version": "story-relations-teacher-draft-v1",
+  "componentId": "T.O.5.13/b",
+  "status": "teacher-review-pending",
+  "teacherApproved": false,
+  "source": "Bu paket için hazırlanmış özgün öğretim ve sınama metinleri; tarihî veya yayımlanmış olay aktarımı değildir.",
+  "records": [
+    {
+      "taskId": "reviewed-reading:T.O.5.13:b:1",
+      "title": "Yer–olay ilişkisi",
+      "target": "Mekânın bir özelliğinin olayı nasıl etkilediğini metindeki bağlantıyla açıklama.",
+      "positive": {
+        "passageText": "Yağmurdan sonra okul bahçesindeki kısa yol çamurla kaplandı. Ece topunu almak için bu yola girdi. Ayakkabıları çamura batınca ilerleyemedi. Geri dönüp taş döşeli yoldan dolaşarak topuna ulaştı.",
+        "question": "Çamurlu yol, Ece’nin topuna ulaşmasını nasıl etkilemiştir?",
+        "answer": "Çamurda ilerleyemediği için geri dönüp taş döşeli yoldan dolaşması gerekmiştir.",
+        "acceptedAnswers": ["Ayakkabıları çamura batınca kısa yoldan gidememiş, başka yolu kullanmıştır.", "Çamur yürüyüşünü engellediği için topuna taşlı yoldan dolaşarak ulaşmıştır."],
+        "evidence": ["Ayakkabıları çamura batınca ilerleyemedi.", "Geri dönüp taş döşeli yoldan dolaşarak topuna ulaştı."],
+        "maxPoints": 10,
+        "scoringCriteria": [{"criterion": "Çamurun Ece’nin ilerlemesini engellediğini belirtme.", "points": 5}, {"criterion": "İlerleyemediği için başka yoldan dolaşması gerektiğini açıklama.", "points": 5}],
+        "answerExamples": [
+          {"answer": "Çamurda yürüyemedi, bu yüzden taşlı yoldan dolaştı.", "classification": "full", "points": 10, "reason": "Mekân özelliğinin engelini ve bunun yol değişimine etkisini birlikte açıklıyor."},
+          {"answer": "Ayakkabıları çamura battığı için ilerleyemedi.", "classification": "partial", "points": 5, "reason": "Engeli açıklıyor; topuna ulaşmak için dolaşmasını belirtmiyor."},
+          {"answer": "Okul bahçesinde top vardı.", "classification": "incorrect", "points": 0, "reason": "Mekân ve nesne adı var; mekânın olaya etkisi yok."},
+          {"answer": "Çamurda top kaybolduğu için eve gitti.", "classification": "incorrect", "points": 0, "reason": "Metinde olmayan kaybolma ve eve dönüş ekliyor."}
+        ]
+      },
+      "negative": {
+        "passageText": "Ece okul bahçesine girdi. Taş döşeli yolun yanında topunu gördü. Topunu alıp arkadaşlarının yanına gitti.",
+        "expectedSupported": false,
+        "reason": "Yol yalnız konum bilgisi; özelliği Ece’nin davranışını veya olayı etkilemiyor.",
+        "invalidQuestion": "Taş döşeli yol Ece’nin topuna ulaşmasını neden zorlaştırmıştır?",
+        "whyInvalid": "Zorluk ve mekân etkisi uydurulmuş."
+      },
+      "evaluation": [
+        {"id": "place-positive", "passageText": "Deren kitaplarını odasına taşımak istedi. Koridorun ışığı sönüktü; karanlıkta basamağı göremedi. Kitapları yere bırakıp lambayı açtı, sonra odasına geçti.", "expectedSupported": true, "expectedRelation": "Karanlık koridor basamağı görmesini engellediği için önce ışığı açması gerekti.", "evidence": ["karanlıkta basamağı göremedi.", "Kitapları yere bırakıp lambayı açtı, sonra odasına geçti."]},
+        {"id": "place-negative", "passageText": "Deren aydınlık koridordan odasına geçti. Kitaplarını masaya koyup pencerenin önünde oturdu.", "expectedSupported": false, "expectedRelation": "Aydınlık olma, bir seçim veya olayın nedeni olarak verilmemiş.", "evidence": []}
+      ]
+    },
+    {
+      "taskId": "reviewed-reading:T.O.5.13:b:2",
+      "title": "Kahramanın davranışı–sonuç ilişkisi",
+      "target": "Bir kahramanın davranışının doğurduğu sonucu metindeki etki üzerinden açıklama.",
+      "positive": {
+        "passageText": "Mert masayı açık pencerenin hemen önüne koydu. Esen rüzgâr masanın üzerindeki kâğıtları yere savurdu. Mert kâğıtları toplayıp masayı pencerenin uzağına çekti. Bu kez kâğıtlar rüzgârdan etkilenmeden yerinde kaldı.",
+        "question": "Mert’in masayı açık pencerenin önüne koyması, kâğıtları nasıl etkilemiştir?",
+        "answer": "Kâğıtlar açık pencereden esen rüzgâra maruz kalıp masadan yere savrulmuştur.",
+        "acceptedAnswers": ["Masa pencerenin önünde olduğu için rüzgâr kâğıtları yere uçurmuştur.", "Pencereden gelen rüzgâr masadaki kâğıtlara ulaşıp onları yere savurmuştur."],
+        "evidence": ["Mert masayı açık pencerenin hemen önüne koydu.", "Esen rüzgâr masanın üzerindeki kâğıtları yere savurdu."],
+        "maxPoints": 10,
+        "scoringCriteria": [{"criterion": "Masanın yerini kâğıtların pencereden gelen rüzgâra maruz kalmasıyla ilişkilendirme.", "points": 5}, {"criterion": "Bu rüzgârın kâğıtları yere savurduğunu belirtme.", "points": 5}],
+        "answerExamples": [
+          {"answer": "Pencerenin önündeki masaya rüzgâr geldiği için kâğıtlar yere uçtu.", "classification": "full", "points": 10, "reason": "Yerleştirme davranışı, etken ve sonuç arasında bağ kuruyor."},
+          {"answer": "Pencereden esen rüzgâr kâğıtlara ulaştı.", "classification": "partial", "points": 5, "reason": "Davranışın kâğıtları rüzgâra açık bırakmasını açıklıyor; yere savrulma sonucunu söylemiyor."},
+          {"answer": "Mert masayı pencereye koydu.", "classification": "incorrect", "points": 0, "reason": "Soru kökündeki davranışı tekrarlıyor; etkisini açıklamıyor."},
+          {"answer": "Mert kâğıtları yırtıp yere attı.", "classification": "incorrect", "points": 0, "reason": "Başka bir davranış ve mekanizma uyduruyor."}
+        ]
+      },
+      "negative": {
+        "passageText": "Mert masayı pencerenin önüne koydu. Bir süre sonra zil çaldı. Mert çantasını alıp sınıftan çıktı.",
+        "expectedSupported": false,
+        "reason": "Masayı koyma davranışı ile zilin çalması arasında etki bağı yok; yalnız sıralama var.",
+        "invalidQuestion": "Mert’in masayı pencereye koyması zilin çalmasını nasıl sağlamıştır?",
+        "whyInvalid": "Ardışık olayları nedensel ilişki gibi gösteriyor."
+      },
+      "evaluation": [
+        {"id": "behavior-positive", "passageText": "Bora çantasının fermuarını kapatmadan koştu. Çanta sallanınca içindeki boya kalemleri yere döküldü. Bora durup kalemleri topladı.", "expectedSupported": true, "expectedRelation": "Çantayı açık bırakıp koşması kalemlerin sallanan çantadan dökülmesine yol açtı.", "evidence": ["Bora çantasının fermuarını kapatmadan koştu.", "Çanta sallanınca içindeki boya kalemleri yere döküldü."]},
+        {"id": "behavior-negative", "passageText": "Bora çantasının fermuarını kapattı. O sırada sokaktaki otobüs hareket etti.", "expectedSupported": false, "expectedRelation": "Fermuarı kapatmanın otobüsün hareketine etkisi verilmemiş.", "evidence": []}
+      ]
+    },
+    {
+      "taskId": "reviewed-reading:T.O.5.13:b:3",
+      "title": "Bir kahramanın diğerine etkisi",
+      "target": "Bir kahramanın davranışının başka bir kahramanın durumunu nasıl değiştirdiğini açıklama.",
+      "positive": {
+        "passageText": "Lina sınıf kapısının önünde anahtarını düşürdü. Anahtar olmadan kilitli kapıyı açamıyordu. Can anahtarı yerde bulup Lina’ya verdi. Lina anahtarla kapıyı açarak sınıfa girdi.",
+        "question": "Can’ın davranışı, Lina’nın sınıfa girmesini nasıl sağlamıştır?",
+        "answer": "Can düşen anahtarı Lina’ya verdiği için Lina kilitli kapıyı açıp sınıfa girebilmiştir.",
+        "acceptedAnswers": ["Can’ın bulup verdiği anahtarla Lina kapıyı açabilmiştir.", "Anahtarına yeniden kavuşması Lina’nın kilitli kapıyı açarak içeri girmesini sağlamıştır."],
+        "evidence": ["Can anahtarı yerde bulup Lina’ya verdi.", "Lina anahtarla kapıyı açarak sınıfa girdi."],
+        "maxPoints": 10,
+        "scoringCriteria": [{"criterion": "Can’ın bulduğu anahtarı Lina’ya verdiğini belirtme.", "points": 5}, {"criterion": "Bu anahtar sayesinde Lina’nın kilitli kapıyı açıp içeri girebildiğini açıklama.", "points": 5}],
+        "answerExamples": [
+          {"answer": "Can anahtarı geri verdi; Lina da onunla kapıyı açtı.", "classification": "full", "points": 10, "reason": "Yardım davranışı ve diğer kişinin yapabildiği iş birlikte açıklanıyor."},
+          {"answer": "Can anahtarı Lina’ya verdi.", "classification": "partial", "points": 5, "reason": "Yardım davranışı doğru; kapıyı açabilme bağlantısı eksik."},
+          {"answer": "Can iyi bir arkadaştır.", "classification": "incorrect", "points": 0, "reason": "Genel karakter yargısı; somut etki zinciri yok."},
+          {"answer": "Can kapıyı kırarak Lina’yı içeri aldı.", "classification": "incorrect", "points": 0, "reason": "Metindeki anahtarla açma yerine uydurma kurtarma ekliyor."}
+        ]
+      },
+      "negative": {
+        "passageText": "Lina sınıfa girdi ve defterini açtı. Can bahçede arkadaşlarıyla oyun oynuyordu.",
+        "expectedSupported": false,
+        "reason": "İki kişinin bulunması birbirlerini etkilediklerini göstermez.",
+        "invalidQuestion": "Can, Lina’nın defterini açmasına nasıl yardım etmiştir?",
+        "whyInvalid": "Kişiler arasında metinde bulunmayan yardım ilişkisi kuruluyor."
+      },
+      "evaluation": [
+        {"id": "other-person-positive", "passageText": "Sena yüksek raftaki kitabı alamıyordu. Ali kitabı raftan indirip ona verdi. Sena aradığı sayfayı açıp okumaya başladı.", "expectedSupported": true, "expectedRelation": "Ali kitabı indirip verince Sena erişemediği kitabı okuyabildi.", "evidence": ["Ali kitabı raftan indirip ona verdi.", "Sena aradığı sayfayı açıp okumaya başladı."]},
+        {"id": "other-person-negative", "passageText": "Sena masadaki kitabını okudu. Ali başka bir odada resim çizdi.", "expectedSupported": false, "expectedRelation": "İki kişinin işleri arasında etki gösterilmemiş.", "evidence": []}
+      ]
+    },
+    {
+      "taskId": "reviewed-reading:T.O.5.13:b:4",
+      "title": "Zaman–davranış ilişkisi",
+      "target": "Zamanın veya o zamana özgü koşulun kahramanın davranışını neden değiştirdiğini açıklama.",
+      "positive": {
+        "passageText": "Arda öğle sıcağında fidanını suladı. Suladığı toprağın akşama kadar kuruduğunu gördü. Ertesi gün suyun hemen kurumaması için akşam hava serinleyince suladı. Ertesi sabah toprak hâlâ nemliydi.",
+        "question": "Arda sulama zamanını neden akşama değiştirmiştir?",
+        "answer": "Öğle sıcağında toprağın çabuk kuruduğunu gördüğü için suyun hemen kurumaması amacıyla akşam serinliğinde sulamıştır.",
+        "acceptedAnswers": ["Gündüz suladığı toprak kuruduğu için akşam serinliğini bekleyerek sulamıştır.", "Öğlen suladığında toprak akşama kadar kuruduğundan ertesi gün akşam sulamayı seçmiştir."],
+        "evidence": ["Suladığı toprağın akşama kadar kuruduğunu gördü.", "Ertesi gün suyun hemen kurumaması için akşam hava serinleyince suladı."],
+        "maxPoints": 10,
+        "scoringCriteria": [{"criterion": "Öğle sıcağında sulanan toprağın kurumasını neden olarak belirtme.", "points": 5}, {"criterion": "Bu gözlemi suyun hemen kurumaması için akşam serinliğinde sulama seçimine bağlama.", "points": 5}],
+        "answerExamples": [
+          {"answer": "Öğlen sulayınca toprak kuruduğu için ertesi gün akşam suladı.", "classification": "full", "points": 10, "reason": "Gözlenen zaman koşulu ile sulama seçimi arasında bağ kuruyor."},
+          {"answer": "Öğlen suladığı toprak akşama kadar kurumuştu.", "classification": "partial", "points": 5, "reason": "Nedeni doğru belirtiyor; bu nedenle akşam sulamayı seçtiği bağlantısını açıklamıyor."},
+          {"answer": "Ertesi gün akşam suladı.", "classification": "incorrect", "points": 0, "reason": "Yalnız zamanı tekrarlıyor; zamanın davranışa etkisini açıklamıyor."},
+          {"answer": "Gündüz okulda olduğu için yalnız akşam boştu.", "classification": "incorrect", "points": 0, "reason": "Okul ve boş zaman nedeni metinde bulunmuyor."}
+        ]
+      },
+      "negative": {
+        "passageText": "Arda sabah bahçeye çıktı. Bir süre sonra fidanını suladı. Ardından odasına döndü.",
+        "expectedSupported": false,
+        "reason": "Sabah, bir süre sonra ve ardından olay sırasını gösteriyor; sulama seçiminin nedeni değiller.",
+        "invalidQuestion": "Arda neden geceyi bekleyip fidanını sulamıştır?",
+        "whyInvalid": "Gece metinde yok; zamanın davranışı değiştirdiğine ilişkin kanıt da yok."
+      },
+      "evaluation": [
+        {"id": "time-positive", "passageText": "Kütüphanede öğleden sonra boş masa kalmıyordu. Bunu gören İpek ertesi gün çalışmak için sabah gitti. Boş bir masaya oturup kitabını açtı.", "expectedSupported": true, "expectedRelation": "Öğleden sonra yer kalmaması çalışma için sabah gitme seçimini doğurdu.", "evidence": ["Kütüphanede öğleden sonra boş masa kalmıyordu.", "Bunu gören İpek ertesi gün çalışmak için sabah gitti."]},
+        {"id": "time-negative", "passageText": "İpek sabah kütüphaneye gitti. Bir süre sonra arkadaşını gördü ve ona el salladı.", "expectedSupported": false, "expectedRelation": "Sabah ve bir süre sonra sıralama veriyor; el sallamanın nedeni zaman değil arkadaşını görmesi.", "evidence": []}
+      ]
+    },
+    {
+      "taskId": "reviewed-reading:T.O.5.13:b:5",
+      "title": "Olaylar arasındaki ilerletici bağlantı",
+      "target": "Bir olayın sonraki olayı nasıl mümkün kıldığını açıklama; yalnız sıralama yeterli değildir.",
+      "positive": {
+        "passageText": "Duru eski kutuları kesip kitaplık için etiketler yaptı. Etiketlere masal, şiir ve öykü yazdı. Her etiketi ayrı bir rafa yapıştırıp kitapları türlerine göre bu raflara yerleştirdi. Artık bir masal kitabı aradığında etiket sayesinde hangi rafa bakacağını biliyordu.",
+        "question": "Duru’nun etiket hazırlaması, aradığı kitabı bulmasını nasıl kolaylaştırmıştır?",
+        "answer": "Etiketler raflardaki kitap türlerini gösterdiği için aradığı kitabın hangi rafta olduğunu bilmiştir.",
+        "acceptedAnswers": ["Rafları türlere göre etiketleyince masal kitabı için hangi rafa bakacağını anlamıştır.", "Etiketler, kitapları türlerine göre yerleştirip aradığını doğru rafta aramasına yardımcı olmuştur."],
+        "evidence": ["Her etiketi ayrı bir rafa yapıştırıp kitapları türlerine göre bu raflara yerleştirdi.", "Artık bir masal kitabı aradığında etiket sayesinde hangi rafa bakacağını biliyordu."],
+        "maxPoints": 10,
+        "scoringCriteria": [{"criterion": "Etiketlerin raflardaki kitap türünü gösterdiğini belirtme.", "points": 5}, {"criterion": "Bu bilginin aranan kitap için doğru rafı bulmayı sağladığını açıklama.", "points": 5}],
+        "answerExamples": [
+          {"answer": "Etikette kitap türü yazdığı için aradığı masalın rafını biliyordu.", "classification": "full", "points": 10, "reason": "Hazırlanan ürünün sonraki aramaya nasıl olanak sağladığını açıklıyor."},
+          {"answer": "Etiketler raflardaki kitapların türlerini gösteriyordu.", "classification": "partial", "points": 5, "reason": "Etiketin işlevi doğru; bunun doğru rafı seçmeye katkısı belirtilmiyor."},
+          {"answer": "Önce etiket yaptı, sonra kitap aradı.", "classification": "incorrect", "points": 0, "reason": "Sıra var; olanak sağlayan bağlantı yok."},
+          {"answer": "Kutuları satıp yeni kitap aldı.", "classification": "incorrect", "points": 0, "reason": "Satış ve yeni kitap alımı metinde bulunmuyor."}
+        ]
+      },
+      "negative": {
+        "passageText": "Duru kutulardan renkli kartlar yaptı. Akşam radyodan bir şarkı dinledi. Ertesi gün bahçedeki ağaca baktı.",
+        "expectedSupported": false,
+        "reason": "Kart yapma, şarkı dinleme ve ağaca bakma arasında ilerletici etki verilmemiş.",
+        "invalidQuestion": "Kart yapması, Duru’nun şarkıyı dinlemesini nasıl sağlamıştır?",
+        "whyInvalid": "Ardışık olaylar arasında metinde olmayan olanak bağı kuruluyor."
+      },
+      "evaluation": [
+        {"id": "event-positive", "passageText": "Nehir okul şenliğinde yaptığı ayraçları sattı. Kazandığı parayla renkli karton aldı. Bu kartonlarla yeni ayraçlar hazırladı.", "expectedSupported": true, "expectedRelation": "Satıştan gelen para karton almayı, karton da yeni ayraç yapmayı mümkün kıldı.", "evidence": ["Kazandığı parayla renkli karton aldı.", "Bu kartonlarla yeni ayraçlar hazırladı."]},
+        {"id": "event-negative", "passageText": "Nehir sabah bir ayraç yaptı. Öğleden sonra pencereden bir kuş gördü.", "expectedSupported": false, "expectedRelation": "Ayraç yapmak ile kuş görmek arasında metne dayalı bir etki bağı yok.", "evidence": []}
+      ]
+    }
+  ]
+}

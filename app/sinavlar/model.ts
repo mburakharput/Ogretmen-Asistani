@@ -31,6 +31,7 @@ export type Question = {
   pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
   generationReview?: GenerationReview;
   generationModel?: string;
+  characterEffect?: {record:import('./reading-evidence-records').CharacterEffectEvidence;forms:import('./character-effect-questions').CharacterEffectForms;mode:import('./character-effect-questions').CharacterEffectQuestionMode;sourceText:string;relationChecked:boolean};
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
   text: string;

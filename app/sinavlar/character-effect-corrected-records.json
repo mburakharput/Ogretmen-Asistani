@@ -1,0 +1,370 @@
+{
+  "version": "character-effect-corrected-v1",
+  "taskId": "reviewed-reading:T.O.5.13:b:3",
+  "records": [
+    {
+      "caseId": "ce-01",
+      "title": "Merdivendeki Kutu",
+      "sourceText": "Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu. Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin yardımının taşıma üzerindeki etkisi açık.",
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutup taşıması",
+        "affected": "Dilan",
+        "effect": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-02",
+      "title": "Sökülen Düğme",
+      "sourceText": "Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Onarım, diğer kişinin yapamadığı işi mümkün kılıyor.",
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikmesi",
+        "affected": "Yağız",
+        "effect": "Önlüğünü ilikleyebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-03",
+      "title": "Yol Tarifi",
+      "sourceText": "Melis köyde kütüphanenin yolunu bulamamıştı. Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. Melis tarif edilen yolu izleyip kütüphaneye ulaştı.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Verilen tarifin izlenmesiyle ulaşma bağlantısı kurulmuş.",
+        "actor": "Fırıncı",
+        "action": "Yolu göstermesi",
+        "affected": "Melis",
+        "effect": "Kütüphaneye ulaşması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-04",
+      "title": "Islanan Resim",
+      "sourceText": "Onur masadaki su bardağını devirdi. Su, Buse’nin resminin üzerine döküldü. Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Zarar veren davranış da bir kahramanın diğerine etkisidir.",
+        "actor": "Onur",
+        "action": "Su bardağını devirmesi",
+        "affected": "Buse",
+        "effect": "Resminin ıslanıp çizgisinin dağılması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-05",
+      "title": "Açılan Geçit",
+      "sourceText": "Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Engelin kaldırılması ile diğer kişinin ilerlemesi bağlı.",
+        "actor": "Bahçıvan",
+        "action": "Kasaları kaldırması",
+        "affected": "Selda",
+        "effect": "Engellenen geçitten geçebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-06",
+      "title": "Saklanan Top",
+      "sourceText": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin katılımını engelleyen davranış açık.",
+        "actor": "Kerem",
+        "action": "Topu saklaması",
+        "affected": "Nalan",
+        "effect": "Topu bulamayarak oyuna katılamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-07",
+      "title": "Duyulan Uyarı",
+      "sourceText": "Baran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Uyarının duyulması ve davranış değişimi açıkça bağlantılı.",
+        "actor": "İdil",
+        "action": "Durması için seslenmesi",
+        "affected": "Baran",
+        "effect": "Durup yolunu değiştirerek çukurdan uzak durması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-08",
+      "title": "Bozulan Köprü",
+      "sourceText": "Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu. Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi.",
+      "record": {
+        "decision": "candidate",
+        "reason": "Kişinin davranışı, nesnenin değişimi üzerinden diğer kişiyi etkiliyor.",
+        "actor": "Ela",
+        "action": "Köprünün ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprüden geçirememesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-09",
+      "title": "İki Ayrı İş",
+      "sourceText": "Aslı mutfakta salata hazırladı. Erdem balkonda kitabını okudu.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işleri arasında etki bağı belirtilmiyor.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-10",
+      "title": "Defter ve Telefon",
+      "sourceText": "Ömer defterini çantasına koydu. Bir süre sonra Eylül’ün telefonu çaldı.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Ardışıklık, Ömer’in davranışının Eylül’ü etkilediğini göstermez.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-11",
+      "title": "Kendi Kalemi",
+      "sourceText": "Rana kalemini açtı ve ödevini yazdı. Sınıfın başka bir köşesinde bir öğrenci oturuyordu.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Rana’nın davranışı kendi işiyle ilgili; diğer öğrenci üzerinde etki yok.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-12",
+      "title": "Gerçekleşmeyen Yardım",
+      "sourceText": "Ulaş, Defne’nin düşürdüğü eldiveni almak istedi. Eldivene ulaşamadı. Defne eldivenini kendisi alıp cebine koydu.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Yardım niyeti sonuçlanmamış; Defne eldivenini kendi alıyor.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-13",
+      "title": "Yalnız Düşünce",
+      "sourceText": "Nazlı, arkadaşına bahçedeki çiçeği göstermeyi düşündü. Arkadaşı bahçeye gelmeden eve döndü.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Düşünce davranışa dönüşmemiş; diğer kişi etkilenmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-14",
+      "title": "Aynı Odada",
+      "sourceText": "Murat pencerenin yanında resim çizdi. Ceren masada yapbozunu tamamladı. İkisi aynı odadaydı.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Aynı mekânda bulunmaları kişiler arasında etki kanıtı değil.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-15",
+      "title": "Duyulmayan Çağrı",
+      "sourceText": "Fatih, bahçenin öte ucundaki arkadaşına seslendi. Arkadaşı sesi duymadı ve yaptığı işe devam etti.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Çağrının diğer kişinin davranışını değiştirdiği gösterilmiyor. Tepkisizlik, gerçekleşmiş yardım gibi sunulamaz.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-16",
+      "title": "Kitaptaki Kişiler",
+      "sourceText": "Sude kitabında Arif ve Dilek adlarını gördü. Bu sayfada iki kişinin özellikleri sıralanıyordu; bir olay anlatılmıyordu.",
+      "record": {
+        "decision": "unsupported",
+        "reason": "Kişi adları ve özellikleri etki zinciri oluşturmuyor.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-17",
+      "title": "Mektuptan Sonra",
+      "sourceText": "İlker, kuzenine bir mektup gönderdi. Bir hafta sonra kuzeni şehir dışına taşındı.",
+      "record": {
+        "decision": "review",
+        "reason": "Taşınmanın mektuptan kaynaklandığı belirtilmemiş; iki olayın bağlantısı dışarıdan tamamlanmamalı.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-18",
+      "title": "Gülümseme",
+      "sourceText": "Gizem arkadaşına bir resim uzattı. O sırada pencereden bir kuş geçti. Arkadaşı gülümsedi.",
+      "record": {
+        "decision": "review",
+        "reason": "Gülümsemenin resimden mi kuştan mı kaynaklandığı belirlenemiyor.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-19",
+      "title": "İki Yardım",
+      "sourceText": "Tuna, Sevgi’ye bir yağmurluk verdi. Sevgi’nin ablası da onu arabayla eve götürdü. Sevgi eve vardığında giysileri kuruydu.",
+      "record": {
+        "decision": "review",
+        "reason": "Kuru kalmanın hangi yardımla ne ölçüde sağlandığı ayrıştırılmamış; yalnız yağmurluğu kesin neden yapmak doğru olmaz.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    },
+    {
+      "caseId": "ce-20",
+      "title": "İşaret",
+      "sourceText": "Nehir uzaktaki arkadaşına eliyle bir işaret yaptı. Arkadaşı bir süre sonra yürümeye başladı.",
+      "record": {
+        "decision": "review",
+        "reason": "İşaretin anlamı, görülüp görülmediği ve yürümeye etkisi belirtilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "origin": "assistant-corrected"
+    }
+  ]
+}

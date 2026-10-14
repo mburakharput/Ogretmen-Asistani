@@ -1,0 +1,1092 @@
+{
+  "version": "bank-language-review-2026-10-14",
+  "coverage": "Hazırlanmış havuzun etkin, tekil metin sürümleri. Kullanıcının başlık değişiklikleri korunur.",
+  "texts": [
+    {
+      "id": "maarif-local-text-v1-B001",
+      "title": "Yaprakların Saklı Renkleri",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 122,
+      "afterWords": 92,
+      "decision": "Düzenlendi",
+      "note": "Tekrarlanan bilimsel açıklama ve öğretici kapanış kısaltıldı; klorofil, mevsim ve renk ilişkisi korundu.",
+      "vocabulary": [
+        "klorofil",
+        "belirgin",
+        "ton",
+        "koşul",
+        "ayrılmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B002",
+      "title": "Keçilerin Geniş Görüşü",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 128,
+      "afterWords": 79,
+      "decision": "Düzenlendi",
+      "note": "Aynı yararı tekrarlayan paragraf ve soyut kapanış çıkarıldı; göz biçimi ve işlevi korundu.",
+      "vocabulary": [
+        "yatay",
+        "algılamak",
+        "arazi",
+        "avantaj",
+        "yansıma",
+        "net"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B003",
+      "title": "Kovandaki Haberleşme",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 127,
+      "afterWords": 89,
+      "decision": "Düzenlendi",
+      "note": "Resmî açıklamalar sadeleştirildi; uzaklığa göre dans ve koku bilgisi korundu.",
+      "vocabulary": [
+        "kovan",
+        "petek",
+        "kaynak",
+        "doğrultu",
+        "ipucu",
+        "yönelmek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O001",
+      "title": "Aslan ile Fare",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 124,
+      "afterWords": 84,
+      "decision": "Düzenlendi",
+      "note": "Mesafeli anlatım konuşmayla doğallaştırıldı; iki yardım olayı korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "pençe",
+        "titremek",
+        "çırpınmak",
+        "kükremek",
+        "kemirmek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O002",
+      "title": "Karga ile Testi",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 131,
+      "afterWords": 73,
+      "decision": "Düzenlendi",
+      "note": "Rapor dili kaldırıldı; suyun yükselmesi olay içinde gösterildi. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "testi",
+        "konmak",
+        "gaga",
+        "yudum",
+        "susuzluk"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O003",
+      "title": "Rüzgâr ile Güneş",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 103,
+      "afterWords": 68,
+      "decision": "Düzenlendi",
+      "note": "Yarış koşulu diyalogla verildi; iki karşıt etki hareketlerle anlatıldı. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "pelerin",
+        "sımsıkı",
+        "giysi",
+        "gevşetmek",
+        "bunalmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O004",
+      "title": "Tilki ile Turna",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 86,
+      "afterWords": 80,
+      "decision": "Düzenlendi",
+      "note": "Resmî karşılaştırma kısa hareket cümlelerine çevrildi; iki sofranın etkileri korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "sığ",
+        "gaga",
+        "sofra",
+        "sığmak",
+        "lokma"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O005",
+      "title": "Bir Demet Dal",
+      "genre": "story",
+      "subtype": "Öykü",
+      "beforeWords": 101,
+      "afterWords": 73,
+      "decision": "Düzenlendi",
+      "note": "Deneyin tekrarları çıkarıldı; babanın öykü içindeki sözü korunup anlatıcının açıklaması kısaltıldı.",
+      "vocabulary": [
+        "demet",
+        "bağ",
+        "uzlaştırmak",
+        "uğraşmak",
+        "çözmek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O006",
+      "title": "Sihirli Tencere",
+      "genre": "story",
+      "subtype": "Masal",
+      "beforeWords": 125,
+      "afterWords": 125,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "taşmak",
+        "sürdürmek",
+        "karşılaşmak",
+        "hazırlanmak",
+        "son",
+        "durdurmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B004",
+      "title": "Elma Dilimlerinin Değişen Rengi",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 138,
+      "afterWords": 79,
+      "decision": "Düzenlendi",
+      "note": "Aynı süreç tekrar edilmedi; açık tanım ve iki yöntemin farkı korundu.",
+      "vocabulary": [
+        "oksijen",
+        "temas",
+        "doku",
+        "tepkime",
+        "enzim",
+        "etkinlik"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B005",
+      "title": "Gagalar ve Beslenme",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 144,
+      "afterWords": 83,
+      "decision": "Düzenlendi",
+      "note": "Öğrenciye ne düşünmesi gerektiğini söyleyen kapanış çıkarıldı; biçim–işlev karşılaştırması korundu.",
+      "vocabulary": [
+        "malzeme",
+        "besin",
+        "elverişli",
+        "engel",
+        "biçim",
+        "kabuk"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O007",
+      "title": "Tavşan ile Kaplumbağa",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 109,
+      "afterWords": 72,
+      "decision": "Düzenlendi",
+      "note": "Açıklayıcı cümleler hareketlerle anlatıldı; yarışın olay sırası korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "bitiş",
+        "uzanmak",
+        "ilerlemek",
+        "fırlamak",
+        "yarış"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O008",
+      "title": "Meşe ile Sazlar",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 82,
+      "afterWords": 59,
+      "decision": "Düzenlendi",
+      "note": "Karşı koyma açıklamaları konuşma diliyle verildi; karşıt durum olay içinde gösterildi. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "meşe",
+        "saz",
+        "devrilmek",
+        "kıyı",
+        "doğrulmak",
+        "gövde"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O009",
+      "title": "Doğuran Kazan",
+      "genre": "story",
+      "subtype": "Fıkra",
+      "beforeWords": 102,
+      "afterWords": 102,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "kazan",
+        "tencere",
+        "ödünç",
+        "öfkelenmek",
+        "itiraz",
+        "inanmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O010",
+      "title": "Boyanacak Çit",
+      "genre": "story",
+      "subtype": "Roman",
+      "beforeWords": 129,
+      "afterWords": 93,
+      "decision": "Düzenlendi",
+      "note": "Sondaki yorum çıkarıldı; Tom’un davranışı, Ben’in değişen isteği ve sonuç korundu.",
+      "vocabulary": [
+        "çit",
+        "heves",
+        "özen",
+        "teklif",
+        "isteksiz",
+        "darbe"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B006",
+      "title": "Bir Gözlemin Hatırası",
+      "genre": "story",
+      "subtype": "Anı",
+      "beforeWords": 125,
+      "afterWords": 83,
+      "decision": "Düzenlendi",
+      "note": "Anının birinci kişisi ve öğretmenin etkisi korundu; soyut öz değerlendirme kısaltıldı.",
+      "vocabulary": [
+        "gözlem",
+        "nemli",
+        "keşif",
+        "küçümsemek",
+        "heves",
+        "bulgu"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B007",
+      "title": "Adanın İki Yüzü",
+      "genre": "information",
+      "subtype": "Gezi yazısı",
+      "beforeWords": 135,
+      "afterWords": 97,
+      "decision": "Düzenlendi",
+      "note": "Gezi yazısının gözlem dili doğallaştırıldı; iki görünüm korunup öğretici sonuç kaldırıldı.",
+      "vocabulary": [
+        "çıplak",
+        "kurak",
+        "arazi",
+        "seyrek",
+        "vadi",
+        "kalıntı"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B008",
+      "title": "Cahit Arf’ın Bilim Yolculuğu",
+      "genre": "information",
+      "subtype": "Biyografi",
+      "beforeWords": 120,
+      "afterWords": 69,
+      "decision": "Düzenlendi",
+      "note": "Biyografik sıra korundu; öğretim ve araştırmayı tekrar eden soyut kapanış çıkarıldı.",
+      "vocabulary": [
+        "özgün",
+        "kavram",
+        "kurum",
+        "yükseköğrenim",
+        "araştırma",
+        "emekli"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B009",
+      "title": "Kitap Değişim Günü",
+      "genre": "information",
+      "subtype": "Duyuru",
+      "beforeWords": 111,
+      "afterWords": 82,
+      "decision": "Düzenlendi",
+      "note": "Edilgen duyuru dili doğallaştırıldı; tarih, yer, katılım ve paylaşım kuralı korundu.",
+      "vocabulary": [
+        "etkinlik",
+        "kişisel",
+        "tanıtım",
+        "öneri",
+        "temsilci",
+        "paylaşım"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B010",
+      "title": "Tohum Gözlem Defteri",
+      "genre": "information",
+      "subtype": "Yönerge",
+      "beforeWords": 125,
+      "afterWords": 92,
+      "decision": "Düzenlendi",
+      "note": "Yönergeler kısaltıldı; işlem sırası ve gözlem–tahmin ayrımı korundu.",
+      "vocabulary": [
+        "gözlem",
+        "ekim",
+        "kayıt",
+        "tahmin",
+        "olası",
+        "belirgin"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B011",
+      "title": "Kütüphane Ziyareti İçin E-posta",
+      "genre": "information",
+      "subtype": "E-posta",
+      "beforeWords": 120,
+      "afterWords": 83,
+      "decision": "Düzenlendi",
+      "note": "E-posta düzeni görünür kılındı; nezaket korunup bürokratik cümleler kısaltıldı.",
+      "vocabulary": [
+        "ziyaret",
+        "katalog",
+        "tanıtım",
+        "yaklaşık",
+        "belge",
+        "hazırlık"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B012",
+      "title": "Arkadaşıma Kitap Mektubu",
+      "genre": "information",
+      "subtype": "Mektup",
+      "beforeWords": 126,
+      "afterWords": 80,
+      "decision": "Düzenlendi",
+      "note": "Arkadaş mektubu doğal hâle getirildi; öneri, tahmin ve kapanış korundu.",
+      "vocabulary": [
+        "kasaba",
+        "ayrıntı",
+        "karşılaştırmak",
+        "tahmin",
+        "keşfetmek",
+        "önermek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-S001",
+      "title": "İncecikten Bir Kar Yağar — Seçme Dörtlükler",
+      "genre": "poem",
+      "subtype": "Şiir",
+      "beforeWords": 29,
+      "afterWords": 29,
+      "decision": "Korundu",
+      "note": "Şiirin dizeleri, ritmi ve özgün söyleyişi korundu; seçme bölüm zaten kısa.",
+      "vocabulary": [
+        "tozmak",
+        "gönül",
+        "nakışlı",
+        "balaban",
+        "kokuşlu"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-S002",
+      "title": "Ala Geyik — Başlangıç Bölümü",
+      "genre": "poem",
+      "subtype": "Şiir",
+      "beforeWords": 39,
+      "afterWords": 39,
+      "decision": "Korundu",
+      "note": "Şiirin dizeleri, ritmi ve özgün söyleyişi korundu; seçme bölüm zaten kısa.",
+      "vocabulary": [
+        "ala",
+        "kapmak",
+        "şaşırmak",
+        "aşırmak",
+        "iz",
+        "akdoğan"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O011",
+      "title": "Ergenekon’dan Çıkış",
+      "genre": "story",
+      "subtype": "Destan",
+      "beforeWords": 100,
+      "afterWords": 100,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "vadi",
+        "otlak",
+        "sürü",
+        "geçit",
+        "körük",
+        "harlamak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O012",
+      "title": "Oğuz Kağan’ın Kurultayı",
+      "genre": "story",
+      "subtype": "Destan",
+      "beforeWords": 83,
+      "afterWords": 68,
+      "decision": "Düzenlendi",
+      "note": "Destan anlatımı doğallaştırıldı; sağ–sol düzeninin somut ayrıntıları korundu.",
+      "vocabulary": [
+        "kurultay",
+        "direk",
+        "ak",
+        "boy",
+        "ayırt etmek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O013",
+      "title": "Boğaç Han’ın Adı",
+      "genre": "story",
+      "subtype": "Destan",
+      "beforeWords": 75,
+      "afterWords": 64,
+      "decision": "Düzenlendi",
+      "note": "Ad alma sırası doğal anlatıma getirildi; kaynakta olmayan dövüş ayrıntıları eklenmedi.",
+      "vocabulary": [
+        "ziyafet",
+        "cesaret",
+        "yiğitlik",
+        "erdem",
+        "beylik"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O014",
+      "title": "Köroğlu ve Tay",
+      "genre": "story",
+      "subtype": "Halk hikâyesi",
+      "beforeWords": 88,
+      "afterWords": 138,
+      "decision": "Düzenlendi",
+      "note": "Çatışmasız tay özeti yerine Yusuf’un seçimi, Bolu Beyi’nin cezası, atın yetişmesi ve Ruşen Ali’nin Köroğlu oluşu birbirine bağlandı. Ayrıntılı şiddet betimlemesi yapılmadı.",
+      "vocabulary": [
+        "seyis",
+        "cılız",
+        "tay",
+        "cezalandırmak",
+        "eğitmek",
+        "haksızlık",
+        "mücadele",
+        "küçümsemek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O015",
+      "title": "Tuz Kadar Sevgi",
+      "genre": "story",
+      "subtype": "Masal",
+      "beforeWords": 130,
+      "afterWords": 106,
+      "decision": "Düzenlendi",
+      "note": "Dönüşüm ve yardım olayları korundu; hazır ana fikir veren kapanış çıkarıldı.",
+      "vocabulary": [
+        "pekmez",
+        "değersiz",
+        "kavak",
+        "bütünleştirmek",
+        "varlıklı",
+        "öküz"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O016",
+      "title": "Sarıkız’ın Duyduğu Ses",
+      "genre": "story",
+      "subtype": "Efsane",
+      "beforeWords": 138,
+      "afterWords": 138,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "kovuk",
+        "samanlık",
+        "uğultu",
+        "irkilmek",
+        "oyuk",
+        "fışkırmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N001",
+      "title": "Karınca ile Güvercin",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 82,
+      "afterWords": 74,
+      "decision": "Düzenlendi",
+      "note": "Ağır anlatıcı ifadeleri sadeleştirildi; iki kurtuluşun ara olayları korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "ırmak",
+        "çırpınmak",
+        "koparmak",
+        "tırmanmak",
+        "tuzak",
+        "gürültü"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N002",
+      "title": "Ayakkabıcı ile Küçük Yardımcılar",
+      "genre": "story",
+      "subtype": "Masal",
+      "beforeWords": 121,
+      "afterWords": 121,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "deri",
+        "dikiş",
+        "ustalık",
+        "geçim",
+        "saklanmak",
+        "sürdürmek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N003",
+      "title": "Kralın Yeni Giysileri",
+      "genre": "story",
+      "subtype": "Masal",
+      "beforeWords": 124,
+      "afterWords": 101,
+      "decision": "Düzenlendi",
+      "note": "Masal dili doğallaştırıldı; korku, ortak susma ve çocuğun sözüyle değişen durum korundu.",
+      "vocabulary": [
+        "sahtekâr",
+        "dokumacı",
+        "tezgâh",
+        "iplik",
+        "övmek",
+        "fısıldamak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N004",
+      "title": "Treni Durduran Çocuklar",
+      "genre": "story",
+      "subtype": "Roman",
+      "beforeWords": 110,
+      "afterWords": 86,
+      "decision": "Düzenlendi",
+      "note": "Tekrarlar kısaltıldı; engel–uyarı–durma ve Roberta’ya yardım zinciri korundu.",
+      "vocabulary": [
+        "yamaç",
+        "ray",
+        "makinist",
+        "dönemeç",
+        "lokomotif",
+        "vagon"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N005",
+      "title": "İlk Namaz — Çocukluk Hatırası",
+      "genre": "story",
+      "subtype": "Öykü",
+      "beforeWords": 120,
+      "afterWords": 120,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "kandil",
+        "ılık",
+        "iskemle",
+        "seccade",
+        "sade",
+        "hatırlatmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N006",
+      "title": "Göle Maya Çalmak",
+      "genre": "story",
+      "subtype": "Fıkra",
+      "beforeWords": 47,
+      "afterWords": 47,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "maya",
+        "kıyı",
+        "kaşık",
+        "hayret",
+        "çalmak",
+        "tutmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N007",
+      "title": "Ben Yürürüm Yana Yana — İki Dörtlük",
+      "genre": "poem",
+      "subtype": "Şiir",
+      "beforeWords": 34,
+      "afterWords": 34,
+      "decision": "Korundu",
+      "note": "Şiirin dizeleri, ritmi ve özgün söyleyişi korundu; seçme bölüm zaten kısa.",
+      "vocabulary": [
+        "yürümek",
+        "divane",
+        "esmek",
+        "tozmak",
+        "çağlamak",
+        "gâh"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N008",
+      "title": "Pamuk Tavşan: Sahildeki Harita",
+      "genre": "story",
+      "subtype": "Öykü",
+      "beforeWords": 122,
+      "afterWords": 98,
+      "decision": "Düzenlendi",
+      "note": "Belirsiz kilit ifadesi ve açıklayıcı kapanış sadeleştirildi; harita ve sürpriz zinciri korundu.",
+      "vocabulary": [
+        "sahil",
+        "sandık",
+        "kilit",
+        "hazine",
+        "palmiye",
+        "kayalık",
+        "kapmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-literature-v2-N009",
+      "title": "Yaren Leylek’in Fotoğrafı",
+      "genre": "information",
+      "subtype": "Söyleşi",
+      "beforeWords": 111,
+      "afterWords": 98,
+      "decision": "Düzenlendi",
+      "note": "Ağır isim tamlamaları sadeleştirildi; kişiler, fotoğraf ve duyulma nedeni korundu.",
+      "vocabulary": [
+        "avcılık",
+        "güçlük",
+        "festival",
+        "tanık",
+        "basın",
+        "dönem"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-O017",
+      "title": "Silifke’de Keklikleri Sazına Toplayan Ozan",
+      "genre": "story",
+      "subtype": "Halk hikâyesi",
+      "beforeWords": 80,
+      "afterWords": 80,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "oba",
+        "ozan",
+        "ardıç",
+        "davar",
+        "ustalık",
+        "armağan"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B013",
+      "title": "Kıyıdaki Kalenin Geçmişi",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 70,
+      "afterWords": 58,
+      "decision": "Düzenlendi",
+      "note": "Resmî açıklama kısaltıldı; konum, tarihler ve yazıt bilgisi korundu.",
+      "vocabulary": [
+        "adacık",
+        "kalıntı",
+        "yazıt",
+        "yaklaşık",
+        "tarihî",
+        "kayıt"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-text-v1-B014",
+      "title": "Göksu Deltasında Yaşam",
+      "genre": "information",
+      "subtype": "Makale",
+      "beforeWords": 92,
+      "afterWords": 79,
+      "decision": "Düzenlendi",
+      "note": "Bürokratik statü açıklaması sadeleştirildi; delta tanımı ve kuşların kullanım biçimleri korundu.",
+      "vocabulary": [
+        "ırmak",
+        "delta",
+        "birikmek",
+        "sazlık",
+        "göç",
+        "sulak alan"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-S003",
+      "title": "Mersin Ninnisi — Dört Dize",
+      "genre": "poem",
+      "subtype": "Şiir",
+      "beforeWords": 19,
+      "afterWords": 19,
+      "decision": "Korundu",
+      "note": "Şiirin dizeleri, ritmi ve özgün söyleyişi korundu; seçme bölüm zaten kısa.",
+      "vocabulary": [
+        "enli",
+        "benli",
+        "Yörük",
+        "kara",
+        "erik",
+        "köylü"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-S004",
+      "title": "Karacaoğlan’a Atfedilen Dörtlük",
+      "genre": "poem",
+      "subtype": "Şiir",
+      "beforeWords": 14,
+      "afterWords": 14,
+      "decision": "Korundu",
+      "note": "Şiirin dizeleri, ritmi ve özgün söyleyişi korundu; seçme bölüm zaten kısa.",
+      "vocabulary": [
+        "salınmak",
+        "menevşe",
+        "hicap",
+        "selam durmak",
+        "boyun eğmek",
+        "kızarmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-turkish-v1-S005",
+      "title": "Aşkın Aldı Benden Beni — Dört Dize",
+      "genre": "poem",
+      "subtype": "Şiir",
+      "beforeWords": 16,
+      "afterWords": 16,
+      "decision": "Korundu",
+      "note": "Şiirin dizeleri, ritmi ve özgün söyleyişi korundu; seçme bölüm zaten kısa.",
+      "vocabulary": [
+        "aşk",
+        "gerek",
+        "yanmak",
+        "dün",
+        "gün"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-history-v1-O001",
+      "title": "Seymenlerin Karşıladığı Gün",
+      "genre": "story",
+      "subtype": "Öykü",
+      "beforeWords": 98,
+      "afterWords": 75,
+      "decision": "Düzenlendi",
+      "note": "Karşılamanın tekrarları kaldırıldı; tarihler, yol güçlüğü ve karargâh bilgisi korundu.",
+      "vocabulary": [
+        "heyet",
+        "koşul",
+        "yöresel",
+        "Seymen",
+        "mektep",
+        "karargâh"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-history-v1-O002",
+      "title": "Nezahet Baysel ve Ona Verilen Tüfek",
+      "genre": "information",
+      "subtype": "Biyografi",
+      "beforeWords": 98,
+      "afterWords": 98,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "üniforma",
+        "cephe",
+        "alay",
+        "madalya",
+        "berat",
+        "arşiv",
+        "tutanak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-history-v1-O003",
+      "title": "Şerife Bacı’nın Kağnısındaki Cephane",
+      "genre": "story",
+      "subtype": "Öykü",
+      "beforeWords": 91,
+      "afterWords": 91,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "cephane",
+        "kağnı",
+        "kışla",
+        "tipi",
+        "kundak",
+        "nöbetçi",
+        "atkı"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-folktale-v1-O001",
+      "title": "Keloğlan, Ese ve Köse’nin Masal Yarışı",
+      "genre": "story",
+      "subtype": "Masal",
+      "beforeWords": 154,
+      "afterWords": 117,
+      "decision": "Düzenlendi",
+      "note": "Uzun yan masal ayrıntıları çıkarıldı; kovalamaca, yarışma, hileler, tepkiler ve sorgulama sırası korundu.",
+      "vocabulary": [
+        "değirmen",
+        "kepçe",
+        "panayır",
+        "kuşkulanmak",
+        "ambar",
+        "sorgulamak",
+        "ödül"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-folktale-v1-O002",
+      "title": "Nasreddin Hoca ve Düdükler",
+      "genre": "story",
+      "subtype": "Fıkra",
+      "beforeWords": 78,
+      "afterWords": 78,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "pazar",
+        "düdük",
+        "cep",
+        "uzatmak",
+        "yolunu gözlemek",
+        "hep bir ağızdan"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "maarif-local-folktale-v1-O003",
+      "title": "Nasreddin Hoca ve Kürkü",
+      "genre": "story",
+      "subtype": "Fıkra",
+      "beforeWords": 83,
+      "afterWords": 83,
+      "decision": "Korundu",
+      "note": "Dili ve uzunluğu incelendi; olay veya tür için gerekli ayrıntılar korunarak metin bırakıldı.",
+      "vocabulary": [
+        "şölen",
+        "içerlemek",
+        "bayramlık",
+        "kürk",
+        "buyur etmek",
+        "baş köşe"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "prepared-fable-scorpion-frog-v1",
+      "title": "Akrep ile Kurbağa",
+      "genre": "story",
+      "subtype": "Fabl",
+      "beforeWords": 112,
+      "afterWords": 94,
+      "decision": "Düzenlendi",
+      "note": "Gereksiz resmî sözler azaltıldı; ikna, sokma, zehir ve yüzememe bağlantısı korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "vocabulary": [
+        "ırmak",
+        "çekinmek",
+        "keskin",
+        "zehir",
+        "yayılmak",
+        "huy"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "regional-legend-kizkalesi-v1",
+      "title": "Kızkalesi Efsanesi",
+      "genre": "story",
+      "subtype": "Efsane",
+      "beforeWords": 107,
+      "afterWords": 107,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "biricik",
+        "kale",
+        "adacık",
+        "solmak",
+        "yerleştirmek",
+        "saklanmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "regional-legend-sahmeran-tarsus-v1",
+      "title": "Şahmeran ve Cemşab",
+      "genre": "story",
+      "subtype": "Efsane",
+      "beforeWords": 128,
+      "afterWords": 128,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "mağara",
+        "genişletmek",
+        "koşul",
+        "sır",
+        "vezir",
+        "çare"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "regional-legend-lokman-misis-v1",
+      "title": "Lokman Hekim’in Kaybolan Defteri",
+      "genre": "story",
+      "subtype": "Efsane",
+      "beforeWords": 123,
+      "afterWords": 123,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "diyar",
+        "yerleşmek",
+        "çınar",
+        "not",
+        "koparmak",
+        "dolaşmak"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "turkish-myth-oguz-kurt-v1",
+      "title": "Oğuz Kağan ve Yol Gösteren Kurt",
+      "genre": "story",
+      "subtype": "Destan",
+      "beforeWords": 91,
+      "afterWords": 91,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "etek",
+        "yele",
+        "ordu",
+        "sal",
+        "kıyı",
+        "buluş"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    },
+    {
+      "id": "turkish-myth-uygur-tree-v1",
+      "title": "Işığın Geldiği Ağaç",
+      "genre": "story",
+      "subtype": "Destan",
+      "beforeWords": 86,
+      "afterWords": 86,
+      "decision": "Korundu",
+      "note": "Önceki doğal anlatım uygun; kısa olay zincirini bozacak kesinti yapılmadı.",
+      "vocabulary": [
+        "gövde",
+        "şişkinlik",
+        "hükümdar",
+        "yurt",
+        "yetişkin",
+        "belirmek"
+      ],
+      "layout": "A4 için kısa ortak metin; kesin sayfa yerleşimi soru, cevap alanı ve görsele bağlıdır."
+    }
+  ],
+  "summary": {
+    "total": 57,
+    "revised": 34,
+    "retained": 23,
+    "poems": 6,
+    "beforeWords": 5706,
+    "afterWords": 4735
+  }
+}

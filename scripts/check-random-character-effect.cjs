@@ -1,0 +1,16 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
+const {randomCharacterEffectQuestion}=require('../app/sinavlar/character-effect-questions.ts');
+const source='Can anahtarı verdi. Lina kapıyı açtı. Lina Can’ı uyardı. Can durdu.';
+const first={id:'a',checked:true,forms:{actor:'Can',actorPossessive:'Can’ın',affectedAccusative:'Lina’yı'},record:{decision:'candidate',reason:'Anahtarla açtı.',actor:'Can',action:'Anahtarı vermesi',affected:'Lina',effect:'Kapıyı açması',sentenceIds:['s1','s2']}};
+const second={id:'b',checked:true,forms:{actor:'Lina',actorPossessive:'Lina’nın',affectedAccusative:'Can’ı'},record:{decision:'candidate',reason:'Uyarıyla durdu.',actor:'Lina',action:'Can’ı uyarması',affected:'Can',effect:'Durması',sentenceIds:['s3','s4']}};
+const invalid={...first,id:'invalid',record:{...first.record,sentenceIds:['s99']}};
+const choices=[{...first,id:'unchecked',checked:false},invalid,first,second];
+const used=new Set();
+const a=randomCharacterEffectQuestion(source,choices,'behavior-and-effect',false,used,()=>0);assert.equal(a.choice.id,'a');used.add(a.key);
+const b=randomCharacterEffectQuestion(source,choices,'behavior-and-effect',false,used,()=>0);assert.equal(b.choice.id,'b');used.add(b.key);
+assert.throws(()=>randomCharacterEffectQuestion(source,choices,'behavior-and-effect',false,used));
+const effect=randomCharacterEffectQuestion(source,choices,'behavior-and-effect',true,used,()=>0);assert.equal(effect.mode,'effect-only');assert.ok(!effect.result.answer.includes('Anahtarı vermesi'));
+assert.throws(()=>randomCharacterEffectQuestion(source,[{...first,checked:false}],'effect-only',true,new Set()));
+const last=randomCharacterEffectQuestion(source,[first,second],'behavior-and-effect',true,new Set(),()=>0.999);assert.equal(last.choice.id,'b');assert.equal(last.mode,'split-behavior-effect');
+console.log('Rastgele seçim: kontrol şartı, geçersiz dayanak, tekrar engeli ve soru biçimi kontrolleri geçti.');

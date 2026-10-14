@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {generateReviewedReadingQuestion,validateSuitability,validateGenerationReview,reviewChecks} from './reading-generation-pipeline';
+import {generateReviewedReadingQuestion,validateSuitability,validateGenerationReview,validateTimeBehaviorPlan,reviewChecks} from './reading-generation-pipeline';
 import {readingBlueprints,reviewedReadingCoverage,reviewedReadingSkills} from './reviewed-reading-catalog';
 import {preparedReadingTexts} from './prepared-reading-texts';
 import {readingQuestionOptions} from './reading-question-options';
@@ -9,6 +9,7 @@ import {resolveTaskTemplatesForOutcome} from './grade5-question-skill-resolution
 import {paperTaskEligible} from './question-task-adaptation';
 import type {Question} from './model';
 import {readingExampleBasedPilotExamples,isReadingExampleBasedPilotTask} from './reading-example-pilot';
+import {readingTeacherExamplePack} from './reading-teacher-examples';
 const passage=preparedReadingTexts.find(p=>p.title==='Karınca ile Güvercin')!;
 const quote='Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı.';
 const skillId='reviewed-reading-skill:T.O.5.13/b',taskId='reviewed-reading:T.O.5.13:b:1';
@@ -87,4 +88,36 @@ test('example pilot stops before generation when the plan cannot ground the targ
  const result=await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async(_prompt,options)=>{stages.push(options?.stage||'generation');return {supported:false,reason:'Metinde hedef ilişki görünmüyor.',relation:'',evidence:[]};}});
  assert.deepEqual(stages,['plan']);
  assert.equal(result.supported,false);
+});
+test('time plan requires real temporal, behavioral and causal evidence before generation',async()=>{
+ const timeTaskId='reviewed-reading:T.O.5.13:b:4';
+ // The old false positive quoted a real chronology sentence but invented the causal time relation.
+ const chronology='Bir süre sonra bir kuş avcısı ağacın altına geldi.';
+ assert.throws(()=>validateTimeBehaviorPlan({supported:true,reason:'Var',relation:'Gece bekledi',evidence:[chronology],timeAffectsBehavior:true,timeConditionEvidence:'Gece bekledi.',behaviorEvidence:chronology,causalEvidence:chronology},passage),/kaynak metinde bulunamadı/);
+ let calls=0;
+ const result=await generateReviewedReadingQuestion({passage,skillId,taskId:timeTaskId,experimentalTimeBehaviorPilot:true,questionType:'short-open',model:async()=>{calls++;return {supported:true,reason:'Sadece sıralama var',relation:'Avcı sonra geldi',evidence:[chronology],timeAffectsBehavior:false,timeConditionEvidence:'',behaviorEvidence:'',causalEvidence:''};}});
+ assert.equal(calls,1);assert.equal(result.supported,false);
+});
+test('a supported time link is preserved through generation and review',async()=>{
+ const text='Gündüz kum çok sıcak olduğu için Deniz yürüyüşünü akşam serinliğine bıraktı. Akşam kum soğuyunca kıyıya indi.';
+ const timed={...passage,text,title:'Akşam Yürüyüşü'};
+ const causal='Gündüz kum çok sıcak olduğu için Deniz yürüyüşünü akşam serinliğine bıraktı.';
+ const timeTaskId='reviewed-reading:T.O.5.13:b:4';
+ const replies=[{supported:true,reason:'Gündüz sıcaklığı zamanı değiştiriyor',relation:'Gündüz sıcaklığından akşam yürüyüşüne',evidence:[causal],timeAffectsBehavior:true,timeConditionEvidence:'Gündüz kum çok sıcak olduğu için',behaviorEvidence:'Deniz yürüyüşünü akşam serinliğine bıraktı.',causalEvidence:causal},{...draft,taskTemplateId:timeTaskId,prompt:'Deniz yürüyüşünü neden akşama bırakmıştır?',answer:'Gündüz kum çok sıcak olduğu için akşam serinliğini beklemiştir.',criteria:['Gündüz kumun sıcak olmasıyla akşam yürüme seçimini ilişkilendirme'],evidence:causal},{checks,reason:'Zaman koşulu davranışı etkiliyor',evidence:[causal]}];
+ const result=await generateReviewedReadingQuestion({passage:timed,skillId,taskId:timeTaskId,experimentalTimeBehaviorPilot:true,questionType:'short-open',model:async()=>replies.shift()});
+ assert.equal(result.supported,true);assert.equal(result.generationReview?.status,'automated-checks-passed');
+});
+
+test('unvalidated time behavior generation is disabled without calling a model',async()=>{
+ let calls=0;const result=await generateReviewedReadingQuestion({passage,skillId,taskId:'reviewed-reading:T.O.5.13:b:4',questionType:'short-open',model:async()=>{calls++;return {};}});
+ assert.equal(calls,0);assert.equal(result.supported,false);assert.match(result.reason,/otomatik üretim henüz doğrulanmadı/);
+});
+test('experimental teacher pack reaches all stages without held-out evaluation data',async()=>{
+ const prompts:string[]=[];
+ const replies=[{supported:true,reason:'Akıntı ile tehlike ilişkisi var',relation:'Akıntı boğulma tehlikesi doğuruyor',evidence:[quote]},draft,{checks,reason:'Metne dayalı bağlantı',evidence:[quote]}];
+ await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',experimentalTeacherExamplePack:true,model:async(prompt)=>{prompts.push(prompt);return replies.shift();}});
+ const record=readingTeacherExamplePack.records.find(r=>r.taskId===taskId)!;
+ assert.equal(prompts.length,3);
+ for(const prompt of prompts){assert.ok(prompt.includes(record.negative.passageText));for(const r of readingTeacherExamplePack.records)for(const evaluation of r.evaluation)assert.ok(!prompt.includes(evaluation.passageText));}
+ assert.ok(prompts[1].includes(record.positive.answerExamples[0].answer));
 });

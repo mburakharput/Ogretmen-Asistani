@@ -1,0 +1,234 @@
+{
+  "version": "character-effect-retest-v1",
+  "taskId": "reviewed-reading:T.O.5.13:b:3",
+  "teacherApproved": false,
+  "cases": [
+    {
+      "id": "ce-01",
+      "title": "Merdivendeki Kutu",
+      "sentences": [
+        "Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu.",
+        "Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutup taşıması",
+        "affected": "Dilan",
+        "effect": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "reason": "Diğer kişinin yardımının taşıma üzerindeki etkisi açık.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-02",
+      "title": "Sökülen Düğme",
+      "sentences": [
+        "Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu.",
+        "Ninesi düğmeyi dikti.",
+        "Yağız önlüğünü ilikleyip dışarı çıktı."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikmesi",
+        "affected": "Yağız",
+        "effect": "Önlüğünü ilikleyebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "reason": "Onarım, diğer kişinin yapamadığı işi mümkün kılıyor.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-03",
+      "title": "Yol Tarifi",
+      "sentences": [
+        "Melis köyde kütüphanenin yolunu bulamamıştı.",
+        "Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi.",
+        "Melis tarif edilen yolu izleyip kütüphaneye ulaştı."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Fırıncı",
+        "action": "Yolu göstermesi",
+        "affected": "Melis",
+        "effect": "Kütüphaneye ulaşması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "reason": "Verilen tarifin izlenmesiyle ulaşma bağlantısı kurulmuş.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-04",
+      "title": "Islanan Resim",
+      "sentences": [
+        "Onur masadaki su bardağını devirdi.",
+        "Su, Buse’nin resminin üzerine döküldü.",
+        "Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Onur",
+        "action": "Su bardağını devirmesi",
+        "affected": "Buse",
+        "effect": "Resminin ıslanıp çizgisinin dağılması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "reason": "Zarar veren davranış da bir kahramanın diğerine etkisidir.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-07",
+      "title": "Duyulan Uyarı",
+      "sentences": [
+        "Baran bahçedeki açık çukura doğru yürüyordu.",
+        "İdil çukuru görüp Baran’a durması için seslendi.",
+        "Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "İdil",
+        "action": "Durması için seslenmesi",
+        "affected": "Baran",
+        "effect": "Durup yolunu değiştirerek çukurdan uzak durması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "reason": "Uyarının duyulması ve davranış değişimi açıkça bağlantılı.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-08",
+      "title": "Bozulan Köprü",
+      "sentences": [
+        "Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu.",
+        "Ela köprünün bir ayağını çekince köprü yıkıldı.",
+        "Deniz arabasını köprünün üzerinden geçiremedi."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Ela",
+        "action": "Köprünün ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprüden geçirememesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "reason": "Kişinin davranışı, nesnenin değişimi üzerinden diğer kişiyi etkiliyor.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-18",
+      "title": "Gülümseme",
+      "sentences": [
+        "Gizem arkadaşına bir resim uzattı.",
+        "O sırada pencereden bir kuş geçti.",
+        "Arkadaşı gülümsedi."
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "reason": "Gülümsemenin resimden mi kuştan mı kaynaklandığı belirlenemiyor.",
+      "previouslyTested": true
+    },
+    {
+      "id": "ce-19",
+      "title": "İki Yardım",
+      "sentences": [
+        "Tuna, Sevgi’ye bir yağmurluk verdi.",
+        "Sevgi’nin ablası da onu arabayla eve götürdü.",
+        "Sevgi eve vardığında giysileri kuruydu."
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "reason": "Kuru kalmanın hangi yardımla ne ölçüde sağlandığı ayrıştırılmamış; yalnız yağmurluğu kesin neden yapmak doğru olmaz.",
+      "previouslyTested": true
+    },
+    {
+      "id": "new-01",
+      "title": "Kapanan Pencere",
+      "sentences": [
+        "Rana masasında çizim yapıyordu; açık pencereden gelen rüzgâr kâğıdını sürekli kaldırıyordu.",
+        "Dedesi pencereyi kapattı.",
+        "Kâğıt artık yerinden oynamadığı için Rana çizimini sürdürebildi."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Dedesi",
+        "action": "Pencereyi kapatması",
+        "affected": "Rana",
+        "effect": "Kâğıdı oynamadan çizimini sürdürebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "previouslyTested": false
+    },
+    {
+      "id": "new-02",
+      "title": "Silinen Dosya",
+      "sentences": [
+        "Eren bilgisayarda Ada’nın hazırladığı dosyayı yanlışlıkla sildi.",
+        "Ada dosyayı bulamadığı için sunumunu yapamadı."
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Eren",
+        "action": "Dosyayı silmesi",
+        "affected": "Ada",
+        "effect": "Sunumunu yapamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "previouslyTested": false
+    },
+    {
+      "id": "new-03",
+      "title": "İki Masa",
+      "sentences": [
+        "Sinem bir masada kartları sıraladı.",
+        "Umut başka bir masada defterine tarih yazdı."
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "previouslyTested": false
+    },
+    {
+      "id": "new-04",
+      "title": "Sessiz Bekleyiş",
+      "sentences": [
+        "Oya arkadaşına bir not uzattı.",
+        "Dışarıda yüksek bir ses duyuldu.",
+        "Arkadaşı başını kaldırdı; anlatıcı bunun nedenini söylemedi."
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "previouslyTested": false
+    }
+  ]
+}

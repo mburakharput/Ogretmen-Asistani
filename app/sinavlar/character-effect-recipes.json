@@ -1,0 +1,74 @@
+{
+  "version": "character-effect-recipes-v1",
+  "teacherApproved": false,
+  "recipes": [
+    {
+      "textId": "maarif-local-literature-v2-N001",
+      "sourceText": "Bir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+      "connections": [
+        {
+          "actor": "güvercin",
+          "actorPossessive": "güvercinin",
+          "affectedAccusative": "karıncayı",
+          "affected": "Karınca",
+          "action": "Yaprağı karıncanın yakınına bırakması",
+          "effect": "Karıncanın yaprağa çıkarak güvenle kıyıya ulaşması",
+          "evidence": [
+            "Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı.",
+            "Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı."
+          ]
+        },
+        {
+          "actor": "karınca",
+          "actorPossessive": "karıncanın",
+          "affectedAccusative": "güvercini",
+          "affected": "Güvercin",
+          "action": "Avcının ayağını sokması",
+          "effect": "Avcının düşürdüğü dallardan çıkan sesle uyarılan güvercinin uçup kurtulması",
+          "evidence": [
+            "Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu.",
+            "Adam acıyla tuzak için kullandığı dalları elinden düşürdü.",
+            "Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti."
+          ]
+        }
+      ]
+    },
+    {
+      "textId": "maarif-local-literature-v2-N002",
+      "sourceText": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+      "connections": [
+        {
+          "actor": "küçük yardımcılar",
+          "actorPossessive": "küçük yardımcıların",
+          "affectedAccusative": "ayakkabıcıyı",
+          "affected": "Ayakkabıcı",
+          "action": "Kesilmiş derileri dikerek ayakkabıları tamamlamaları",
+          "effect": "Ayakkabıcının işlerinin düzelmesi",
+          "evidence": [
+            "Bu yardım sürdükçe işleri düzeldi.",
+            "Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı."
+          ]
+        }
+      ]
+    },
+    {
+      "textId": "prepared-fable-scorpion-frog-v1",
+      "sourceText": "Bir akrep, ırmağın kıyısında karşıya geçmenin bir yolunu arıyormuş. Suda yüzen bir kurbağa görünce seslenmiş:\n— Beni sırtına alıp karşı kıyıya götürür müsün?\n\nKurbağa akrebe yaklaşmış ama onu sırtına almaya çekinmiş:\n— Ya beni sokarsan?\n— Seni sokarsam seninle birlikte ben de boğulurum. Yüzme bilmiyorum ki, demiş akrep.\n\nKurbağa biraz düşünmüş. Akrebin söyledikleri aklına yatmış. Onu sırtına alıp karşı kıyıya doğru yüzmeye başlamış. Irmağın ortasına geldiklerinde sırtında keskin bir acı duymuş. Akrep onu sokmuş. Zehir vücuduna yayılırken kurbağanın gücü azalmış.\n\n— Ne yaptın sen? Şimdi ikimiz de boğulacağız! diye seslenmiş kurbağa.\nAkrep, suya batmaya başlarken cevap vermiş:\n— Kendime engel olamadım. Benim huyum böyle.\n\nKurbağa artık yüzemiyormuş. Akreple birlikte suyun altında kaybolmuşlar.",
+      "connections": [
+        {
+          "actor": "akrep",
+          "actorPossessive": "akrebin",
+          "affectedAccusative": "kurbağayı",
+          "affected": "Kurbağa",
+          "action": "Kurbağayı sokması",
+          "effect": "Kurbağanın gücünün azalması ve artık yüzememesi",
+          "evidence": [
+            "Akrep onu sokmuş.",
+            "Zehir vücuduna yayılırken kurbağanın gücü azalmış.",
+            "Kurbağa artık yüzemiyormuş."
+          ]
+        }
+      ]
+    }
+  ]
+}

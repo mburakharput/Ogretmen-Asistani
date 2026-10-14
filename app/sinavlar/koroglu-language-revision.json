@@ -1,0 +1,14 @@
+{
+ "maarif-local-turkish-v1-O014": {
+  "text":"Vaktiyle Bolu Beyi’nin yanında Yusuf adında bir seyis çalışırmış. Bey bir gün ondan iyi bir at bulmasını istemiş. Yusuf günlerce dolaşmış, sonunda cılız bir tay satın almış. Atları iyi tanıyormuş; bu tayın büyüyünce güçlü bir at olacağını anlamış.\n\nBolu Beyi tayı görünce öfkelenmiş. Yusuf’un kendisiyle alay ettiğini sanmış. Onu ağır biçimde cezalandırıp yanından kovmuş. Yusuf bu ceza yüzünden gözlerini kaybetmiş. Tayı yanına alıp köyüne dönmüş ve başından geçenleri oğlu Ruşen Ali’ye anlatmış.\n\nRuşen Ali babasının söylediklerini dinleyip taya bakmaya başlamış. Onu beslemiş, eğitmiş. Yıllar geçtikçe tay güçlenmiş; hızlı koşan, yükseğe sıçrayan bir at olmuş. Ruşen Ali de bu sırada büyümüş, at binmeyi ve savaşmayı öğrenmiş.\n\nBabasına yapılan haksızlığı unutmayan Ruşen Ali, Kırat’ın sırtında dağlara çıkmış. Çamlıbel’e yerleşip Bolu Beyi’ne karşı mücadeleye başlamış. Babası artık göremediği için ona Köroğlu demişler. Bir zamanlar beyin küçümsediği tay, şimdi Köroğlu’nu sırtında taşıyormuş.",
+  "vocabulary":["seyis","cılız","tay","cezalandırmak","eğitmek","haksızlık","mücadele","küçümsemek"],
+  "note":"Çatışmasız tay özeti yerine Yusuf’un seçimi, Bolu Beyi’nin cezası, atın yetişmesi ve Ruşen Ali’nin Köroğlu oluşu birbirine bağlandı. Ayrıntılı şiddet betimlemesi yapılmadı.",
+  "notesOverrides": {
+   "treatment":"Bolu Belediyesi ve Bolu İl Kültür ve Turizm Müdürlüğündeki anlatılara dayanan kısa, yeniden yazılmış halk hikâyesi uyarlaması; birebir alıntı veya tarihî olay kaydı değildir.",
+   "sourceTitle":"Köroğlu ve Bolu Beyi — Yusuf’un cezalandırılması, Kırat’ın yetişmesi ve Köroğlu’nun başlangıcı",
+   "sourceInspection":"15 Ekim 2026’da Bolu Belediyesi ve Bolu İl Kültür ve Turizm Müdürlüğünün ilgili bölümleri okundu: https://www.bolu.bel.tr/koroglu/ ; https://bolu.ktb.gov.tr/TR-360626/halk-ozanlari.html",
+   "structure":"Yusuf’un tay seçmesi → beyin öfkesi ve cezası → Yusuf’un oğluna anlatması → tayın yetişmesi → Ruşen Ali’nin haksızlığa karşı dağa çıkması ve Köroğlu diye anılması.",
+   "limits":"Köroğlu anlatı geleneğinin başlangıç bölümünden kısa uyarlama. Kahramanın bütün serüvenlerini kapsamaz. Cezanın sonucu açıkça belirtilir; uygulama ayrıntıları betimlenmez. Sihirli köpükler ve sonraki savaşlar bu bölümde yoktur. Başka anlatı varyantlarının ayrıntıları bu metne otomatik taşınmaz."
+  }
+ }
+}

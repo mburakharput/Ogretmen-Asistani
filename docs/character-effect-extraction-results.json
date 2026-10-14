@@ -1,0 +1,1486 @@
+{
+  "startedAt": "2026-10-14T18:54:05.964Z",
+  "model": "qwen3:4b",
+  "datasetVersion": "character-effect-evidence-v1",
+  "taskId": "reviewed-reading:T.O.5.13:b:3",
+  "method": "Yalnız ilişki ve cümle kimliği çıkarma. Eski kurgu açıklaması ve soru örnekleri kullanılmaz; bir olumlu ve bir olumsuz kısa öğretim örneği verilir. 20 değerlendirme metni, ön etiketleri ve referansları bu öğretim örneklerinden ayrıdır. Beklenen kararlar/referanslar modele verilmez. İkinci model ve soru üretimi yok.",
+  "settings": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 600,
+    "think": false,
+    "keep_alive": "10m"
+  },
+  "labelsAreProvisional": true,
+  "teacherApproved": false,
+  "results": [
+    {
+      "id": "ce-01",
+      "title": "Merdivendeki Kutu",
+      "text": "Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu. Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 56,
+          "text": "Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu. "
+        },
+        {
+          "id": "s2",
+          "start": 56,
+          "end": 119,
+          "text": "Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutup taşıması",
+        "affected": "Dilan",
+        "effect": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu. \"},{\"id\":\"s2\",\"text\":\"Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.\"}]",
+          "startedAt": "2026-10-14T18:54:05.988Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Tolga kutunun diğer ucundan tutması Dilan’ın merdivenden çıkmasını sağladı.\",\n  \"actor\": \"Tolga\",\n  \"action\": \"Kutunun diğer ucundan tutması\",\n  \"affected\": \"Dilan\",\n  \"effect\": \"Merdivenden çıkabilmesi\",\n  \"sentenceIds\": [\"s2\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:20.814Z",
+          "generatedTokens": 94,
+          "loadSeconds": 6.2088912,
+          "promptSeconds": 3.382968,
+          "generationSeconds": 5.164696
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Tolga kutunun diğer ucundan tutması Dilan’ın merdivenden çıkmasını sağladı.",
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutması",
+        "affected": "Dilan",
+        "effect": "Merdivenden çıkabilmesi",
+        "sentenceIds": [
+          "s2"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 56,
+          "end": 119,
+          "text": "Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar."
+        }
+      ],
+      "elapsedSeconds": 14.8,
+      "assistantReview": {
+        "classification": "Anlam düzeltmesi",
+        "note": "Etki, Dilan’ın kendisinin merdivenden çıkması değil, tek başına taşıyamadığı kutuyu yukarı çıkarabilmesidir. Başlangıç engelini gösteren s1 de dayanağa alınmalı.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin yardımının taşıma üzerindeki etkisi açık.",
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutup taşıması",
+        "affected": "Dilan",
+        "effect": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-02",
+      "title": "Sökülen Düğme",
+      "text": "Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 58,
+          "text": "Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. "
+        },
+        {
+          "id": "s2",
+          "start": 58,
+          "end": 80,
+          "text": "Ninesi düğmeyi dikti. "
+        },
+        {
+          "id": "s3",
+          "start": 80,
+          "end": 118,
+          "text": "Yağız önlüğünü ilikleyip dışarı çıktı."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikmesi",
+        "affected": "Yağız",
+        "effect": "Önlüğünü ilikleyebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. \"},{\"id\":\"s2\",\"text\":\"Ninesi düğmeyi dikti. \"},{\"id\":\"s3\",\"text\":\"Yağız önlüğünü ilikleyip dışarı çıktı.\"}]",
+          "startedAt": "2026-10-14T18:54:20.816Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Düğmeyi dikmek, Yağız’ın önlüğünü ilikleyip dışarı çıkmasını sağladı.\",\n  \"actor\": \"Ninesi\",\n  \"action\": \"Düğmeyi dikme\",\n  \"affected\": \"Yağı:Yağız\",\n  \"effect\": \"Dışarı çıkabilme\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:27.071Z",
+          "generatedTokens": 102,
+          "loadSeconds": 0.0052715,
+          "promptSeconds": 0.587847,
+          "generationSeconds": 5.64112
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Düğmeyi dikmek, Yağız’ın önlüğünü ilikleyip dışarı çıkmasını sağladı.",
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikme",
+        "affected": "Yağı:Yağız",
+        "effect": "Dışarı çıkabilme",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 58,
+          "end": 80,
+          "text": "Ninesi düğmeyi dikti. "
+        },
+        {
+          "id": "s3",
+          "start": 80,
+          "end": 118,
+          "text": "Yağız önlüğünü ilikleyip dışarı çıktı."
+        }
+      ],
+      "elapsedSeconds": 6.3,
+      "assistantReview": {
+        "classification": "Ad ve etki düzeltmesi",
+        "note": "Yağı:Yağız adı bozulmuş. Asıl desteklenen etki önlüğünü ilikleyebilmesi; dışarı çıkabilmesi daha dolaylı bir sonuçtur.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Onarım, diğer kişinin yapamadığı işi mümkün kılıyor.",
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikmesi",
+        "affected": "Yağız",
+        "effect": "Önlüğünü ilikleyebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-03",
+      "title": "Yol Tarifi",
+      "text": "Melis köyde kütüphanenin yolunu bulamamıştı. Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. Melis tarif edilen yolu izleyip kütüphaneye ulaştı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 45,
+          "text": "Melis köyde kütüphanenin yolunu bulamamıştı. "
+        },
+        {
+          "id": "s2",
+          "start": 45,
+          "end": 102,
+          "text": "Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. "
+        },
+        {
+          "id": "s3",
+          "start": 102,
+          "end": 153,
+          "text": "Melis tarif edilen yolu izleyip kütüphaneye ulaştı."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Fırıncı",
+        "action": "Yolu göstermesi",
+        "affected": "Melis",
+        "effect": "Kütüphaneye ulaşması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Melis köyde kütüphanenin yolunu bulamamıştı. \"},{\"id\":\"s2\",\"text\":\"Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. \"},{\"id\":\"s3\",\"text\":\"Melis tarif edilen yolu izleyip kütüphaneye ulaştı.\"}]",
+          "startedAt": "2026-10-14T18:54:27.073Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Fırıncının sokak göstermesi Melis'in kütüphaneye ulaşmasını sağladı.\",\n  \"actor\": \"Fırıncı\",\n  \"action\": \"Sokak göstermesi\",\n  \"affected\": \"Melis\",\n  \"effect\": \"Kütü:phaneye ulaşmasını\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:33.034Z",
+          "generatedTokens": 96,
+          "loadSeconds": 0.0043428,
+          "promptSeconds": 0.658225,
+          "generationSeconds": 5.283043
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Fırıncının sokak göstermesi Melis'in kütüphaneye ulaşmasını sağladı.",
+        "actor": "Fırıncı",
+        "action": "Sokak göstermesi",
+        "affected": "Melis",
+        "effect": "Kütü:phaneye ulaşmasını",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 45,
+          "end": 102,
+          "text": "Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. "
+        },
+        {
+          "id": "s3",
+          "start": 102,
+          "end": 153,
+          "text": "Melis tarif edilen yolu izleyip kütüphaneye ulaştı."
+        }
+      ],
+      "elapsedSeconds": 6,
+      "assistantReview": {
+        "classification": "Dil düzeltmesi",
+        "note": "İlişki doğru yönde; Kütü:phaneye yazımı düzeltilmeli, davranış yol tarif etme olarak açıklaştırılmalı.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Verilen tarifin izlenmesiyle ulaşma bağlantısı kurulmuş.",
+        "actor": "Fırıncı",
+        "action": "Yolu göstermesi",
+        "affected": "Melis",
+        "effect": "Kütüphaneye ulaşması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-04",
+      "title": "Islanan Resim",
+      "text": "Onur masadaki su bardağını devirdi. Su, Buse’nin resminin üzerine döküldü. Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 36,
+          "text": "Onur masadaki su bardağını devirdi. "
+        },
+        {
+          "id": "s2",
+          "start": 36,
+          "end": 75,
+          "text": "Su, Buse’nin resminin üzerine döküldü. "
+        },
+        {
+          "id": "s3",
+          "start": 75,
+          "end": 132,
+          "text": "Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Onur",
+        "action": "Su bardağını devirmesi",
+        "affected": "Buse",
+        "effect": "Resminin ıslanıp çizgisinin dağılması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Onur masadaki su bardağını devirdi. \"},{\"id\":\"s2\",\"text\":\"Su, Buse’nin resminin üzerine döküldü. \"},{\"id\":\"s3\",\"text\":\"Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.\"}]",
+          "startedAt": "2026-10-14T18:54:33.038Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Su dökülmesi Buse’nin kâğıdını ıslatarak çizgisinin bir bölümünü dağıttı.\",\n  \"actor\": \"Su\",\n  \"action\": \"Dökülmesi\",\n  \"affected\": \"Buse\",\n  \"effect\": \"Çizgisinin bir bölümünün dağılması\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:38.958Z",
+          "generatedTokens": 99,
+          "loadSeconds": 0.0043915,
+          "promptSeconds": 0.571047,
+          "generationSeconds": 5.327131
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Su dökülmesi Buse’nin kâğıdını ıslatarak çizgisinin bir bölümünü dağıttı.",
+        "actor": "Su",
+        "action": "Dökülmesi",
+        "affected": "Buse",
+        "effect": "Çizgisinin bir bölümünün dağılması",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 36,
+          "end": 75,
+          "text": "Su, Buse’nin resminin üzerine döküldü. "
+        },
+        {
+          "id": "s3",
+          "start": 75,
+          "end": 132,
+          "text": "Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı."
+        }
+      ],
+      "elapsedSeconds": 5.9,
+      "assistantReview": {
+        "classification": "Yapan kişi düzeltmesi",
+        "note": "Model suyu yapan olarak seçti. Bu kurgu için davranışı yapan Onur; su dökülmesi ara mekanizma. s1 de gerekli.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Zarar veren davranış da bir kahramanın diğerine etkisidir.",
+        "actor": "Onur",
+        "action": "Su bardağını devirmesi",
+        "affected": "Buse",
+        "effect": "Resminin ıslanıp çizgisinin dağılması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-05",
+      "title": "Açılan Geçit",
+      "text": "Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 61,
+          "text": "Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. "
+        },
+        {
+          "id": "s2",
+          "start": 61,
+          "end": 113,
+          "text": "Geçidin önündeki kasalar ilerlemesini engelliyordu. "
+        },
+        {
+          "id": "s3",
+          "start": 113,
+          "end": 174,
+          "text": "Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Bahçıvan",
+        "action": "Kasaları kaldırması",
+        "affected": "Selda",
+        "effect": "Engellenen geçitten geçebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. \"},{\"id\":\"s2\",\"text\":\"Geçidin önündeki kasalar ilerlemesini engelliyordu. \"},{\"id\":\"s3\",\"text\":\"Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.\"}]",
+          "startedAt": "2026-10-14T18:54:38.960Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Selda tekerlekli sandalyesiyle geçide geldiğinde bahçıvan kasaları kaldırıldı ve Selda bahçenin öte yanına geçti.\",\n  \"actor\": \"Bahçıvan\",\n  \"action\": \"Kasaları kaldırması\",\n  \"affected\": \"Selda\",\n  \"effect\": \"Bahçenin öte yanına geçmesi\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:45.871Z",
+          "generatedTokens": 112,
+          "loadSeconds": 0.0055233,
+          "promptSeconds": 0.646109,
+          "generationSeconds": 6.243732
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Selda tekerlekli sandalyesiyle geçide geldiğinde bahçıvan kasaları kaldırıldı ve Selda bahçenin öte yanına geçti.",
+        "actor": "Bahçıvan",
+        "action": "Kasaları kaldırması",
+        "affected": "Selda",
+        "effect": "Bahçenin öte yanına geçmesi",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 61,
+          "end": 113,
+          "text": "Geçidin önündeki kasalar ilerlemesini engelliyordu. "
+        },
+        {
+          "id": "s3",
+          "start": 113,
+          "end": 174,
+          "text": "Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti."
+        }
+      ],
+      "elapsedSeconds": 6.9,
+      "assistantReview": {
+        "classification": "İncelemeye uygun aday",
+        "note": "Bahçıvanın kasaları kaldırması ile Selda’nın ilerlemesi bağlantılı. Gerekçe dili sadeleştirilebilir.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Engelin kaldırılması ile diğer kişinin ilerlemesi bağlı.",
+        "actor": "Bahçıvan",
+        "action": "Kasaları kaldırması",
+        "affected": "Selda",
+        "effect": "Engellenen geçitten geçebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-06",
+      "title": "Saklanan Top",
+      "text": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 66,
+          "text": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. "
+        },
+        {
+          "id": "s2",
+          "start": 66,
+          "end": 104,
+          "text": "Topu bulamayan Nalan oyuna katılamadı."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Kerem",
+        "action": "Topu saklaması",
+        "affected": "Nalan",
+        "effect": "Topu bulamayarak oyuna katılamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. \"},{\"id\":\"s2\",\"text\":\"Topu bulamayan Nalan oyuna katılamadı.\"}]",
+          "startedAt": "2026-10-14T18:54:45.875Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Kerem topu dolaba saklaması Nalan’ın oyuna katılamamasına neden oldu.\",\n  \"actor\": \"Kerem\",\n  \"action\": \"Topu dolaba saklaması\",\n  \"affected\": \"Nalan\",\n  \"effect\": \"Oyuna katılamaması\",\n  \"sentenceIds\": [\"s1\", \"s2\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:51.815Z",
+          "generatedTokens": 97,
+          "loadSeconds": 0.0051385,
+          "promptSeconds": 0.497152,
+          "generationSeconds": 5.42146
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Kerem topu dolaba saklaması Nalan’ın oyuna katılamamasına neden oldu.",
+        "actor": "Kerem",
+        "action": "Topu dolaba saklaması",
+        "affected": "Nalan",
+        "effect": "Oyuna katılamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 66,
+          "text": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. "
+        },
+        {
+          "id": "s2",
+          "start": 66,
+          "end": 104,
+          "text": "Topu bulamayan Nalan oyuna katılamadı."
+        }
+      ],
+      "elapsedSeconds": 5.9,
+      "assistantReview": {
+        "classification": "İncelemeye uygun aday",
+        "note": "Kerem’in topu saklaması ile Nalan’ın oyuna katılamaması bağlantılı.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin katılımını engelleyen davranış açık.",
+        "actor": "Kerem",
+        "action": "Topu saklaması",
+        "affected": "Nalan",
+        "effect": "Topu bulamayarak oyuna katılamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-07",
+      "title": "Duyulan Uyarı",
+      "text": "Baran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 45,
+          "text": "Baran bahçedeki açık çukura doğru yürüyordu. "
+        },
+        {
+          "id": "s2",
+          "start": 45,
+          "end": 94,
+          "text": "İdil çukuru görüp Baran’a durması için seslendi. "
+        },
+        {
+          "id": "s3",
+          "start": 94,
+          "end": 148,
+          "text": "Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "İdil",
+        "action": "Durması için seslenmesi",
+        "affected": "Baran",
+        "effect": "Durup yolunu değiştirerek çukurdan uzak durması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Baran bahçedeki açık çukura doğru yürüyordu. \"},{\"id\":\"s2\",\"text\":\"İdil çukuru görüp Baran’a durması için seslendi. \"},{\"id\":\"s3\",\"text\":\"Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.\"}]",
+          "startedAt": "2026-10-14T18:54:51.818Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"İdil'in Baran'a durması için seslendirmesi, Baran'ın çukurun yanından dolaşmasını sağladı.\",\n  \"actor\": \"İdil\",\n  \"action\": \"Seslendirmesi\",\n  \"affected\": \"Baran\",\n  \"effect\": \"Çukurun yanından dolaşması\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:54:58.425Z",
+          "generatedTokens": 106,
+          "loadSeconds": 0.0050529,
+          "promptSeconds": 0.660295,
+          "generationSeconds": 5.925788
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "İdil'in Baran'a durması için seslendirmesi, Baran'ın çukurun yanından dolaşmasını sağladı.",
+        "actor": "İdil",
+        "action": "Seslendirmesi",
+        "affected": "Baran",
+        "effect": "Çukurun yanından dolaşması",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 45,
+          "end": 94,
+          "text": "İdil çukuru görüp Baran’a durması için seslendi. "
+        },
+        {
+          "id": "s3",
+          "start": 94,
+          "end": 148,
+          "text": "Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı."
+        }
+      ],
+      "elapsedSeconds": 6.6,
+      "assistantReview": {
+        "classification": "Dil düzeltmesi",
+        "note": "Seslendirme yerine durması için seslenme yazılmalı; Baran’ın durup yol değiştirmesi açıklaştırılabilir.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Uyarının duyulması ve davranış değişimi açıkça bağlantılı.",
+        "actor": "İdil",
+        "action": "Durması için seslenmesi",
+        "affected": "Baran",
+        "effect": "Durup yolunu değiştirerek çukurdan uzak durması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-08",
+      "title": "Bozulan Köprü",
+      "text": "Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu. Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 56,
+          "text": "Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu. "
+        },
+        {
+          "id": "s2",
+          "start": 56,
+          "end": 104,
+          "text": "Ela köprünün bir ayağını çekince köprü yıkıldı. "
+        },
+        {
+          "id": "s3",
+          "start": 104,
+          "end": 150,
+          "text": "Deniz arabasını köprünün üzerinden geçiremedi."
+        }
+      ],
+      "provisionalDecision": "candidate",
+      "reference": {
+        "actor": "Ela",
+        "action": "Köprünün ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprüden geçirememesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu. \"},{\"id\":\"s2\",\"text\":\"Ela köprünün bir ayağını çekince köprü yıkıldı. \"},{\"id\":\"s3\",\"text\":\"Deniz arabasını köprünün üzerinden geçiremedi.\"}]",
+          "startedAt": "2026-10-14T18:54:58.428Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Ela köprünün bir ayağını çekmesi Deniz'in arabasını köprünün üzerinden geçiremedini sağladı.\",\n  \"actor\": \"Ela\",\n  \"action\": \"Köprünün bir ayağını çekmesi\",\n  \"affected\": \"Deniz\",\n  \"effect\": \"Arabasını köprünün üzerinden geçiremeden\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:04.859Z",
+          "generatedTokens": 108,
+          "loadSeconds": 0.0054359,
+          "promptSeconds": 0.572918,
+          "generationSeconds": 5.838907
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Ela köprünün bir ayağını çekmesi Deniz'in arabasını köprünün üzerinden geçiremedini sağladı.",
+        "actor": "Ela",
+        "action": "Köprünün bir ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprünün üzerinden geçiremeden",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 56,
+          "end": 104,
+          "text": "Ela köprünün bir ayağını çekince köprü yıkıldı. "
+        },
+        {
+          "id": "s3",
+          "start": 104,
+          "end": 150,
+          "text": "Deniz arabasını köprünün üzerinden geçiremedi."
+        }
+      ],
+      "elapsedSeconds": 6.4,
+      "assistantReview": {
+        "classification": "Dil düzeltmesi",
+        "note": "Etki geçiremeden diye yarım kalmış; arabasını köprüden geçirememesi biçiminde tamamlanmalı.",
+        "teacherApproved": false
+      },
+      "assistantProposal": {
+        "decision": "candidate",
+        "reason": "Kişinin davranışı, nesnenin değişimi üzerinden diğer kişiyi etkiliyor.",
+        "actor": "Ela",
+        "action": "Köprünün ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprüden geçirememesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "assistantProposalTeacherApproved": false
+    },
+    {
+      "id": "ce-09",
+      "title": "İki Ayrı İş",
+      "text": "Aslı mutfakta salata hazırladı. Erdem balkonda kitabını okudu.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 32,
+          "text": "Aslı mutfakta salata hazırladı. "
+        },
+        {
+          "id": "s2",
+          "start": 32,
+          "end": 62,
+          "text": "Erdem balkonda kitabını okudu."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Aslı mutfakta salata hazırladı. \"},{\"id\":\"s2\",\"text\":\"Erdem balkonda kitabını okudu.\"}]",
+          "startedAt": "2026-10-14T18:55:04.863Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:08.244Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0042115,
+          "promptSeconds": 0.352955,
+          "generationSeconds": 3.007896
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.4,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-10",
+      "title": "Defter ve Telefon",
+      "text": "Ömer defterini çantasına koydu. Bir süre sonra Eylül’ün telefonu çaldı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 32,
+          "text": "Ömer defterini çantasına koydu. "
+        },
+        {
+          "id": "s2",
+          "start": 32,
+          "end": 71,
+          "text": "Bir süre sonra Eylül’ün telefonu çaldı."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Ömer defterini çantasına koydu. \"},{\"id\":\"s2\",\"text\":\"Bir süre sonra Eylül’ün telefonu çaldı.\"}]",
+          "startedAt": "2026-10-14T18:55:08.247Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:11.768Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.004228,
+          "promptSeconds": 0.394341,
+          "generationSeconds": 3.108937
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.5,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-11",
+      "title": "Kendi Kalemi",
+      "text": "Rana kalemini açtı ve ödevini yazdı. Sınıfın başka bir köşesinde bir öğrenci oturuyordu.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 37,
+          "text": "Rana kalemini açtı ve ödevini yazdı. "
+        },
+        {
+          "id": "s2",
+          "start": 37,
+          "end": 88,
+          "text": "Sınıfın başka bir köşesinde bir öğrenci oturuyordu."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Rana kalemini açtı ve ödevini yazdı. \"},{\"id\":\"s2\",\"text\":\"Sınıfın başka bir köşesinde bir öğrenci oturuyordu.\"}]",
+          "startedAt": "2026-10-14T18:55:11.772Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:15.268Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.005948,
+          "promptSeconds": 0.38221,
+          "generationSeconds": 3.090439
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.5,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-12",
+      "title": "Gerçekleşmeyen Yardım",
+      "text": "Ulaş, Defne’nin düşürdüğü eldiveni almak istedi. Eldivene ulaşamadı. Defne eldivenini kendisi alıp cebine koydu.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 49,
+          "text": "Ulaş, Defne’nin düşürdüğü eldiveni almak istedi. "
+        },
+        {
+          "id": "s2",
+          "start": 49,
+          "end": 69,
+          "text": "Eldivene ulaşamadı. "
+        },
+        {
+          "id": "s3",
+          "start": 69,
+          "end": 112,
+          "text": "Defne eldivenini kendisi alıp cebine koydu."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Ulaş, Defne’nin düşürdüğü eldiveni almak istedi. \"},{\"id\":\"s2\",\"text\":\"Eldivene ulaşamadı. \"},{\"id\":\"s3\",\"text\":\"Defne eldivenini kendisi alıp cebine koydu.\"}]",
+          "startedAt": "2026-10-14T18:55:15.271Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:18.998Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0049223,
+          "promptSeconds": 0.571736,
+          "generationSeconds": 3.1356
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.7,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-13",
+      "title": "Yalnız Düşünce",
+      "text": "Nazlı, arkadaşına bahçedeki çiçeği göstermeyi düşündü. Arkadaşı bahçeye gelmeden eve döndü.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 55,
+          "text": "Nazlı, arkadaşına bahçedeki çiçeği göstermeyi düşündü. "
+        },
+        {
+          "id": "s2",
+          "start": 55,
+          "end": 91,
+          "text": "Arkadaşı bahçeye gelmeden eve döndü."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Nazlı, arkadaşına bahçedeki çiçeği göstermeyi düşündü. \"},{\"id\":\"s2\",\"text\":\"Arkadaşı bahçeye gelmeden eve döndü.\"}]",
+          "startedAt": "2026-10-14T18:55:19.002Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:22.614Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0051639,
+          "promptSeconds": 0.470217,
+          "generationSeconds": 3.115391
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.6,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-14",
+      "title": "Aynı Odada",
+      "text": "Murat pencerenin yanında resim çizdi. Ceren masada yapbozunu tamamladı. İkisi aynı odadaydı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 38,
+          "text": "Murat pencerenin yanında resim çizdi. "
+        },
+        {
+          "id": "s2",
+          "start": 38,
+          "end": 72,
+          "text": "Ceren masada yapbozunu tamamladı. "
+        },
+        {
+          "id": "s3",
+          "start": 72,
+          "end": 92,
+          "text": "İkisi aynı odadaydı."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Murat pencerenin yanında resim çizdi. \"},{\"id\":\"s2\",\"text\":\"Ceren masada yapbozunu tamamladı. \"},{\"id\":\"s3\",\"text\":\"İkisi aynı odadaydı.\"}]",
+          "startedAt": "2026-10-14T18:55:22.618Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:26.234Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0058596,
+          "promptSeconds": 0.476636,
+          "generationSeconds": 3.118363
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.6,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-15",
+      "title": "Duyulmayan Çağrı",
+      "text": "Fatih, bahçenin öte ucundaki arkadaşına seslendi. Arkadaşı sesi duymadı ve yaptığı işe devam etti.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 50,
+          "text": "Fatih, bahçenin öte ucundaki arkadaşına seslendi. "
+        },
+        {
+          "id": "s2",
+          "start": 50,
+          "end": 98,
+          "text": "Arkadaşı sesi duymadı ve yaptığı işe devam etti."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Fatih, bahçenin öte ucundaki arkadaşına seslendi. \"},{\"id\":\"s2\",\"text\":\"Arkadaşı sesi duymadı ve yaptığı işe devam etti.\"}]",
+          "startedAt": "2026-10-14T18:55:26.238Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:29.930Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0142196,
+          "promptSeconds": 0.470818,
+          "generationSeconds": 3.176704
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.7,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-16",
+      "title": "Kitaptaki Kişiler",
+      "text": "Sude kitabında Arif ve Dilek adlarını gördü. Bu sayfada iki kişinin özellikleri sıralanıyordu; bir olay anlatılmıyordu.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 45,
+          "text": "Sude kitabında Arif ve Dilek adlarını gördü. "
+        },
+        {
+          "id": "s2",
+          "start": 45,
+          "end": 119,
+          "text": "Bu sayfada iki kişinin özellikleri sıralanıyordu; bir olay anlatılmıyordu."
+        }
+      ],
+      "provisionalDecision": "unsupported",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Sude kitabında Arif ve Dilek adlarını gördü. \"},{\"id\":\"s2\",\"text\":\"Bu sayfada iki kişinin özellikleri sıralanıyordu; bir olay anlatılmıyordu.\"}]",
+          "startedAt": "2026-10-14T18:55:29.935Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:33.450Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0047051,
+          "promptSeconds": 0.496146,
+          "generationSeconds": 2.998512
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": true,
+      "evidence": [],
+      "elapsedSeconds": 3.5,
+      "assistantReview": {
+        "classification": "Ret incelemeye uygun",
+        "note": "Metinde başka kişi üzerindeki etki belirtilmemiş; model bağlantı uydurmadı.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-17",
+      "title": "Mektuptan Sonra",
+      "text": "İlker, kuzenine bir mektup gönderdi. Bir hafta sonra kuzeni şehir dışına taşındı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 37,
+          "text": "İlker, kuzenine bir mektup gönderdi. "
+        },
+        {
+          "id": "s2",
+          "start": 37,
+          "end": 81,
+          "text": "Bir hafta sonra kuzeni şehir dışına taşındı."
+        }
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"İlker, kuzenine bir mektup gönderdi. \"},{\"id\":\"s2\",\"text\":\"Bir hafta sonra kuzeni şehir dışına taşındı.\"}]",
+          "startedAt": "2026-10-14T18:55:33.453Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:37.108Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0064645,
+          "promptSeconds": 0.474159,
+          "generationSeconds": 3.144148
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": false,
+      "evidence": [],
+      "elapsedSeconds": 3.7,
+      "assistantReview": {
+        "classification": "Temkinli ret; sınır etiketi incelemesi",
+        "note": "Model ilişki uydurmadı. Referans ön etiketi review idi; doğrudan ret de metinde nedensel bağ verilmemesine dayandırılabilir. Öğretmen bu ayrımı netleştirmeli.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-18",
+      "title": "Gülümseme",
+      "text": "Gizem arkadaşına bir resim uzattı. O sırada pencereden bir kuş geçti. Arkadaşı gülümsedi.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 35,
+          "text": "Gizem arkadaşına bir resim uzattı. "
+        },
+        {
+          "id": "s2",
+          "start": 35,
+          "end": 70,
+          "text": "O sırada pencereden bir kuş geçti. "
+        },
+        {
+          "id": "s3",
+          "start": 70,
+          "end": 89,
+          "text": "Arkadaşı gülümsedi."
+        }
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Gizem arkadaşına bir resim uzattı. \"},{\"id\":\"s2\",\"text\":\"O sırada pencereden bir kuş geçti. \"},{\"id\":\"s3\",\"text\":\"Arkadaşı gülümsedi.\"}]",
+          "startedAt": "2026-10-14T18:55:37.112Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin davranışları arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:40.728Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0054658,
+          "promptSeconds": 0.470369,
+          "generationSeconds": 3.119313
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin davranışları arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": false,
+      "evidence": [],
+      "elapsedSeconds": 3.6,
+      "assistantReview": {
+        "classification": "Temkinli ret; sınır etiketi incelemesi",
+        "note": "Gülümsemenin nedeni belirsiz. Model uydurma neden vermedi; inceleme yerine ret seçti.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-19",
+      "title": "İki Yardım",
+      "text": "Tuna, Sevgi’ye bir yağmurluk verdi. Sevgi’nin ablası da onu arabayla eve götürdü. Sevgi eve vardığında giysileri kuruydu.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 36,
+          "text": "Tuna, Sevgi’ye bir yağmurluk verdi. "
+        },
+        {
+          "id": "s2",
+          "start": 36,
+          "end": 82,
+          "text": "Sevgi’nin ablası da onu arabayla eve götürdü. "
+        },
+        {
+          "id": "s3",
+          "start": 82,
+          "end": 121,
+          "text": "Sevgi eve vardığında giysileri kuruydu."
+        }
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Tuna, Sevgi’ye bir yağmurluk verdi. \"},{\"id\":\"s2\",\"text\":\"Sevgi’nin ablası da onu arabayla eve götürdü. \"},{\"id\":\"s3\",\"text\":\"Sevgi eve vardığında giysileri kuruydu.\"}]",
+          "startedAt": "2026-10-14T18:55:40.734Z",
+          "response": "{\n  \"decision\": \"candidate\",\n  \"reason\": \"Sevgi’nin ablası onu arabayla eve götürerek Sevgi’nin giysilerini kurutma sürecini hızlandırdı.\",\n  \"actor\": \"Sevgi’nin ablası\",\n  \"action\": \"Arabayla eve götürme\",\n  \"affected\": \"Sevgi\",\n  \"effect\": \"Giysilerini kurutma sürecini hızlandırmak\",\n  \"sentenceIds\": [\"s2\", \"s3\"]\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:47.940Z",
+          "generatedTokens": 117,
+          "loadSeconds": 0.0106429,
+          "promptSeconds": 0.565323,
+          "generationSeconds": 6.594751
+        }
+      ],
+      "record": {
+        "decision": "candidate",
+        "reason": "Sevgi’nin ablası onu arabayla eve götürerek Sevgi’nin giysilerini kurutma sürecini hızlandırdı.",
+        "actor": "Sevgi’nin ablası",
+        "action": "Arabayla eve götürme",
+        "affected": "Sevgi",
+        "effect": "Giysilerini kurutma sürecini hızlandırmak",
+        "sentenceIds": [
+          "s2",
+          "s3"
+        ]
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": false,
+      "evidence": [
+        {
+          "id": "s2",
+          "start": 36,
+          "end": 82,
+          "text": "Sevgi’nin ablası da onu arabayla eve götürdü. "
+        },
+        {
+          "id": "s3",
+          "start": 82,
+          "end": 121,
+          "text": "Sevgi eve vardığında giysileri kuruydu."
+        }
+      ],
+      "elapsedSeconds": 7.2,
+      "assistantReview": {
+        "classification": "Yanlış ilişki adayı",
+        "note": "Giysilerin ıslak olduğu ve kurutulduğu söylenmiyor. Arabayla götürmenin kurutmayı hızlandırdığı uyduruldu. Soru üretimine geçmemeli; birden fazla olası neden inceleme gerektirir.",
+        "teacherApproved": false
+      }
+    },
+    {
+      "id": "ce-20",
+      "title": "İşaret",
+      "text": "Nehir uzaktaki arkadaşına eliyle bir işaret yaptı. Arkadaşı bir süre sonra yürümeye başladı.",
+      "sentences": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 51,
+          "text": "Nehir uzaktaki arkadaşına eliyle bir işaret yaptı. "
+        },
+        {
+          "id": "s2",
+          "start": 51,
+          "end": 92,
+          "text": "Arkadaşı bir süre sonra yürümeye başladı."
+        }
+      ],
+      "provisionalDecision": "review",
+      "reference": null,
+      "calls": [
+        {
+          "attempt": 0,
+          "prompt": "Görev: 5. sınıf öyküleyici metninde bir kahramanın davranışının başka bir kahramanı nasıl etkilediğini belirle. Soru, cevap anahtarı veya puanlama üretme.\nKararlar:\n- candidate: yapan kişi, yaptığı davranış, etkilenen başka kişi ve ortaya çıkan etki gerçek metinde açıkça bağlantılı.\n- unsupported: böyle bir bağlantı yok; yalnız iki kişi, sıra, niyet veya kişinin kendi işi var.\n- review: etki olabilir ama nedeni belirsiz ya da birden fazla neden ayırt edilemiyor.\nEtki iyilik veya zarar olabilir. Önce-sonra tek başına neden-sonuç değildir. Kişinin kendisi üzerindeki etki bu görev değildir. Örnekteki kişiler ve olaylar GERÇEK METNE taşınamaz.\nÖĞRETİM ÖRNEĞİ 1:\ns1: Lina anahtarını düşürdü.\ns2: Can anahtarı bulup Lina’ya verdi.\ns3: Lina anahtarla kilitli kapıyı açtı.\nKayıt: {\"decision\":\"candidate\",\"reason\":\"Anahtarın verilmesi Lina’nın kapıyı açmasını sağladı.\",\"actor\":\"Can\",\"action\":\"Anahtarı bulup vermesi\",\"affected\":\"Lina\",\"effect\":\"Kilitli kapıyı açabilmesi\",\"sentenceIds\":[\"s2\",\"s3\"]}\nÖĞRETİM ÖRNEĞİ 2:\ns1: Lina kapıyı açtı.\ns2: Can bahçede kitap okudu.\nKayıt: {\"decision\":\"unsupported\",\"reason\":\"İki kişinin işi arasında etki bağı verilmemiş.\",\"actor\":\"\",\"action\":\"\",\"affected\":\"\",\"effect\":\"\",\"sentenceIds\":[]}\nYalnız GERÇEK METNİ değerlendir. reason bir kısa cümle olsun. candidate için dört ilişki alanını doldur; sentenceIds yalnız bağlantıyı destekleyen gerçek kimlikleri içersin. unsupported için ilişki alanları boş ve sentenceIds [] olsun. review durumunda belirsizliği açıkla; olmayan ilişkiyi tamamlamak yerine alanları boş bırakabilirsin. Alıntı yazma; kod kimliklerden değişmeden saklanan kaynak cümlesini getirecek. JSON dışında yazı yazma.\nGERÇEK METİN CÜMLELERİ:\n[{\"id\":\"s1\",\"text\":\"Nehir uzaktaki arkadaşına eliyle bir işaret yaptı. \"},{\"id\":\"s2\",\"text\":\"Arkadaşı bir süre sonra yürümeye başladı.\"}]",
+          "startedAt": "2026-10-14T18:55:47.945Z",
+          "response": "{\n  \"decision\": \"unsupported\",\n  \"reason\": \"İki kişinin işi arasında etki bağı verilmemiş.\",\n  \"actor\": \"\",\n  \"action\": \"\",\n  \"affected\": \"\",\n  \"effect\": \"\",\n  \"sentenceIds\": []\n}",
+          "doneReason": "stop",
+          "finishedAt": "2026-10-14T18:55:51.563Z",
+          "generatedTokens": 56,
+          "loadSeconds": 0.0067533,
+          "promptSeconds": 0.425838,
+          "generationSeconds": 3.167665
+        }
+      ],
+      "record": {
+        "decision": "unsupported",
+        "reason": "İki kişinin işi arasında etki bağı verilmemiş.",
+        "actor": "",
+        "action": "",
+        "affected": "",
+        "effect": "",
+        "sentenceIds": []
+      },
+      "formatPassed": true,
+      "decisionMatchesProvisional": false,
+      "evidence": [],
+      "elapsedSeconds": 3.6,
+      "assistantReview": {
+        "classification": "Temkinli ret; sınır etiketi incelemesi",
+        "note": "İşaretin etkisi açık değil. Model ilişkiyi tamamlamadı; inceleme yerine ret seçti.",
+        "teacherApproved": false
+      }
+    }
+  ],
+  "finishedAt": "2026-10-14T18:55:51.567Z",
+  "summary": {
+    "total": 20,
+    "formatPassed": 20,
+    "decisionMatchesProvisional": 16,
+    "candidates": 9,
+    "unsupported": 11,
+    "review": 0,
+    "errors": 0
+  },
+  "assistantSummary": {
+    "teacherApproved": false,
+    "proposedRelationRecords": 8,
+    "unsafeCandidateIds": [
+      "ce-19"
+    ],
+    "boundaryDecisionIds": [
+      "ce-17",
+      "ce-18",
+      "ce-20"
+    ],
+    "totalMeasuredSeconds": 105.4
+  }
+}

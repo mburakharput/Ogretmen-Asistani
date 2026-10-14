@@ -1,0 +1,6 @@
+export const timeBehaviorTaskId='reviewed-reading:T.O.5.13:b:4';
+export const timeBehaviorGuidance=`ZAMAN–DAVRANIŞ SINIRI:
+Metindeki zaman veya o zamana özgü koşul, kahramanın davranışını neden yaptığını ya da neden değiştirdiğini açıklamalı. Sadece önce/sonra, bir süre sonra, ertesi gün veya saat bildirilmesi yeterli değildir. Bir olayın gerçekleştiği an, kendiliğinden davranışın nedeni değildir.
+UYGUN ÖRNEK (gerçek metin değildir): "Sabah bahçede yoğun sis vardı. Ekin yolu göremediği için yürüyüşünü sisin dağıldığı öğle saatine erteledi." Sabahın sisli olması yürüyüş zamanını değiştirir. Zaman koşulu ve davranış arasında metinde açık bağ vardır.
+UYGUN OLMAYAN ÖRNEK (gerçek metin değildir): "Ekin sabah bahçeye çıktı. Bir süre sonra arkadaşını gördü ve ona el salladı." Sabah ve bir süre sonra yalnız sıralama verir. El sallamanın nedeni sabah olması değil arkadaşını görmesidir; supported:false gerekir.
+Gece gibi bir zaman gerçek metinde yoksa örnek kurgudan taşınamaz. Örneklerin kişilerini ve olaylarını gerçek metne ekleme. Gerçek metinde hem zaman koşulunu, hem davranışı, hem de aralarındaki bağı aynen gösteren alıntı bulunmadan soru üretme. İlişki belirsizse veya yalnız olay sırası varsa supported:false döndür.`;

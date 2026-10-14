@@ -2,7 +2,7 @@
   {
     "id": "maarif-local-text-v1-B001",
     "title": "Yaprakların Saklı Renkleri",
-    "text": "Sonbaharda bir ağacın altında durduğumuzda yerde sarı, turuncu ve kırmızı yapraklar görebiliriz. Birkaç hafta önce yeşil olan bu yaprakların değişmesinde, içlerinde bulunan renk verici maddeler rol oynar. Yaprağın yeşil görünmesini sağlayan maddeye klorofil denir. Klorofil, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYapraklarda yeşilin yanında başka renkleri oluşturan maddeler de bulunabilir. Ancak ilkbahar ve yaz aylarında klorofilin etkisi daha belirgin olduğundan sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azaldığında bu tonlar daha görünür olur. Kırmızı renklerin ortaya çıkmasında ise farklı renk maddeleri etkilidir.\n\nBu nedenle sonbahardaki renk değişimi, yaprakların dışarıdan boyanmasıyla açıklanamaz. Değişen şey, yaprak içindeki maddelerin etkisidir. Mevsim ilerledikçe renklerini değiştiren birçok yaprak dalından ayrılır. Böylece aynı ağaç, yılın farklı dönemlerinde birbirinden oldukça farklı görünebilir.",
+    "text": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
     "source": "TÜBİTAK Bilim Genç · Sonbaharda Yapraklar Neden Renk Değiştirir? · https://bilimgenc.tubitak.gov.tr/makale/sonbaharda-yapraklar-neden-renk-degistirir",
     "author": "Dr. Özlem Kılıç Ekici",
     "grade": 5,
@@ -18,38 +18,24 @@
       "sourceDate": "2018-09-24",
       "sourceInspection": "Makale metni incelendi.",
       "vocabulary": [
+        "klorofil",
         "belirgin",
         "ton",
         "koşul",
-        "etki",
-        "ayrılmak",
-        "klorofil"
+        "ayrılmak"
       ],
       "structure": "Açıklama ve neden-sonuç; gözlemden bilimsel açıklamaya geçiş.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Klorofilin görevleri doğrudan belirtiliyor."
-        },
-        {
-          "component": "T.O.5.14/b",
-          "evidence": "Klorofilin azalması ile renklerin görünmesi arasında ilişki var."
-        },
-        {
-          "component": "T.O.5.15/a",
-          "evidence": "Mevsim, yaprak, klorofil ve renk kavramları konuyu temsil ediyor."
-        }
-      ],
-      "limits": "Antosiyaninlerin her yaprakta her mevsimde bulunduğu gibi bir genelleme yapılmadı. Fen bilgisi ezberi gerektiren soru yazılmayacak.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 122,
+      "candidates": [],
+      "limits": "Antosiyaninlerin her yaprakta her mevsimde bulunduğu gibi bir genelleme yapılmadı. Fen bilgisi ezberi gerektiren soru yazılmayacak. Dil düzenlemesi: Tekrarlanan bilimsel açıklama ve öğretici kapanış kısaltıldı; klorofil, mevsim ve renk ilişkisi korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 92,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B002",
     "title": "Keçilerin Geniş Görüşü",
-    "text": "Bir keçinin gözlerine dikkatle bakıldığında göz bebeklerinin yatay bir dikdörtgene benzediği fark edilir. Bu biçim, hayvanın çevresindeki geniş bir alanı görebilmesine yardımcı olur. Keçi, başını sürekli farklı yönlere çevirmeden yakınındaki hareketleri algılayabilir. Açık arazide yaşayan ve avcı hayvanlardan korunması gereken bir canlı için bu önemli bir avantajdır.\n\nGöz bebeğinin yatay yapısı yalnızca çevreyi izlemeyi kolaylaştırmaz. Parlak ışığın ve yansımaların etkisini azaltarak daha net görmeye de katkı sağlar. Böylece keçi, gündüz yiyecek ararken çevresindeki olası tehlikeleri daha kolay fark edebilir. Aynı özellik hem beslenmeyle hem korunmayla ilişkilidir.\n\nKeçi başını eğdiğinde de göz bebekleri yatay duruşlarını koruyabilir. Dağlık yerlerde hareket eden bir hayvanın çevresini görmeyi sürdürmesi önem taşır. Küçük gibi görünen bir göz özelliği, bu nedenle keçinin yaşadığı ortamla yakından bağlantılıdır. Hayvanın bedenini incelemek, yaşamını nasıl sürdürdüğünü anlamamıza yardımcı olur.",
+    "text": "Bir keçinin gözlerine yakından bakarsanız göz bebeklerinin yatay bir dikdörtgene benzediğini görürsünüz. Bu biçim, keçinin çevresindeki geniş bir alanı görmesini sağlar. Başını her yöne çevirmeden yakınındaki hareketleri algılayabilir. Açık arazide otlayan bir hayvan için tehlikeyi erkenden fark etmek önemli bir avantajdır.\n\nYatay göz bebekleri, parlak ışığın ve yansımaların etkisini de azaltır. Keçi böylece gündüz yiyecek ararken daha net görebilir. Başını otlara doğru eğdiğinde bile göz bebekleri yatay duruşlarını korur. Hem beslenirken hem de çevresini izlerken aynı göz yapısından yararlanır.",
     "source": "TÜBİTAK Bilim Genç · Keçilerin Göz Bebekleri Neden Dikdörtgen Şeklindedir? · https://bilimgenc.tubitak.gov.tr/makale/kecilerin-goz-bebekleri-neden-dikdortgen-seklindedir",
     "author": "Cansu Aydın",
     "grade": 5,
@@ -65,38 +51,25 @@
       "sourceDate": "2025-02-15",
       "sourceInspection": "Makale metni incelendi.",
       "vocabulary": [
+        "yatay",
         "algılamak",
+        "arazi",
         "avantaj",
         "yansıma",
-        "olası",
-        "net",
-        "yatay"
+        "net"
       ],
       "structure": "Bir özelliğin farklı işlevlerini açıklayan neden-sonuç ilişkileri.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Göz yapısının görme, beslenme ve korunma işlevleri açıkça veriliyor."
-        },
-        {
-          "component": "T.O.5.14/a",
-          "evidence": "Paragraflar aynı özelliğin farklı işlevlerini açıklıyor."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Tekrarlanan açıklamalar ayrıştırılarak kısa bir özet kurulabilir."
-        }
-      ],
-      "limits": "Görsel kullanılmadığı için görsel okuma etiketlenmez. Denge kurmayı yalnız göz bebeğinin biçimine bağlayan kesin ifade kullanılmadı.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 128,
+      "candidates": [],
+      "limits": "Görsel kullanılmadığı için görsel okuma etiketlenmez. Denge kurmayı yalnız göz bebeğinin biçimine bağlayan kesin ifade kullanılmadı. Dil düzenlemesi: Aynı yararı tekrarlayan paragraf ve soyut kapanış çıkarıldı; göz biçimi ve işlevi korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 79,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B003",
     "title": "Kovandaki Haberleşme",
-    "text": "Besin kaynağı bulan bir bal arısı, kovana döndüğünde diğer arılara yalnızca yiyecek taşımaz. Bulduğu yer hakkında bilgi de verir. Bunu peteğin üzerinde yaptığı hareketlerle gerçekleştirir. İnsanlara dansı hatırlatan bu hareketler, arıların aynı kaynağa yönelmesine yardımcı olur.\n\nArının hareketleri, besin kaynağının yakınlığına göre değişebilir. Yakındaki bir kaynak için daireler çizerek hareket ederken daha uzaktaki bir kaynak için kuyruk sallama dansı yapar. Bu dansta izlediği doğrultu, kaynağın yönü hakkında bilgi taşır. Böylece bütün arıların yiyecek bulmak için çevreyi baştan sona ayrı ayrı araması gerekmez.\n\nDiğer arılar, besini getiren arının üzerindeki kokuyu ve taşıdığı bal özünü de inceleyebilir. Bunlar, ziyaret edilen çiçekler hakkında ipucu verir. Kovandaki haberleşme, yalnız hareketlerin görülmesine dayanmaz; koku ve besin de bu iletişimde rol oynar. Küçük bir arının dönüşü, çok sayıda arının bir sonraki uçuşunu etkileyebilir.",
+    "text": "Besin bulan bir bal arısı, kovana döndüğünde diğer arılara bu yerin nerede olduğunu da bildirir. Peteğin üzerinde dansı andıran hareketler yapar. Diğer arılar bu hareketleri izleyerek aynı kaynağa yönelir.\n\nArının dansı, kaynağın uzaklığına göre değişir. Yakındaki bir kaynak için daireler çizer. Daha uzaktaki bir kaynak için kuyruk sallama dansı yapar. Dans sırasında izlediği doğrultu, kaynağın yönü hakkında bilgi verir.\n\nKovana gelen arının kokusu ve taşıdığı bal özü de ziyaret ettiği çiçekler hakkında ipucu taşır. Arılar bu bilgileri birlikte kullanır; yiyecek bulmak için çevreyi ayrı ayrı baştan sona aramaları gerekmez.",
     "source": "TÜBİTAK Bilim Çocuk · Balarıları — Dans Etmeyi Çok Severim! bölümü · https://bilimcocuk.tubitak.gov.tr/wp-content/uploads/sites/157/2025/09/d04105b3-88f8-4725-a139-7219ac260e5d.pdf",
     "author": "Künye doğrulaması bekliyor",
     "grade": 5,
@@ -112,38 +85,25 @@
       "sourceDate": "",
       "sourceInspection": "Arama dizininde görünen bölüm metni incelendi; PDF doğrudan açılmadı. Yazar, sayı ve sayfa künyesi henüz doğrulanmadı.",
       "vocabulary": [
+        "kovan",
+        "petek",
         "kaynak",
         "doğrultu",
         "ipucu",
-        "haberleşme",
-        "dayanmak",
         "yönelmek"
       ],
       "structure": "Karşılaştırma ve bir sürecin açıklanması.",
-      "candidates": [
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Yakın ve uzak besin kaynakları için yapılan hareketler farklı."
-        },
-        {
-          "component": "T.O.5.14/b",
-          "evidence": "Hareket, yön bilgisi ve diğer arıların davranışı arasında ilişki kuruluyor."
-        },
-        {
-          "component": "T.O.5.15/b",
-          "evidence": "Haberleşme ve besin kaynağı kavramlarının metinle bağlantısı açıklanabilir."
-        }
-      ],
-      "limits": "Künye ve tam bölüm doğrulanana kadar sınavda kullanıma hazır sayılmaz. Kesin mesafe sınırı veya kaynakta görülmeyen sayı eklenmedi.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 127,
+      "candidates": [],
+      "limits": "Künye ve tam bölüm doğrulanana kadar sınavda kullanıma hazır sayılmaz. Kesin mesafe sınırı veya kaynakta görülmeyen sayı eklenmedi. Dil düzenlemesi: Resmî açıklamalar sadeleştirildi; uzaklığa göre dans ve koku bilgisi korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 89,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O001",
     "title": "Aslan ile Fare",
-    "text": "Uyuyan bir aslanın yüzünün üzerinden küçük bir fare geçti. Uykusu bölünen aslan, öfkeyle doğrulup fareyi yakaladı. Fare kurtulmak için yalvarırken bir gün bu iyiliğin karşılığını verebileceğini söyledi. Aslan, küçücük bir farenin kendisine yardım edebileceği düşüncesine güldü; yine de pençesini açarak onu bıraktı.\n\nAradan bir süre geçti. Avcılar aslanı yakalayıp sağlam iplerle yere bağladı. Aslan kurtulmaya çalıştıkça ipler onu daha sıkı tutuyor, güçlü pençeleri işe yaramıyordu. Kükremesini duyan fare, sesin geldiği yere koştu. Daha önce kendisini serbest bırakan aslanı görünce iplerden birini kemirmeye başladı.\n\nFare, dişleriyle ipleri birer birer kopardı. Sonunda aslan ayağa kalkabildi. Fare ona, yardım sözünü söylediğinde kendisine güldüğünü hatırlattı. Aslanın büyük bedeni ve gücü onu kurtaramamış, küçümsediği farenin küçük dişleri ise ipleri çözmüştü. Bu kez aslan, karşısındaki fareye ilk karşılaşmalarındaki gibi bakmıyordu.",
+    "text": "Bir gün küçük bir fare, uyuyan aslanın yüzünden geçivermiş. Aslan uyanıp onu pençesine almış. Fare korkudan titriyormuş:\n— Beni bırak! Belki bir gün ben de sana yardım ederim.\nAslan bu söze gülmüş. Küçücük fare ona nasıl yardım edebilirmiş? Yine de pençesini açıp fareyi bırakmış.\n\nAradan günler geçmiş. Avcılar aslanı yakalayıp iplerle bağlamış. Aslan çırpınmış, kükremiş; ipleri koparamamış. Sesini duyan fare koşup gelmiş. Aslanı görünce hemen ipleri kemirmeye başlamış.\n\nİpler birer birer kopmuş. Aslan sonunda ayağa kalkmış. Karşısında duran fareye bakmış; bu kez ona gülmemiş.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Lion and the Mouse · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -159,38 +119,24 @@
       "sourceDate": "",
       "sourceInspection": "İlgili fablın eski İngilizce kaynak metni incelendi.",
       "vocabulary": [
-        "doğrulmak",
         "pençe",
-        "kemirmek",
-        "küçümsemek",
-        "yalvarmak",
-        "kükremek"
+        "titremek",
+        "çırpınmak",
+        "kükremek",
+        "kemirmek"
       ],
       "structure": "İyiliğin karşılığı; güç beklentisinin tersine dönmesi.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "İlk karşılaşmadaki davranış, sonraki kurtarma olayını etkiliyor."
-        },
-        {
-          "component": "T.O.5.9/b",
-          "evidence": "Başlangıç ve sondaki aslan davranışları birlikte yorumlanabilir."
-        },
-        {
-          "component": "T.Y.5.9/c",
-          "evidence": "Olay fare veya aslanın bakış açısından yeniden yazılabilir."
-        }
-      ],
-      "limits": "Öğretici sonuç metnin sonunda hazır bir atasözü olarak verilmedi. Son cümle anlatım uyarlamasıdır; eski sürümden birebir çeviri değildir.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 124,
+      "candidates": [],
+      "limits": "Öğretici sonuç metnin sonunda hazır bir atasözü olarak verilmedi. Son cümle anlatım uyarlamasıdır; eski sürümden birebir çeviri değildir. Dil düzenlemesi: Hazır ana fikir açıklamaları çıkarıldı; karşılıklı yardımın iki neden–sonuç zinciri korundu. Dil düzenlemesi: Mesafeli anlatım konuşmayla doğallaştırıldı; iki yardım olayı korundu. Dil düzenlemesi: Mesafeli anlatım konuşmayla doğallaştırıldı; iki yardım olayı korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 84,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O002",
     "title": "Karga ile Testi",
-    "text": "Susuz kalan bir karga, içinde biraz su bulunan bir testi gördü. Hemen testinin kenarına konup gagasını içeri uzattı. Ne var ki su çok aşağıdaydı. Karga ne kadar eğilirse eğilsin gagası suya değmiyordu. Bulduğu suyu görebiliyor, fakat ondan bir yudum bile içemiyordu.\n\nKarga suya ulaşmak için çeşitli yollar denedi; çabaları sonuç vermedi. Ardından çevredeki küçük taşları topladı. Gagasına aldığı taşları testinin içine birer birer bıraktı. Her taşın ardından suyun biraz daha yükseldiğini görünce aynı işi sürdürdü. Testiyi bırakıp başka bir yere gitmek yerine, karşılaştığı engeli aşacak yolu uyguladı.\n\nBir süre sonra su, karganın gagasının erişebileceği yüksekliğe çıktı. Karga eğilip suyunu içti. Başlangıçta işe yaramaz gibi görünen küçük taşlar, onu susuzluktan kurtarmıştı. Testideki suyu değiştirmemişti; suya ulaşmasını engelleyen durumu değiştirmişti. Karganın çözümü, tek bir büyük hareketten değil, art arda yaptığı küçük hareketlerden oluşmuştu.",
+    "text": "Günün birinde bir karga çok susamış. Bir testi görünce hemen kenarına konmuş. İçinde biraz su varmış. Gagasını uzatmış, eğilmiş; ama suya yetişememiş. Bir yudum bile içemiyormuş.\n\nBiraz uğraştıktan sonra çevredeki küçük taşları fark etmiş. Birini gagasına alıp testinin içine bırakmış. Su azıcık yükselmiş. Bir taş daha atmış, sonra bir tane daha… Suyun yükseldiğini gördükçe taş taşımaya devam etmiş.\n\nSonunda gagası suya değmiş. Karga eğilip birkaç yudum içmiş. Susuzluğu geçince testinin başından uçup gitmiş.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Crow and the Pitcher · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -207,41 +153,23 @@
       "sourceInspection": "İlgili fabl incelendi.",
       "vocabulary": [
         "testi",
+        "konmak",
+        "gaga",
         "yudum",
-        "engel",
-        "erişmek",
-        "çaba",
-        "sürdürmek"
+        "susuzluk"
       ],
       "structure": "Sorun, başarısız denemeler, çözüm ve sonuç.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Olayın başlangıç, gelişme ve sonuç basamakları ayrılabilir."
-        },
-        {
-          "component": "T.O.5.8/b",
-          "evidence": "Taşlar ile suya erişme ilişkisine yönelik yakın çıkarım yapılabilir."
-        },
-        {
-          "component": "T.Y.5.6/c",
-          "evidence": "İkinci paragrafta kesilmiş sürümden mantıklı devam yazılabilir."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Karganın taşları birer birer atması suyu yükselterek suya ulaşmasını sağladı; çözüm ile sonuç ilişkisi."
-        }
-      ],
-      "limits": "Tahmin sorusunda son paragraf öğrenciye gösterilmez. Bilinen fabl olması nedeniyle ezber cevap riskine dikkat edilir.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 131,
+      "candidates": [],
+      "limits": "Tahmin sorusunda son paragraf öğrenciye gösterilmez. Bilinen fabl olması nedeniyle ezber cevap riskine dikkat edilir. Dil düzenlemesi: Çözümü tekrar açıklayan cümleler çıkarıldı; engel, gözlem, yöntem ve sonuç korundu. Dil düzenlemesi: Rapor dili kaldırıldı; suyun yükselmesi olay içinde gösterildi. Dil düzenlemesi: Rapor dili kaldırıldı; suyun yükselmesi olay içinde gösterildi. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 73,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O003",
     "title": "Rüzgâr ile Güneş",
-    "text": "Rüzgâr ile Güneş, hangisinin daha güçlü olduğunu tartışıyordu. Yoldan geçen bir yolcuyu görünce yarışmaya karar verdiler: Yolcunun pelerinini çıkarmasını sağlayan, daha güçlü sayılacaktı. Rüzgâr, sert esişiyle bunu kolayca başaracağını düşünerek önce denemek istedi. Güneş ise beklemeyi kabul etti.\n\nRüzgâr bütün gücüyle esmeye başladı. Fakat esişi sertleştikçe yolcu pelerinine daha sıkı sarılıyordu. Rüzgâr, istediği sonuca ulaşmak için gücünü artırıyor; yolcu da soğuktan korunmak için giysisini daha sıkı tutuyordu. Sonunda Rüzgâr yorulup denemeyi bıraktı. Yolcunun pelerini hâlâ üzerindeydi.\n\nSıra Güneş'e geldiğinde sıcak ışınlar yolcuyu ısıtmaya başladı. Yolcu önce pelerinini gevşetti, ardından sıcaklığı hissedince onu çıkardı. Rüzgârın bütün zorlamalarıyla yapamadığı işi Güneş, farklı bir yolla başarmıştı.",
+    "text": "Bir zamanlar Rüzgâr ile Güneş tartışıp dururmuş. İkisi de kendisinin daha güçlü olduğunu söylüyormuş. O sırada pelerinli bir yolcu geçmiş.\n— Kim şu yolcunun pelerinini çıkartırsa o kazansın, demişler.\n\nÖnce Rüzgâr başlamış. Öyle sert esmiş ki yolcu pelerinine sımsıkı sarılmış. Rüzgâr daha da hızlanmış; yolcu giysisini bırakmamış. Sonunda Rüzgâr yorulmuş.\n\nGüneş yolcuyu ısıtmaya başlamış. Yolcu önce pelerinini gevşetmiş. Biraz sonra sıcaktan bunalıp onu çıkarmış. Güneş, Rüzgâr’a dönüp gülümsemiş.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The North Wind and the Sun · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -258,41 +186,23 @@
       "sourceInspection": "İlgili fabl incelendi.",
       "vocabulary": [
         "pelerin",
+        "sımsıkı",
+        "giysi",
         "gevşetmek",
-        "ışın",
-        "zorlama",
-        "esiş",
-        "giysi"
+        "bunalmak"
       ],
       "structure": "İki yöntemin karşılaştırılması ve beklenmedik sonuç.",
-      "candidates": [
-        {
-          "component": "T.O.5.10/a",
-          "evidence": "Amaç, yöntem ve sonuç ortak karşılaştırma ölçütleri olabilir."
-        },
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Rüzgâr ile Güneş'in yöntem ve sonuçları farklı."
-        },
-        {
-          "component": "T.Y.5.7/c",
-          "evidence": "Yöntem farklarını ilişkilendiren karşılaştırma paragrafı yazılabilir."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Rüzgârın sert esişi yolcunun pelerinine sarılmasına, Güneşin ısıtması ise pelerini çıkarmasına yol açar."
-        }
-      ],
-      "limits": "Eski sürümdeki akarsuya girme ayrıntısı çıkarıldı. Kişileştirme sorusu ancak sınıf düzeyindeki öğretim kapsamı doğrulanarak yazılır.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 103,
+      "candidates": [],
+      "limits": "Eski sürümdeki akarsuya girme ayrıntısı çıkarıldı. Kişileştirme sorusu ancak sınıf düzeyindeki öğretim kapsamı doğrulanarak yazılır. Dil düzenlemesi: Aynı davranışın tekrarları kısaltıldı; iki karşıt davranışın yolcudaki sonuçları korundu. Dil düzenlemesi: Yarış koşulu diyalogla verildi; iki karşıt etki hareketlerle anlatıldı. Dil düzenlemesi: Yarış koşulu diyalogla verildi; iki karşıt etki hareketlerle anlatıldı. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 68,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O004",
     "title": "Tilki ile Turna",
-    "text": "Tilki, Turna'yı akşam yemeğine çağırdı. Hazırladığı çorbayı geniş ve sığ bir tabağa koydu. Kendisi tabaktan kolayca yiyebiliyordu. Turna ise uzun gagasıyla çorbayı almaya çalıştığında gagasında tutabildiği çorba dökülüyordu. Tilki, konuğunun yemek yiyememesini görüp eğlenirken Turna sofradan aç kalktı.\n\nDaha sonra Turna da Tilki'yi yemeğe davet etti. Bu kez yemek, ağzı dar ve boynu uzun bir kaba konmuştu. Turna, uzun gagasını kabın içine uzatarak rahatça yiyordu. Tilki ise başını kabın ağzından geçiremiyor, yemeğin kokusunu aldığı hâlde tadına bakamıyordu. Önceki sofrada rahatça yiyen Tilki, bu sofrada çaresiz kalmıştı.",
+    "text": "Günün birinde Tilki, Turna’yı akşam yemeğine çağırmış. Çorbayı geniş, sığ bir tabağa koymuş. Kendisi çorbayı kolayca içiyormuş. Turna gagasını tabağa uzatmış, ama çorbayı alamamış. Tilki onun hâline gülüp durmuş. Turna sofradan aç kalkmış.\n\nBir başka akşam Turna, Tilki’yi çağırmış. Bu kez yemek, ağzı dar ve boynu uzun bir kabın içindeymiş. Turna gagasını uzatıp rahatça yemiş. Tilki de başını kabın içine sokmaya çalışmış. Bir o yana dönmüş, bir bu yana; başı sığmamış. Yemeğin kokusu burnuna geliyormuş, ama bir lokma bile yiyememiş.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Fox and the Crane · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -309,36 +219,23 @@
       "sourceInspection": "İlgili fabl incelendi; kaynak sürümünde kuş turnadır.",
       "vocabulary": [
         "sığ",
-        "konuk",
-        "çaresiz",
-        "davet",
-        "sofra"
+        "gaga",
+        "sofra",
+        "sığmak",
+        "lokma"
       ],
       "structure": "İki benzer olayda rollerin ve sonucun tersine dönmesi.",
-      "candidates": [
-        {
-          "component": "T.O.5.10/b",
-          "evidence": "İki davetteki ortak özellikler metinde bulunuyor."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "İlk davet ile ikinci davetin gelişimi ilişkili."
-        },
-        {
-          "component": "T.Y.5.11/a",
-          "evidence": "Bir davranışın uygunluğu metindeki olaylara dayanarak savunulabilir."
-        }
-      ],
-      "limits": "Son paragraf açıklayıcı yeniden anlatımdır; örtük ana fikir sorusu için bu paragrafın çıkarıldığı sürüm kullanılmalıdır.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 86,
+      "candidates": [],
+      "limits": "Son paragraf açıklayıcı yeniden anlatımdır; örtük ana fikir sorusu için bu paragrafın çıkarıldığı sürüm kullanılmalıdır. Dil düzenlemesi: Resmî cümleler doğal anlatıma çevrildi; kap biçimi ile beslenme arasındaki ilişki korundu. Dil düzenlemesi: Resmî karşılaştırma kısa hareket cümlelerine çevrildi; iki sofranın etkileri korundu. Dil düzenlemesi: Resmî karşılaştırma kısa hareket cümlelerine çevrildi; iki sofranın etkileri korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 80,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O005",
     "title": "Bir Demet Dal",
-    "text": "Bir baba, sürekli tartışan oğullarının anlaşmasını istiyordu. Onlarla defalarca konuşmuş, fakat tartışmalarını sona erdirememişti. Bir gün oğullarından bir demet dal getirmelerini istedi. Dalları birbirine bağlı hâlde sırayla her birinin eline verdi ve demeti kırmalarını söyledi. Oğullar bütün güçleriyle uğraştıkları hâlde dalları kıramadı.\n\nBaba daha sonra demetin bağını çözdü. Dalları ayırıp oğullarına bu kez birer birer uzattı. Az önce bütün olarak kıramadıkları dalları şimdi kolayca kırıyorlardı. Demet aynı dallardan oluşuyordu; değişen, dalların birbirinden ayrılmasıydı. Oğullar, ilk denemelerinde gösterdikleri çabanın küçük bir bölümünü harcayarak ikinci denemeyi tamamladı.\n\nBaba, birlikte durduklarında demet gibi güçlü olacaklarını, birbirlerinden ayrıldıklarında ise tek dal gibi kolayca kırılabileceklerini anlattı.",
+    "text": "Bir baba, oğullarının durmadan tartışmasına üzülüyordu. Onlarla konuşmuş, ama onları bir türlü uzlaştıramamıştı. Bir gün bir demet dal getirmelerini istedi. Dalları bağlayıp sırayla oğullarına uzattı:\n— Haydi, bu demeti kırın.\nOğullar bütün güçleriyle uğraştı; hiçbiri başaramadı.\n\nBaba demetin bağını çözdü. Bu kez dalları birer birer verdi. Oğullar, az önce kıramadıkları dalları tek tek kolayca kırdı.\n\nBaba kırılan dalları gösterdi:\n— Birlikte durursanız bu demet gibi güçlü olursunuz. Ayrılırsanız tek dal gibi kolayca kırılırsınız.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Father and His Sons · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -356,28 +253,15 @@
       "vocabulary": [
         "demet",
         "bağ",
-        "çözmek",
+        "uzlaştırmak",
         "uğraşmak",
-        "ayırmak"
+        "çözmek"
       ],
       "structure": "Sorun, somut gösterim, iki denemenin karşılaştırılması ve açıklama.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Babanın verdiği mesaj son paragrafta doğrudan belirtiliyor."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Babanın amacı ile dal denemesi arasında ilişki var."
-        },
-        {
-          "component": "T.Y.5.10/c",
-          "evidence": "Ana olaylar sırayla, ayrıntılar elenerek özetlenebilir."
-        }
-      ],
-      "limits": "Bu sürümde mesaj açık verildiği için mesajı bulma sorusu derin anlam çıkarımı diye etiketlenmez.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 101,
+      "candidates": [],
+      "limits": "Bu sürümde mesaj açık verildiği için mesajı bulma sorusu derin anlam çıkarımı diye etiketlenmez. Dil düzenlemesi: Deneyin tekrarları çıkarıldı; babanın öykü içindeki sözü korunup anlatıcının açıklaması kısaltıldı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 73,
       "teacherApproved": false
     }
   },
@@ -431,7 +315,7 @@
   {
     "id": "maarif-local-text-v1-B004",
     "title": "Elma Dilimlerinin Değişen Rengi",
-    "text": "Bir elmayı kestiğimizde iç kısmı başlangıçta açık renklidir. Dilimleri bir süre beklettiğimizde ise yüzeylerinde kahverengi bir renk oluşabilir. Bu değişimde, elmanın içindeki maddelerin havayla karşılaşması etkilidir. Kesilen yüzey oksijenle temas eder ve elmanın dokusunda bazı kimyasal değişimler başlar. Benzer renk değişimleri armut ve muz gibi başka meyvelerde de görülebilir.\n\nElmada bulunan bir enzim, yani kimyasal tepkimeleri hızlandıran özel bir protein, bu süreçte görev alır. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur. Bu nedenle kararmayı anlamak için yalnız bekleme süresine bakmak yeterli değildir. Elmanın kesilmesi, havayla temas etmesi ve içindeki maddelerin etkileşmesi birlikte düşünülmelidir.\n\nKararmayı yavaşlatmak için farklı yollar kullanılabilir. Kesilen yüzeyin havayla temasını azaltmak bunlardan biridir. Limon suyu ise asitli yapısıyla enzimin etkinliğini azaltır. İki yöntemin amacı benzer olsa da etkili oldukları nokta farklıdır. Bu örnek, günlük yaşamda karşılaştığımız küçük bir değişimin arkasında birden fazla etken bulunabileceğini gösterir.",
+    "text": "Kestiğimiz elmanın içi önce açık renklidir. Dilimleri bir süre bekletince yüzeyleri kahverengileşir. Kesilen yüzey havadaki oksijenle temas ettiğinde elmanın dokusunda kimyasal tepkimeler başlar. Armut ve muzda da benzer bir değişim görülebilir.\n\nBu süreçte bir enzim görev alır. Enzim, kimyasal tepkimeleri hızlandıran bir proteindir. Tepkimeler sonucunda kahverengi renk veren maddeler oluşur.\n\nKararmayı yavaşlatmanın yollarından biri, kesilen yüzeyin havayla temasını azaltmaktır. Limon suyu da asitli yapısıyla enzimin etkinliğini azaltır. İki yöntem aynı sonucu amaçlar; biri havayla teması, diğeri enzimin çalışmasını etkiler.",
     "source": "TÜBİTAK Bilim Genç · Kesilmiş Elma Neden Kararır? · https://bilimgenc.tubitak.gov.tr/makale/kesilmis-elma-neden-kararir",
     "author": "Hayriye Yetiş",
     "grade": 5,
@@ -447,38 +331,25 @@
       "sourceDate": "2023-10-31",
       "sourceInspection": "İlgili kaynak metni incelendi.",
       "vocabulary": [
-        "enzim",
-        "tepkime",
+        "oksijen",
         "temas",
-        "süreç",
-        "etken",
+        "doku",
+        "tepkime",
+        "enzim",
         "etkinlik"
       ],
       "structure": "Neden-sonuç açıklaması; aynı soruna farklı çözüm yolları.",
-      "candidates": [
-        {
-          "component": "T.O.5.14/b",
-          "evidence": "Kesme, oksijenle temas ve renk değişimi ilişkili."
-        },
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Havayla teması azaltma ile limonun etkisi farklı mekanizmalarla açıklanıyor."
-        },
-        {
-          "component": "T.O.5.5/b",
-          "evidence": "Enzim sözcüğünün açıklaması yakın bağlamda bulunuyor; tahmin sorusunda açıklama doğrudan gösterilmemeli."
-        }
-      ],
-      "limits": "Bu metin gıda güvenliği tavsiyesi değildir. Enzim adını veya kimyasal formülü ezberletmek hedeflenmez. Sözcük tahmini için doğrudan tanım içermeyen ayrı soru sürümü gerekir.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 138,
+      "candidates": [],
+      "limits": "Bu metin gıda güvenliği tavsiyesi değildir. Enzim adını veya kimyasal formülü ezberletmek hedeflenmez. Sözcük tahmini için doğrudan tanım içermeyen ayrı soru sürümü gerekir. Dil düzenlemesi: Aynı süreç tekrar edilmedi; açık tanım ve iki yöntemin farkı korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 79,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B005",
     "title": "Gagalar ve Beslenme",
-    "text": "Kuşları birbirinden ayırırken çoğu zaman renklerine ve büyüklüklerine bakarız. Oysa gagalarının biçimi de yaşamları hakkında bilgi verir. Kuşlar gagalarını yalnız yemek için kullanmaz; yuva yaparken malzeme taşır, tüylerini düzenler ve yavrularını beslerler. Bununla birlikte besin toplama, gaganın en önemli görevlerinden biridir. Bu yüzden gaga biçimiyle beslenme arasında yakın bir ilişki vardır.\n\nTohumla beslenen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan kuşlarda ise uzun ve ince gagalar görülebilir. Böyle bir gaga, çiçeğin içindeki besine ulaşmayı kolaylaştırır. Her iki kuş da beslenmek için gagasını kullanır; ancak ulaşacağı besin ve karşılaşacağı engel aynı değildir.\n\nBu örnekler, bütün kuşlar için tek bir gaga biçiminin uygun olmayacağını gösterir. Sert bir kabuğu kırmaya yarayan yapı, dar bir çiçeğin içine ulaşmak için aynı ölçüde elverişli olmayabilir. Kuşları incelerken yalnız gagalarının görünüşünü değil, ne işe yaradığını da düşünmek gerekir. Böylece biçimle görev arasındaki bağlantı daha açık anlaşılır.",
+    "text": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir.",
     "source": "TÜBİTAK Bilim Genç · Kuşların Gagası Neden Birbirinden Farklı? · https://bilimgenc.tubitak.gov.tr/makale/kuslarin-gagasi-neden-birbirinden-farkli",
     "author": "Ayşenur Okatan",
     "grade": 5,
@@ -494,38 +365,25 @@
       "sourceDate": "2023-07-29",
       "sourceInspection": "İlgili kaynak metni incelendi.",
       "vocabulary": [
-        "elverişli",
-        "besin",
         "malzeme",
+        "besin",
+        "elverişli",
         "engel",
-        "bağlantı",
-        "biçim"
+        "biçim",
+        "kabuk"
       ],
       "structure": "İki beslenme biçiminin karşılaştırılması; biçim-görev ilişkisi.",
-      "candidates": [
-        {
-          "component": "T.O.5.10/a",
-          "evidence": "Gaga biçimi, besin ve kullanım ortak ölçütlerdir."
-        },
-        {
-          "component": "T.O.5.11/c",
-          "evidence": "Verilen kuş özellikleri beslenme türüne göre gruplandırılabilir."
-        },
-        {
-          "component": "T.Y.5.7/b",
-          "evidence": "İki kuşun beslenmek için gagasını kullanma benzerliği yazıda açıklanabilir."
-        }
-      ],
-      "limits": "Bütün kuş türleri için kesin kural gibi sunulmaz. Görsel kullanılmadan görsel okuma sorusu hazırlanmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 144,
+      "candidates": [],
+      "limits": "Bütün kuş türleri için kesin kural gibi sunulmaz. Görsel kullanılmadan görsel okuma sorusu hazırlanmaz. Dil düzenlemesi: Öğrenciye ne düşünmesi gerektiğini söyleyen kapanış çıkarıldı; biçim–işlev karşılaştırması korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 83,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O007",
     "title": "Tavşan ile Kaplumbağa",
-    "text": "Tavşan, Kaplumbağa’nın kısa ayaklarıyla yavaş yürüyüşünü görünce onunla alay etti. Kaplumbağa ise bir yarışta onu geçebileceğini söyledi. Tavşan bu söze inanmadı, fakat yarışı kabul etti. Yarışın yolunu ve bitiş yerini Tilki belirledi. Böylece ikisi aynı başlangıçtan aynı hedefe doğru yola çıktı.\n\nKaplumbağa, yavaş ama düzenli adımlarla ilerliyordu. Yol boyunca durmadı ve hedefinden ayrılmadı. Tavşan ise hızlı koşabileceğine o kadar güveniyordu ki yolun kenarında uzanıp uyudu. Onun için aradaki farkı kapatmak kolay görünüyordu. Fakat Tavşan dinlenirken Kaplumbağa yol almayı sürdürüyordu..\n\nTavşan uyandığında bütün hızıyla koşmaya başladı. Ancak bitiş yerine ulaştığında Kaplumbağa’nın yarışı tamamladığını gördü. Başlangıçta alay ettiği rakibi, kendisinden önce hedefe varmıştı. Tavşan daha hızlı koşabilmiş, Kaplumbağa ise ilerlemeyi bırakmamıştı.",
+    "text": "Bir zamanlar bir tavşan, Kaplumbağa’nın yavaş yürüyüşüne gülüp dururmuş. Kaplumbağa bir gün dayanamayıp seslenmiş:\n— İstersen yarışalım. Ben seni geçerim!\nTavşan gülerek kabul etmiş. Tilki yolu ve bitiş yerini göstermiş; yarış başlamış.\n\nTavşan hızla koşup öne geçmiş. Arkasına bakmış; Kaplumbağa çok uzaktaymış. Biraz uyuyacak vakti olduğunu düşünüp yol kenarına uzanmış. Kaplumbağa ise küçük adımlarla yürümüş. Hiç durmadan ilerlemiş.\n\nTavşan gözlerini açınca yerinden fırlamış. Bütün hızıyla bitişe koşmuş. Kaplumbağa oradaymış; yarışı çoktan bitirmiş.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Hare and the Tortoise · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -541,38 +399,24 @@
       "sourceDate": "",
       "sourceInspection": "İlgili kaynak metni incelendi.",
       "vocabulary": [
-        "alay",
-        "hedef",
-        "rakip",
-        "düzenli",
+        "bitiş",
         "uzanmak",
-        "bitiş"
+        "ilerlemek",
+        "fırlamak",
+        "yarış"
       ],
       "structure": "Başlangıç beklentisinin tersine dönmesi; farklı davranışların karşılaştırılması.",
-      "candidates": [
-        {
-          "component": "T.O.5.9/b",
-          "evidence": "İlk beklenti, süreç ve sonuç birlikte değerlendirilerek neden yorumlanabilir."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Tavşanın uyuması ve kaplumbağanın durmaması sonucu etkiler."
-        },
-        {
-          "component": "T.Y.5.9/c",
-          "evidence": "Yarış bir karakterin bakış açısından yeniden anlatılabilir."
-        }
-      ],
-      "limits": "Bilinen eserden ezber cevap riskine dikkat edilir. Son paragraftaki açıklama çıkarılırsa örtük mesaj için yeni sürüm tekrar incelenir.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 109,
+      "candidates": [],
+      "limits": "Bilinen eserden ezber cevap riskine dikkat edilir. Son paragraftaki açıklama çıkarılırsa örtük mesaj için yeni sürüm tekrar incelenir. Dil düzenlemesi: Çift nokta ve hazır açıklamalar çıkarıldı; yarış, uyku ve bitiş sırası korundu. Dil düzenlemesi: Açıklayıcı cümleler hareketlerle anlatıldı; yarışın olay sırası korundu. Dil düzenlemesi: Açıklayıcı cümleler hareketlerle anlatıldı; yarışın olay sırası korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 72,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O008",
     "title": "Meşe ile Sazlar",
-    "text": "Şiddetli bir rüzgâr, büyük bir meşe ağacını kökünden söküp derenin üzerine devirdi. Meşe, düştüğü yerde ince sazları gördü. Kendisini yere seren rüzgârın bu hafif ve güçsüz görünen bitkileri nasıl parçalamadığını anlayamadı. Kalın gövdesine rağmen devrilmişti; sazlar ise hâlâ yerlerindeydi.\n\nMeşe, sazlara bu durumun nedenini sordu. Sazlar, rüzgâr estiğinde onunla karşı karşıya durup direnmediklerini anlattı. En küçük esintide bile eğiliyor, rüzgârın geçmesine izin veriyorlardı. Meşe ise sert gövdesiyle rüzgâra karşı koymuştu. Dışarıdan bakıldığında güçlü ve zayıf görünen bitkiler, aynı rüzgâr karşısında farklı davranmıştı.",
+    "text": "Bir gün rüzgâr öyle sert esmiş ki koca meşe kökünden sökülüp dereye devrilmiş. Meşe, kıyıdaki ince sazlara bakmış. Onlar hâlâ ayaktaymış.\n— Ben devrildim, siz nasıl kaldınız? diye sormuş.\n\nSazlar cevap vermiş:\n— Biz rüzgâr geldiğinde eğiliriz. Geçince yine doğruluruz. Sen hiç eğilmedin.\n\nMeşe, derenin üzerinden sazlara bakmayı sürdürmüş. Rüzgâr estikçe ince gövdeleri bir yana yatıyor, sonra yeniden doğruluyormuş.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Oak and the Reeds · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop geleneği; İngilizce çeviri: George Fyler Townsend",
     "grade": 5,
@@ -588,31 +432,18 @@
       "sourceDate": "",
       "sourceInspection": "İlgili kaynak metni incelendi.",
       "vocabulary": [
+        "meşe",
         "saz",
-        "esinti",
-        "direnmek",
-        "devirmek",
-        "şiddetli",
+        "devrilmek",
+        "kıyı",
+        "doğrulmak",
         "gövde"
       ],
       "structure": "Güç algısı ve esneklik; karşılaştırmalı neden-sonuç.",
-      "candidates": [
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Rüzgâra direnme ve eğilme davranışları farklıdır."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Bitkilerin özellikleriyle olayın sonucu bağlantılıdır."
-        },
-        {
-          "component": "T.Y.5.11/a",
-          "evidence": "Farklı davranışların uygunluğu metindeki kanıtlarla tartışılabilir."
-        }
-      ],
-      "limits": "Bu anlatı botanik genelleme değil fabldır. Her durumda boyun eğmek gerekir gibi bağlam dışı zorunlu ahlak yorumu dayatılmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 82,
+      "candidates": [],
+      "limits": "Bu anlatı botanik genelleme değil fabldır. Her durumda boyun eğmek gerekir gibi bağlam dışı zorunlu ahlak yorumu dayatılmaz. Dil düzenlemesi: Resmî karşılaştırma doğal diyaloğa çevrildi; açıklama tekrarları kaldırıldı. Dil düzenlemesi: Karşı koyma açıklamaları konuşma diliyle verildi; karşıt durum olay içinde gösterildi. Dil düzenlemesi: Karşı koyma açıklamaları konuşma diliyle verildi; karşıt durum olay içinde gösterildi. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 59,
       "teacherApproved": false
     }
   },
@@ -698,7 +529,7 @@
   {
     "id": "maarif-local-text-v1-O010",
     "title": "Boyanacak Çit",
-    "text": "Tom, cumartesi sabahı elinde boya kovası ve fırçayla çitin önünde duruyordu. Arkadaşları oyun oynayacakken kendisinin uzun çiti boyaması gerekiyordu. Fırçasıyla birkaç çizgi çekti; yaptığı küçük işi, önünde uzanan koca çitle karşılaştırınca hevesi daha da azaldı. O sırada Ben yanına geldi ve onun çalışmak zorunda olmasıyla alay etti.\n\nTom fırçasını bırakmadı. Ben’e, çit boyamayı sıradan bir iş olarak görmediğini söyledi. Birkaç adım geri çekilip boyadığı yeri inceledi, sonra özenle küçük düzeltmeler yaptı. Ben onun hareketlerini izlerken ilgilenmeye başladı. Az önce küçümsediği işi artık kendisi denemek istiyordu.\n\nBen, fırçayı alabilmek için elmasını vermeyi teklif etti. Tom isteksiz görünerek kabul etti. Ardından başka çocuklar da çiti boyamak için sıraya girdi. Tom gölgede otururken çit boyanıyordu. Başlangıçta herkesin kaçınacağını düşündüğü iş, onun anlatış biçimi ve davranışları sayesinde arkadaşlarının yapmak istediği bir işe dönüşmüştü.",
+    "text": "Tom cumartesi sabahı boya kovası ve fırçayla çitin önünde duruyordu. Arkadaşları oyun oynarken o bu uzun çiti boyayacaktı. Birkaç fırça darbesinden sonra hevesi iyice kaçtı. O sırada Ben geldi ve onun çalışmasıyla alay etti.\n\nTom işini bırakmadı. Ben’e çit boyamanın herkese düşmeyen özel bir iş olduğunu söyledi. Geri çekilip boyadığı yere baktı, özenle küçük düzeltmeler yaptı. Ben önce onu izledi; sonra fırçayı kendisi kullanmak istedi.\n\nBen, boyamasına izin vermesi için elmasını teklif etti. Tom isteksiz görünerek kabul etti. Çok geçmeden başka çocuklar da fırçayı almak için sıraya girdi. Çit boyanırken Tom gölgede oturuyordu.",
     "source": "Project Gutenberg · The Adventures of Tom Sawyer — Chapter II · https://www.gutenberg.org/files/74/74-h/74-h.htm",
     "author": "Mark Twain",
     "grade": 5,
@@ -719,29 +550,20 @@
         "özen",
         "teklif",
         "isteksiz",
-        "küçümsemek"
+        "darbe"
       ],
       "structure": "Romanın ikinci bölümünden olay özeti; bağımsız öykü olarak etiketlenmez.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Tom’un tavrı, Ben’in isteğini ve olayın gelişimini etkiliyor."
-        },
-        {
-          "component": "T.O.5.9/b",
-          "evidence": "Başlangıç ve sonuç arasındaki değişim bütünsel yorum gerektiriyor."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 129,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz. Dil düzenlemesi: Sondaki yorum çıkarıldı; Tom’un davranışı, Ben’in değişen isteği ve sonuç korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 93,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B006",
     "title": "Bir Gözlemin Hatırası",
-    "text": "Cambridge’de geçirdiğim yıllarda Profesör Henslow ile kurduğum dostluk benim için çok değerliydi. Bilimin farklı alanlarında geniş bilgisi vardı. Birlikte yürüyüşlere çıkar, doğadaki ayrıntılar üzerine konuşurduk. Onun uzun süre devam eden dikkatli gözlemlerden sonuç çıkarma alışkanlığını yakından görüyordum.\n\nBir gün nemli bir yüzey üzerindeki çiçek tozlarını incelerken onlardan tüpler çıktığını fark ettim. Gördüğüm şey beni öylesine heyecanlandırdı ki bunu anlatmak için hemen Henslow’un yanına koştum. Olağanüstü bir yenilik bulduğumu düşünüyordum. O ise beni küçümsemeden dinledi ve gözlemimin ne anlama geldiğini açıkladı.\n\nBu olayın daha önce bilindiğini öğrendim; fakat Henslow’un yaklaşımı hevesimi kırmadı. Bir şeyi kendi gözlerimle fark etmiş olmaktan memnundum. Yine de bundan sonra bulgularımı büyük bir keşif olarak duyurmakta acele etmemeye karar verdim. O konuşma, öğrenme isteğimle bildiklerimi kontrol etme gereğini birlikte düşünmeme yardımcı oldu.",
+    "text": "Cambridge’de yaşadığım yıllarda Profesör Henslow ile sık sık yürüyüşe çıkardık. Bilimin pek çok alanını bilirdi. Yürürken doğadaki ayrıntılara bakar, gördüklerimiz üzerine konuşurduk. Onun dikkatli gözlemlerinden çok şey öğrendim.\n\nBir gün nemli bir yüzeydeki çiçek tozlarını incelerken içlerinden tüpler çıktığını gördüm. Büyük bir keşif yaptığımı sanarak heyecanla Henslow’un yanına koştum. Beni küçümsemeden dinledi ve gördüğüm şeyi açıkladı.\n\nBu olayın daha önce bilindiğini öğrenince şaşırdım. Yine de hevesim kırılmadı; o tüpleri kendi gözlerimle görmüştüm. Bundan sonra bir bulguyu keşif diye duyurmadan önce araştırmaya karar verdim.",
     "source": "Project Gutenberg · The Autobiography of Charles Darwin — Cambridge/Henslow bölümü · https://www.gutenberg.org/files/2010/2010-h/2010-h.htm",
     "author": "Charles Darwin",
     "grade": 5,
@@ -759,32 +581,23 @@
       "vocabulary": [
         "gözlem",
         "nemli",
-        "heves",
-        "bulgu",
         "keşif",
-        "küçümsemek"
+        "küçümsemek",
+        "heves",
+        "bulgu"
       ],
       "structure": "Otobiyografideki bağımsız hatıra bölümünden anı uyarlaması; birinci kişi korunmuştur.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Öğretmenin yaklaşımı anlatıcının düşüncelerini etkiliyor."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Olay ve anlatıcının vardığı sonuç kendi cümleleriyle özetlenebilir."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 125,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz. Dil düzenlemesi: Anının birinci kişisi ve öğretmenin etkisi korundu; soyut öz değerlendirme kısaltıldı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 83,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B007",
     "title": "Adanın İki Yüzü",
-    "text": "1832 yılının ocak ayında Porto Praya’ya vardığımızda ada, denizden bakınca oldukça çıplak görünüyordu. Eski yanardağların izleri ve sıcak güneş, çevredeki görünüşe damgasını vurmuştu. Düz alanların arasından tepeler yükseliyor, uzakta daha yüksek dağlar görünüyordu. İngiltere’de alıştığım yeşil manzaralardan çok farklı bir yerdeydim.\n\nGeniş alanlarda yeşil yaprak görmek güçtü; buna rağmen keçiler ve birkaç inek yaşamlarını sürdürüyordu. Yağmurun seyrek yağdığı bu yerde, kısa yağış döneminin ardından kayaların aralıklarında bitkiler büyüyordu. Sonra bunlar kuruyor, hayvanlar da bu doğal otlardan yararlanıyordu. Çevreyi incelemek, ilk bakışta yalnızca boş görünen arazideki yaşamı fark etmemi sağladı.\n\nRibeira Grande’ye giderken yol boyunca kahverengi görünüş devam etti. Ancak küçük bir akarsuyun geçtiği vadide bitkiler daha canlıydı. Biraz ileride eski bir kale ve kilise kalıntıları gördük. Aynı adada hem kurak arazi hem yeşil bir vadi bulunması, gezdiğimiz yeri tek bir görüntüyle tanımlamanın yeterli olmayacağını gösteriyordu.",
+    "text": "1832 yılının ocak ayında Porto Praya’ya vardık. Ada denizden bakınca oldukça çıplak görünüyordu. Eski yanardağların izlerini, düz alanların arasında yükselen tepeleri ve uzaktaki dağları seçebiliyordum. İngiltere’nin yeşil manzaralarından sonra bu kurak arazi bana çok farklı geldi.\n\nYeşil yaprak görmek güçtü, ama burada keçiler ve birkaç inek yaşıyordu. Yağmur seyrek yağıyordu. Kısa yağış döneminde kayaların aralıklarında bitkiler büyüyor, sonra kuruyordu. Hayvanlar bu otlarla besleniyordu.\n\nRibeira Grande’ye giderken çevre hâlâ kahverengiydi. Küçük bir akarsuyun geçtiği vadiye ulaşınca daha canlı bitkiler gördük. Biraz ileride eski kale ve kilise kalıntıları vardı. Kıyıdan gördüğüm ada ile bu yeşil vadi birbirine hiç benzemiyordu.",
     "source": "Project Gutenberg · The Voyage of the Beagle — Chapter I · https://www.gutenberg.org/files/944/944-h/944-h.htm",
     "author": "Charles Darwin",
     "grade": 5,
@@ -800,34 +613,25 @@
       "sourceDate": "",
       "sourceInspection": "Kaynak bölüm incelendi.",
       "vocabulary": [
+        "çıplak",
         "kurak",
-        "vadi",
-        "seyrek",
         "arazi",
-        "kalıntı",
-        "çıplak"
+        "seyrek",
+        "vadi",
+        "kalıntı"
       ],
       "structure": "Tarihî gezi gözlemlerinin kısa uyarlaması; bugünkü ada koşulları gibi sunulmaz.",
-      "candidates": [
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Kurak arazi ile su çevresindeki bitki örtüsü karşılaştırılabilir."
-        },
-        {
-          "component": "T.O.5.14/b",
-          "evidence": "Su ve bitki örtüsü ilişkisi açıkça anlatılıyor."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 135,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Genel kabul görmüş Türkçe çeviriyle karşılaştırılmadan ders kitabı ana metni sayılmaz. Dil düzenlemesi: Gezi yazısının gözlem dili doğallaştırıldı; iki görünüm korunup öğretici sonuç kaldırıldı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 97,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B008",
     "title": "Cahit Arf’ın Bilim Yolculuğu",
-    "text": "Cahit Arf, 1910–1997 yılları arasında yaşamış bir matematikçidir. Matematik alanındaki özgün çalışmalarıyla uluslararası alanda tanınmıştır. Araştırmalarından doğan bazı kavramların kendi adıyla anılması, bilim dünyasına yaptığı katkıların izlerinden biridir. Onun yaşamında araştırma yapmak kadar öğretmek ve bilim kurumlarının gelişmesine katkı sağlamak da önemli yer tutar.\n\nYükseköğrenimini Fransa’da tamamladıktan sonra Türkiye’de matematik öğretmenliği yaptı. İstanbul Üniversitesinde çalıştı; ardından Almanya’da doktora eğitimini tamamladı. Türkiye’ye dönerek araştırmalarını sürdürdü. Farklı ülkelerde edindiği deneyimleri, ülkesindeki bilim ve eğitim çalışmalarında değerlendirdi.\n\nArf, TÜBİTAK’ın ilk Bilim Kurulu Başkanı olarak görev yaptı ve daha sonra Orta Doğu Teknik Üniversitesinde çalıştı. Emekli olduktan sonra da bilimle bağını koparmadı. Bu yaşam çizgisi, bilimsel çalışmanın tek bir başarıdan ibaret olmadığını gösterir. Araştırma, öğretim ve kurumlara katkı, onun çalışmalarında birbirini tamamlayan alanlar oldu.",
+    "text": "Cahit Arf, 1910–1997 yılları arasında yaşamış bir matematikçidir. Özgün araştırmalarıyla farklı ülkelerde tanınmış, bazı matematik kavramları onun adıyla anılmıştır. Araştırmanın yanında öğretmenlik yapmış ve bilim kurumlarında görev almıştır.\n\nYükseköğrenimini Fransa’da tamamladıktan sonra Türkiye’de matematik öğretmenliği yaptı. İstanbul Üniversitesinde çalıştı, ardından Almanya’da doktorasını tamamladı. Türkiye’ye dönünce araştırmalarını sürdürdü.\n\nArf, TÜBİTAK’ın ilk Bilim Kurulu Başkanı oldu. Daha sonra Orta Doğu Teknik Üniversitesinde çalıştı. Emekli olduktan sonra da matematikle ilgilenmeye devam etti.",
     "source": "TÜBİTAK ULAKBİM · Cahit Arf Kimdir? · https://cabim.ulakbim.gov.tr/cahit-arf-kimdir/",
     "author": "TÜBİTAK ULAKBİM Cahit Arf Bilgi Merkezi",
     "grade": 5,
@@ -845,32 +649,23 @@
       "vocabulary": [
         "özgün",
         "kavram",
-        "katkı",
-        "deneyim",
-        "ibaret",
+        "kurum",
+        "yükseköğrenim",
+        "araştırma",
         "emekli"
       ],
       "structure": "Kaynaklı biyografi özeti; tartışmalı ödül tarihleri veya teknik terimler eklenmedi.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Eğitim ve görev bilgileri metinde doğrudan var."
-        },
-        {
-          "component": "T.O.5.21/b",
-          "evidence": "Ana yaşam basamakları ile açıklayıcı ayrıntılar ayırt edilebilir."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Kaynak bilgileri özetlenmiştir; matematik ön bilgisi gerektiren soru hazırlanmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 120,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Kaynak bilgileri özetlenmiştir; matematik ön bilgisi gerektiren soru hazırlanmaz. Dil düzenlemesi: Biyografik sıra korundu; öğretim ve araştırmayı tekrar eden soyut kapanış çıkarıldı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 69,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B009",
     "title": "Kitap Değişim Günü",
-    "text": "Okulumuzda 18 Kasım Çarşamba günü kitap değişim etkinliği yapılacaktır. Etkinlik, son dersin ardından kütüphanede gerçekleştirilecektir. Katılmak isteyen öğrenciler, okumayı tamamladıkları ve başka bir öğrencinin yararlanabileceğini düşündükleri bir kitabı yanlarında getirebilir. Kitap getirmek, etkinliğe katılmanın zorunlu koşulu değildir.\n\nGetirilen kitapların temiz ve kullanılabilir durumda olması beklenmektedir. Öğrenciler, kitapların ilk sayfasına yazılmış kişisel bilgileri etkinlikten önce kontrol etmelidir. Her kitap için küçük bir tanıtım kartı hazırlanacaktır. Kartta kitabın adı, yazarı ve okuyacak kişiye yönelik kısa bir öneri bulunmalıdır.\n\nKitaplar türlerine göre masalara yerleştirilecek ve öğrenciler seçimlerini görevli öğretmenin rehberliğinde yapacaktır. Birden fazla öğrencinin aynı kitabı istemesi durumunda birlikte uygun bir paylaşım sırası belirlenecektir. Etkinlikle ilgili sorular, sınıf temsilcileri aracılığıyla kütüphaneden sorumlu öğretmene iletilebilir.",
+    "text": "18 Kasım Çarşamba günü son dersten sonra okul kütüphanesinde kitap değişim etkinliği yapacağız. Katılmak isteyenler okudukları bir kitabı getirebilir. Kitap getirmeyenler de etkinliğe katılabilir.\n\nKitaplar temiz ve kullanılabilir olmalı. İlk sayfalarda kişisel bilgileriniz yazıyorsa etkinlikten önce kontrol edin. Getirdiğiniz kitap için bir tanıtım kartı hazırlayın. Kartta kitabın adı, yazarı ve okuyacak kişiye öneriniz yer alsın.\n\nKitapları türlerine göre masalara ayıracağız. Seçim yaparken görevli öğretmen yardımcı olacak. Aynı kitabı isteyenler için bir paylaşım sırası belirleyeceğiz. Sorularınızı sınıf temsilciniz aracılığıyla kütüphaneden sorumlu öğretmene iletebilirsiniz.",
     "source": "Yerel etkinlik tasarımı · Kurmaca okul duyurusu",
     "author": "Öğretmen Asistanı — özgün etkinlik tasarımı",
     "grade": 5,
@@ -886,34 +681,25 @@
       "sourceDate": "",
       "sourceInspection": "Özgün ve kurmaca etkinlik örneği; gerçek kayıt veya duyuru değildir.",
       "vocabulary": [
-        "zorunlu",
-        "koşul",
-        "rehberlik",
+        "etkinlik",
+        "kişisel",
+        "tanıtım",
+        "öneri",
         "temsilci",
-        "aracılık",
-        "kişisel"
+        "paylaşım"
       ],
       "structure": "Amaç, hedef kitle, koşullar ve iletişim yolu içeren işlevsel etkinlik metni.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Yer, zaman ve katılım koşulları açıkça belirtiliyor."
-        },
-        {
-          "component": "T.O.5.14/b",
-          "evidence": "Katılım, hazırlık ve kitap seçimi aşamaları bağlantılı."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 111,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz. Dil düzenlemesi: Edilgen duyuru dili doğallaştırıldı; tarih, yer, katılım ve paylaşım kuralı korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 82,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B010",
     "title": "Tohum Gözlem Defteri",
-    "text": "Tohumların gelişimini izlemek için bir gözlem defteri hazırlayın. Önce saksınıza bir ad verin ve ekim tarihini defterin ilk sayfasına yazın. Aynı sayfada tohumun adını ve saksının bulunduğu yeri belirtin. Günlük kayıtlarınız için tarih, gördükleriniz ve yaptıklarınız başlıklarını taşıyan üç bölüm ayırın.\n\nHer gün mümkün olduğunca aynı saatte saksıyı inceleyin. Gördüğünüz değişimi kısa cümlelerle yazın. Henüz bir değişiklik yoksa bunu da kaydedin. Sulama yaptıysanız yaptığınız işlemi ayrı bölümde belirtin. Gözleminizle tahmininizi birbirine karıştırmayın: gördüğünüz şeyi kayıt bölümüne, olası gelişmeye ilişkin düşüncenizi tahmin bölümüne yazın.\n\nBir hafta sonunda kayıtlarınızı tarih sırasına göre okuyun. İlk gün ile son gün arasındaki farkları belirleyin. En belirgin değişimi seçip kısa bir sonuç paragrafı hazırlayın. Defterinizde bulunmayan bir ayrıntıyı sonuç bölümüne eklemeyin. Arkadaşınızın gözlemi farklıysa onun kaydını kendi kaydınızın yerine geçirmekten kaçının.",
+    "text": "Tohumun gelişimini izlemek için bir gözlem defteri hazırlayın. İlk sayfaya saksının adını, ekim tarihini, tohumun adını ve saksının bulunduğu yeri yazın. Günlük kayıtlar için “Tarih”, “Gördüklerim” ve “Yaptıklarım” başlıklı üç bölüm ayırın.\n\nSaksıyı her gün mümkünse aynı saatte inceleyin. Değişimi kısa cümlelerle kaydedin. Değişiklik yoksa bunu da yazın. Sulama gibi işlemleri “Yaptıklarım” bölümünde belirtin. Tahminlerinizi gözlemle karıştırmayın; olası gelişmeler için ayrı bir bölüm kullanın.\n\nBir hafta sonra ilk ve son günün kayıtlarını karşılaştırın. En belirgin değişimi seçip kısa bir sonuç paragrafı yazın. Kendi defterinizde bulunmayan ayrıntıları veya arkadaşınızın gözlemlerini bu paragrafa eklemeyin.",
     "source": "Yerel etkinlik tasarımı · Kurmaca gözlem yönergesi",
     "author": "Öğretmen Asistanı — özgün etkinlik tasarımı",
     "grade": 5,
@@ -930,33 +716,24 @@
       "sourceInspection": "Özgün ve kurmaca etkinlik örneği; gerçek kayıt veya duyuru değildir.",
       "vocabulary": [
         "gözlem",
+        "ekim",
+        "kayıt",
         "tahmin",
-        "belirgin",
-        "kaydetmek",
         "olası",
-        "ayrıntı"
+        "belirgin"
       ],
       "structure": "Sıralı işlem ve gözlem-tahmin ayrımı içeren yönerge.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Yapılması istenen işlemler açıkça sıralanıyor."
-        },
-        {
-          "component": "T.O.5.14/b",
-          "evidence": "Günlük kayıtlar ve sonuç paragrafı bağlantılı."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 125,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz. Dil düzenlemesi: Yönergeler kısaltıldı; işlem sırası ve gözlem–tahmin ayrımı korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 92,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B011",
     "title": "Kütüphane Ziyareti İçin E-posta",
-    "text": "Konu: Sınıfımızın kütüphane ziyareti hakkında. Sayın Kütüphane Görevlisi, beşinci sınıf öğrencileri olarak kütüphanenizi ziyaret etmek istiyoruz. Ziyaretimizde kitapların nasıl düzenlendiğini öğrenmeyi ve katalogdan kitap aramayı denemeyi amaçlıyoruz. Bu nedenle yalnız rafları gezmek yerine, kısa bir tanıtımın ardından uygulama yapabileceğimiz bir program hazırlamak istiyoruz.\n\nSınıfımız için gelecek hafta salı veya perşembe öğleden sonra uygun olabilir. Sizin çalışma düzeninize göre bu iki seçenekten birini belirleyebiliriz. Ziyaret süresinin yaklaşık kırk dakika olması planlanmaktadır. Grup hâlinde katılım için önceden bildirmemiz gereken öğrenci sayısı veya hazırlamamız gereken bir belge varsa bilgi vermenizi rica ederiz.\n\nUygun gün ve saati bildirdiğinizde öğretmenimizle birlikte hazırlıklarımızı tamamlayacağız. Ayrıca öğrencilerin uygulama sırasında kullanabilecekleri örnek katalog kartları bulunup bulunmadığını öğrenmek isteriz. Zaman ayırdığınız için teşekkür ederiz. Saygılarımızla, Beşinci Sınıf Kitap Kulübü.",
+    "text": "Konu: Sınıfımızın kütüphane ziyareti\n\nSayın Kütüphane Görevlisi,\n\nBeşinci sınıf öğrencileri olarak kütüphanenizi ziyaret etmek istiyoruz. Kitapların nasıl düzenlendiğini öğrenmek ve katalogda arama yapmak isteriz. Kısa bir tanıtımdan sonra bunu kendimiz deneyebilir miyiz?\n\nGelecek hafta salı veya perşembe öğleden sonra gelebiliriz. Yaklaşık kırk dakikalık ziyaret için hangi gün ve saat uygundur? Öğrenci sayısını önceden bildirmemiz veya bir belge hazırlamamız gerekiyorsa lütfen bize haber verin. Kullanabileceğimiz örnek katalog kartları var mı?\n\nYanıtınıza göre öğretmenimizle hazırlıklarımızı tamamlayacağız. İlginiz için teşekkür ederiz.\n\nSaygılarımızla,\nBeşinci Sınıf Kitap Kulübü",
     "source": "Yerel etkinlik tasarımı · Kurmaca yazışma örneği",
     "author": "Öğretmen Asistanı — özgün etkinlik tasarımı",
     "grade": 5,
@@ -972,34 +749,25 @@
       "sourceDate": "",
       "sourceInspection": "Özgün ve kurmaca etkinlik örneği; gerçek kayıt veya duyuru değildir.",
       "vocabulary": [
+        "ziyaret",
         "katalog",
-        "uygulama",
-        "katılım",
-        "seçenek",
+        "tanıtım",
         "yaklaşık",
-        "rica"
+        "belge",
+        "hazırlık"
       ],
       "structure": "Konu, hitap, amaç, ayrıntı ve kapanış içeren yazışma.",
-      "candidates": [
-        {
-          "component": "T.Y.5.1/b",
-          "evidence": "Hitap, talep, teşekkür ve kapanış birlikte incelenebilir."
-        },
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Amaç, alternatif tarihler ve istenen bilgiler açıkça verilmiş."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 120,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz. Dil düzenlemesi: E-posta düzeni görünür kılındı; nezaket korunup bürokratik cümleler kısaltıldı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 83,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B012",
     "title": "Arkadaşıma Kitap Mektubu",
-    "text": "Sevgili Deniz, son mektubunda yeni bir kitap seçmekte zorlandığını yazmıştın. Ben de geçen hafta okuduğum bir kitabı sana anlatmak istedim. Kitapta bir grup çocuk, kasabalarındaki eski bir binanın ne amaçla kullanıldığını araştırıyor. Başlangıçta birbirinden ayrı görünen küçük ayrıntılar, ilerleyen bölümlerde bir araya geliyor.\n\nBu kitabı sana önermemin nedeni yalnız merak uyandırması değil. Kahramanlar bir sonuca hemen atlamak yerine buldukları bilgileri karşılaştırıyor. Bazen ilk düşündüklerinin yanlış olduğunu fark ediyorlar. Sen de okurken kendi tahminlerini küçük bir kâğıda yazabilirsin. Sonra yeni bilgiler geldiğinde düşüncendeki değişimi görmek eğlenceli olabilir.\n\nKitabın sonunu anlatmayacağım; çünkü araştırmanın nasıl sonuçlandığını kendin keşfetmeni isterim. Eğer okursan en çok hangi ayrıntının dikkatini çektiğini bana yaz. Aynı olaya farklı gözlerle bakıp bakmadığımızı merak ediyorum. Bir sonraki mektubunda senin de bana bir kitap önermeni bekliyorum. Sevgilerimle, Ece.",
+    "text": "Sevgili Deniz,\n\nSon mektubunda kitap seçmekte zorlandığını yazmıştın. Geçen hafta okuduğum kitap belki senin de hoşuna gider. Bir grup çocuk, kasabalarındaki eski bir binanın ne için kullanıldığını araştırıyor. Önce ilgisiz görünen ayrıntılar, ilerledikçe birbiriyle birleşiyor.\n\nKahramanlar buldukları bilgileri karşılaştırıyor; bazen ilk tahminlerinin yanlış çıktığını görüyorlar. Okurken kendi tahminlerini bir kâğıda yazıp yeni bir bilgi bulunca geri dönüp bakabilirsin.\n\nSonunu anlatmayacağım, kendin keşfetmeni isterim. Okursan en çok hangi ayrıntıyı sevdiğini bana yaz. Senin de bana bir kitap önermeni bekliyorum.\n\nSevgilerimle,\nEce",
     "source": "Yerel etkinlik tasarımı · Kurmaca mektup etkinliği",
     "author": "Öğretmen Asistanı — özgün etkinlik tasarımı",
     "grade": 5,
@@ -1015,27 +783,18 @@
       "sourceDate": "",
       "sourceInspection": "Özgün ve kurmaca etkinlik örneği; gerçek kayıt veya duyuru değildir.",
       "vocabulary": [
-        "tahmin",
-        "ayrıntı",
-        "kahraman",
         "kasaba",
+        "ayrıntı",
+        "karşılaştırmak",
+        "tahmin",
         "keşfetmek",
-        "araştırmak"
+        "önermek"
       ],
       "structure": "Kişisel yazışmada öneri ve gerekçelendirme.",
-      "candidates": [
-        {
-          "component": "T.Y.5.1/b",
-          "evidence": "Muhataba uygun hitap ve kapanış incelenebilir."
-        },
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Önerinin gerekçesi açıkça belirtilmiş."
-        }
-      ],
-      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 126,
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Kullanıcı tarafından verilen gerçek belge veya yaşantı gibi sunulmaz. Dil düzenlemesi: Arkadaş mektubu doğal hâle getirildi; öneri, tahmin ve kapanış korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 80,
       "teacherApproved": false
     }
   },
@@ -1210,7 +969,7 @@
   {
     "id": "maarif-local-turkish-v1-O012",
     "title": "Oğuz Kağan’ın Kurultayı",
-    "text": "Oğuz Kağan büyük bir kurultay topladı. Toplantı için kurulan düzenin sağ ve sol yanlarına yüksek direkler diktirdi. Sağdaki direğin üzerine altın bir tavuk yerleştirildi; altına ak bir koyun bağlandı. Soldaki direğin üzerinde ise gümüş bir tavuk vardı ve dibine kara bir koyun bağlanmıştı.\n\nBozoklar kurultayın sağ yanına, Üçoklar sol yanına oturdu. Toplanan boylar aynı toplantının içindeydi; ancak oturdukları yerler birbirinden ayrılıyordu. Direkler, renkler ve hayvanlar bu düzenin gözle görülebilen işaretleriydi. Böylece toplantıda yalnız kimlerin bulunduğu değil, hangi grubun nerede yer aldığı da belirginleşiyordu.",
+    "text": "Oğuz Kağan büyük bir kurultay toplamış. Meydanda, toplantı yerinin sağına ve soluna yüksek direkler diktirmiş. Sağ direğin üzerine altın bir tavuk koydurmuş; dibine ak bir koyun bağlatmış. Sol direğin üstünde gümüş bir tavuk, dibinde kara bir koyun varmış.\n\nBozoklar sağ yana, Üçoklar sol yana oturmuş. Boylar aynı kurultayda bir araya gelmiş; ama her grubun yeri ayrıymış. Meydana gelenler direklere ve yanlarındaki hayvanlara bakarak iki grubun yerini ayırt edebiliyormuş.",
     "genre": "story",
     "subtype": "Destan",
     "author": "Anonim Oğuz Kağan destan geleneği",
@@ -1227,37 +986,23 @@
       "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
       "vocabulary": [
         "kurultay",
-        "boy",
-        "ak",
-        "kara",
         "direk",
-        "belirginleşmek"
+        "ak",
+        "boy",
+        "ayırt etmek"
       ],
       "structure": "Kurultay bölümünün kısa özeti; iki grubun düzeni ve simgeler.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Grupların yeri ve işaretler doğrudan belirtiliyor."
-        },
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Sağ ve soldaki düzenin farklılıkları bulunabilir."
-        },
-        {
-          "component": "T.Y.5.7/c",
-          "evidence": "İki tarafın farklarını açıklayan karşılaştırma yazısı hazırlanabilir."
-        }
-      ],
-      "limits": "Bütün destan değil kurultay bölümüdür. Eski sınıflandırmalar günümüz insanlarının üstünlüğü/aşağılığı gibi yorumlanmaz. Tarih veya sembol bilgisi dışarıdan beklenmez.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 83,
+      "candidates": [],
+      "limits": "Bütün destan değil kurultay bölümüdür. Eski sınıflandırmalar günümüz insanlarının üstünlüğü/aşağılığı gibi yorumlanmaz. Tarih veya sembol bilgisi dışarıdan beklenmez. Dil düzenlemesi: Destan anlatımı doğallaştırıldı; sağ–sol düzeninin somut ayrıntıları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 68,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-turkish-v1-O013",
     "title": "Boğaç Han’ın Adı",
-    "text": "Bayındır Han, Oğuz beylerini bir ziyafette bir araya getirirdi. Dirse Han’ın oğlu da yiğitliğiyle dikkat çeken bir çocuktu. Meydandaki boğayla karşılaşmasında gösterdiği cesaretin ardından beyler onun çevresinde toplandı. Başarısını beğendiler ve Dede Korkut’un gelerek çocuğa bir ad vermesini istediler.\n\nDede Korkut, çocuğu babasının yanına götürdü. Dirse Han’a oğlunun erdemini ve yiğitliğini anlattı. Ona beylik, at ve güzel giysiler verilmesini istedi.\n\nDede Korkut, boğayla karşılaşmasından dolayı çocuğa Boğaç adını verdi. Dirse Han da oğluna beylik verdi.",
+    "text": "Bayındır Han, Oğuz beylerini bir ziyafette toplamış. Dirse Han’ın oğlu da oradaymış. Çocuk, meydandaki boğayla karşılaşınca cesaretini göstermiş. Onun yiğitliğini gören beyler çevresine toplanmış; Dede Korkut’u çağırıp çocuğa ad vermesini istemişler.\n\nDede Korkut, çocuğu babasının yanına götürmüş. Dirse Han’a oğlunun erdemini anlatmış; ona beylik, at ve güzel giysiler vermesini istemiş. Sonra boğayla karşılaşmasından dolayı çocuğa Boğaç adını vermiş. Dirse Han da oğluna beylik vermiş.",
     "genre": "story",
     "subtype": "Destan",
     "author": "Dede Korkut anlatı geleneği",
@@ -1274,36 +1019,23 @@
       "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
       "vocabulary": [
         "ziyafet",
+        "cesaret",
         "yiğitlik",
         "erdem",
-        "beylik",
-        "cesaret"
+        "beylik"
       ],
       "structure": "Boğaç Han anlatısının ad verme sahnesinden özet; davranış-ad ilişkisi.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Çocuğun davranışı, ad verilmesi ve topluluktaki yeri ilişkili."
-        },
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Dede Korkut’un ve babanın yaptığı işler açıkça belirtiliyor."
-        },
-        {
-          "component": "T.Y.5.9/c",
-          "evidence": "Ad verme sahnesi çocuğun bakış açısından yeniden anlatılabilir."
-        }
-      ],
-      "limits": "Dede Korkut hikâyeleri genel olarak efsane diye etiketlenmez; destansı hikâye olarak kaydedildi. Metin bir sahnenin özetidir. Sonraki kıskançlık ve yaralanma bölümleri bu sürümde yoktur.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 75,
+      "candidates": [],
+      "limits": "Dede Korkut hikâyeleri genel olarak efsane diye etiketlenmez; destansı hikâye olarak kaydedildi. Metin bir sahnenin özetidir. Sonraki kıskançlık ve yaralanma bölümleri bu sürümde yoktur. Dil düzenlemesi: Ad alma sırası doğal anlatıma getirildi; kaynakta olmayan dövüş ayrıntıları eklenmedi.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 64,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-turkish-v1-O014",
     "title": "Köroğlu ve Tay",
-    "text": "Yusuf, atların özelliklerini iyi bilen bir seyisti. Gösterişli görünmeyen bir tayın ileride iyi bir at olabileceğini fark etmişti. Bolu Beyi tayı beğenmediğinde ise Yusuf ile oğlu Ruşen Ali, onun yetişmesiyle kendileri ilgilendi. Tayın o günkü görünüşüyle gelecekteki gücü arasında henüz kimsenin kolayca göremediği bir fark vardı.\n\nBaba ile oğul, tayı uzun süre eğitti. Yıllar geçtikçe hayvan güçlü bir ata dönüştü. Hızla koşuyor, çeviklikle sıçrıyor ve kendisine öğretilen hareketleri yapıyordu. Yusuf’un başlangıçta gördüğü yetenek, bakım ve eğitimle belirginleşmişti. Ruşen Ali de bu yıllarda büyümüş ve güçlü bir delikanlı olmuştu.",
+    "text": "Vaktiyle Bolu Beyi’nin yanında Yusuf adında bir seyis çalışırmış. Bey bir gün ondan iyi bir at bulmasını istemiş. Yusuf günlerce dolaşmış, sonunda cılız bir tay satın almış. Atları iyi tanıyormuş; bu tayın büyüyünce güçlü bir at olacağını anlamış.\n\nBolu Beyi tayı görünce öfkelenmiş. Yusuf’un kendisiyle alay ettiğini sanmış. Onu ağır biçimde cezalandırıp yanından kovmuş. Yusuf bu ceza yüzünden gözlerini kaybetmiş. Tayı yanına alıp köyüne dönmüş ve başından geçenleri oğlu Ruşen Ali’ye anlatmış.\n\nRuşen Ali babasının söylediklerini dinleyip taya bakmaya başlamış. Onu beslemiş, eğitmiş. Yıllar geçtikçe tay güçlenmiş; hızlı koşan, yükseğe sıçrayan bir at olmuş. Ruşen Ali de bu sırada büyümüş, at binmeyi ve savaşmayı öğrenmiş.\n\nBabasına yapılan haksızlığı unutmayan Ruşen Ali, Kırat’ın sırtında dağlara çıkmış. Çamlıbel’e yerleşip Bolu Beyi’ne karşı mücadeleye başlamış. Babası artık göremediği için ona Köroğlu demişler. Bir zamanlar beyin küçümsediği tay, şimdi Köroğlu’nu sırtında taşıyormuş.",
     "genre": "story",
     "subtype": "Halk hikâyesi",
     "author": "Köroğlu anlatı geleneği; kaynakta Cahit Öztelli derlemesine atıf var",
@@ -1312,45 +1044,34 @@
     "tags": "Türk edebiyatı; Halk hikâyesi",
     "createdAt": "2026-10-12T12:00:00.000Z",
     "preparationNotes": {
-      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
-      "sourceTitle": "Köroğlu ve Bolu Beyi — Kırat’ın yetişmesi bölümü",
+      "treatment": "Bolu Belediyesi ve Bolu İl Kültür ve Turizm Müdürlüğündeki anlatılara dayanan kısa, yeniden yazılmış halk hikâyesi uyarlaması; birebir alıntı veya tarihî olay kaydı değildir.",
+      "sourceTitle": "Köroğlu ve Bolu Beyi — Yusuf’un cezalandırılması, Kırat’ın yetişmesi ve Köroğlu’nun başlangıcı",
       "sourcePublisher": "Bolu Belediyesi",
       "sourceUrl": "https://www.bolu.bel.tr/koroglu/",
       "sourceDate": "",
-      "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
+      "sourceInspection": "15 Ekim 2026’da Bolu Belediyesi ve Bolu İl Kültür ve Turizm Müdürlüğünün ilgili bölümleri okundu: https://www.bolu.bel.tr/koroglu/ ; https://bolu.ktb.gov.tr/TR-360626/halk-ozanlari.html",
       "vocabulary": [
         "seyis",
+        "cılız",
         "tay",
-        "çeviklik",
-        "gösterişli",
-        "yetenek",
-        "belirginleşmek"
+        "cezalandırmak",
+        "eğitmek",
+        "haksızlık",
+        "mücadele",
+        "küçümsemek"
       ],
-      "structure": "Halk hikâyesinin atın yetişmesi bölümünden özet.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Tayın yetişmesi ile kahramanın büyümesi aynı süreçte ilerliyor."
-        },
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Tayın ilk ve sonraki özellikleri karşılaştırılabilir."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Seçilmiş bölümün olayları sıralı özetlenebilir."
-        }
-      ],
-      "limits": "Tam hikâye değildir. Önceki cezalandırma ve sonraki çatışma ayrıntıları alınmadı. Kaynakta Köroğlu’nun bütün serüvenlerini kapsayan tek bir değişmez sürüm olduğu varsayılmaz. Önceki cezalandırma sahnesi alınmadığından bu kısa sürüm hikâyenin tam başlangıcı olarak değerlendirilmemelidir.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 88,
+      "structure": "Yusuf’un tay seçmesi → beyin öfkesi ve cezası → Yusuf’un oğluna anlatması → tayın yetişmesi → Ruşen Ali’nin haksızlığa karşı dağa çıkması ve Köroğlu diye anılması.",
+      "candidates": [],
+      "limits": "Köroğlu anlatı geleneğinin başlangıç bölümünden kısa uyarlama. Kahramanın bütün serüvenlerini kapsamaz. Cezanın sonucu açıkça belirtilir; uygulama ayrıntıları betimlenmez. Sihirli köpükler ve sonraki savaşlar bu bölümde yoktur. Başka anlatı varyantlarının ayrıntıları bu metne otomatik taşınmaz. Dil düzenlemesi: Çatışmasız tay özeti yerine Yusuf’un seçimi, Bolu Beyi’nin cezası, atın yetişmesi ve Ruşen Ali’nin Köroğlu oluşu birbirine bağlandı. Ayrıntılı şiddet betimlemesi yapılmadı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 138,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-turkish-v1-O015",
     "title": "Tuz Kadar Sevgi",
-    "text": "Bir baba, yedi çocuğuna kendisini ne kadar sevdiklerini sordu. Çocuklarının bazıları bal, bazıları şeker ve pekmez kadar sevdiklerini söyledi. En küçük iki çocuk ise tuz kadar sevdiklerini anlattı. Baba bu cevabı değersiz buldu ve iki çocuğunu ormana götürüp orada bıraktı.\n\nEve dönüş yolunu bulamayan kardeşler ormanda ilerledi. Erkek çocuk, su içtiği bir izin ardından geyiğe dönüştü. Kız kardeşi bir çeşmenin yanındaki kavak ağacına çıktı. Onu indirmeye çalışanlar ağacı kesmeye uğraştı; fakat geyik olan kardeşi gelip ağacı yeniden bütünleştirdi. Sonunda yaşlı bir kadının sözüyle ağaç eğildi ve kız aşağı indi.\n\nKız, sonrasında varlıklı bir aileye gelin oldu. Babası onu ararken yeniden karşılaştılar. Kızın bulunduğu aile, yoksul babaya bir çift öküz verdi. Baba evine döndüğünde, tuz kadar sevdiğini söyleyen çocuğunun yardımını düşünüyordu. Başlangıçta küçümsediği cevabın değerini, yaşananların ardından başka türlü görmeye başladı.",
+    "text": "Bir baba, yedi çocuğuna kendisini ne kadar sevdiklerini sormuş. Kimi bal, kimi şeker ve pekmez kadar sevdiğini söylemiş. En küçük iki çocuk “Tuz kadar.” demiş. Baba bu cevabı değersiz bulup onları ormana bırakmış.\n\nKardeşler eve dönüş yolunu bulamayınca ormanda yürümüş. Erkek çocuk bir izden su içmiş ve geyiğe dönüşmüş. Kız kardeşi çeşmenin yanındaki kavak ağacına çıkmış. Onu indirmek isteyenler ağacı kesmeye çalışmış. Geyik olan kardeşi gelip ağacı yeniden bütünleştirmiş. Sonunda yaşlı bir kadının sözüyle ağaç eğilmiş; kız aşağı inmiş.\n\nKız daha sonra varlıklı bir aileye gelin olmuş. Onu arayan babasıyla yeniden karşılaşmış. Kızın yaşadığı aile, yoksul babaya bir çift öküz vermiş. Baba öküzleri alıp evine dönmüş.",
     "genre": "story",
     "subtype": "Masal",
     "author": "Anonim; Samsun/Havza derlemesi",
@@ -1367,30 +1088,17 @@
       "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
       "vocabulary": [
         "pekmez",
+        "değersiz",
         "kavak",
+        "bütünleştirmek",
         "varlıklı",
-        "yoksul",
-        "küçümsemek",
-        "eğilmek"
+        "öküz"
       ],
       "structure": "Yerel masal özeti; yanlış değerlendirme, olağanüstü olaylar ve değişen görüş.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Başlangıçtaki cevap ile babanın sondaki düşüncesi ilişkili."
-        },
-        {
-          "component": "T.O.5.9/b",
-          "evidence": "Sevginin ifade edilişi ile davranıştaki karşılığı birlikte yorumlanabilir."
-        },
-        {
-          "component": "T.Y.5.9/c",
-          "evidence": "Babanın değişen görüşü farklı bakış açısıyla anlatılabilir."
-        }
-      ],
-      "limits": "Yerel varyant korunmuştur; başka Tuz Kadar Sevgi sürümlerindeki tuzsuz yemek sahnesi eklenmedi. Çocukların ormanda bırakılması olumlu davranış diye sunulmaz. Kaynakta erkek kardeşin tekrar insana dönüşmesi anlatılmadığından böyle bir son eklenmedi.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlleriyle; fiiller mastar biçiminde verildi; soru kurulurken yakın cümlelerdeki ipuçları kullanılmalıdır.",
-      "wordCount": 130,
+      "candidates": [],
+      "limits": "Yerel varyant korunmuştur; başka Tuz Kadar Sevgi sürümlerindeki tuzsuz yemek sahnesi eklenmedi. Çocukların ormanda bırakılması olumlu davranış diye sunulmaz. Kaynakta erkek kardeşin tekrar insana dönüşmesi anlatılmadığından böyle bir son eklenmedi. Dil düzenlemesi: Dönüşüm ve yardım olayları korundu; hazır ana fikir veren kapanış çıkarıldı.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 106,
       "teacherApproved": false
     }
   },
@@ -1476,7 +1184,7 @@
   {
     "id": "maarif-local-literature-v2-N001",
     "title": "Karınca ile Güvercin",
-    "text": "Bir karınca, susuzluğunu gidermek için ırmağın kıyısına indi. Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı. Irmağın üzerindeki bir dalda duran güvercin onu gördü. Ağaçtan kopardığı yaprağı karıncanın yakınına bıraktı. Karınca yaprağın üzerine çıktı ve suyun üzerinde ilerleyerek güvenle kıyıya ulaştı.\n\nBir süre sonra bir kuş avcısı ağacın altına geldi. Dalda duran güvercini yakalamak için tuzağını hazırladı. Avcının ne yapmak istediğini fark eden karınca, adamın ayağını soktu. Adam acıyla tuzak için kullandığı dalları elinden düşürdü. Çıkan gürültü güvercini uyardı; güvercin kanatlarını açarak uçup gitti.",
+    "text": "Bir gün bir karınca, su içmek için ırmağın kıyısına inmiş. Suya kapılınca çırpınmaya başlamış. Üstündeki dalda duran güvercin onu görmüş. Bir yaprak koparıp karıncanın yanına bırakmış. Karınca yaprağa tırmanmış. Yaprak suyun üzerinde ilerlemiş; karınca da kıyıya çıkıp kurtulmuş.\n\nBir süre sonra ağacın altına bir avcı gelmiş. Güvercini yakalamak için tuzak hazırlıyormuş. Karınca bunu görünce koşup adamın ayağını sokmuş. Avcı canı yanınca elindeki dalları düşürmüş. Gürültüyü duyan güvercin kanatlarını açıp uçmuş. Avcının tuzağı boş kalmış.",
     "source": "Project Gutenberg · Three Hundred Aesop’s Fables — The Ant and the Dove · https://www.gutenberg.org/files/21/21-h/21-h.htm",
     "author": "Ezop’a atfedilen anonim fabl; eski İngilizce sürüm: George Fyler Townsend",
     "grade": 5,
@@ -1492,39 +1200,18 @@
       "sourceDate": "",
       "sourceInspection": "Kaynakta The Ant and the Dove bölümü baştan sona okundu; yaprakla kurtarma, ayağın sokulması ve güvercinin uçması doğrulandı.",
       "vocabulary": [
-        "akıntı",
-        "kıyı",
-        "kapılmak",
+        "ırmak",
+        "çırpınmak",
+        "koparmak",
+        "tırmanmak",
         "tuzak",
-        "gürültü",
-        "sokmak"
+        "gürültü"
       ],
       "structure": "Tehlike, güvercinin yardımı ve bu yardımın karınca tarafından karşılık bulması; iki bağlantılı olayın tamamlanmış sırası.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Karınca, güvercin ve avcı; ırmak ve ağaç; iki tehlike ve kurtuluş sıralanabilir."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "İlk olayda yardım alan karıncanın ikinci olayda güvercini kurtarması, olaylar arasındaki bağı kurar."
-        },
-        {
-          "component": "T.O.5.5/a",
-          "evidence": "Akıntıya kapılma, yaprak üzerinde ilerleme ve kıyıya ulaşma ifadeleri akıntı sözcüğüne ipucu verir."
-        },
-        {
-          "component": "T.O.5.5/b",
-          "evidence": "Akıntı ve tuzak sözcüklerinin anlamları olay içindeki sonuçlarından hareketle tahmin edilebilir."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "İki kurtarma olayı neden-sonuç bağı korunarak özetlenebilir."
-        }
-      ],
-      "limits": "Yardımlaşma dersi metnin sonuna açıklama olarak eklenmedi. Kaynağın yapışkan dallarla kurulan av düzeneği ayrıntısı genel tuzak sözcüğüyle kısaltıldı; olay sonucu değiştirilmedi.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlde, fiiller mastar biçiminde verildi. Soru tasarımı için inceleme adayı.",
-      "wordCount": 82,
+      "candidates": [],
+      "limits": "Yardımlaşma dersi metnin sonuna açıklama olarak eklenmedi. Kaynağın yapışkan dallarla kurulan av düzeneği ayrıntısı genel tuzak sözcüğüyle kısaltıldı; olay sonucu değiştirilmedi. Dil düzenlemesi: Ağır anlatıcı ifadeleri sadeleştirildi; iki kurtuluşun ara olayları korundu. Dil düzenlemesi: Ağır anlatıcı ifadeleri sadeleştirildi; iki kurtuluşun ara olayları korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 74,
       "teacherApproved": false
     }
   },
@@ -1582,7 +1269,7 @@
   {
     "id": "maarif-local-literature-v2-N003",
     "title": "Kralın Yeni Giysileri",
-    "text": "Yeni giysilere çok düşkün bir kralın ülkesine iki sahtekâr geldi. Kendilerini dokumacı olarak tanıttılar. Yapacakları kumaşı, görevine uygun olmayanların ve akılsızların göremeyeceğini söylediler. Kral onlara para verdi. Adamlar boş tezgâhlarda çalışıyormuş gibi davranırken verilen iplikleri kendilerine ayırdı.\n\nKumaşa bakmaya giden görevliler hiçbir şey göremedi. Ancak görevlerine uygun bulunmamaktan korktukları için kumaşı övdüler. Kral da boş tezgâhı görünce aynı korkuyu yaşadı ve hayranlığını dile getirdi. Sahtekârlar giysiyi tamamladıklarını söyleyip onu giydiriyormuş gibi yaptılar. Kral, yeni giysileriyle halkın önüne çıktığını sanarak yürüyüşe başladı.\n\nSokaktakiler de hiçbir şey görmedikleri hâlde giysileri beğendiklerini söylüyordu. Bir çocuk, kralın üzerinde giysi bulunmadığını dile getirdi. Sözü önce fısıltıyla, sonra yüksek sesle tekrarlandı. Kral onların haklı olduğunu anladı; yine de yürüyüşü sürdürdü. Görevliler, gerçekte bulunmayan giysinin eteğini taşıyormuş gibi yapmaya devam etti.",
+    "text": "Giysilere düşkün bir kralın ülkesine iki sahtekâr gelmiş. Kendilerini dokumacı diye tanıtmışlar. Yapacakları kumaşı yalnız akıllı ve görevine uygun kişilerin görebileceğini söylemişler. Kral para ve iplik vermiş; onlar da boş tezgâhlarda çalışıyormuş gibi yapmışlar.\n\nKumaşa bakmaya gelen görevliler hiçbir şey görememiş. Akılsız sayılmaktan korkup kumaşı övmüşler. Kral da aynı korkuyla gördüklerini söyleyememiş. Sahtekârlar, görünmeyen giysiyi krala giydiriyormuş gibi yapmış. Kral halkın önüne çıkmış.\n\nKalabalık da giysileri beğenmiş gibi konuşurken bir çocuk seslenmiş:\n— Kralın üzerinde giysi yok!\nÖnce birkaç kişi fısıldamış, sonra herkes aynı sözü söylemiş. Kral haklı olduklarını anlamış, ama yürümeyi sürdürmüş. Görevliler de olmayan giysinin eteğini taşımaya devam etmiş.",
     "source": "Project Gutenberg · Andersen’s Fairy Tales — The Emperor’s New Clothes · https://www.gutenberg.org/cache/epub/1597/pg1597-images.html",
     "author": "Hans Christian Andersen",
     "grade": 5,
@@ -1601,43 +1288,22 @@
         "sahtekâr",
         "dokumacı",
         "tezgâh",
+        "iplik",
         "övmek",
-        "hayranlık",
-        "fısıltı"
+        "fısıldamak"
       ],
       "structure": "Aldatma düzeni, görünüşte ortak onay, çocuğun açıklaması ve kralın yürüyüşü sürdürmesi; sonucu korunmuş yazarı belli masal.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Kral, dokumacı gibi davranan kişiler, görevliler, halk ve çocuk; tezgâh ve sokak; olay sırası belirlenebilir."
-        },
-        {
-          "component": "T.O.5.8/b",
-          "evidence": "Görevlilerin görmedikleri kumaşı neden övdüğü, görevlerine ilişkin korkularından hareketle açıklanabilir."
-        },
-        {
-          "component": "T.O.5.5/b",
-          "evidence": "Boş tezgâh, gizlenen iplikler ve yapılan işin gerçekte bulunmaması sahtekâr sözcüğü için bağlam sağlar."
-        },
-        {
-          "component": "T.O.5.10/a",
-          "evidence": "Çocuğun ve yetişkinlerin aynı görünüş karşısındaki söyledikleri belirlenebilir."
-        },
-        {
-          "component": "T.O.5.10/c",
-          "evidence": "Çocuğun açıkça söylemesi ile yetişkinlerin görmedikleri giysiyi övmesi karşılaştırılabilir."
-        }
-      ],
-      "limits": "Kralın yürüyüşü durdurduğu, sahtekârları cezalandırdığı veya hatasını düzelttiği bir son uydurulmadı. Kaynakta emperor olan kişi kısa Türkçe anlatımda kral olarak adlandırıldı.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlde, fiiller mastar biçiminde verildi. Soru tasarımı için inceleme adayı.",
-      "wordCount": 124,
+      "candidates": [],
+      "limits": "Kralın yürüyüşü durdurduğu, sahtekârları cezalandırdığı veya hatasını düzelttiği bir son uydurulmadı. Kaynakta emperor olan kişi kısa Türkçe anlatımda kral olarak adlandırıldı. Dil düzenlemesi: Masal dili doğallaştırıldı; korku, ortak susma ve çocuğun sözüyle değişen durum korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 101,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-literature-v2-N004",
     "title": "Treni Durduran Çocuklar",
-    "text": "Roberta, Peter ve Phyllis, demiryolunun üzerindeki yamaçta ağaçların yerinden kaydığını gördü. Taşlarla toprak rayların üzerine yığılmıştı. Peter yaklaşan treni düşündü. İstasyona haber vermek için yeterli zaman yoktu. Treni, makinistin engeli görebileceği yerden önce uyarmaları gerekiyordu.\n\nKızların kırmızı giysilerinden parçalar kesip dallara tutturdular. Hazırladıkları bayraklarla, yığını gizleyen dönemeçten önce beklemeye başladılar. Trenin sesi yaklaşınca bayrakları salladılar. Roberta trenin durmayacağından korksa da işaret vermeyi sürdürdü. Lokomotif sonunda yavaşlayıp durdu. Peter ile Phyllis görevlilere raylardaki engeli anlattı.\n\nRoberta heyecandan bayılmıştı. Makinist onu vagona taşıdı; tren istasyona geri dönerken kız kendine geldi. İstasyondakiler çocukların zamanında davranmasını övdü. Roberta ise herkesin ilgisinden uzaklaşıp eve dönmek istiyordu. Üç kardeş, yolcuların ve görevlilerin alkışları arasında oradan ayrıldı.",
+    "text": "Roberta, Peter ve Phyllis demiryolunun üzerindeki yamaçta toprağın kaydığını gördü. Ağaçlar ve taşlar rayların üzerine yığılmıştı. Tren yaklaşıyordu. İstasyona koşup haber vermeye zaman yoktu; makinisti dönemece gelmeden uyarmaları gerekiyordu.\n\nKızların kırmızı giysilerinden parçalar kesip dallara bağladılar. Bayrakları alarak yığını gizleyen dönemeçten önce beklediler. Trenin sesi duyulunca bayrakları sallamaya başladılar. Roberta korkmasına rağmen işaret vermeyi bırakmadı. Lokomotif yavaşlayıp durdu. Peter ile Phyllis görevlilere raylardaki engeli anlattı.\n\nHeyecandan bayılan Roberta’yı makinist vagona taşıdı. Tren istasyona dönerken kız kendine geldi. Üç kardeş, yolcuların ve görevlilerin alkışları arasında oradan ayrıldı.",
     "source": "Project Gutenberg · The Railway Children — Saviours of the Train bölümü · https://www.gutenberg.org/files/1874/1874-h/1874-h.htm",
     "author": "Edith Nesbit",
     "grade": 5,
@@ -1655,33 +1321,16 @@
       "vocabulary": [
         "yamaç",
         "ray",
+        "makinist",
         "dönemeç",
         "lokomotif",
-        "makinist",
-        "engel"
+        "vagon"
       ],
       "structure": "Heyelan, uyarı için çözüm, trenin durması ve çocukların istasyondan ayrılışıyla tamamlanan bağımsız roman olayı.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Üç kardeş, makinist ve görevliler; yamaç, raylar, tren ve istasyon; tehlike ve kurtarma sırası bulunabilir."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "İstasyona ulaşacak zamanın bulunmaması, kırmızı bayrak hazırlanması ve trenin durması arasındaki bağ açıklanabilir."
-        },
-        {
-          "component": "T.O.5.5/b",
-          "evidence": "Yığını gizleyen dönemeç ifadesi, dönemeç sözcüğünün anlamına ilişkin ipucu verir."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Heyelanı görme, uyarı hazırlama ve trenin durması, son durumla birlikte kısa bir özetin temelini oluşturur."
-        }
-      ],
-      "limits": "Romanın tamamı değildir; treni kurtarma olayı bütündür. Tarihî romandaki raylara yaklaşma davranışı uygulanacak bir güvenlik yönergesi olarak sorulmaz. Kızın bayılması ve kendine gelmesi atlanmadı; kahramanların duyguları yeniden uydurulmadı.",
-      "readiness": "Bağımsız bir bölümün bütünlüğü korunmuş kısa sürümü; eserin tamamı değildir. Söz varlığı adayları yalın hâlde, fiiller mastar biçiminde verildi. Soru tasarımı için inceleme adayı.",
-      "wordCount": 110,
+      "candidates": [],
+      "limits": "Romanın tamamı değildir; treni kurtarma olayı bütündür. Tarihî romandaki raylara yaklaşma davranışı uygulanacak bir güvenlik yönergesi olarak sorulmaz. Kızın bayılması ve kendine gelmesi atlanmadı; kahramanların duyguları yeniden uydurulmadı. Dil düzenlemesi: Tekrarlar kısaltıldı; engel–uyarı–durma ve Roberta’ya yardım zinciri korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 86,
       "teacherApproved": false
     }
   },
@@ -1865,7 +1514,7 @@
   {
     "id": "maarif-local-literature-v2-N008",
     "title": "Pamuk Tavşan: Sahildeki Harita",
-    "text": "Can, Elif, Mete ve Pamuk Tavşan, yaz tatilinde deniz kıyısına gitti. Sahilde çadır kurup kumla oynarken Pamuk, otların arasında eski bir sandık buldu. Kilidin yanlış yerde durduğunu fark ederek sandığı açtılar. İçinden bir harita çıktı. Çocuklar, üzerindeki gemi ve işaretlerden bir hazineye ulaşabileceklerini düşündü.\n\nGakgak Karga haritayı kapıp uçtu. Çocuklar peşinden koşarken karga bir ağaca kondu ve haritayı yere bıraktı. Mete haritayı aldı. Haritadaki tek ağacı sahildeki palmiyeyle karşılaştırdılar; sonra kayalıklara ilerlediler. Orada sandığı daha önce bulmuş olan sınıf öğretmenleriyle karşılaştılar. Öğretmen, hazırladığı haritanın onları dondurma sürprizine götürdüğünü açıkladı.\n\nÇocuklar dondurma alıp serinledi. Pamuk kendi dondurmasını yerken karga yine ortaya çıktı ve onu kaptı. Pamuk, dondurmasını geri getirmesini istedi. Böylece hazine arayışıyla başlayan gün, öğretmenlerinin sürprizi ve karganın yeni yaramazlığıyla sona erdi.",
+    "text": "Can, Elif, Mete ve Pamuk Tavşan yaz tatilinde sahile gitti. Çadır kurup kumla oynarken Pamuk otların arasında eski bir sandık buldu. Kilidini açınca içinden bir harita çıktı. Üzerindeki gemi ve işaretleri gören çocuklar hazine aramaya karar verdi.\n\nGakgak Karga haritayı kapıp uçtu. Çocuklar peşinden koşunca bir ağaca konup haritayı yere bıraktı. Mete haritayı aldı. Haritadaki ağacın sahildeki palmiye olduğunu düşündüler ve işaretleri izleyip kayalıklara gittiler. Orada öğretmenleriyle karşılaştılar. Haritayı kendisinin hazırladığını, sürprizin de dondurma olduğunu söyledi.\n\nÇocuklar dondurmalarını aldı. Pamuk tam kendi dondurmasını yerken karga yine geldi ve onu kaptı. Pamuk arkasından seslendi:\n— Gakgak, dondurmamı geri getir!",
     "source": "MEB Maarif Çocuk Dergisi · Pamuk Tavşan ve Şirin Kasabalılar — Sahilde bir sürpriz, s. 11–14 · https://tegm.meb.gov.tr/dosya/maarifcocuk/maarifcocukdergiagustos2025/index.html#p=12",
     "author": "Kenan Böğürcü",
     "grade": 5,
@@ -1881,6 +1530,7 @@
       "sourceDate": "2025-08",
       "sourceInspection": "Derginin basılı 11–14. sayfaları tarayıcıda tam boy görsel olarak okundu; yazar/çizer Kenan Böğürcü, bölüm adı ve dondurmayla biten sonuç kontrol edildi.",
       "vocabulary": [
+        "sahil",
         "sandık",
         "kilit",
         "hazine",
@@ -1889,34 +1539,17 @@
         "kapmak"
       ],
       "structure": "Çizgi hikâyenin keşif, harita peşinde koşma ve dondurma sürpriziyle kapanan olaylarının kısa düzyazı özeti.",
-      "candidates": [
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Can, Elif, Mete, Pamuk, karga ve öğretmen; sahil, ağaç ve kayalık; sandıktan sürprize uzanan sıra belirlenebilir."
-        },
-        {
-          "component": "T.O.5.13/b",
-          "evidence": "Sandığın bulunması ile harita arayışı, haritadaki ağaç ile palmiyenin karşılaştırılması ve öğretmene ulaşma arasındaki bağ kurulabilir."
-        },
-        {
-          "component": "T.O.5.5/b",
-          "evidence": "Sandığın açılması ve içinden harita çıkması, sandık sözcüğünün anlamına ipucu sağlar."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Sandık, karga, harita ve gerçek sürpriz olayları korunarak özetlenebilir."
-        }
-      ],
-      "limits": "Özgün kaynak çizgi hikâyedir; buradaki kayıt onun düzyazı özetidir. Kaynakta olmayan yeni bir hazine veya karganın dondurmayı geri verdiği bir sonuç eklenmedi. Çizimler ve konuşma balonları bulunmadığından görsel okuma ve çizgi roman biçimi soruları bu özetle ölçülmez. Özet başlığı tarafımızdan verildi.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlde, fiiller mastar biçiminde verildi. Soru tasarımı için inceleme adayı.",
-      "wordCount": 122,
+      "candidates": [],
+      "limits": "Özgün kaynak çizgi hikâyedir; buradaki kayıt onun düzyazı özetidir. Kaynakta olmayan yeni bir hazine veya karganın dondurmayı geri verdiği bir sonuç eklenmedi. Çizimler ve konuşma balonları bulunmadığından görsel okuma ve çizgi roman biçimi soruları bu özetle ölçülmez. Özet başlığı tarafımızdan verildi. Dil düzenlemesi: Belirsiz kilit ifadesi ve açıklayıcı kapanış sadeleştirildi; harita ve sürpriz zinciri korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 98,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-literature-v2-N009",
     "title": "Yaren Leylek’in Fotoğrafı",
-    "text": "Alper Tüydeş’in doğayı fotoğraflama ilgisi, dedesinin ona karne hediyesi olarak verdiği küçük bir fotoğraf makinesiyle başladı. Babası, avcılık yerine canlıları korumasını destekledi. Tüydeş fotoğraf çekmeye yöneldikçe canlıların yaşadığı güçlükleri fark etti ve gördüklerini insanlara anlatmaya çalıştı.\n\nBir leylek festivali için Eskikaraağaç köyüne gittiğinde balıkçılara, leyleklerle ilgili ilginç bir hikâye bilip bilmediklerini sordu. Adem Amca, her sabah kayığına bir leylek geldiğini söyledi. Bu söz köydekileri de şaşırttı; daha önce bu buluşmaya tanık olmamışlardı. Tüydeş, ertesi sabah kendisini çağıran balıkçının yanına koştu.\n\nLeyleği kayığın üzerinde görünce fotoğraflarını çekti. Bu buluşmanın her yıl aynı dönemde tekrarlandığını öğrendi. Fotoğrafları basın ve sosyal medya aracılığıyla paylaşınca Yaren Leylek ile balıkçının dostluğu daha çok kişi tarafından duyuldu.",
+    "text": "Alper Tüydeş’in fotoğrafa ilgisi, dedesinin karne hediyesi olarak verdiği küçük bir fotoğraf makinesiyle başladı. Babası da avcılık yerine canlıları korumasını destekledi. Tüydeş fotoğraf çektikçe hayvanların yaşadığı güçlükleri gördü ve bunları insanlara anlatmaya çalıştı.\n\nBir leylek festivali için Eskikaraağaç köyüne gitti. Balıkçılara leyleklerle ilgili bir hikâye bilip bilmediklerini sordu. Adem Amca, her sabah kayığına bir leyleğin geldiğini anlattı. Köydekiler şaşırdı; bu buluşmaya hiç tanık olmamışlardı.\n\nErtesi sabah balıkçı onu çağırdı. Tüydeş kayığa koşup leyleğin fotoğraflarını çekti. Buluşmanın her yıl aynı dönemde tekrarlandığını öğrendi. Fotoğrafları basında ve sosyal medyada paylaşınca Yaren Leylek ile balıkçının dostluğu daha çok kişi tarafından duyuldu.",
     "source": "MEB Maarif Çocuk Dergisi · Yaren Leylek’in İzinde — Alper Tüydeş ile Söyleşi, s. 25–26 · https://tegm.meb.gov.tr/dosya/maarifcocuk/maarifcocukdergiagustos2025/files/basic-html/page26.html",
     "author": "Söyleşi: Özlüce Aziz Sancar Ortaokulu öğrencileri; anlatan: Alper Tüydeş",
     "grade": 5,
@@ -1937,33 +1570,20 @@
         "festival",
         "tanık",
         "basın",
-        "aracılık"
+        "dönem"
       ],
       "structure": "Güncel bir söyleşide anlatılan fotoğrafçılığa başlama ve Yaren’i görme anısının üç paragraflık bilgilendirici özeti; ilgi, araştırma, doğrudan gözlem ve paylaşım sırası.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Fotoğrafçılığa başlama, köye gidiş ve fotoğrafın paylaşılma yolları metinde doğrudan verilir."
-        },
-        {
-          "component": "T.O.5.5/b",
-          "evidence": "Buluşmayı daha önce görmemiş olmak, tanık sözcüğünün anlamıyla ilişkilendirilebilir."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "İlginin başlaması ve kayıktaki leyleğin fotoğraflanması bilgi akışı korunarak özetlenebilir."
-        }
-      ],
-      "limits": "Özgün kaynak soru-cevaplı söyleşidir; kayıt bu söyleşideki iki yanıtın üçüncü kişiyle hazırlanmış özetidir. Yeni röportaj veya konuşma uydurulmadı. Haberi ilk yayımlama tarihi bu metinde verilmediğinden yıl sorulmaz. Özet başlığı tarafımızdan verildi.",
-      "readiness": "Bütünlüğü korunmuş kısa metin. Söz varlığı adayları yalın hâlde, fiiller mastar biçiminde verildi. Soru tasarımı için inceleme adayı.",
-      "wordCount": 111,
+      "candidates": [],
+      "limits": "Özgün kaynak soru-cevaplı söyleşidir; kayıt bu söyleşideki iki yanıtın üçüncü kişiyle hazırlanmış özetidir. Yeni röportaj veya konuşma uydurulmadı. Haberi ilk yayımlama tarihi bu metinde verilmediğinden yıl sorulmaz. Özet başlığı tarafımızdan verildi. Dil düzenlemesi: Ağır isim tamlamaları sadeleştirildi; kişiler, fotoğraf ve duyulma nedeni korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 98,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-O017",
     "title": "Silifke’de Keklikleri Sazına Toplayan Ozan",
-    "text": "Silifke yakınlarında bir Yörük obasına sazıyla bir ozan konuk olmuş. Oba beyi, ozanın ustalığını sınamak için ondan sazına keklik kondurmasını istemiş. Başaramazsa obadan ayrılacağını söylemiş. Ozan, yakındaki bir ardıç ağacına yaslanıp sazını çalmaya başlamış. Ezgiler arasında keklik sesini andıran ötüşler de çıkarmış. Çevredeki keklikler bu seslere yaklaşmış; bazıları sazın üzerine, bazıları ozanın omzuna konmuş. Bey, gördükleri karşısında ozanın ustalığını kabul etmiş. Ona mal ve davar armağan etmiş. Obadakiler, müziği ve doğayı bir araya getiren bu konuğun hikâyesini yıllarca anlatmış.",
+    "text": "Bir gün Silifke yakınlarındaki Yörük obasına, omzunda sazıyla bir ozan gelmiş. Oba beyinin çadırına konuk olmuş. Bir süre sohbet ettikten sonra bey ondan ustalığını göstermesini istemiş:\n— Ozan dediğin sazına keklik kondurur. Çal da görelim!\nBaşaramazsa obadan ayrılmasını söylemiş.\n\nOzan sazını eline alıp bir ardıç ağacına yaslanmış. Telleri çalmaya başlamış; çalarken keklik gibi ötüyormuş. Sesi duyan keklikler çevresine toplanmış. Kimi sazına, kimi omzuna konmuş.\n\nBey, sazın başına toplanan keklikleri görünce ozanın ustalığını kabul etmiş. Ona mal ve davar armağan etmiş.",
     "source": "Türkiye Kültür Portalı · Mersin Folkloruna Genel Bir Bakış · Kaynak temelli kısa yeniden anlatım",
     "author": "Anonim yöre anlatısı; kısa uyarlama Öğretmen Asistanı için hazırlandı.",
     "grade": 5,
@@ -1972,144 +1592,122 @@
     "tags": "Silifke / Mersin; ozan; keklik; doğa ve müzik",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kültür derlemesindeki anlatıya dayalı özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Mersin Folkloruna Genel Bir Bakış",
       "sourcePublisher": "Türkiye Kültür Portalı · Mersin İl Kültür ve Turizm Müdürlüğü",
       "sourceUrl": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/mersin-folkloruna-genel-bir-bakis",
       "sourceDate": "2013-01-26; güncelleme 2020-12-07",
-      "sourceInspection": "Kültür Portalı sayfasında Silifke’deki keklik konduran ozan anlatısı incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
         "oba",
         "ozan",
-        "ustalık",
         "ardıç",
-        "ötüş",
+        "davar",
+        "ustalık",
         "armağan"
       ],
-      "structure": "Bir isteğin sınamaya dönüşmesi, ozanın çabası ve sonucu; yerel halk anlatısı.",
+      "structure": "Obaya konuk olma → beyin sınaması → sazla keklik sesini taklit etme → kekliklerin gelişi → ustalığın kabulü ve armağan.",
       "candidates": [
         {
           "component": "T.O.5.13/a",
-          "evidence": "Kişiler, Yörük obası ve olayın sırası metinde açıkça bulunuyor."
+          "evidence": "Kişi/varlık kadrosu, metinde verilen mekân ve olay örgüsü belirlenebilir. Obaya konuk olma → beyin sınaması → sazla keklik sesini taklit etme → kekliklerin gelişi → ustalığın kabulü ve armağan."
         },
         {
           "component": "T.O.5.13/b",
-          "evidence": "Ozanın saz çalıp keklik gibi ötmesi, kekliklerin yaklaşmasına ve beyin onu ödüllendirmesine yol açıyor."
+          "evidence": "Hikâye unsurları arasındaki somut ilişki: Keklik sesini taklit etmenin kuşları çekmesi; kuşların gelişi üzerine beyin ustalığı kabul etmesi."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Konuk olma ve isteğin sunulması giriş; ozanın çalması gelişme; kekliklerin gelmesi ve ödül sonuç bölümünü oluşturuyor."
+          "evidence": "Bölümler şu ilerleyişte ayırt edilebilir: Obaya konuk olma → beyin sınaması → sazla keklik sesini taklit etme → kekliklerin gelişi → ustalığın kabulü ve armağan."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen eylem ve bilgiler belirlenebilir. Sonradan çıkarılan ders açık bilgi sayılmaz. İncelenecek içerik: Obaya konuk olma → beyin sınaması → sazla keklik sesini taklit etme → kekliklerin gelişi → ustalığın kabulü ve armağan."
+        },
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "Ozan sazıyla; ustalık keklik sesini çıkarıp kuşları toplamayla; armağan beyin sonucu kabul ettikten sonra verdikleriyle ilişkilendirilebilir. Davar için ipucu sınırlıdır."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "İpucu bulunan seçili sözcüklerin anlamı yakın bağlamından tahmin edilebilir. Listedeki her sözcüğün anlamı kendiliğinden çıkarılabilir kabul edilmez. Ozan sazıyla; ustalık keklik sesini çıkarıp kuşları toplamayla; armağan beyin sonucu kabul ettikten sonra verdikleriyle ilişkilendirilebilir. Davar için ipucu sınırlıdır."
+        },
+        {
+          "component": "T.O.5.6/a",
+          "evidence": "Metindeki kişi, yer ve zaman ifadeleri bağlam ipuçları olarak incelenebilir; kesin tarih bulunmayan anlatıda tarih uydurulmaz."
         }
       ],
-      "limits": "Kaynakta aktarılmayan ad, kesin tarih veya ek olay eklenmedi. Bu anlatı yerel sözlü kültür aktarımıdır; tarihî olay gibi sunulmamalı. Soru, metinde yer almayan bir öğüt veya geleneksel sonuç varsaymamalıdır.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
-      "wordCount": 79,
+      "limits": "Yerel sözlü kültür anlatısıdır; tarihî olay veya kuş davranışlarına ilişkin bilimsel genelleme sayılmaz. Kaynakta olmayan “yıllarca anlattılar” kapanışı çıkarıldı.",
+      "readiness": "Olay ve bilgi bağlantıları, söz varlığı ve çıktı adayları yeniden incelendi; öğretmen onayı bekleniyor. Aynı yanıt ayrı çıktılar için tekrar başarı kanıtı sayılmamalıdır.",
+      "wordCount": 80,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B013",
     "title": "Kıyıdaki Kalenin Geçmişi",
-    "text": "Kızkalesi, Mersin’in Erdemli ilçesinde, kıyıdan yaklaşık 600 metre açıkta küçük bir adacık üzerinde yer alır. Korykos Antik Kenti’nin deniz kalesi olarak bilinen yapı, karadaki yerleşimin karşısında yükselir. Kale üzerindeki bir yazıttan, yapının 1199 yılında I. Leon tarafından yaptırıldığı anlaşılır. Daha sonra, 1361’de Kıbrıs Krallığı kaleyi ele geçirmiştir. Romalı tarihçi Strabon da Roma döneminde korsanların kaleyi barınak olarak kullandığını aktarır. Böylece aynı yapı, farklı dönemlerde değişen güçlerin ve insanların kullanımına girmiştir. Kızkalesi’ni incelerken tarihî bilgilerle onun çevresinde anlatılan efsaneleri ayırmak gerekir. Bu metin kalenin konumu ve geçmişiyle ilgili bilgilere dayanır.",
+    "text": "Mersin’in Erdemli kıyısından denize bakınca küçük bir adacığın üzerindeki Kızkalesi görülür. Kale kıyıdan yaklaşık 600 metre uzaktadır. Karşı kıyıda Korykos Antik Kenti’nin kalıntıları bulunur. Kızkalesi, bu kentin deniz kalesidir.\n\nYapının tarihini bir yazıttan öğreniriz. Yazıtta, kalenin 1199’da I. Leon tarafından yaptırıldığı belirtilir. Kale 1361’de Kıbrıs Krallığı’nın eline geçmiştir. Tarihî kayıtlarla yazıt, denizdeki bu yapının geçmişine ilişkin bilgi verir.",
     "source": "Türkiye Kültür Portalı · Kız Kalesi – Mersin · Kaynak temelli özgün kısa bilgilendirme metni",
     "author": "Öğretmen Asistanı için kaynaklara dayalı kısa bilgilendirme metni.",
     "grade": 5,
     "genre": "information",
-    "subtype": "Bilgilendirici metin",
+    "subtype": "Makale",
     "tags": "Erdemli / Mersin; Korykos; kale; tarihî bilgi ve kronoloji",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta verilen tarihî ve coğrafi bilgilere dayalı özgün özet; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Kız Kalesi – Mersin",
       "sourcePublisher": "Türkiye Kültür Portalı · Kültür ve Turizm Bakanlığı",
       "sourceUrl": "https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi",
       "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
-      "sourceInspection": "Kültür Portalı sayfasındaki kale konumu, yazıt ve tarihsel kullanım bilgileri incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
         "adacık",
+        "kalıntı",
         "yazıt",
-        "yaptırmak",
-        "ele geçirmek",
-        "barınak",
-        "dönem"
+        "yaklaşık",
+        "tarihî",
+        "kayıt"
       ],
-      "structure": "Konum ve yapı tanıtımı; yazıtla desteklenen kronoloji ve tarihsel kullanım.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Konum, yaklaşık kıyı uzaklığı, 1199 tarihi ve I. Leon bilgisi doğrudan veriliyor."
-        },
-        {
-          "component": "T.O.5.15/a",
-          "evidence": "Korykos, yazıt ve kale sözcükleri metnin temel içeriğini yansıtıyor."
-        },
-        {
-          "component": "T.O.5.15/b",
-          "evidence": "Öğrenci anahtar sözcükleri konum, yazıt ve tarih bilgileriyle ilişkilendirebilir."
-        },
-        {
-          "component": "T.O.5.16/a",
-          "evidence": "Konum tanıtımından yazıt ve farklı dönemlerdeki kullanım bilgilerine ilerleyen bölümler ayırt edilebilir."
-        }
-      ],
-      "limits": "Kaynakta yer alan yaklaşık 600 metre ve 1199/1361 tarihleri aynen sınırlandırıldı; ek mimari ayrıntı veya kaynakta olmayan kesinlik eklenmedi. Efsane, tarihî kanıt gibi değerlendirilmemeli; bu metindeki bilgi soruları tarihsel bölümle sınırlı kalmalıdır.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
-      "wordCount": 89,
+      "structure": "Kıyıdan konum tanıtımı → karadaki yerleşimle ilişki → yazıtın verdiği tarih → yönetim değişikliği.",
+      "candidates": [],
+      "limits": "Kısa bilgi yazısı Makale grubuna yerleştirildi; gezi deneyimi veya kişisel anı değildir. Kızkalesi Efsanesi’yle karıştırılmaz. Roma dönemindeki kullanım ile 1199 yapım tarihini aynı yapının kesintisiz öyküsü gibi birleştiren ifade çıkarıldı. Dil düzenlemesi: Resmî açıklama kısaltıldı; konum, tarihler ve yazıt bilgisi korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 58,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-text-v1-B014",
     "title": "Göksu Deltasında Yaşam",
-    "text": "Göksu Deltası, Göksu Irmağı’nın Silifke ile Taşucu arasında Akdeniz’e döküldüğü yerde oluşan kıyı ovasıdır. Irmakların taşıdığı kum ve toprağın kıyıda birikmesi, zamanla delta biçimindeki alanları oluşturur. Göksu Deltası’nın sulak bölümleri, sazlıkları ve kıyı çevresi pek çok canlıya yaşam alanı sağlar. Kuşlar bu bölgeyi yalnızca göç sırasında geçip gitmez; bazı türler burada kışlar, bazıları da yuva kurup yavrular. Göç dönemlerinde beslenme ve dinlenme alanı olarak deltadan yararlanırlar. Göksu Deltası, uluslararası öneme sahip sulak alanları tanıyan Ramsar listesinde yer alır. Bu alanın canlılar için taşıdığı değer, suyun ve doğal çevrenin korunmasıyla yakından ilişkilidir.",
+    "text": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nGöksu Deltası, uluslararası öneme sahip sulak alanların yer aldığı Ramsar listesine alınmıştır. Bu liste, deltanın uluslararası düzeyde de önem taşıdığını belirtir.",
     "source": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı · Göksu Deltası ÖÇKB; Tarım ve Orman Bakanlığı EKOTABAN · Göksu Deltası Ramsar Alanı",
     "author": "Öğretmen Asistanı için resmî kaynaklara dayalı kısa bilgilendirme metni.",
     "grade": 5,
     "genre": "information",
-    "subtype": "Bilgilendirici metin",
+    "subtype": "Makale",
     "tags": "Silifke / Mersin; delta; sulak alan; kuşların yaşam döngüsü",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Bakanlık kaynaklarındaki coğrafi konum ve kuşların deltayı kullanma bilgilerine dayalı özgün özet; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Göksu Deltası Özel Çevre Koruma Bölgesi; Göksu Deltası Ramsar Alanı",
       "sourcePublisher": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Tarım ve Orman Bakanlığı",
       "sourceUrl": "https://ockb.csb.gov.tr/goksu-deltasi-ozel-cevre-koruma-bolgesi-2749",
       "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
-      "sourceInspection": "Bakanlık sayfası ve EKOTABAN Ramsar alanı kaydı incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
+        "ırmak",
         "delta",
-        "kıyı ovası",
         "birikmek",
         "sazlık",
         "göç",
-        "Ramsar"
+        "sulak alan"
       ],
-      "structure": "Delta oluşumuna ilişkin açıklama; sulak alanın kuşların yaşam döngüsündeki işlevi.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/b",
-          "evidence": "Deltanın konumu, oluşumu, kuşların kışlama ve yuvalanma davranışları doğrudan belirtiliyor."
-        },
-        {
-          "component": "T.O.5.15/a",
-          "evidence": "Delta, sulak alan ve kuş sözcükleri metnin ana içeriğini yansıtıyor."
-        },
-        {
-          "component": "T.O.5.15/b",
-          "evidence": "Anahtar sözcükler deltada kuşlara sağlanan yaşam alanı ve Ramsar niteliğiyle ilişkilendirilebilir."
-        },
-        {
-          "component": "T.O.5.18/a",
-          "evidence": "Irmağın taşıdığı malzemenin kıyıda birikerek delta oluşturması açıklanıyor."
-        },
-        {
-          "component": "T.O.5.18/b",
-          "evidence": "Sulak alanın kuşların kışlaması, yuva kurması, beslenmesi ve dinlenmesiyle ilişkisi açıklanıyor."
-        }
-      ],
-      "limits": "Kuş türü ve sayısına ilişkin değişebilen istatistikler kullanılmadı. Ramsar ifadesi uluslararası sulak alan statüsünü belirtir; metin, statünün tek başına tüm koruma uygulamalarını açıkladığını ileri sürmez. Ekolojik süreçlerle ilgili soru metindeki açıklamayla sınırlı tutulmalıdır.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
-      "wordCount": 91,
+      "structure": "Irmağın taşıdığı malzeme ve delta oluşumu → yaşam alanlarının çeşitliliği → göç, kışlama ve üreme için kullanım → Ramsar statüsü.",
+      "candidates": [],
+      "limits": "Kısa bilgi yazısı Makale grubunda gösterilir. Tür sayısı gibi değişebilen istatistikler eklenmedi. Ramsar yalnız statü adıdır; tek başına bütün koruma uygulamalarını açıklamaz. Metne yeni hayvan davranışı veya gözlem yapan kişi eklenmedi. Dil düzenlemesi: Bürokratik statü açıklaması sadeleştirildi; delta tanımı ve kuşların kullanım biçimleri korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 79,
       "teacherApproved": false
     }
   },
@@ -2121,7 +1719,7 @@
     "author": "Anonim Mersin halk ninnisi; kaynak: Mersin 2005 Yıllığı",
     "grade": 5,
     "genre": "poem",
-    "subtype": "Halk ninnisi",
+    "subtype": "Şiir",
     "tags": "Mersin; anonim sözlü kültür; ninni; tekrar ve dize düzeni",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
@@ -2134,7 +1732,10 @@
       "vocabulary": [
         "enli",
         "benli",
-        "Yörük"
+        "Yörük",
+        "kara",
+        "erik",
+        "köylü"
       ],
       "structure": "Dört dizelik kısa ninni seçkisi; her dizedeki yinelenen “ninni” sözü söyleyişe ahenk verir.",
       "candidates": [
@@ -2147,7 +1748,7 @@
           "evidence": "Düzyazı paragrafı yerine dizelerin ve tekrarın kullanılması şiirsel söyleyişi görünür kılar."
         }
       ],
-      "limits": "Dörtlük, kaynak sayfadaki ninninin yalnızca ilk dört dizesidir. Enli ve benli sözcüklerinin anlamları bu seçkide yeterli bağlamla açıklanmadığından bağlamdan anlam tahmini sorusu için uygun değildir. Sözlü ninni varyantları arasında yazım ve dize farklılıkları olabilir.",
+      "limits": "Dörtlük, kaynak sayfadaki ninninin yalnızca ilk dört dizesidir. Enli ve benli sözcüklerinin anlamları bu seçkide yeterli bağlamla açıklanmadığından bağlamdan anlam tahmini sorusu için uygun değildir. Sözlü ninni varyantları arasında yazım ve dize farklılıkları olabilir. Kısa şiir seçkisi özgün dizeleriyle korundu; söz varlığı adayları dış sözlük veya öğretmen desteğiyle incelenebilir, hepsinin anlamı bağlamdan çıkarılabilir diye değerlendirilmez.",
       "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
       "wordCount": 19,
       "teacherApproved": false
@@ -2161,7 +1762,7 @@
     "author": "Kaynakta Karacaoğlan’a atfedilmiştir; varyant ve atıf ayrıca doğrulanmalıdır.",
     "grade": 5,
     "genre": "poem",
-    "subtype": "Halk şiirinden seçme dörtlük",
+    "subtype": "Şiir",
     "tags": "Mersin folkloru; Karacaoğlan; kişileştirme; doğa imgesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
@@ -2174,7 +1775,10 @@
       "vocabulary": [
         "salınmak",
         "menevşe",
-        "hicap"
+        "hicap",
+        "selam durmak",
+        "boyun eğmek",
+        "kızarmak"
       ],
       "structure": "Dört dizelik dörtlük; çiçeklere insana özgü davranışlar yükleyen kişileştirme.",
       "candidates": [
@@ -2195,7 +1799,7 @@
           "evidence": "Çiçeklerin davranışları, bahçeye giren kişinin güzelliğinin doğa üzerindeki etkisini canlı biçimde anlatır."
         }
       ],
-      "limits": "Dörtlüğün atfı yalnız incelenen aktarım kaynağına dayanmaktadır; farklı derlemelerde varyant veya farklı atıf bulunabilir. “Hicap” sözcüğü metin dışı sözlük desteği olmadan anlam tahmini hedefi yapılmamalıdır.",
+      "limits": "Dörtlüğün atfı yalnız incelenen aktarım kaynağına dayanmaktadır; farklı derlemelerde varyant veya farklı atıf bulunabilir. “Hicap” sözcüğü metin dışı sözlük desteği olmadan anlam tahmini hedefi yapılmamalıdır. Kısa şiir seçkisi özgün dizeleriyle korundu; söz varlığı adayları dış sözlük veya öğretmen desteğiyle incelenebilir, hepsinin anlamı bağlamdan çıkarılabilir diye değerlendirilmez.",
       "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
       "wordCount": 14,
       "teacherApproved": false
@@ -2209,7 +1813,7 @@
     "author": "Yunus Emre",
     "grade": 5,
     "genre": "poem",
-    "subtype": "Halk şiirinden seçme dörtlük",
+    "subtype": "Şiir",
     "tags": "Yunus Emre; tekrar; dize ve dörtlük yapısı; tarihî söyleyiş",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
@@ -2221,9 +1825,10 @@
       "sourceInspection": "Vikikaynak metninin 2022-01-02 tarihli sürümü incelendi; dört dize seçildi ve 2026-10-14 tarihinde kontrol edildi.",
       "vocabulary": [
         "aşk",
+        "gerek",
+        "yanmak",
         "dün",
-        "gün",
-        "tekrar"
+        "gün"
       ],
       "structure": "Dört dizelik dörtlük; ikinci ve dördüncü dizelerde yinelenen nakarat.",
       "candidates": [
@@ -2236,7 +1841,7 @@
           "evidence": "Tekrarlanan dize, metnin şiirsel düzenini ve vurgusunu görünür kılar."
         }
       ],
-      "limits": "Bu seçki Yunus Emre’ye atfedilen şiirin kaynakta yer alan bir varyantıdır; başka aktarım biçimleriyle karıştırılmamalıdır. Tasavvufî arka plan bilgisi ezberletilmemeli; şiirin tamamı bu kısa seçkiden hareketle yorumlatılmamalıdır.",
+      "limits": "Bu seçki Yunus Emre’ye atfedilen şiirin kaynakta yer alan bir varyantıdır; başka aktarım biçimleriyle karıştırılmamalıdır. Tasavvufî arka plan bilgisi ezberletilmemeli; şiirin tamamı bu kısa seçkiden hareketle yorumlatılmamalıdır. Kısa şiir seçkisi özgün dizeleriyle korundu; söz varlığı adayları dış sözlük veya öğretmen desteğiyle incelenebilir, hepsinin anlamı bağlamdan çıkarılabilir diye değerlendirilmez.",
       "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
       "wordCount": 16,
       "teacherApproved": false
@@ -2245,334 +1850,385 @@
   {
     "id": "maarif-local-history-v1-O001",
     "title": "Seymenlerin Karşıladığı Gün",
-    "text": "27 Aralık 1919 sabahı, dokuz günlük yolculuğun ardından Mustafa Kemal Paşa ve Temsil Heyeti Ankara’ya yaklaştı. Ankaralıların bir bölümü onları karşılamak için Beynam ormanlarına kadar gitmişti. Dikmen sırtlarına uzanan yolda atlı Seymenler sıralanıyordu. Saat 11.00’e doğru heyet Ankara’ya ulaştığında, şehirde büyük bir karşılama vardı. O gün Ankara’da son büyük Seymen Alayı kurulmuştu.\\n\\nSeymenler, Ankara’nın geleneksel yiğitlik ve dayanışma topluluklarıydı. Bu karşılamada yalnızca bir tören yapılmıyordu: Ankaralılar, Millî Mücadele’yi yürüten heyetin yanında olduklarını gösteriyordu.\\n\\nMustafa Kemal Paşa ve arkadaşları için bu manzara, yolculuğun sonunda halkın desteğini görmek demekti. Ankara da bundan sonra Millî Mücadele’nin yönetildiği merkezlerden biri oldu. Atlı Seymenlerin sıralandığı o gün, bir şehrin bağımsızlık mücadelesine nasıl omuz verdiğini gösteren unutulmaz bir karşılamaya dönüştü.",
+    "text": "Mustafa Kemal Paşa ile Temsil Heyeti, 18 Aralık 1919’da Sivas’tan Ankara’ya doğru yola çıktı. Üç eski otomobille gidiyorlardı. Yol ve hava koşulları ilerlemelerini güçleştirdi; yolculuk dokuz gün sürdü.\n\n27 Aralık’ta Ankara’ya yaklaşırken onları karşılamak için yola çıkan insanları gördüler. Bazıları Beynam ormanlarına kadar gelmişti. Dikmen sırtlarına uzanan yol boyunca yöresel kıyafetleriyle atlı Seymenler bekliyordu.\n\nMustafa Kemal Paşa ve arkadaşlarını Ankara’da halk karşıladı. Heyet, Ziraat Mektebine yerleşti. Bu bina, Millî Mücadele çalışmalarının yürütüldüğü ilk karargâh oldu.",
     "source": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi · Mustafa Kemal Paşa’nın Ankara’ya Gelişi (27 Aralık 1919); Seymen Alayı · https://ataturkansiklopedisi.gov.tr/detay/4899",
     "author": "Resmî kaynakta aktarılan tarihî anlatıya dayalı çocuklara yönelik yeniden anlatım.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Tarihî anekdot anlatısı",
+    "subtype": "Öykü",
     "tags": "Atatürk; Millî Mücadele; tarihî anekdot; insan hikâyesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta aktarılan tarihî anlatıya dayalı, çocuklar için hazırlanmış özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Mustafa Kemal Paşa’nın Ankara’ya Gelişi (27 Aralık 1919); Seymen Alayı",
       "sourcePublisher": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi",
       "sourceUrl": "https://ataturkansiklopedisi.gov.tr/detay/4899",
       "sourceDate": "Yayın tarihleri farklı; erişim 2026-10-14",
-      "sourceInspection": "Atatürk Ansiklopedisi’nde Ankara’ya gelişin saati, Beynam’dan karşılamaya giden Ankaralılar ve yol boyunca sıralanan Seymenler hakkındaki anlatım incelendi; Seymen Alayı maddesiyle karşılaştırıldı; 2026-10-14.",
+      "sourceInspection": "Atatürk Ansiklopedisi’nin ana maddesi JavaScript nedeniyle tam okunamadı; Beynam karşılama bilgisi arama kaydıyla, dokuz günlük yolculuk ve karargâh bilgisi Ankara Ziraat Mektebi maddesiyle, Seymenlerin karşılaması Ankara İl Kültür ve Turizm Müdürlüğü sayfasıyla karşılaştırıldı. Ek kaynaklar: https://ataturkansiklopedisi.gov.tr/detay/1262/Ankara-Ziraat-Mektebi; https://ankara.ktb.gov.tr/TR-396002/segmenler--segmenlik-gelenegi.html",
       "vocabulary": [
-        "Temsil Heyeti",
+        "heyet",
+        "koşul",
+        "yöresel",
         "Seymen",
-        "alay",
-        "karşılama",
-        "dayanışma"
+        "mektep",
+        "karargâh"
       ],
-      "structure": "Dokuz günlük yolculuğun sonundaki görsel karşılama sahnesi; Seymenlerin rolü ve bu karşılamanın anlamı.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/a",
-          "evidence": "27 Aralık 1919 sabahı, Ankara, Beynam ormanları ve Dikmen sırtları açıkça veriliyor; yer ve zaman ipuçları doğrudan bulunabilir."
-        },
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Mustafa Kemal Paşa, Temsil Heyeti, Ankaralılar ve Seymenler olay kadrosunu oluşturuyor."
-        },
-        {
-          "component": "T.O.5.16/a",
-          "evidence": "Yolculuğun sonu ve yaklaşma, karşılama olayı, ardından karşılamanın anlamı ayırt edilebilir bölümler oluşturuyor."
-        },
-        {
-          "component": "T.O.5.21/a",
-          "evidence": "Yolculuk ve Ankara’ya yaklaşma durumu, karşılama olayı ve bunun sonucunda Ankara’nın mücadele merkezi oluşu metinde ilişkilendiriliyor."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Yolculuk, karşılama ve olayın anlamı kısa bir özette sıralı biçimde korunabilir."
-        }
-      ],
-      "limits": "Saat ve yolculuk ayrıntıları Atatürk Ansiklopedisi maddesine dayalıdır. Seymen Alayı’nın halk desteği anlamı kaynağa dayalı açıklamadır; Atatürk’e söylenmiş kaynakta geçmeyen söz ya da uydurma diyalog eklenmedi.",
-      "readiness": "Tarihî anekdot anlatımı olarak soru hazırlama adayı; öğretmen onayı bekliyor. Özellikle kaynakta rivayet olarak belirtilen ayrıntılar, olgusal bilgi sorusu yapılmamalıdır.",
-      "wordCount": 112,
+      "structure": "Sivas’tan hareket → araç ve yol koşullarının yolculuğu uzatması → yol boyunca karşılama → Ankara’ya varış ve karargâha yerleşme.",
+      "candidates": [],
+      "limits": "Kaynağa dayalı tarihî olay anlatısı Öykü grubunda gösterilir; kurmaca veya birinci kişi anısı değildir. Yeni konuşma, iç düşünce ve kişisel tanıklık uydurulmadı. Önceki yorumlu kapanış çıkarıldı. Belirli saat ve “son büyük alay” nitelemesi bu sürümde kullanılmadı. Dil düzenlemesi: Karşılamanın tekrarları kaldırıldı; tarihler, yol güçlüğü ve karargâh bilgisi korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 75,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-history-v1-O002",
     "title": "Nezahet Baysel ve Ona Verilen Tüfek",
-    "text": "Nezahet Baysel, Kurtuluş Savaşı yıllarında babası Hafız Halit Paşa’nın görev yaptığı 70. Alay’la birlikte cephelerde bulundu. TBMM’nin arşiv ve Meclis kayıtlarına dayandırdığı yaşam öyküsünde, küçük Nezahet’in giydiği üniforma ve cephedeki hizmeti anlatılır. Kullanılan silahlar ona ağır gelince, kaynakta Akhisar sırtlarında kendisine bir tüfek hediye edildiği aktarılır.\\n\\nNezahet’in adı, gösterdiği hizmetler nedeniyle Meclis kayıtlarına da girdi. TBMM’nin aktardığına göre, 30 Ocak 1921’de kendisine İstiklal Madalyası verilmesi kararlaştırıldı. Fakat savaşın yoğunluğu içinde karar uygulanamadı; madalya Nezahet hayattayken kendisine ulaşmadı.\\n\\nYıllar sonra, 2013’te madalya ve beratı torunlarına teslim edildi. Böylece cephede babasının yanında bulunan genç Nezahet’in öyküsü, Meclis’te alınan kararın gecikmeli tamamlanmasıyla yeniden hatırlandı. Bir tüfek ve yıllar sonra ulaşan bir madalya, onun mücadelesini anlatan iki önemli iz oldu.",
+    "text": "Nezahet Baysel, küçük yaşta annesini kaybetti. Babası Hafız Halit Paşa, 70. Alay’ın komutanıydı. Millî Mücadele başlayınca babasıyla birlikte cephelere gitti. Askerlerin yanında büyüyen Nezahet, Geyve’de ilk üniformasını giydi. Ancak o dönemde kullanılan tüfekler ona ağır geliyordu. Akhisar’da kendisine taşıyabileceği bir tüfek verildi.\n\nNezahet’in cephedeki hizmetleri Mecliste de konuşuldu. 30 Ocak 1921’de ona İstiklal Madalyası verilmesi kararlaştırıldı. Savaşın yoğunluğu içinde karar uygulanamadı. Yıllar geçti; Nezahet madalyasına kavuşamadan 1993’te hayatını kaybetti.\n\n2013 yılında bir tarihçi, Meclis tutanakları ve arşiv belgeleri üzerinde çalışırken bu gecikmeyi gündeme getirdi. Bunun üzerine madalya işlemleri tamamlandı. Ankara’daki törende İstiklal Madalyası ve beratı Nezahet’in torunlarına verildi.",
     "source": "Türkiye Büyük Millet Meclisi · Kurtuluş Savaşı Kahramanı Nezahet Baysel’e İstiklal Madalyası · https://www.tbmm.gov.tr/Haber/Detay?Id=e47c36bf-2e31-48bf-9b48-b462b34fdd11",
     "author": "Resmî kaynakta aktarılan tarihî anlatıya dayalı çocuklara yönelik yeniden anlatım.",
     "grade": 5,
-    "genre": "story",
-    "subtype": "Tarihî anekdot anlatısı",
+    "genre": "information",
+    "subtype": "Biyografi",
     "tags": "Atatürk; Millî Mücadele; tarihî anekdot; insan hikâyesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta aktarılan tarihî anlatıya dayalı, çocuklar için hazırlanmış özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Kurtuluş Savaşı Kahramanı Nezahet Baysel’e İstiklal Madalyası",
       "sourcePublisher": "Türkiye Büyük Millet Meclisi",
       "sourceUrl": "https://www.tbmm.gov.tr/Haber/Detay?Id=e47c36bf-2e31-48bf-9b48-b462b34fdd11",
       "sourceDate": "2013-10-30; erişim 2026-10-14",
-      "sourceInspection": "TBMM’nin 2013 tarihli haberinde, yaşam öyküsünün Meclis tutanakları ve arşiv belgelerine dayandırıldığı; cephede babasının yanında bulunması, silahın kendisine hediye edilmesi, 1921 madalya kararı ve 2013’te torunlarına teslim bilgileri incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
-        "alay",
         "üniforma",
         "cephe",
-        "karar",
+        "alay",
+        "madalya",
         "berat",
-        "gecikmeli"
+        "arşiv",
+        "tutanak"
       ],
-      "structure": "Cephede babasının yanında bulunması ve tüfek anlatısı; Meclis’in madalya kararı; kararın yıllar sonra tamamlanması.",
+      "structure": "Çocukluk ve babasının yanında cepheye gidiş → üniforma ve tüfek → madalya kararı ve gecikme → arşiv çalışması ve torunlara teslim.",
       "candidates": [
         {
-          "component": "T.O.5.6/a",
-          "evidence": "Akhisar, cepheler, 30 Ocak 1921 ve 2013 bilgileri metinde açık yer/zaman ipuçları olarak bulunuyor."
-        },
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Nezahet Baysel, Hafız Halit Paşa ve olaylarda yer alan diğer kişi/kurumlar metnin kişi kadrosunu oluşturuyor."
-        },
-        {
-          "component": "T.O.5.14/a",
-          "evidence": "Cephedeki hizmet, tüfek anlatısı, madalya kararı ve madalyanın torunlarına teslimi yaşam öyküsünün temel gelişmelerini sıralıyor."
-        },
-        {
           "component": "T.O.5.16/a",
-          "evidence": "Cephe dönemi, Meclis kararı ve yıllar sonraki teslim başlangıç, gelişme ve kapanış olarak ayrılabilir."
+          "evidence": "Bölümler şu ilerleyişte ayırt edilebilir: Çocukluk ve babasının yanında cepheye gidiş → üniforma ve tüfek → madalya kararı ve gecikme → arşiv çalışması ve torunlara teslim."
         },
         {
           "component": "T.O.5.21/a",
-          "evidence": "Cephedeki hizmet, madalya kararı ve gecikmeli teslim arasındaki durum–olay–sonuç bağı metinde açıklanıyor."
+          "evidence": "Özet için olay veya bilgiler arasındaki bağlantılar incelenebilir: Çocukluk ve babasının yanında cepheye gidiş → üniforma ve tüfek → madalya kararı ve gecikme → arşiv çalışması ve torunlara teslim."
         },
         {
           "component": "T.O.5.21/c",
-          "evidence": "Temel gelişmeler ve madalyanın gecikmeli teslimi sıralı, kısa bir özetle aktarılabilir."
+          "evidence": "Bu sıralama ve bağlantılar kendi cümleleriyle özetlenebilir: Çocukluk ve babasının yanında cepheye gidiş → üniforma ve tüfek → madalya kararı ve gecikme → arşiv çalışması ve torunlara teslim."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen eylem ve bilgiler belirlenebilir. Sonradan çıkarılan ders açık bilgi sayılmaz. İncelenecek içerik: Çocukluk ve babasının yanında cepheye gidiş → üniforma ve tüfek → madalya kararı ve gecikme → arşiv çalışması ve torunlara teslim."
+        },
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "Üniforma giyilmesi; tutanak ve arşiv belgelerinin tarihçinin çalışmasında kullanılması anlam için ipuçları verir. Beratın anlamı yalnız madalyayla birlikte verilmesinden tam belirlenemez; sözlük desteği gerekir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "İpucu bulunan seçili sözcüklerin anlamı yakın bağlamından tahmin edilebilir. Listedeki her sözcüğün anlamı kendiliğinden çıkarılabilir kabul edilmez. Üniforma giyilmesi; tutanak ve arşiv belgelerinin tarihçinin çalışmasında kullanılması anlam için ipuçları verir. Beratın anlamı yalnız madalyayla birlikte verilmesinden tam belirlenemez; sözlük desteği gerekir."
         }
       ],
-      "limits": "TBMM haberinde yaşla ilgili farklı ifadeler bulunduğundan kesin yaş belirtilmedi. Tüfek ve cephe anlatısı TBMM’nin 2013 retrospektif haberine atfedilerek sunuluyor; özgün anı veya doğrudan tanıklık gibi gösterilmiyor. Madalyanın 1921’de fiilen teslim edildiği söylenmiyor.",
-      "readiness": "Tarihî anekdot anlatımı olarak soru hazırlama adayı; öğretmen onayı bekliyor. Özellikle kaynakta rivayet olarak belirtilen ayrıntılar, olgusal bilgi sorusu yapılmamalıdır.",
-      "wordCount": 114,
+      "limits": "Bir kişinin yaşamından kaynakla doğrulanan dönemleri anlattığı için Biyografi olarak sınıflandırıldı. Birinci kişi anısı veya kurmaca diyalog değildir. Kaynaktaki tutarsız yaş ayrıntıları tekrarlanmadı; tarihsel bir çocuğun cephede bulunması günümüz için örnek davranış yönergesi değildir. Öğrenciden metin dışı askerî bilgi istenmez.",
+      "readiness": "Olay ve bilgi bağlantıları, söz varlığı ve çıktı adayları yeniden incelendi; öğretmen onayı bekleniyor. Aynı yanıt ayrı çıktılar için tekrar başarı kanıtı sayılmamalıdır.",
+      "wordCount": 98,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-history-v1-O003",
     "title": "Şerife Bacı’nın Kağnısındaki Cephane",
-    "text": "Kurtuluş Savaşı sırasında İnebolu’ya ulaşan cephanenin cepheye taşınması gerekiyordu. Kastamonu çevresinden insanlar, kağnılarla bu yükü karlı ve zorlu yollardan taşıyordu. Şerife Bacı da öküzlerini kağnısına koşup cephane taşıyanların arasına katıldı. Yolculuk günler sürdü.\\n\\nKastamonu’daki kışlaya yaklaştığı bir kış gecesi, Şerife Bacı soğukta hayatını kaybetti. Kağnısındaki cephane ise cepheye ulaştırılmak üzereydi. Yerel anlatıda, yanında küçük bebeği bulunduğu ve üzerindeki örtüyü mermiler ıslanmasın diye cephaneye örttüğü söylenir. Bu ayrıntı, Millî Eğitim Bakanlığının Cide İlçe Millî Eğitim Müdürlüğü sayfasında da rivayet olarak aktarılır.\\n\\nŞerife Bacı’nın hikâyesi, savaşın yalnız cephede yaşanmadığını hatırlatır. Cephane taşıyan insanlar da büyük bir sorumluluk üstlenmişti. Onun kağnısı, cephedeki mücadeleyle bu zorlu yollarda verilen emeği birbirine bağlıyordu.",
+    "text": "1921 yılının kışında, İnebolu’ya getirilen cephanenin Kastamonu’ya taşınması gerekiyordu. Öküzü ve kağnısı olan insanlar bu iş için yola çıkıyordu. Şerife Bacı da onlara katıldı. İnebolu’da kağnısına top mermileri yüklendi. Yükünü Kastamonu’daki kışlaya götürmek üzere yola koyuldu.\n\nYolculuk günler sürdü. Kar ve tipi, cephane taşıyanların ilerlemesini güçleştiriyordu. Anlatıldığına göre Şerife Bacı’nın yanında kundaktaki bebeği de vardı. Mermilerin ıslanmasını önlemek için atkısını yükün üzerine örtmüştü.\n\nKarlı bir gecede kışlanın önüne kadar geldi. Ancak soğuğa dayanamadı; nöbetçi asker onu kağnısının yanında donmuş hâlde buldu. Aynı anlatıda bebeğin sağ bulunduğu ve bir aileye verildiği aktarılır.",
     "source": "Millî Eğitim Bakanlığı · Kastamonu Cide İlçe Millî Eğitim Müdürlüğü · Öğrencimiz “İstiklal Yolunda Şehit Şerife Bacı” Konulu Şiir Yarışmasında İl İkincisi Oldu — Şerife Bacı ve İstiklal Yolu bölümü · https://cide.meb.gov.tr/www/ogrencimiz-quotistiklal-yolunda-sehit-serife-baciquot-konulu-siir-yarismasinda-il-ikincisi-oldu/icerik/991",
     "author": "Resmî kaynakta aktarılan tarihî anlatıya dayalı çocuklara yönelik yeniden anlatım.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Tarihî anekdot anlatısı",
+    "subtype": "Öykü",
     "tags": "Atatürk; Millî Mücadele; tarihî anekdot; insan hikâyesi",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Resmî kaynakta aktarılan tarihî anlatıya dayalı, çocuklar için hazırlanmış özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Öğrencimiz “İstiklal Yolunda Şehit Şerife Bacı” Konulu Şiir Yarışmasında İl İkincisi Oldu — Şerife Bacı ve İstiklal Yolu bölümü",
       "sourcePublisher": "Millî Eğitim Bakanlığı · Kastamonu Cide İlçe Millî Eğitim Müdürlüğü",
       "sourceUrl": "https://cide.meb.gov.tr/www/ogrencimiz-quotistiklal-yolunda-sehit-serife-baciquot-konulu-siir-yarismasinda-il-ikincisi-oldu/icerik/991",
       "sourceDate": "2021-06-28; erişim 2026-10-14",
-      "sourceInspection": "MEB Cide İlçe Millî Eğitim Müdürlüğü sayfasındaki Şerife Bacı, cephane taşıma yolculuğu ve İstiklal Yolu anlatısı incelendi; bebek ve örtü ayrıntısının kaynakta açıkça “rivayete göre” sunulduğu not edildi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
-        "kağnı",
         "cephane",
+        "kağnı",
         "kışla",
-        "rivayet",
-        "sorumluluk"
+        "tipi",
+        "kundak",
+        "nöbetçi",
+        "atkı"
       ],
-      "structure": "Cephane taşıma gereksinimi; Şerife Bacı’nın yolculuğu; olayın cephe gerisi mücadelesindeki anlamı.",
+      "structure": "Taşıma ihtiyacı → yükün alınması → kış koşullarında yolculuk → kışla önünde bulunma; bebek ve atkı ayrıntıları rivayet olarak ayrılır.",
       "candidates": [
         {
-          "component": "T.O.5.6/a",
-          "evidence": "İnebolu, Kastamonu, Kurtuluş Savaşı dönemi ve kış gecesi açık yer/zaman ipuçları sağlıyor."
-        },
-        {
           "component": "T.O.5.13/a",
-          "evidence": "Şerife Bacı ve cephane taşıyanlar metnin olay kadrosunu oluşturuyor."
+          "evidence": "Kişi/varlık kadrosu, metinde verilen mekân ve olay örgüsü belirlenebilir. Taşıma ihtiyacı → yükün alınması → kış koşullarında yolculuk → kışla önünde bulunma; bebek ve atkı ayrıntıları rivayet olarak ayrılır."
         },
         {
           "component": "T.O.5.13/b",
-          "evidence": "Karlı ve zorlu yol ile kış soğuğu cephane taşıma yolculuğunun güçlüğünü ve Şerife Bacı’nın ölümünü etkiliyor."
+          "evidence": "Hikâye unsurları arasındaki somut ilişki: Kar ve tipinin yolculuğu güçleştirmesi; anlatıda mermilerin ıslanmaması için atkıyla örtülmesi."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Cephane taşıma gereksinimi, yolculuk ve kışladaki olay, ardından olayın cephe gerisi mücadelesindeki anlamı ayrıştırılabilir."
+          "evidence": "Bölümler şu ilerleyişte ayırt edilebilir: Taşıma ihtiyacı → yükün alınması → kış koşullarında yolculuk → kışla önünde bulunma; bebek ve atkı ayrıntıları rivayet olarak ayrılır."
         },
         {
           "component": "T.O.5.21/a",
-          "evidence": "Cephane taşıma gereksinimi ve yolculuk, Şerife Bacı’nın başına gelen olay ve metnin vardığı sonuçla bağlanıyor."
+          "evidence": "Özet için olay veya bilgiler arasındaki bağlantılar incelenebilir: Taşıma ihtiyacı → yükün alınması → kış koşullarında yolculuk → kışla önünde bulunma; bebek ve atkı ayrıntıları rivayet olarak ayrılır."
         },
         {
           "component": "T.O.5.21/c",
-          "evidence": "Taşıma görevi, yolculuk, olay ve anlatılan anlam kısa bir özette korunabilir; bebek/örtü ayrıntısı rivayet olarak işaretlenmelidir."
+          "evidence": "Bu sıralama ve bağlantılar kendi cümleleriyle özetlenebilir: Taşıma ihtiyacı → yükün alınması → kış koşullarında yolculuk → kışla önünde bulunma; bebek ve atkı ayrıntıları rivayet olarak ayrılır."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen eylem ve bilgiler belirlenebilir. Sonradan çıkarılan ders açık bilgi sayılmaz. İncelenecek içerik: Taşıma ihtiyacı → yükün alınması → kış koşullarında yolculuk → kışla önünde bulunma; bebek ve atkı ayrıntıları rivayet olarak ayrılır."
+        },
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "Cephane top mermileriyle; kağnı yük ve öküzlerle; tipi kar ve ilerleme güçlüğüyle; nöbetçi kışla ve askerle ilişkilendirilir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "İpucu bulunan seçili sözcüklerin anlamı yakın bağlamından tahmin edilebilir. Listedeki her sözcüğün anlamı kendiliğinden çıkarılabilir kabul edilmez. Cephane top mermileriyle; kağnı yük ve öküzlerle; tipi kar ve ilerleme güçlüğüyle; nöbetçi kışla ve askerle ilişkilendirilir."
+        },
+        {
+          "component": "T.O.5.6/a",
+          "evidence": "Metindeki kişi, yer ve zaman ifadeleri bağlam ipuçları olarak incelenebilir; kesin tarih bulunmayan anlatıda tarih uydurulmaz."
         }
       ],
-      "limits": "MEB sayfasındaki bebek ve örtü ayrıntısı kaynakta rivayet olarak aktarılıyor; bu bölüm doğrulanmış doğrudan tanıklık veya birebir konuşma gibi sunulmamalıdır. Kaynaktaki doğrudan alıntı diyalog metne alınmadı.",
-      "readiness": "Tarihî anekdot anlatımı olarak soru hazırlama adayı; öğretmen onayı bekliyor. Özellikle kaynakta rivayet olarak belirtilen ayrıntılar, olgusal bilgi sorusu yapılmamalıdır.",
-      "wordCount": 105,
+      "limits": "Kaynağa dayalı tarihî anlatı Öykü altında gösterilir; anı veya kurmaca diyalog değildir. Bebek ve örtü ayrıntıları kaynakta rivayettir. Metindeki “Anlatıldığına göre” ve “aynı anlatıda” kayıtları korunur; bunlar kesin tanıklık gibi sorulmaz. Hazır ders cümlesi eklenmedi.",
+      "readiness": "Olay ve bilgi bağlantıları, söz varlığı ve çıktı adayları yeniden incelendi; öğretmen onayı bekleniyor. Aynı yanıt ayrı çıktılar için tekrar başarı kanıtı sayılmamalıdır.",
+      "wordCount": 91,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-folktale-v1-O001",
     "title": "Keloğlan, Ese ve Köse’nin Masal Yarışı",
-    "text": "Keloğlan iş ararken sütçü Ese’nin süte su kattığını, değirmenci Köse’nin de müşterilerin unundan eksilttiğini fark etti. İkisi de yakalanmamak için Keloğlan’ın peşine düştü. Üçü, kendilerini köy meydanında kurulan masal yarışmasının ortasında buldu.\\n\\nEse, ineğinin sütüyle gölü doldurduğunu anlattı. Köse de bir çekirgeye un yükleyip orduya yetiştirdiğini söyledi. Sıra Keloğlan’a gelince, köyün kuruyan gölünü Ese’nin su katılmış sütüyle doldurmayı, taşan suyu da Köse’nin dibi delik un çuvalıyla taşımayı anlattı. Herkes gülünce iki adamın hileleri ortaya çıktı. Yarışmayı Keloğlan kazandı; ödül olarak bir eşek aldı.",
+    "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
     "source": "Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
     "author": "Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Halk masalı varyantı",
+    "subtype": "Masal",
     "tags": "Keloğlan; Ese; Köse; masal yarışı; mizah ve hilenin ortaya çıkması",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Çocuklara yönelik yayımlanmış çevrimiçi anlatıdan olay örgüsü korunarak hazırlanmış kısa, özgün yeniden anlatım; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Keloğlan Ese ve Köse Masalı",
       "sourcePublisher": "Nosy Fox Publishing",
       "sourceUrl": "https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
       "sourceDate": "2019-10-08; güncelleme 2020-04-24",
-      "sourceInspection": "Yayınevinin çocuk masalı sayfasındaki sütçü Ese, değirmenci Köse ve masal yarışması olay örgüsü incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
-        "değirmenci",
-        "eksiltmek",
-        "yarışma",
-        "hile",
+        "değirmen",
+        "kepçe",
+        "panayır",
+        "kuşkulanmak",
+        "ambar",
+        "sorgulamak",
         "ödül"
       ],
-      "structure": "Keloğlan’ın iki hileyi fark etmesi; kovalamaca sırasında masal yarışmasına katılmaları; Keloğlan’ın mizahi anlatımıyla hilelerin açığa çıkması.",
-      "candidates": [
-        {
-          "component": "T.O.5.6/a",
-          "evidence": "Köy meydanı ve yarışma sahnesi açık mekân ipucu veriyor; soru mekânla sınırlı tutulabilir."
-        },
-        {
-          "component": "T.O.5.13/a",
-          "evidence": "Keloğlan, Ese ve Köse temel olay kadrosunu oluşturuyor."
-        },
-        {
-          "component": "T.O.5.16/a",
-          "evidence": "Hilelerin fark edilmesi ve kovalamaca, yarışma, hilelerin açığa çıkması ve ödül belirgin başlangıç-gelişme-kapanış akışı kuruyor."
-        },
-        {
-          "component": "T.O.5.21/a",
-          "evidence": "Hileleri fark etme durumu, yarışmadaki anlatı olayı ve hilelerin açığa çıkıp Keloğlan’ın kazanmasıyla sonuçlanıyor."
-        },
-        {
-          "component": "T.O.5.21/c",
-          "evidence": "Hilelerin fark edilmesi, yarışma ve sonucun sırası kısa özette korunabilir."
-        }
-      ],
-      "limits": "Bu sayfa çevrimiçi bir çocuk anlatısıdır; sayfada sözlü derleme yeri, anlatıcısı veya ilk basılı kaynağı belirtilmiyor. Bu kayıt doğrulanmış belirli bir yöre varyantı değil, yalnızca bu sayfada yayımlanan varyantın uyarlamasıdır. Hile davranışları örnek davranış gibi sunulmamalı; soru metindeki mizah ve olay örgüsüyle sınırlı kalmalıdır.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Varyantın derleme geçmişi sınırlı olduğundan kaynak uyarısı korunmalıdır.",
-      "wordCount": 82,
+      "structure": "İş arama → iki hileyi görme → kovalamaca → yarışmaya karışma → masallarla hileleri ima etme → tepkilerin kuşku uyandırması → soruşturma ve ödül.",
+      "candidates": [],
+      "limits": "Bu çevrimiçi çocuk anlatısının yeniden anlatımıdır; belirli bir yöreden doğrulanmış sözlü derleme diye sunulmaz. Göl ve çekirge olayları kişilerin anlattığı masalların içindedir; köyde gerçekten olmuş olaylarla karıştırılmaz. Kahkahalar tek başına hilelerin ispatı değildir; Subaşı tepkiler üzerine sorgulamaya götürür. Dil düzenlemesi: Uzun yan masal ayrıntıları çıkarıldı; kovalamaca, yarışma, hileler, tepkiler ve sorgulama sırası korundu. Dil düzenlemesi: Uzun yan masal ayrıntıları çıkarıldı; kovalamaca, yarışma, hileler, tepkiler ve sorgulama sırası korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 117,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-folktale-v1-O002",
     "title": "Nasreddin Hoca ve Düdükler",
-    "text": "Nasreddin Hoca bir gün pazara gitmek üzere yola çıktı. Mahalledeki çocuklar önünü kesip kendilerine düdük almasını istediler. Hoca, çocuklardan yalnızca birinin verdiği parayı cebine koydu ve yoluna devam etti.\\n\\nAkşam döndüğünde çocuklar çevresini sardı; hepsi düdük bekliyordu. Hoca, parasını aldığı çocuğa bir düdük uzattı. Diğerleri de kendi düdüklerini sorunca, Hoca yalnızca parasını veren çocuk için düdük aldığını söyledi.\\n\\nÇocukların ortak isteğiyle Hoca’nın yaptığı alışveriş arasındaki küçük ayrıntı, sonunda beklenmedik bir cevaba dönüştü. Fıkranın nükte noktası, Hoca’nın sözü ile alışverişte kimin gerçekten ödeme yaptığı arasındaki farktır.",
+    "text": "Nasreddin Hoca bir gün Akşehir pazarına gitmek üzere yola çıkmış. Mahallenin çocukları çevresini sarmış:\n— Hoca, bize de düdük alır mısın?\nHoca onların isteğini kabul etmiş. Çocuklardan yalnız biri elindeki parayı uzatmış. Hoca parayı cebine koyup yoluna devam etmiş.\n\nAkşamüstü çocuklar Hoca’nın yolunu gözlemeye başlamış. Eşeğini uzaktan görünce yanına koşup hep bir ağızdan sormuşlar:\n— Bizim düdüklerimiz nerede?\n\nHoca cebinden bir düdük çıkarıp parasını aldığı çocuğa vermiş. Ötekiler de düdük bekleyince onlara dönmüş:\n— Parayı veren düdüğü çalar!",
     "source": "Vikikaynak · Parayı Veren Düdüğü Çalar · https://tr.wikisource.org/wiki/Paray%C4%B1_Veren_D%C3%BCd%C3%BC%C4%9F%C3%BC_%C3%87alar",
     "author": "Nasreddin Hoca fıkra geleneği; anonim anlatı.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Halk fıkrası",
+    "subtype": "Fıkra",
     "tags": "Nasreddin Hoca; çocuklar; düdük; alışveriş; nükte",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "Vikikaynak’ta yer alan anonim fıkra metninden çocuklara uygun özgün kısa yeniden anlatım; birebir alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Parayı Veren Düdüğü Çalar",
       "sourcePublisher": "Vikikaynak; kaynakça olarak Zülfikar Bayraktar’ın 2010 tarihli doktora tezine atıf",
       "sourceUrl": "https://tr.wikisource.org/wiki/Paray%C4%B1_Veren_D%C3%BCd%C3%BC%C4%9F%C3%BC_%C3%87alar",
       "sourceDate": "Vikikaynak sürümü 2026-04-11; kaynakça: Bayraktar, 2010, s. 221",
-      "sourceInspection": "Anonim fıkra metni ve Vikikaynak sayfasında belirtilen kaynakça incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
         "pazar",
-        "istek",
-        "alışveriş",
-        "ödeme",
-        "nükte"
+        "düdük",
+        "cep",
+        "uzatmak",
+        "yolunu gözlemek",
+        "hep bir ağızdan"
       ],
-      "structure": "Çocukların isteği; yalnız bir çocuğun para vermesi; dönüşte düdüğün ona verilmesiyle oluşan mizahi sonuç.",
+      "structure": "Çocukların isteği → bir çocuğun para vermesi → pazara gidiş → dönüşte düdüklerin sorulması → tek düdük ve son söz.",
       "candidates": [
         {
-          "component": "T.O.5.6/a",
-          "evidence": "Pazar yolu/mahalle ve akşam dönüşü açık yer-zaman ipuçları veriyor; soruda bu ipuçlarından biri hedeflenebilir."
-        },
-        {
           "component": "T.O.5.13/a",
-          "evidence": "Nasreddin Hoca ve düdük isteyen çocuklar hikâyenin kişi kadrosunu oluşturuyor."
+          "evidence": "Kişi/varlık kadrosu, metinde verilen mekân ve olay örgüsü belirlenebilir. Çocukların isteği → bir çocuğun para vermesi → pazara gidiş → dönüşte düdüklerin sorulması → tek düdük ve son söz."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Çocukların isteği, Hoca’nın yalnız bir çocuktan para alması ve dönüşte düdüğü ona vermesi belirgin olay bölümleri oluşturuyor."
+          "evidence": "Bölümler şu ilerleyişte ayırt edilebilir: Çocukların isteği → bir çocuğun para vermesi → pazara gidiş → dönüşte düdüklerin sorulması → tek düdük ve son söz."
         },
         {
           "component": "T.O.5.21/a",
-          "evidence": "Çocukların ortak isteği, alışveriş ve yalnız ödeme yapan çocuğa düdük verilmesi arasındaki durum–olay–sonuç bağı açık."
+          "evidence": "Özet için olay veya bilgiler arasındaki bağlantılar incelenebilir: Çocukların isteği → bir çocuğun para vermesi → pazara gidiş → dönüşte düdüklerin sorulması → tek düdük ve son söz."
         },
         {
           "component": "T.O.5.21/c",
-          "evidence": "İstek, ödeme ve düdüğün verilmesi sırası kısa özette korunabilir."
+          "evidence": "Bu sıralama ve bağlantılar kendi cümleleriyle özetlenebilir: Çocukların isteği → bir çocuğun para vermesi → pazara gidiş → dönüşte düdüklerin sorulması → tek düdük ve son söz."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen eylem ve bilgiler belirlenebilir. Sonradan çıkarılan ders açık bilgi sayılmaz. İncelenecek içerik: Çocukların isteği → bir çocuğun para vermesi → pazara gidiş → dönüşte düdüklerin sorulması → tek düdük ve son söz."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Hikâye unsurları arasındaki somut ilişki: Para veren çocuğun düdük alması ile diğer çocukların yalnız istekte bulunmuş olması arasındaki bağlantı."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Anlatı bütünü üzerinden söz ve davranışlar yorumlanabilir; tek bir zorunlu ders istenmez. Para veren çocuğun düdük alması ile diğer çocukların yalnız istekte bulunmuş olması arasındaki bağlantı."
+        },
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "Yolunu gözlemek, çocukların akşamüstü Hoca’nın dönüşünü beklemesiyle; hep bir ağızdan, birlikte soru sormalarıyla ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "İpucu bulunan seçili sözcüklerin anlamı yakın bağlamından tahmin edilebilir. Listedeki her sözcüğün anlamı kendiliğinden çıkarılabilir kabul edilmez. Yolunu gözlemek, çocukların akşamüstü Hoca’nın dönüşünü beklemesiyle; hep bir ağızdan, birlikte soru sormalarıyla ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.6/a",
+          "evidence": "Metindeki kişi, yer ve zaman ifadeleri bağlam ipuçları olarak incelenebilir; kesin tarih bulunmayan anlatıda tarih uydurulmaz."
         }
       ],
-      "limits": "Fıkra anonim halk anlatısıdır; Nasreddin Hoca’nın tarihî yaşamından doğrulanmış bir olay olarak sunulmamalıdır. Farklı anlatım varyantları olabilir. Nükte, para ödemeyen çocukları aşağılayan bir yargıya dönüştürülmemelidir.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru fıkranın anlatımına ve nükteye dayanmalı, Hoca’nın tarihî hayatını sorgulamamalıdır.",
-      "wordCount": 83,
+      "limits": "Son söz fıkranın kişisinin sözüdür; anlatıcıdan hazır ana fikir açıklaması eklenmedi. Nükte ve ödeme gibi eski listede olup yeni öğrenci metninde geçmeyen sözcükler çıkarıldı. Fıkra tarihî tanıklık sayılmaz; bağlamdan anlamı zayıf sözcüklerde dış sözlük desteği ayrı belirtilmelidir.",
+      "readiness": "Olay ve bilgi bağlantıları, söz varlığı ve çıktı adayları yeniden incelendi; öğretmen onayı bekleniyor. Aynı yanıt ayrı çıktılar için tekrar başarı kanıtı sayılmamalıdır.",
+      "wordCount": 78,
       "teacherApproved": false
     }
   },
   {
     "id": "maarif-local-folktale-v1-O003",
     "title": "Nasreddin Hoca ve Kürkü",
-    "text": "Nasreddin Hoca bir şölene günlük giysileriyle gitti. Kimse ona yer göstermedi, yemeğe de çağırmadı. Hoca eve dönüp bayramlık giysilerini ve kürkünü giydi; sonra yeniden şölen evine geldi. Bu kez kapıda karşılandı, baş köşeye oturtuldu ve sofranın en güzel yemekleri önüne kondu.\\n\\nHoca her yemek geldiğinde kürkünün ucunu tabağa doğru uzattı. Davetliler bu davranışın nedenini sorunca, Hoca gördüğü ilgiyi kürkünün hak ettiğini düşündüğünü anlattı. Çünkü kürkle geldiğinde herkesin ona gösterdiği ilgi birden değişmişti.\\n\\nFıkranın sonunda Hoca, insanların kendisine mi yoksa güzel giysilerine mi değer verdiğini düşündüren bir nükte yapmış olur.",
+    "text": "Nasreddin Hoca’yı bir gün şölene çağırmışlar. Hoca günlük giysileriyle gidince kimse onunla ilgilenmemiş. Ne yer gösteren olmuş ne de sofraya buyur eden.\n\nHoca buna içerlemiş. Eve dönüp bayramlıklarını giymiş, kürkünü de üzerine almış. Şölen evine yeniden gittiğinde onu kapıda karşılamışlar. Baş köşeye oturtup önüne en güzel yemekleri koymuşlar.\n\nHoca, tabağına yemek geldikçe kürkünün eteğini yemeğe uzatmış:\n— Ye kürküm ye!\nSofradakiler şaşırıp sormuşlar:\n— Hoca, ne yapıyorsun?\nHoca kürkünü göstererek cevap vermiş:\n— Bu ilgi bana değil, kürküme. Yemek de onun hakkı olsun!",
     "source": "EBA · Nasrettin Hoca Hikâyeleri, “Ye Kürküm Ye” · https://f.eba.gov.tr/flippingbook/02-100temel-eser/02-100temel-eser-nasretti-n-hoca-hi-kayeleri-/files/assets/basic-html/page35.html",
     "author": "Nasreddin Hoca fıkra geleneği; anonim anlatı.",
     "grade": 5,
     "genre": "story",
-    "subtype": "Halk fıkrası",
+    "subtype": "Fıkra",
     "tags": "Nasreddin Hoca; kürk; şölen; görünüş; mizah ve toplumsal eleştiri",
     "createdAt": "2026-10-14T00:00:00Z",
     "preparationNotes": {
-      "treatment": "EBA’da yayımlanan çocuk kitabındaki anonim fıkradan çocuklara yönelik özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
       "sourceTitle": "Nasrettin Hoca Hikâyeleri — Ye Kürküm Ye",
       "sourcePublisher": "Millî Eğitim Bakanlığı Eğitim Bilişim Ağı (EBA)",
       "sourceUrl": "https://f.eba.gov.tr/flippingbook/02-100temel-eser/02-100temel-eser-nasretti-n-hoca-hi-kayeleri-/files/assets/basic-html/page35.html",
       "sourceDate": "Dijital nüshada yayın tarihi belirtilmemiş; sayfada 2007 baskı mizanpaj tarihi görülüyor.",
-      "sourceInspection": "EBA’daki Nasrettin Hoca Hikâyeleri kitabının 35. sayfasındaki fıkra incelendi; 2026-10-14.",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
       "vocabulary": [
         "şölen",
+        "içerlemek",
         "bayramlık",
         "kürk",
-        "baş köşe",
-        "ilgi",
-        "nükte"
+        "buyur etmek",
+        "baş köşe"
       ],
-      "structure": "Günlük giysiyle önemsenmeme; kürkle yeniden gelince ağırlanma; kürke yöneltilen mizahi söz.",
+      "structure": "İlk gelişte önemsenmeme → eve dönüp giysi değiştirme → ikinci gelişte ağırlanma → kürke yemek verme ve son konuşma.",
       "candidates": [
         {
-          "component": "T.O.5.6/a",
-          "evidence": "Şölen evi ve eve dönüş açık mekân; ilk geliş ve yeniden geliş olay zamanını belirginleştiriyor."
-        },
-        {
           "component": "T.O.5.13/a",
-          "evidence": "Nasreddin Hoca ve şölen davetlileri temel olay kadrosunu oluşturuyor."
+          "evidence": "Kişi/varlık kadrosu, metinde verilen mekân ve olay örgüsü belirlenebilir. İlk gelişte önemsenmeme → eve dönüp giysi değiştirme → ikinci gelişte ağırlanma → kürke yemek verme ve son konuşma."
         },
         {
           "component": "T.O.5.16/a",
-          "evidence": "Günlük giysiyle ilk geliş, kürkle yeniden geliş ve kürke yöneltilen nükte belirgin olay bölümleridir."
+          "evidence": "Bölümler şu ilerleyişte ayırt edilebilir: İlk gelişte önemsenmeme → eve dönüp giysi değiştirme → ikinci gelişte ağırlanma → kürke yemek verme ve son konuşma."
         },
         {
           "component": "T.O.5.21/a",
-          "evidence": "İlk gelişte önemsenmeme, kürkle dönüşte ilgi görme ve Hoca’nın nükteyle verdiği sonuç birbirine bağlı."
+          "evidence": "Özet için olay veya bilgiler arasındaki bağlantılar incelenebilir: İlk gelişte önemsenmeme → eve dönüp giysi değiştirme → ikinci gelişte ağırlanma → kürke yemek verme ve son konuşma."
         },
         {
           "component": "T.O.5.21/c",
-          "evidence": "İki geliş ve kürke yöneltilen nüktenin sırası kısa özette korunabilir."
+          "evidence": "Bu sıralama ve bağlantılar kendi cümleleriyle özetlenebilir: İlk gelişte önemsenmeme → eve dönüp giysi değiştirme → ikinci gelişte ağırlanma → kürke yemek verme ve son konuşma."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Metinde açıkça verilen eylem ve bilgiler belirlenebilir. Sonradan çıkarılan ders açık bilgi sayılmaz. İncelenecek içerik: İlk gelişte önemsenmeme → eve dönüp giysi değiştirme → ikinci gelişte ağırlanma → kürke yemek verme ve son konuşma."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Hikâye unsurları arasındaki somut ilişki: Giysinin değişmesinin davetlilerin davranışını değiştirmesi; Hoca’nın gördüğü farklı ilgiye kürke yemek vererek karşılık vermesi."
+        },
+        {
+          "component": "T.O.5.9/b",
+          "evidence": "Anlatı bütünü üzerinden söz ve davranışlar yorumlanabilir; tek bir zorunlu ders istenmez. Giysinin değişmesinin davetlilerin davranışını değiştirmesi; Hoca’nın gördüğü farklı ilgiye kürke yemek vererek karşılık vermesi."
+        },
+        {
+          "component": "T.O.5.5/a",
+          "evidence": "İçerlemek ilk gelişte gösterilen ilgisizlik ve eve dönüşle; buyur etmek sofraya çağırmayla; baş köşe ikinci gelişte verilen değerle ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.5/b",
+          "evidence": "İpucu bulunan seçili sözcüklerin anlamı yakın bağlamından tahmin edilebilir. Listedeki her sözcüğün anlamı kendiliğinden çıkarılabilir kabul edilmez. İçerlemek ilk gelişte gösterilen ilgisizlik ve eve dönüşle; buyur etmek sofraya çağırmayla; baş köşe ikinci gelişte verilen değerle ilişkilendirilebilir."
+        },
+        {
+          "component": "T.O.5.6/a",
+          "evidence": "Metindeki kişi, yer ve zaman ifadeleri bağlam ipuçları olarak incelenebilir; kesin tarih bulunmayan anlatıda tarih uydurulmaz."
         }
       ],
-      "limits": "Bu, Nasreddin Hoca’ya atfedilen anonim fıkra geleneğinin bir anlatım varyantıdır; tarihî bir olay veya kesin tarihli anı değildir. Kaynaktaki uzun diyalog doğrudan kopyalanmadı. Soru, giysinin toplumsal saygı göstergesi olduğu yönündeki eleştiriyle sınırlı tutulmalıdır.",
-      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Fıkra varyantları ve anonim anlatı niteliği dikkate alınmalıdır.",
-      "wordCount": 87,
+      "limits": "Fıkra anonim anlatıdır; tarihî anı değildir. Son konuşma korunur; ardından nükteyi açıklayan öğretmen paragrafı eklenmez.",
+      "readiness": "Olay ve bilgi bağlantıları, söz varlığı ve çıktı adayları yeniden incelendi; öğretmen onayı bekleniyor. Aynı yanıt ayrı çıktılar için tekrar başarı kanıtı sayılmamalıdır.",
+      "wordCount": 83,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "prepared-fable-scorpion-frog-v1",
+    "title": "Akrep ile Kurbağa",
+    "text": "Günün birinde bir akrep, ırmağın kıyısında karşıya geçmenin yolunu arıyormuş. Bir kurbağa görünce seslenmiş:\n— Beni sırtına alır mısın?\nKurbağa yaklaşmış, ama akrebi sırtına almaya çekinmiş:\n— Ya beni sokarsan?\n— Seni sokarsam ben de boğulurum. Yüzme bilmiyorum ki!\n\nKurbağa biraz düşünmüş. Bu söz aklına yatmış. Akrebi sırtına alıp yüzmeye başlamış. Irmağın ortasında sırtında keskin bir acı duymuş. Akrep onu sokmuş. Zehir yayıldıkça kurbağanın gücü azalmış.\n\n— Ne yaptın? Şimdi ikimiz de boğulacağız! diye bağırmış kurbağa.\nAkrep de cevap vermiş:\n— Kendime engel olamadım. Huyum böyle.\n\nKurbağa artık yüzemiyormuş. Akreple birlikte suyun altında kaybolmuşlar.",
+    "source": "American Literature · The Scorpion and the Frog · https://americanliterature.com/author/aesop/short-story/the-scorpion-and-the-frog",
+    "author": "Anonim; yaygın fablın Türkçe yeniden anlatımı",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Fabl",
+    "tags": "Fabl; hayvan anlatısı; güven; söz ve davranış",
+    "createdAt": "2026-10-14T12:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynak sürümün olay örgüsü temel alınarak doğal Türkçe ve karşılıklı konuşmalarla yeniden anlatıldı. Birebir çeviri değildir. Kaynaktaki açıklayıcı ders cümlesi öğrenci metnine alınmadı.",
+      "sourceTitle": "The Scorpion and the Frog",
+      "sourcePublisher": "American Literature",
+      "sourceUrl": "https://americanliterature.com/author/aesop/short-story/the-scorpion-and-the-frog",
+      "sourceDate": "",
+      "sourceInspection": "Kaynak anlatının tamamı okundu: karşıya geçme isteği, kurbağanın kaygısı, akrebin gerekçesi, yolun ortasında sokması ve birlikte batmaları korundu. Sayfanın Ezop başlığı kesin yazarlık bilgisi sayılmadı; anlatı için anonim kaydı kullanıldı. Köken ve ilk yayın tarihi hakkında kesin iddia eklenmedi.",
+      "vocabulary": [
+        "ırmak",
+        "çekinmek",
+        "keskin",
+        "zehir",
+        "yayılmak",
+        "huy"
+      ],
+      "structure": "Karşıya geçme isteği ve kurbağanın kaygısı → akrebin gerekçesi ve kurbağanın kabulü → ırmak ortasında sokma → son konuşma ve birlikte batma.",
+      "candidates": [],
+      "limits": "Hayvanlara insan davranışı yükleyen fabldır; akreplerin biyolojisi veya insanların kişiliğinin hiç değişmeyeceği yönünde bilimsel kanıt sayılmaz. Anlatıcının hazır ana fikir cümlesi yoktur; ana düşünce açık bilgi gibi sorulmamalıdır. Tam sonuç gösteriliyorsa sonraki olayı tahmin görevi verilmez. Ölüm sonucu yumuşatılıp farklı son eklenmedi. Söz varlığı adaylarının bağlam ipuçları aynı güçte değildir; soru seçilen sözcüğün yakın bağlamına dayanmalıdır. Dil düzenlemesi: Gereksiz resmî sözler azaltıldı; ikna, sokma, zehir ve yüzememe bağlantısı korundu. Dil düzenlemesi: Gereksiz resmî sözler azaltıldı; ikna, sokma, zehir ve yüzememe bağlantısı korundu. Geleneksel giriş ve duyulan geçmiş anlatımı uygulandı; karakterlerin konuşmaları korundu.",
+      "readiness": "Dil ve uzunluk incelemesi tamamlandı. Yeni metin sürümünün çıktı–alt bileşen–kurgu eşleşmeleri sonraki aşamada hazırlanacak.",
+      "wordCount": 94,
       "teacherApproved": false
     }
   }

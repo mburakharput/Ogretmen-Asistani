@@ -1,0 +1,696 @@
+{
+  "startedAt": "2026-10-14T19:09:32.618Z",
+  "model": "qwen3:4b",
+  "taskId": "reviewed-reading:T.O.5.13:b:3",
+  "teacherApproved": false,
+  "method": "Model yalnız soru yazar. Cevap, ölçütler ve dayanak asistanın düzelttiği ilişkiden sabit oluşturulur. Ana üretim akışına ve havuza aktarılmaz.",
+  "results": [
+    {
+      "caseId": "ce-01",
+      "title": "Merdivendeki Kutu",
+      "sourceText": "Dilan ağır kutuyu merdivenden tek başına çıkaramıyordu. Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin yardımının taşıma üzerindeki etkisi açık.",
+        "actor": "Tolga",
+        "action": "Kutunun diğer ucundan tutup taşıması",
+        "affected": "Dilan",
+        "effect": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Kutunun diğer ucundan tutup taşıması. Etki: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi.",
+      "lockedCriteria": [
+        {
+          "description": "Tolga tarafından yapılan davranışı belirtir: Kutunun diğer ucundan tutup taşıması.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Dilan üzerindeki şu etkiyle ilişkilendirir: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nDilan ağır kutuyu merdivenden tek başına çıkaramıyordu. Tolga kutunun diğer ucundan tuttu ve birlikte yukarı taşıdılar.\nSABİT İLİŞKİ:\n{\"actor\":\"Tolga\",\"action\":\"Kutunun diğer ucundan tutup taşıması\",\"affected\":\"Dilan\",\"effect\":\"Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi\"}",
+      "rawResponse": "{\n  \"question\": \"Dilan, ağır kutuyu merdivenden tek başına çıkaramadığında Tolga'nın ne yaptığını ve bu davranışın Dilan'ı nasıl etkilediğini açıklayabilir misiniz?\"\n  }",
+      "question": "Dilan, ağır kutuyu merdivenden tek başına çıkaramadığında Tolga'nın ne yaptığını ve bu davranışın Dilan'ı nasıl etkilediğini açıklayabilir misiniz?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 4.6510401,
+      "assistantDraft": {
+        "question": "Metne göre Tolga ne yapmış ve bu davranışı Dilan’ı nasıl etkilemiştir?",
+        "answer": "Tolga kutunun diğer ucundan tutup taşımaya yardım etmiştir. Böylece Dilan, tek başına çıkaramadığı kutuyu yukarı çıkarabilmiştir.",
+        "criteria": [
+          {
+            "description": "Tolga tarafından yapılan davranışı belirtir: Kutunun diğer ucundan tutup taşıması.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Dilan üzerindeki şu etkiyle ilişkilendirir: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre Tolga ne yapmış ve bu davranışı Dilan’ı nasıl etkilemiştir?",
+          "answer": "Tolga kutunun diğer ucundan tutup taşımaya yardım etmiştir. Böylece Dilan, tek başına çıkaramadığı kutuyu yukarı çıkarabilmiştir.",
+          "criteria": [
+            {
+              "description": "Tolga tarafından yapılan davranışı belirtir: Kutunun diğer ucundan tutup taşıması.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Dilan üzerindeki şu etkiyle ilişkilendirir: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre Tolga’nın davranışı Dilan’ı nasıl etkilemiştir?",
+          "answer": "Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Dilan üzerindeki etkisini açıklar: Tek başına çıkaramadığı kutuyu yukarı çıkarabilmesi. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-02",
+      "title": "Sökülen Düğme",
+      "sourceText": "Yağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Onarım, diğer kişinin yapamadığı işi mümkün kılıyor.",
+        "actor": "Ninesi",
+        "action": "Düğmeyi dikmesi",
+        "affected": "Yağız",
+        "effect": "Önlüğünü ilikleyebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Düğmeyi dikmesi. Etki: Önlüğünü ilikleyebilmesi.",
+      "lockedCriteria": [
+        {
+          "description": "Ninesi tarafından yapılan davranışı belirtir: Düğmeyi dikmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Yağız üzerindeki şu etkiyle ilişkilendirir: Önlüğünü ilikleyebilmesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nYağız’ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı.\nSABİT İLİŞKİ:\n{\"actor\":\"Ninesi\",\"action\":\"Düğmeyi dikmesi\",\"affected\":\"Yağız\",\"effect\":\"Önlüğünü ilikleyebilmesi\"}",
+      "rawResponse": "{\n  \"question\": \"Yağız'ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı. Ninesi'nin düğmeyi dikmesi, Yağız'ın davranışını nasıl etkiledi?\"\n  }",
+      "question": "Yağız'ın önlüğünün düğmesi kopmuştu; önünü kapatamıyordu. Ninesi düğmeyi dikti. Yağız önlüğünü ilikleyip dışarı çıktı. Ninesi'nin düğmeyi dikmesi, Yağız'ın davranışını nasıl etkiledi?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 5.3756591,
+      "assistantDraft": {
+        "question": "Metne göre ninesi ne yapmış ve bu davranışı Yağız’ı nasıl etkilemiştir?",
+        "answer": "Ninesi kopan düğmeyi dikmiştir. Böylece Yağız önlüğünü ilikleyebilmiştir.",
+        "criteria": [
+          {
+            "description": "Ninesi tarafından yapılan davranışı belirtir: Düğmeyi dikmesi.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Yağız üzerindeki şu etkiyle ilişkilendirir: Önlüğünü ilikleyebilmesi.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre ninesi ne yapmış ve bu davranışı Yağız’ı nasıl etkilemiştir?",
+          "answer": "Ninesi kopan düğmeyi dikmiştir. Böylece Yağız önlüğünü ilikleyebilmiştir.",
+          "criteria": [
+            {
+              "description": "Ninesi tarafından yapılan davranışı belirtir: Düğmeyi dikmesi.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Yağız üzerindeki şu etkiyle ilişkilendirir: Önlüğünü ilikleyebilmesi.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre ninesinin davranışı Yağız’ı nasıl etkilemiştir?",
+          "answer": "Önlüğünü ilikleyebilmesi",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Yağız üzerindeki etkisini açıklar: Önlüğünü ilikleyebilmesi. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-03",
+      "title": "Yol Tarifi",
+      "sourceText": "Melis köyde kütüphanenin yolunu bulamamıştı. Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. Melis tarif edilen yolu izleyip kütüphaneye ulaştı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Verilen tarifin izlenmesiyle ulaşma bağlantısı kurulmuş.",
+        "actor": "Fırıncı",
+        "action": "Yolu göstermesi",
+        "affected": "Melis",
+        "effect": "Kütüphaneye ulaşması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Yolu göstermesi. Etki: Kütüphaneye ulaşması.",
+      "lockedCriteria": [
+        {
+          "description": "Fırıncı tarafından yapılan davranışı belirtir: Yolu göstermesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Melis üzerindeki şu etkiyle ilişkilendirir: Kütüphaneye ulaşması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nMelis köyde kütüphanenin yolunu bulamamıştı. Fırıncı ona hangi sokaktan dönmesi gerektiğini gösterdi. Melis tarif edilen yolu izleyip kütüphaneye ulaştı.\nSABİT İLİŞKİ:\n{\"actor\":\"Fırıncı\",\"action\":\"Yolu göstermesi\",\"affected\":\"Melis\",\"effect\":\"Kütüphaneye ulaşması\"}",
+      "rawResponse": "{\n  \"question\": \"Fırıncı Melis'in kütüphaneye ulaşması için hangi davranışını göstermiş? Bu davranış Melis'in nasıl etki etmiştir?\"\n  }",
+      "question": "Fırıncı Melis'in kütüphaneye ulaşması için hangi davranışını göstermiş? Bu davranış Melis'in nasıl etki etmiştir?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 3.0645274,
+      "assistantDraft": {
+        "question": "Metne göre fırıncı ne yapmış ve bu davranışı Melis’i nasıl etkilemiştir?",
+        "answer": "Fırıncı Melis’e yolu göstermiştir. Melis bu tarifi izleyerek kütüphaneye ulaşmıştır.",
+        "criteria": [
+          {
+            "description": "Fırıncı tarafından yapılan davranışı belirtir: Yolu göstermesi.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Melis üzerindeki şu etkiyle ilişkilendirir: Kütüphaneye ulaşması.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre fırıncı ne yapmış ve bu davranışı Melis’i nasıl etkilemiştir?",
+          "answer": "Fırıncı Melis’e yolu göstermiştir. Melis bu tarifi izleyerek kütüphaneye ulaşmıştır.",
+          "criteria": [
+            {
+              "description": "Fırıncı tarafından yapılan davranışı belirtir: Yolu göstermesi.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Melis üzerindeki şu etkiyle ilişkilendirir: Kütüphaneye ulaşması.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre fırıncının davranışı Melis’i nasıl etkilemiştir?",
+          "answer": "Kütüphaneye ulaşması",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Melis üzerindeki etkisini açıklar: Kütüphaneye ulaşması. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-04",
+      "title": "Islanan Resim",
+      "sourceText": "Onur masadaki su bardağını devirdi. Su, Buse’nin resminin üzerine döküldü. Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Zarar veren davranış da bir kahramanın diğerine etkisidir.",
+        "actor": "Onur",
+        "action": "Su bardağını devirmesi",
+        "affected": "Buse",
+        "effect": "Resminin ıslanıp çizgisinin dağılması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Su bardağını devirmesi. Etki: Resminin ıslanıp çizgisinin dağılması.",
+      "lockedCriteria": [
+        {
+          "description": "Onur tarafından yapılan davranışı belirtir: Su bardağını devirmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Buse üzerindeki şu etkiyle ilişkilendirir: Resminin ıslanıp çizgisinin dağılması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nOnur masadaki su bardağını devirdi. Su, Buse’nin resminin üzerine döküldü. Buse’nin kâğıdı ıslandı ve çizgisinin bir bölümü dağıldı.\nSABİT İLİŞKİ:\n{\"actor\":\"Onur\",\"action\":\"Su bardağını devirmesi\",\"affected\":\"Buse\",\"effect\":\"Resminin ıslanıp çizgisinin dağılması\"}",
+      "rawResponse": "{\n  \"question\": \"Onur, masadaki su bardağını devirdiğinde Buse’nin resmini nasıl etkiledi? Cevabını yaz.\"\n  }",
+      "question": "Onur, masadaki su bardağını devirdiğinde Buse’nin resmini nasıl etkiledi? Cevabını yaz.",
+      "endsWithQuestionMark": false,
+      "elapsedSeconds": 2.972726,
+      "assistantDraft": {
+        "question": "Metne göre Onur ne yapmış ve bu davranışı Buse’yi nasıl etkilemiştir?",
+        "answer": "Onur su bardağını devirmiştir. Resmin üzerine dökülen su kâğıdı ıslatmış ve çizgileri dağıtmıştır.",
+        "criteria": [
+          {
+            "description": "Onur tarafından yapılan davranışı belirtir: Su bardağını devirmesi.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Buse üzerindeki şu etkiyle ilişkilendirir: Resminin ıslanıp çizgisinin dağılması.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre Onur ne yapmış ve bu davranışı Buse’yi nasıl etkilemiştir?",
+          "answer": "Onur su bardağını devirmiştir. Resmin üzerine dökülen su kâğıdı ıslatmış ve çizgileri dağıtmıştır.",
+          "criteria": [
+            {
+              "description": "Onur tarafından yapılan davranışı belirtir: Su bardağını devirmesi.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Buse üzerindeki şu etkiyle ilişkilendirir: Resminin ıslanıp çizgisinin dağılması.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre Onur’un davranışı Buse’yi nasıl etkilemiştir?",
+          "answer": "Resminin ıslanıp çizgisinin dağılması",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Buse üzerindeki etkisini açıklar: Resminin ıslanıp çizgisinin dağılması. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-05",
+      "title": "Açılan Geçit",
+      "sourceText": "Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Engelin kaldırılması ile diğer kişinin ilerlemesi bağlı.",
+        "actor": "Bahçıvan",
+        "action": "Kasaları kaldırması",
+        "affected": "Selda",
+        "effect": "Engellenen geçitten geçebilmesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Kasaları kaldırması. Etki: Engellenen geçitten geçebilmesi.",
+      "lockedCriteria": [
+        {
+          "description": "Bahçıvan tarafından yapılan davranışı belirtir: Kasaları kaldırması.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Selda üzerindeki şu etkiyle ilişkilendirir: Engellenen geçitten geçebilmesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nSelda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti.\nSABİT İLİŞKİ:\n{\"actor\":\"Bahçıvan\",\"action\":\"Kasaları kaldırması\",\"affected\":\"Selda\",\"effect\":\"Engellenen geçitten geçebilmesi\"}",
+      "rawResponse": "{\n  \"question\": \"Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti. Bahçıvanın kasaları kaldırması Selda'nın neyi nasıl etkiledi?\"\n  }",
+      "question": "Selda tekerlekli sandalyesiyle bahçe yolundaki geçide geldi. Geçidin önündeki kasalar ilerlemesini engelliyordu. Bahçıvan kasaları kaldırınca Selda bahçenin öte yanına geçti. Bahçıvanın kasaları kaldırması Selda'nın neyi nasıl etkiledi?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 5.6569694,
+      "assistantDraft": {
+        "question": "Metne göre bahçıvan ne yapmış ve bu davranışı Selda’yı nasıl etkilemiştir?",
+        "answer": "Bahçıvan geçidi kapatan kasaları kaldırmıştır. Böylece Selda tekerlekli sandalyesiyle geçitten geçebilmiştir.",
+        "criteria": [
+          {
+            "description": "Bahçıvan tarafından yapılan davranışı belirtir: Kasaları kaldırması.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Selda üzerindeki şu etkiyle ilişkilendirir: Engellenen geçitten geçebilmesi.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre bahçıvan ne yapmış ve bu davranışı Selda’yı nasıl etkilemiştir?",
+          "answer": "Bahçıvan geçidi kapatan kasaları kaldırmıştır. Böylece Selda tekerlekli sandalyesiyle geçitten geçebilmiştir.",
+          "criteria": [
+            {
+              "description": "Bahçıvan tarafından yapılan davranışı belirtir: Kasaları kaldırması.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Selda üzerindeki şu etkiyle ilişkilendirir: Engellenen geçitten geçebilmesi.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre bahçıvanın davranışı Selda’yı nasıl etkilemiştir?",
+          "answer": "Engellenen geçitten geçebilmesi",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Selda üzerindeki etkisini açıklar: Engellenen geçitten geçebilmesi. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-06",
+      "title": "Saklanan Top",
+      "sourceText": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Diğer kişinin katılımını engelleyen davranış açık.",
+        "actor": "Kerem",
+        "action": "Topu saklaması",
+        "affected": "Nalan",
+        "effect": "Topu bulamayarak oyuna katılamaması",
+        "sentenceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Topu saklaması. Etki: Topu bulamayarak oyuna katılamaması.",
+      "lockedCriteria": [
+        {
+          "description": "Kerem tarafından yapılan davranışı belirtir: Topu saklaması.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Nalan üzerindeki şu etkiyle ilişkilendirir: Topu bulamayarak oyuna katılamaması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nKerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı.\nSABİT İLİŞKİ:\n{\"actor\":\"Kerem\",\"action\":\"Topu saklaması\",\"affected\":\"Nalan\",\"effect\":\"Topu bulamayarak oyuna katılamaması\"}",
+      "rawResponse": "{\n  \"question\": \"Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı. Kerem’in bu davranışı Nalan’ı nasıl etkiledi?\"\n  }",
+      "question": "Kerem, Nalan’ın oynamak için aradığı topu boş bir dolaba sakladı. Topu bulamayan Nalan oyuna katılamadı. Kerem’in bu davranışı Nalan’ı nasıl etkiledi?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 4.1066836,
+      "assistantDraft": {
+        "question": "Metne göre Kerem ne yapmış ve bu davranışı Nalan’ı nasıl etkilemiştir?",
+        "answer": "Kerem Nalan’ın topunu saklamıştır. Nalan topunu bulamadığı için oyuna katılamamıştır.",
+        "criteria": [
+          {
+            "description": "Kerem tarafından yapılan davranışı belirtir: Topu saklaması.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Nalan üzerindeki şu etkiyle ilişkilendirir: Topu bulamayarak oyuna katılamaması.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre Kerem ne yapmış ve bu davranışı Nalan’ı nasıl etkilemiştir?",
+          "answer": "Kerem Nalan’ın topunu saklamıştır. Nalan topunu bulamadığı için oyuna katılamamıştır.",
+          "criteria": [
+            {
+              "description": "Kerem tarafından yapılan davranışı belirtir: Topu saklaması.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Nalan üzerindeki şu etkiyle ilişkilendirir: Topu bulamayarak oyuna katılamaması.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre Kerem’in davranışı Nalan’ı nasıl etkilemiştir?",
+          "answer": "Topu bulamayarak oyuna katılamaması",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Nalan üzerindeki etkisini açıklar: Topu bulamayarak oyuna katılamaması. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-07",
+      "title": "Duyulan Uyarı",
+      "sourceText": "Baran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Uyarının duyulması ve davranış değişimi açıkça bağlantılı.",
+        "actor": "İdil",
+        "action": "Durması için seslenmesi",
+        "affected": "Baran",
+        "effect": "Durup yolunu değiştirerek çukurdan uzak durması",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Durması için seslenmesi. Etki: Durup yolunu değiştirerek çukurdan uzak durması.",
+      "lockedCriteria": [
+        {
+          "description": "İdil tarafından yapılan davranışı belirtir: Durması için seslenmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Baran üzerindeki şu etkiyle ilişkilendirir: Durup yolunu değiştirerek çukurdan uzak durması.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nBaran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Baran durdu ve çukurun yanından dolaştı.\nSABİT İLİŞKİ:\n{\"actor\":\"İdil\",\"action\":\"Durması için seslenmesi\",\"affected\":\"Baran\",\"effect\":\"Durup yolunu değiştirerek çukurdan uzak durması\"}",
+      "rawResponse": "{\n  \"question\": \"Baran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Bar: Baran durdu ve çukurun yanından dolaştı. İdil'in durması için seslendiği Baran'ın davranışını nasıl etkiledi?\"\n  }",
+      "question": "Baran bahçedeki açık çukura doğru yürüyordu. İdil çukuru görüp Baran’a durması için seslendi. Uyarıyı duyan Bar: Baran durdu ve çukurun yanından dolaştı. İdil'in durması için seslendiği Baran'ın davranışını nasıl etkiledi?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 5.5810973,
+      "assistantDraft": {
+        "question": "Metne göre İdil ne yapmış ve bu davranışı Baran’ı nasıl etkilemiştir?",
+        "answer": "İdil çukuru görüp Baran’a durması için seslenmiştir. Uyarıyı duyan Baran durmuş ve çukurun yanından dolaşmıştır.",
+        "criteria": [
+          {
+            "description": "İdil tarafından yapılan davranışı belirtir: Durması için seslenmesi.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Baran üzerindeki şu etkiyle ilişkilendirir: Durup yolunu değiştirerek çukurdan uzak durması.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre İdil ne yapmış ve bu davranışı Baran’ı nasıl etkilemiştir?",
+          "answer": "İdil çukuru görüp Baran’a durması için seslenmiştir. Uyarıyı duyan Baran durmuş ve çukurun yanından dolaşmıştır.",
+          "criteria": [
+            {
+              "description": "İdil tarafından yapılan davranışı belirtir: Durması için seslenmesi.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Baran üzerindeki şu etkiyle ilişkilendirir: Durup yolunu değiştirerek çukurdan uzak durması.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre İdil’in davranışı Baran’ı nasıl etkilemiştir?",
+          "answer": "Durup yolunu değiştirerek çukurdan uzak durması",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Baran üzerindeki etkisini açıklar: Durup yolunu değiştirerek çukurdan uzak durması. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    },
+    {
+      "caseId": "ce-08",
+      "title": "Bozulan Köprü",
+      "sourceText": "Ela ve Deniz oyuncak arabaları için bir köprü kurmuştu. Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi.",
+      "relation": {
+        "decision": "candidate",
+        "reason": "Kişinin davranışı, nesnenin değişimi üzerinden diğer kişiyi etkiliyor.",
+        "actor": "Ela",
+        "action": "Köprünün ayağını çekmesi",
+        "affected": "Deniz",
+        "effect": "Arabasını köprüden geçirememesi",
+        "sentenceIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "teacherApproved": false,
+      "lockedAnswer": "Davranış: Köprünün ayağını çekmesi. Etki: Arabasını köprüden geçirememesi.",
+      "lockedCriteria": [
+        {
+          "description": "Ela tarafından yapılan davranışı belirtir: Köprünün ayağını çekmesi.",
+          "points": 5
+        },
+        {
+          "description": "Davranışı Deniz üzerindeki şu etkiyle ilişkilendirir: Arabasını köprüden geçirememesi.",
+          "points": 5
+        }
+      ],
+      "maxPoints": 10,
+      "prompt": "5. sınıf öğrencisi için tek, doğal Türkçe soru yaz. Hedef bir kişinin davranışının başka kişiyi nasıl etkilediğini açıklamaktır. Öğrenci hem davranışı hem etkisini yazmalı. Soruda cevabı verme. Yalnız ad sorma. Birden çok soru yazma. İlişkiyi değiştirme veya yeni olay ekleme. Soru soru işaretiyle bitsin. Çıktı yalnız {\"question\":\"...\"} JSON olsun. Cevap ve puanlama yazma.\nKAYNAK METİN:\nEla ve Deniz oyuncak arabaları için bir köprü kurmuştu. Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi.\nSABİT İLİŞKİ:\n{\"actor\":\"Ela\",\"action\":\"Köprünün ayağını çekmesi\",\"affected\":\"Deniz\",\"effect\":\"Arabasını köprüden geçirememesi\"}",
+      "rawResponse": "{\n  \"question\": \"Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi. Bu durumda Ela'nın davranışının Deniz'e nasıl etkisi oldu?\"\n  }",
+      "question": "Ela köprünün bir ayağını çekince köprü yıkıldı. Deniz arabasını köprünün üzerinden geçiremedi. Bu durumda Ela'nın davranışının Deniz'e nasıl etkisi oldu?",
+      "endsWithQuestionMark": true,
+      "elapsedSeconds": 3.812285,
+      "assistantDraft": {
+        "question": "Metne göre Ela ne yapmış ve bu davranışı Deniz’i nasıl etkilemiştir?",
+        "answer": "Ela köprünün bir ayağını çekmiştir. Köprü yıkıldığı için Deniz arabasını köprüden geçirememiştir.",
+        "criteria": [
+          {
+            "description": "Ela tarafından yapılan davranışı belirtir: Köprünün ayağını çekmesi.",
+            "points": 5
+          },
+          {
+            "description": "Davranışı Deniz üzerindeki şu etkiyle ilişkilendirir: Arabasını köprüden geçirememesi.",
+            "points": 5
+          }
+        ],
+        "maxPoints": 10,
+        "teacherApproved": false
+      },
+      "assistantVariations": [
+        {
+          "id": "behavior-and-effect",
+          "label": "Davranış ve etkisi",
+          "question": "Metne göre Ela ne yapmış ve bu davranışı Deniz’i nasıl etkilemiştir?",
+          "answer": "Ela köprünün bir ayağını çekmiştir. Köprü yıkıldığı için Deniz arabasını köprüden geçirememiştir.",
+          "criteria": [
+            {
+              "description": "Ela tarafından yapılan davranışı belirtir: Köprünün ayağını çekmesi.",
+              "points": 5
+            },
+            {
+              "description": "Davranışı Deniz üzerindeki şu etkiyle ilişkilendirir: Arabasını köprüden geçirememesi.",
+              "points": 5
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        },
+        {
+          "id": "effect-only",
+          "label": "Yalnız etkisi",
+          "question": "Metne göre Ela’nın davranışı Deniz’i nasıl etkilemiştir?",
+          "answer": "Arabasını köprüden geçirememesi",
+          "criteria": [
+            {
+              "description": "Metindeki davranışın Deniz üzerindeki etkisini açıklar: Arabasını köprüden geçirememesi. Davranışı ayrıca yazması şart değildir.",
+              "points": 10
+            }
+          ],
+          "maxPoints": 10,
+          "teacherApproved": false
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-14T19:10:07.967Z"
+}

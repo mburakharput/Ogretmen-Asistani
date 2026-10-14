@@ -5,7 +5,11 @@ export async function generateOllamaJSON(payload:Record<string,unknown>,signal:A
     const options=payload.options as Record<string,unknown>;
     const response=await ollamaFetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},signal,
       body:JSON.stringify({...payload,options:{...options,num_predict:attempt?Math.max(Number(options.num_predict)||900,1800):options.num_predict}})});
-    if(!response.ok)throw Error(stage+" aşamasında yerel model yanıt vermedi.");
+    if(!response.ok){
+      const detail=await response.text();
+      if(detail.includes('token repeat limit reached'))throw Error(stage+' aşamasında model aynı ifadeyi tekrarladığı için Ollama yanıtı durdurdu. Yeniden deneyin.');
+      throw Error(stage+' aşamasında yerel model HTTP '+response.status+' hatası verdi.');
+    }
     let data:Record<string,unknown>;
     try{data=await response.json();}catch(error){
       if(!(error instanceof SyntaxError))throw error;
