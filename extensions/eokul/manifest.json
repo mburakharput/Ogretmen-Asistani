@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Öğretmen Asistanı e-Okul Yardımcısı",
+  "version": "2.9.6",
+  "description": "Not, sınav/proje tarihleri, kitaplık, okuma ve karne görüşleri için ortak yardımcı.",
+  "permissions": [
+    "storage",
+    "webNavigation",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Öğretmen Asistanı e-Okul Yardımcısı",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://e-okul.meb.gov.tr/*"
+      ],
+      "js": [
+        "runtime-compat.js",
+        "history.js",
+        "books.js",
+        "core.js",
+        "content.js",
+        "students.js",
+        "student-inspect.js",
+        "remarks-core.js",
+        "remarks.js",
+        "activity-core.js",
+        "activity.js",
+        "sync-core.js",
+        "sync.js",
+        "reading-pull.js",
+        "date-batch.js",
+        "library-delete.js",
+        "guidance-class.js",
+        "behavior.js",
+        "social-emotional.js",
+        "menu-data.js",
+        "class-list-export.js",
+        "class-list.js",
+        "panel-shell.js",
+        "panel-menu.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://ogretmen-asistani-ochre.vercel.app/*"
+      ],
+      "js": [
+        "runtime-compat.js",
+        "app-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://e-okul.meb.gov.tr/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://ogretmen-asistani-ochre.vercel.app/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/*",
+      "http://127.0.0.1/*",
+      "https://ogretmen-asistani-ochre.vercel.app/*"
+    ]
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -11,9 +11,9 @@ import type {Question} from './model';
 import {readingExampleBasedPilotExamples,isReadingExampleBasedPilotTask} from './reading-example-pilot';
 import {readingTeacherExamplePack} from './reading-teacher-examples';
 const passage=preparedReadingTexts.find(p=>p.title==='Karınca ile Güvercin')!;
-const quote='Suyun akıntısına kapılınca boğulma tehlikesiyle karşılaştı.';
+const quote='Suya kapılınca çırpınmaya başlamış.';
 const skillId='reviewed-reading-skill:T.O.5.13/b',taskId='reviewed-reading:T.O.5.13:b:1';
-const draft={skillId,taskTemplateId:taskId,supported:true,reason:'',questionType:'short-open',prompt:'Irmağın akıntısı, karıncanın yaşadığı tehlikeyi nasıl oluşturmuştur?',answer:'Akıntıya kapıldığı için boğulma tehlikesi yaşamıştır.',criteria:['Akıntıya kapılma ile tehlike arasındaki bağı açıklama'],evidence:quote};
+const draft={skillId,taskTemplateId:taskId,supported:true,reason:'',questionType:'short-open',prompt:'Karıncanın suya kapılması onu nasıl etkilemiştir?',answer:'Suya kapıldığı için çırpınmaya başlamıştır.',criteria:['Suya kapılma ile çırpınma arasındaki bağı açıklama'],evidence:quote};
 const nonPilotTaskId='reviewed-reading:T.O.5.13:a:1',nonPilotSkillId='reviewed-reading-skill:T.O.5.13/a';
 const nonPilotDraft={...draft,skillId:nonPilotSkillId,taskTemplateId:nonPilotTaskId,prompt:'Öyküde hangi kişiler vardır?',answer:'Karınca ve güvercin.',criteria:['Öyküdeki kişileri belirtme']};
 const checks=Object.fromEntries(reviewChecks.map(key=>[key,true]));
@@ -92,7 +92,7 @@ test('example pilot stops before generation when the plan cannot ground the targ
 test('time plan requires real temporal, behavioral and causal evidence before generation',async()=>{
  const timeTaskId='reviewed-reading:T.O.5.13:b:4';
  // The old false positive quoted a real chronology sentence but invented the causal time relation.
- const chronology='Bir süre sonra bir kuş avcısı ağacın altına geldi.';
+ const chronology='Bir süre sonra ağacın altına bir avcı gelmiş.';
  assert.throws(()=>validateTimeBehaviorPlan({supported:true,reason:'Var',relation:'Gece bekledi',evidence:[chronology],timeAffectsBehavior:true,timeConditionEvidence:'Gece bekledi.',behaviorEvidence:chronology,causalEvidence:chronology},passage),/kaynak metinde bulunamadı/);
  let calls=0;
  const result=await generateReviewedReadingQuestion({passage,skillId,taskId:timeTaskId,experimentalTimeBehaviorPilot:true,questionType:'short-open',model:async()=>{calls++;return {supported:true,reason:'Sadece sıralama var',relation:'Avcı sonra geldi',evidence:[chronology],timeAffectsBehavior:false,timeConditionEvidence:'',behaviorEvidence:'',causalEvidence:''};}});
