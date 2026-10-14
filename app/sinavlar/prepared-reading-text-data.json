@@ -2241,5 +2241,144 @@
       "wordCount": 16,
       "teacherApproved": false
     }
+  },
+  {
+    "id": "maarif-local-history-v1-O001",
+    "title": "Ankara’da Yeni Bir Merkez",
+    "text": "1919’un son günlerinde Mustafa Kemal Paşa ve Temsil Heyeti üyeleri, Millî Mücadele’yi yürütmek için Ankara’ya geldi. Bu geliş, şehirde büyük bir sevinçle karşılandı. Ankara halkı heyeti coşkuyla karşıladı. Ertesi gün Mustafa Kemal Paşa, Ankaralılara yurdun düşman işgalinden kurtarılması için çalışacaklarını anlattı.\\n\\nAnkara’nın önemi bu gelişle daha da arttı. Şehir, Millî Mücadele’nin yönetildiği merkez hâline geldi. Bir süre sonra Türkiye Büyük Millet Meclisi burada açıldı; bağımsızlık için alınan kararlar ve hazırlıklar Ankara’dan yürütüldü.\\n\\nAnkara’ya geliş, uzun yolculuğun bitişinden fazlasıydı. Mücadele için insanların bir araya geldiği, haberlerin ve kararların buluştuğu yeni bir başlangıçtı. Bir şehrin merkez olması, orada yaşayanların ortak bir amaç çevresinde buluşmasıyla da güçlenmişti.",
+    "source": "Millî Eğitim Bakanlığı; Atatürk Ansiklopedisi · Atatürk’ün Ankara’ya Gelişi · https://ataturkansiklopedisi.gov.tr/bilgi/ataturkun-ankaraya-gelisi/",
+    "author": "Resmî tarih kaynağına dayalı kısa anlatım; yeniden anlatım.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Tarihî anlatı",
+    "tags": "Atatürk; Millî Mücadele; tarihî olay; çocuklara yönelik kaynak temelli anlatı",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Resmî kaynakta doğrulanabilen bilgilere dayalı, çocuklar için hazırlanmış özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Atatürk’ün Ankara’ya Gelişi",
+      "sourcePublisher": "Millî Eğitim Bakanlığı; Atatürk Ansiklopedisi",
+      "sourceUrl": "https://ataturkansiklopedisi.gov.tr/bilgi/ataturkun-ankaraya-gelisi/",
+      "sourceDate": "Kaynaklarda 27 Aralık 1919; erişim 2026-10-14",
+      "sourceInspection": "MEB kronolojisindeki 27 Aralık 1919 tarihi ve Ankara halkının karşılamasına ilişkin resmî anlatım incelendi; 2026-10-14.",
+      "vocabulary": [
+        "Temsil Heyeti",
+        "karşılama",
+        "mücadele",
+        "merkez",
+        "bağımsızlık"
+      ],
+      "structure": "Ankara’ya geliş ve karşılanma; ardından şehrin Millî Mücadele merkezi hâline gelişinin açıklanması.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Kişi, yer, zaman ve Ankara’ya geliş olayı metinde doğrudan belirtiliyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Temsil Heyeti’nin Ankara’ya gelişi ile şehrin mücadele merkezi olması arasındaki ilişki açıklanıyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Geliş, karşılanma ve Ankara’nın merkez hâline gelmesi kronolojik sırayla veriliyor."
+        }
+      ],
+      "limits": "Tarih ve karşılanma bilgisi resmî kronolojiyle sınırlandırıldı. Kaynakta bulunmayan çocuk karakteri, konuşma veya sahne eklenmedi. Soru, Ankara’nın daha sonraki gelişimini bu metnin dışında varsaymamalıdır.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 102,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-history-v1-O002",
+    "title": "Sakarya’da Savunma Kararı",
+    "text": "1921’de Kütahya ve Eskişehir çevresindeki çarpışmalardan sonra Türk ordusu Sakarya Irmağı’nın doğusuna çekildi. Yeni bir savunma hazırlığı başladı. Cephedeki birlikler, karşılaştıkları koşullara göre yer değiştirerek mücadele edecekti.\\n\\nMustafa Kemal Paşa, 26 Ağustos’ta savunmanın tek bir çizgiye bağlı kalmaması gerektiğini anlatan emrini verdi: “Hattı müdafaa yoktur, sathı müdafaa vardır. O satıh bütün vatandır.” Buradaki düşünce, savunmanın yalnızca bir çizgide yapılmaması; vatanın her bölümünde sürdürülmesiydi.\\n\\nSakarya Meydan Muharebesi 22 gün sürdü ve 13 Eylül 1921’de sona erdi. Bu karar, askerlerin değişen cephe koşullarında savunmayı sürdürmesine yön veren önemli bir anlayışı gösteriyordu. Büyük bir savaşın sonucu, yalnızca tek bir noktada değil, günler boyunca verilen ortak mücadeleyle şekillendi.",
+    "source": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi · Sakarya Meydan Muharebesi · https://ataturkansiklopedisi.gov.tr/bilgi/sakarya-meydan-muharebesi/",
+    "author": "Resmî tarih kaynağına dayalı kısa anlatım; yeniden anlatım.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Tarihî anlatı",
+    "tags": "Atatürk; Millî Mücadele; tarihî olay; çocuklara yönelik kaynak temelli anlatı",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Resmî kaynakta doğrulanabilen bilgilere dayalı, çocuklar için hazırlanmış özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Sakarya Meydan Muharebesi",
+      "sourcePublisher": "Atatürk Ansiklopedisi · Atatürk Araştırma Merkezi",
+      "sourceUrl": "https://ataturkansiklopedisi.gov.tr/bilgi/sakarya-meydan-muharebesi/",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Atatürk Ansiklopedisi’ndeki Sakarya’ya çekilme, 26 Ağustos emri, savaşın süresi ve bitiş tarihi bilgileri incelendi; 2026-10-14.",
+      "vocabulary": [
+        "savunma",
+        "cephe",
+        "emir",
+        "mücadele",
+        "koşul"
+      ],
+      "structure": "Ordunun Sakarya’nın doğusuna çekilmesi; savunma anlayışını açıklayan emir; savaşın süresi ve sonucu.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Zaman, yer, Mustafa Kemal Paşa’nın emri ve Sakarya Muharebesi’nin süresi metinde yer alıyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Savunmanın tek çizgi yerine geniş bir alanda sürdürülmesi düşüncesi açıklanıyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Geri çekilme, emir ve muharebenin sona ermesi kronolojik biçimde sıralanıyor."
+        }
+      ],
+      "limits": "Tarihsel emir kısa biçimde alıntılandı ve ardından çocukların anlayacağı şekilde açıklandı. Kaynak dışı savaş sahnesi, asker diyaloğu veya kesin kayıp sayısı eklenmedi. Soru askerî terimleri metin dışı bilgiyle açıklatmaya yönelmemelidir.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 102,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "maarif-local-history-v1-O003",
+    "title": "Nezahat’in Adı Meclis Kayıtlarında",
+    "text": "Kurtuluş Savaşı yıllarında Nezahat Baysel, babası Hafız Halit Bey’in görev yaptığı birlikte bulundu. Onun adı, savaş sırasında gösterdiği hizmet nedeniyle Türkiye Büyük Millet Meclisi kayıtlarına girdi. TBMM’nin aktardığına göre Meclis, 30 Ocak 1921’de Nezahat’a İstiklal Madalyası verilmesini uygun gördü.\\n\\nAncak savaşın güç koşulları içinde madalya o gün kendisine ulaştırılamadı. Aradan yıllar geçti. 2013’te madalya ve beratı, Nezahat Baysel’in torunlarına teslim edildi. Böylece uzun süre bekleyen bu takdir, ailesine ulaştı.\\n\\nNezahat’ın hikâyesi, bir çocuğun adının Meclis kayıtlarına nasıl geçtiğini ve tarihî belgelerin geçmişteki insanların emeğini bugüne nasıl taşıyabildiğini gösteriyor. Onun yaşıyla ilgili kaynaklarda farklı bilgiler bulunduğundan, bu anlatıda kesin bir yaş belirtilmiyor.",
+    "source": "Türkiye Büyük Millet Meclisi · Millî Mücadele’nin Çocuk Kahramanı Nezahat Baysel · https://www.tbmm.gov.tr/Haber/Detay?Id=ee5e4f24-04f5-4cb0-81da-38b4f56b4f9b",
+    "author": "Resmî tarih kaynağına dayalı kısa anlatım; yeniden anlatım.",
+    "grade": 5,
+    "genre": "story",
+    "subtype": "Tarihî anlatı",
+    "tags": "Atatürk; Millî Mücadele; tarihî olay; çocuklara yönelik kaynak temelli anlatı",
+    "createdAt": "2026-10-14T00:00:00Z",
+    "preparationNotes": {
+      "treatment": "Resmî kaynakta doğrulanabilen bilgilere dayalı, çocuklar için hazırlanmış özgün kısa yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Millî Mücadele’nin Çocuk Kahramanı Nezahat Baysel",
+      "sourcePublisher": "Türkiye Büyük Millet Meclisi",
+      "sourceUrl": "https://www.tbmm.gov.tr/Haber/Detay?Id=ee5e4f24-04f5-4cb0-81da-38b4f56b4f9b",
+      "sourceDate": "2013-10-30; erişim 2026-10-14",
+      "sourceInspection": "TBMM’nin Nezahat Baysel hakkındaki retrospektif haberinde Meclis kararı ve 2013’te madalya ile beratın torunlarına teslim edilmesi bilgileri incelendi; 2026-10-14.",
+      "vocabulary": [
+        "birlik",
+        "kayıt",
+        "uygun görmek",
+        "madalya",
+        "berat",
+        "takdir"
+      ],
+      "structure": "Savaş yıllarındaki hizmet; TBMM’de alınan karar; madalya ve beratın yıllar sonra aileye teslimi.",
+      "candidates": [
+        {
+          "component": "T.O.5.13/a",
+          "evidence": "Nezahat Baysel, TBMM, 30 Ocak 1921 kararı ve 2013’teki teslim olayı belirtiliyor."
+        },
+        {
+          "component": "T.O.5.13/b",
+          "evidence": "Savaş koşullarında teslim edilemeyen madalyanın yıllar sonra torunlarına verilmesi olaylar arasındaki bağı kuruyor."
+        },
+        {
+          "component": "T.O.5.16/a",
+          "evidence": "Savaş yılları, Meclis kararı ve 2013’teki teslim kronolojik sırada aktarılıyor."
+        }
+      ],
+      "limits": "Nezahat’ın yaşı farklı kaynaklarda değiştiği için belirtilmedi. Birinci el anı veya doğrudan konuşma gibi sunulmayan, TBMM retrospektif haberine dayalı kısa tarihî anlatıdır. Madalyanın 1921’de fiilen kendisine verildiği söylenmedi.",
+      "readiness": "Metne dayalı soru hazırlama adayı; öğretmen onayı bekliyor. Soru yalnız bu kayıtta bulunan içerik ve belirtilen alt bileşen kanıtıyla sınırlandırılmalıdır.",
+      "wordCount": 99,
+      "teacherApproved": false
+    }
   }
 ]
