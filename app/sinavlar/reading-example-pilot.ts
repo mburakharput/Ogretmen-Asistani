@@ -57,12 +57,12 @@ export const readingExampleBasedPilotExamples:readonly ReadingExampleBasedPilotE
     title:'Zaman–davranış ilişkisi',
     genre:'story',
     responseFormat:'short-open',
-    passageText:'Öğle güneşi altında bahçedeki fidanın toprağı hızla kurudu. Arda sulama kabını akşam hava serinleyince kullandı. Sabah olduğunda toprağın hâlâ nemli olduğunu gördü.',
-    question:'Arda fidanı neden akşam sulamıştır?',
-    answer:'Akşam hava serinlediği için sulamış; sabah toprağın nemli kaldığını görmüştür.',
-    acceptedAnswers:['Gündüzün sıcağı azaldığında sulamak ve toprağın nemli kalmasını sağlamak için.'],
+    passageText:'Öğle sıcağında suladığı toprağın akşama kadar kuruduğunu gören Arda, ertesi gün akşam hava serinleyince fidanı suladı. Ertesi sabah toprak nemliydi.',
+    question:'Arda neden sulama zamanını akşama değiştirmiştir?',
+    answer:'Öğle sıcağında suladığı toprak akşama kadar kuruduğu için akşam serinleyince sulamıştır.',
+    acceptedAnswers:['Gündüz toprağın kuruduğunu gördüğü için akşam sulamıştır.'],
     scoringCriteria:['Akşam serinliği ile sulama davranışı veya toprağın nemli kalması arasındaki metinsel bağı açıklama.'],
-    evidence:'akşam hava serinleyince kullandı'
+    evidence:'öğle sıcağında suladığı toprağın akşama kadar kuruduğunu'
   },
   {
     taskId:'reviewed-reading:T.O.5.13:b:5',
