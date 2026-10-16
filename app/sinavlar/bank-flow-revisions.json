@@ -1,0 +1,532 @@
+[
+  {
+    "id": "maarif-local-text-v1-B002",
+    "previousText": "Bir keçinin gözlerine yakından bakarsanız göz bebeklerinin yatay bir dikdörtgene benzediğini görürsünüz. Bu biçim, keçinin çevresindeki geniş bir alanı görmesini sağlar. Başını her yöne çevirmeden yakınındaki hareketleri algılayabilir. Açık arazide otlayan bir hayvan için tehlikeyi erkenden fark etmek önemli bir avantajdır.\n\nYatay göz bebekleri, parlak ışığın ve yansımaların etkisini de azaltır. Keçi böylece gündüz yiyecek ararken daha net görebilir. Başını otlara doğru eğdiğinde bile göz bebekleri yatay duruşlarını korur. Hem beslenirken hem de çevresini izlerken aynı göz yapısından yararlanır.",
+    "text": "Bir keçinin gözlerine yakından bakarsanız göz bebeklerinin yatay bir dikdörtgene benzediğini görürsünüz. Bu biçim, keçinin çevresindeki geniş bir alanı görmesini sağlar. Başını her yöne çevirmeden yakınındaki hareketleri algılayabilir. Açık arazide otlayan bir hayvan için tehlikeyi erkenden fark etmek önemli bir avantajdır.\n\nYatay göz bebekleri, parlak ışığın ve yansımaların etkisini de azaltır. Keçi böylece gündüz yiyecek ararken daha net görebilir. Başını otlara doğru eğdiğinde bile göz bebekleri yatay duruşlarını korur.",
+    "preparationNotes": {
+      "treatment": "Kaynak bilgilerine dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Keçilerin Göz Bebekleri Neden Dikdörtgen Şeklindedir?",
+      "sourcePublisher": "TÜBİTAK Bilim Genç",
+      "sourceUrl": "https://bilimgenc.tubitak.gov.tr/makale/kecilerin-goz-bebekleri-neden-dikdortgen-seklindedir",
+      "sourceDate": "2025-02-15",
+      "sourceInspection": "Makale metni incelendi.",
+      "vocabulary": [
+        "yatay",
+        "algılamak",
+        "arazi",
+        "avantaj",
+        "yansıma",
+        "net"
+      ],
+      "structure": "Bir özelliğin farklı işlevlerini açıklayan neden-sonuç ilişkileri.",
+      "candidates": [],
+      "limits": "Görsel kullanılmadığı için görsel okuma etiketlenmez. Denge kurmayı yalnız göz bebeğinin biçimine bağlayan kesin ifade kullanılmadı. Dil düzenlemesi: Aynı yararı tekrarlayan paragraf ve soyut kapanış çıkarıldı; göz biçimi ve işlevi korundu.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 69,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "yatay",
+        "form": "yatay"
+      },
+      {
+        "word": "algılamak",
+        "form": "algılayabilir"
+      },
+      {
+        "word": "arazi",
+        "form": "arazide"
+      },
+      {
+        "word": "avantaj",
+        "form": "avantajdır"
+      },
+      {
+        "word": "yansıma",
+        "form": "yansımaların"
+      },
+      {
+        "word": "net",
+        "form": "net"
+      }
+    ],
+    "reason": "Son cümlede önceki açıklama yineleniyordu; kapanış, otlarken göz bebeklerinin duruşunu korumasına bırakıldı."
+  },
+  {
+    "id": "maarif-local-text-v1-B005",
+    "previousText": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kuşların besinleri ve karşılaştıkları engeller değiştikçe işe yarayan gaga biçimi de değişir.",
+    "text": "Kuşların gagaları yalnız yemek yemeye yaramaz. Kuşlar yuva yaparken gagalarıyla malzeme taşır, tüylerini düzenler ve yavrularını besler. Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler.\n\nTohum yiyen kuşların kısa ve güçlü gagaları, sert kabukları kırmaya uygundur. Çiçeklerden besin alan bazı kuşların ise uzun ve ince gagaları vardır. Bu yapı, çiçeğin içindeki besine ulaşmayı kolaylaştırır.\n\nSert bir kabuğu kırmaya elverişli olan gaga, dar bir çiçeğin içine uzanmak için aynı ölçüde uygun olmayabilir. Kısa ve güçlü gaga sert kabukları kırmaya elverişliyken uzun ve ince gaga, çiçeğin içindeki besine uzanmayı kolaylaştırır.",
+    "preparationNotes": {
+      "treatment": "Kaynak bilgilerine dayalı kısa özet; doğrudan alıntı değildir.",
+      "sourceTitle": "Kuşların Gagası Neden Birbirinden Farklı?",
+      "sourcePublisher": "TÜBİTAK Bilim Genç",
+      "sourceUrl": "https://bilimgenc.tubitak.gov.tr/makale/kuslarin-gagasi-neden-birbirinden-farkli",
+      "sourceDate": "2023-07-29",
+      "sourceInspection": "İlgili kaynak metni incelendi.",
+      "vocabulary": [
+        "malzeme",
+        "besin",
+        "elverişli",
+        "biçim",
+        "kabuk"
+      ],
+      "structure": "İki beslenme biçiminin karşılaştırılması; biçim-görev ilişkisi.",
+      "candidates": [],
+      "limits": "Bütün kuş türleri için kesin kural gibi sunulmaz. Görsel kullanılmadan görsel okuma sorusu hazırlanmaz. Dil düzenlemesi: Öğrenciye ne düşünmesi gerektiğini söyleyen kapanış çıkarıldı; biçim–işlev karşılaştırması korundu.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 88,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "malzeme",
+        "form": "malzeme"
+      },
+      {
+        "word": "besin",
+        "form": "besin"
+      },
+      {
+        "word": "elverişli",
+        "form": "elverişli"
+      },
+      {
+        "word": "biçim",
+        "form": "biçimi"
+      },
+      {
+        "word": "kabuk",
+        "form": "kabukları"
+      }
+    ],
+    "reason": "Bireyin gagası besine göre hemen değişiyormuş izlenimi veren kapanış, metinde açıklanan iki gaga biçiminin işlevlerine bağlandı."
+  },
+  {
+    "id": "maarif-local-text-v1-B008",
+    "previousText": "Cahit Arf, 1910–1997 yılları arasında yaşamış bir matematikçidir. Özgün araştırmalarıyla farklı ülkelerde tanınmış, bazı matematik kavramları onun adıyla anılmıştır. Araştırmanın yanında öğretmenlik yapmış ve bilim kurumlarında görev almıştır.\n\nYükseköğrenimini Fransa’da tamamladıktan sonra Türkiye’de matematik öğretmenliği yaptı. İstanbul Üniversitesinde çalıştı, ardından Almanya’da doktorasını tamamladı. Türkiye’ye dönünce araştırmalarını sürdürdü.\n\nArf, TÜBİTAK’ın ilk Bilim Kurulu Başkanı oldu. Daha sonra Orta Doğu Teknik Üniversitesinde çalıştı. Emekli olduktan sonra da matematikle ilgilenmeye devam etti.",
+    "text": "Cahit Arf, 1910–1997 yılları arasında yaşamış bir matematikçidir. Özgün araştırmaları farklı ülkelerde de tanınmış, bazı matematik kavramları onun adıyla anılmıştır. Bir yandan araştırmalarını sürdürmüş, bir yandan da öğrenci yetiştirmiştir.\n\nYükseköğrenimini Fransa’da tamamladıktan sonra Türkiye’ye dönüp matematik öğretmenliği yaptı. İstanbul Üniversitesinde çalışırken araştırmalarına devam etti. Ardından Almanya’da doktorasını tamamladı ve yeniden Türkiye’ye döndü.\n\nArf, bilim kurumlarında da görev aldı. TÜBİTAK’ın ilk Bilim Kurulu Başkanı oldu; daha sonra Orta Doğu Teknik Üniversitesinde çalıştı. Emekli olduğunda da matematiği bırakmadı, araştırmalarıyla ilgilenmeyi sürdürdü.",
+    "preparationNotes": {
+      "treatment": "Kaynak bölümünden kısaltılmış Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "Cahit Arf Kimdir?",
+      "sourcePublisher": "TÜBİTAK ULAKBİM",
+      "sourceUrl": "https://cabim.ulakbim.gov.tr/cahit-arf-kimdir/",
+      "sourceDate": "",
+      "sourceInspection": "Kaynak bölüm incelendi.",
+      "vocabulary": [
+        "özgün",
+        "kavram",
+        "kurum",
+        "yükseköğrenim",
+        "araştırma",
+        "emekli"
+      ],
+      "structure": "Kaynaklı biyografi özeti; tartışmalı ödül tarihleri veya teknik terimler eklenmedi.",
+      "candidates": [],
+      "limits": "Soru tasarım adayıdır. Kaynak bilgileri özetlenmiştir; matematik ön bilgisi gerektiren soru hazırlanmaz. Dil düzenlemesi: Biyografik sıra korundu; öğretim ve araştırmayı tekrar eden soyut kapanış çıkarıldı.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 79,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "özgün",
+        "form": "Özgün"
+      },
+      {
+        "word": "kavram",
+        "form": "kavramları"
+      },
+      {
+        "word": "kurum",
+        "form": "kurumlarında"
+      },
+      {
+        "word": "yükseköğrenim",
+        "form": "Yükseköğrenimini"
+      },
+      {
+        "word": "araştırma",
+        "form": "araştırmalarını"
+      },
+      {
+        "word": "emekli",
+        "form": "Emekli"
+      }
+    ],
+    "reason": "Kesik görev listesi gibi ilerleyen cümleler yaşam sırasına bağlandı; yeni başarı veya tarih eklenmedi."
+  },
+  {
+    "id": "maarif-local-text-v1-O006",
+    "previousText": "Bir zamanlar annesiyle yaşayan küçük bir kız vardı. Evlerinde yiyecek kalmayınca kız ormana gitti. Orada karşılaştığı yaşlı bir kadın ona küçük bir tencere verdi. Tencereye pişirmesini söyleyen sözleri söylediğinde içinde tatlı bir yiyecek hazırlanıyor, durmasını söyleyen sözleri söylediğinde ise pişirme sona eriyordu. Kız tencereyi eve götürdü; artık annesiyle birlikte aç kalmıyorlardı.\n\nBir gün kız evden ayrıldığında annesi tencereyi çalıştırdı. Yiyecek hazırlandı ve anne karnını doyurdu. Ancak tencereyi durduracak sözleri bilmiyordu. Tencere pişirmeyi sürdürdü. Yiyecek önce kenarından taştı, ardından mutfağı ve evi doldurdu. Taşan yiyecek sokağa ulaşınca çevrede yaşayanlar da ne yapacaklarını şaşırdı.\n\nSonunda kız eve döndü ve tencereye durmasını söyleyen sözleri söyledi. Tencere hemen pişirmeyi bıraktı. Ancak taşan yiyecek sokakları kaplamıştı. Kasabaya dönmek isteyenler, kendilerine yol açmak için önlerine çıkan tatlı yiyeceği yemek zorunda kaldı.",
+    "text": "Bir zamanlar annesiyle yaşayan küçük bir kız vardı. Evlerinde yiyecek kalmayınca kız ormana gitti. Orada karşılaştığı yaşlı bir kadın ona küçük bir tencere verdi. Tencere, kadının öğrettiği sözlerle pişirmeye başlıyordu. İçinde tatlı bir yiyecek hazırlanıyor, durmasını söyleyen sözler duyulunca pişirme sona eriyordu. Kız tencereyi eve götürdü; artık annesiyle birlikte aç kalmıyorlardı.\n\nBir gün kız evden ayrıldığında annesi tencereyi çalıştırdı. Yiyecek hazırlandı ve anne karnını doyurdu. Ancak tencereyi durduracak sözleri bilmiyordu. Tencere pişirmeyi sürdürdü. Yiyecek önce kenarından taştı, ardından mutfağı ve evi doldurdu. Taşan yiyecek sokağa ulaşınca çevrede yaşayanlar da ne yapacaklarını şaşırdı.\n\nSonunda kız eve döndü. Tencerenin yanına koşup onu durduran sözleri söyledi. Pişirme durdu, ama sokaklar çoktan tatlı yiyecekle dolmuştu. Kasabaya dönmek isteyenler, kendilerine yol açmak için önlerine çıkan yiyeceği yemek zorunda kaldı.",
+    "preparationNotes": {
+      "treatment": "Kaynak masalın başlangıç, gelişme ve gerçek sonucu korunarak hazırlanmış kısa Türkçe yeniden anlatım; birebir alıntı değildir.",
+      "sourceTitle": "Grimm’s Fairy Tales — Sweet Porridge",
+      "sourcePublisher": "Project Gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/files/52521/52521-h/52521-h.htm",
+      "sourceDate": "",
+      "sourceInspection": "Kaynağın erişilebilir masal bölümü incelendi.",
+      "vocabulary": [
+        "taşmak",
+        "sürdürmek",
+        "karşılaşmak",
+        "hazırlanmak",
+        "son",
+        "durdurmak"
+      ],
+      "structure": "Açlık ve sihirli yardım ile başlayan, tencerenin taşmasıyla gelişen ve kızın dönüşünde tencerenin durmasıyla sonuçlanan kısa masal.",
+      "candidates": [],
+      "limits": "Kaynak masalın ana olayları ve sonucu korunmuştur. Tahmin veya devam yazma sorusunda sonuç paragrafı önceden gösterilmemelidir; tam metin gösterilerek bilinen sonuç tahmin gibi sorulmaz.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 124,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "taşmak",
+        "form": "taştı"
+      },
+      {
+        "word": "sürdürmek",
+        "form": "sürdürdü"
+      },
+      {
+        "word": "karşılaşmak",
+        "form": "karşılaştığı"
+      },
+      {
+        "word": "hazırlanmak",
+        "form": "hazırlanıyor"
+      },
+      {
+        "word": "son",
+        "form": "sona"
+      },
+      {
+        "word": "durdurmak",
+        "form": "durduracak"
+      }
+    ],
+    "reason": "Üst üste gelen “söyleyen sözleri söyledi” anlatımı düzeltildi; taşmanın durmasıyla sokaklarda kalan yiyecek arasındaki bağlantı korundu."
+  },
+  {
+    "id": "maarif-local-text-v1-B013",
+    "previousText": "Mersin’in Erdemli kıyısından denize bakınca küçük bir adacığın üzerindeki Kızkalesi görülür. Kale kıyıdan yaklaşık 600 metre uzaktadır. Karşı kıyıda Korykos Antik Kenti’nin kalıntıları bulunur. Kızkalesi, bu kentin deniz kalesidir.\n\nYapının tarihini bir yazıttan öğreniriz. Yazıtta, kalenin 1199’da I. Leon tarafından yaptırıldığı belirtilir. Kale 1361’de Kıbrıs Krallığı’nın eline geçmiştir. Tarihî kayıtlarla yazıt, denizdeki bu yapının geçmişine ilişkin bilgi verir.",
+    "text": "Mersin’in Erdemli kıyısından denize bakınca küçük bir adacığın üzerindeki Kızkalesi görülür. Kale kıyıdan yaklaşık 600 metre uzaktadır. Karşı kıyıda Korykos Antik Kenti’nin kalıntıları bulunur. Kızkalesi, bu kentin deniz kalesidir.\n\nYapının tarihini bir yazıttan öğreniriz. Yazıtta, kalenin 1199’da I. Leon tarafından yaptırıldığı belirtilir. Tarihî kayıtlara göre kale, 1361’de Kıbrıs Krallığı’nın eline geçmiştir.",
+    "preparationNotes": {
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
+      "sourceTitle": "Kız Kalesi – Mersin",
+      "sourcePublisher": "Türkiye Kültür Portalı · Kültür ve Turizm Bakanlığı",
+      "sourceUrl": "https://kulturportali.gov.tr/turkiye/mersin/gezilecekyer/kizkalesi-deniz-kalesi",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
+      "vocabulary": [
+        "adacık",
+        "kalıntı",
+        "yazıt",
+        "yaklaşık",
+        "tarihî",
+        "kayıt"
+      ],
+      "structure": "Kıyıdan konum tanıtımı → karadaki yerleşimle ilişki → yazıtın verdiği tarih → yönetim değişikliği.",
+      "candidates": [],
+      "limits": "Kısa bilgi yazısı Makale grubuna yerleştirildi; gezi deneyimi veya kişisel anı değildir. Kızkalesi Efsanesi’yle karıştırılmaz. Roma dönemindeki kullanım ile 1199 yapım tarihini aynı yapının kesintisiz öyküsü gibi birleştiren ifade çıkarıldı. Dil düzenlemesi: Resmî açıklama kısaltıldı; konum, tarihler ve yazıt bilgisi korundu.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 51,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "adacık",
+        "form": "adacığın"
+      },
+      {
+        "word": "kalıntı",
+        "form": "kalıntıları"
+      },
+      {
+        "word": "yazıt",
+        "form": "yazıttan"
+      },
+      {
+        "word": "yaklaşık",
+        "form": "yaklaşık"
+      },
+      {
+        "word": "tarihî",
+        "form": "Tarihî"
+      },
+      {
+        "word": "kayıt",
+        "form": "kayıtlara"
+      }
+    ],
+    "reason": "Kaynakların bilgi verdiğini tekrar eden genel son cümle çıkarıldı; kapanış kalenin tarihindeki somut değişimle tamamlandı."
+  },
+  {
+    "id": "maarif-local-text-v1-B014",
+    "previousText": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nGöksu Deltası, uluslararası öneme sahip sulak alanların yer aldığı Ramsar listesine alınmıştır. Bu liste, deltanın uluslararası düzeyde de önem taşıdığını belirtir.",
+    "text": "Göksu Irmağı, Silifke ile Taşucu arasında Akdeniz’e dökülür. Irmağın taşıdığı kum ve toprak kıyıda birikir. Bu birikmeyle oluşan ovaya Göksu Deltası denir. Burada suyla kaplı alanlar, sazlıklar ve kıyı şeritleri yan yana bulunur.\n\nGöç eden kuşlar deltada beslenip dinlenir. Bazıları kışı burada geçirir; bazıları yuva yapıp yavrularını büyütür. Farklı yaşam alanları, kuşların bölgeyi yılın farklı zamanlarında kullanmasını sağlar.\n\nBu yaşam alanlarıyla Göksu Deltası, uluslararası öneme sahip sulak alanları kapsayan Ramsar listesinde yer alır.",
+    "preparationNotes": {
+      "treatment": "Kaynak olay ve bilgiler korunarak doğal Türkçe yeniden anlatıldı; gereksiz yorumlu kapanışlar çıkarıldı, olaylar arasındaki geçişler kaynakla tamamlandı. Birebir alıntı değildir.",
+      "sourceTitle": "Göksu Deltası Özel Çevre Koruma Bölgesi; Göksu Deltası Ramsar Alanı",
+      "sourcePublisher": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Tarım ve Orman Bakanlığı",
+      "sourceUrl": "https://ockb.csb.gov.tr/goksu-deltasi-ozel-cevre-koruma-bolgesi-2749",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "Kaynak bu incelemede yeniden kontrol edildi; yeni anlatımda kullanılan olay ve bilgi sırası gözden geçirildi. Önceki öğrenci metnine eklenen açıklayıcı yorumlar çıkarıldı.",
+      "vocabulary": [
+        "ırmak",
+        "delta",
+        "birikmek",
+        "sazlık",
+        "göç",
+        "sulak alan"
+      ],
+      "structure": "Irmağın taşıdığı malzeme ve delta oluşumu → yaşam alanlarının çeşitliliği → göç, kışlama ve üreme için kullanım → Ramsar statüsü.",
+      "candidates": [],
+      "limits": "Kısa bilgi yazısı Makale grubunda gösterilir. Tür sayısı gibi değişebilen istatistikler eklenmedi. Ramsar yalnız statü adıdır; tek başına bütün koruma uygulamalarını açıklamaz. Metne yeni hayvan davranışı veya gözlem yapan kişi eklenmedi. Dil düzenlemesi: Bürokratik statü açıklaması sadeleştirildi; delta tanımı ve kuşların kullanım biçimleri korundu.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 73,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ırmak",
+        "form": "Irmağı"
+      },
+      {
+        "word": "delta",
+        "form": "Deltası"
+      },
+      {
+        "word": "birikmek",
+        "form": "birikir"
+      },
+      {
+        "word": "sazlık",
+        "form": "sazlıklar"
+      },
+      {
+        "word": "göç",
+        "form": "Göç"
+      },
+      {
+        "word": "sulak alan",
+        "form": "sulak alanları"
+      }
+    ],
+    "reason": "Ramsar bilgisini yineleyen son iki cümle, kuşların yaşam alanlarıyla bağlanan tek cümleye dönüştürüldü."
+  },
+  {
+    "id": "maarif-local-turkish-v1-O013",
+    "previousText": "Bayındır Han, Oğuz beylerini bir ziyafette toplamış. Dirse Han’ın oğlu da oradaymış. Çocuk, meydandaki boğayla karşılaşınca cesaretini göstermiş. Onun yiğitliğini gören beyler çevresine toplanmış; Dede Korkut’u çağırıp çocuğa ad vermesini istemişler.\n\nDede Korkut, çocuğu babasının yanına götürmüş. Dirse Han’a oğlunun erdemini anlatmış; ona beylik, at ve güzel giysiler vermesini istemiş. Sonra boğayla karşılaşmasından dolayı çocuğa Boğaç adını vermiş. Dirse Han da oğluna beylik vermiş.",
+    "text": "Bayındır Han, Oğuz beylerini bir ziyafette toplamış. Dirse Han’ın oğlu da oradaymış. Çocuk, meydandaki boğayla mücadele edip onu yenerek cesaretini göstermiş. Onun yiğitliğini gören beyler çevresine toplanmış; Dede Korkut’u çağırıp çocuğa ad vermesini istemişler.\n\nDede Korkut, çocuğu babasının yanına götürmüş. Dirse Han’a oğlunun erdemini anlatmış; ona beylik, at ve güzel giysiler vermesini istemiş. Sonra boğayla karşılaşmasından dolayı çocuğa Boğaç adını vermiş. Dirse Han da oğluna beylik vermiş.",
+    "preparationNotes": {
+      "treatment": "Kaynak anlatıdan hazırlanmış mevcut kısa sürüm korundu; yalnız metin gövdesine karışan öğretmen yorumları çıkarıldı. Yeni olay, konuşma veya sonuç eklenmedi. Modern kaynak metninin birebir alıntısı değildir.",
+      "sourceTitle": "Türk Dili ve Edebiyatı 10, Beceri Temelli, s. 127 — Dirse Han Oğlu Boğaç Han",
+      "sourcePublisher": "MEB OGM Materyal",
+      "sourceUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/10/turkdiliveedebiyati/files/basic-html/page127.html",
+      "sourceDate": "",
+      "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
+      "vocabulary": [
+        "ziyafet",
+        "cesaret",
+        "yiğitlik",
+        "erdem",
+        "beylik"
+      ],
+      "structure": "Boğaç Han anlatısının ad verme sahnesinden özet; davranış-ad ilişkisi.",
+      "candidates": [],
+      "limits": "Dede Korkut hikâyeleri genel olarak efsane diye etiketlenmez; destansı hikâye olarak kaydedildi. Metin bir sahnenin özetidir. Sonraki kıskançlık ve yaralanma bölümleri bu sürümde yoktur. Dil düzenlemesi: Ad alma sırası doğal anlatıma getirildi; kaynakta olmayan dövüş ayrıntıları eklenmedi.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 67,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "ziyafet",
+        "form": "ziyafette"
+      },
+      {
+        "word": "cesaret",
+        "form": "cesaretini"
+      },
+      {
+        "word": "yiğitlik",
+        "form": "yiğitliğini"
+      },
+      {
+        "word": "erdem",
+        "form": "erdemini"
+      },
+      {
+        "word": "beylik",
+        "form": "beylik"
+      }
+    ],
+    "reason": "Adın verilmesine yol açan başarı belirsiz bırakılmıştı; MEB kaynak parçasındaki boğayla mücadele bağlantısı somutlaştırıldı."
+  },
+  {
+    "id": "maarif-local-turkish-v1-O015",
+    "previousText": "Bir baba, yedi çocuğuna kendisini ne kadar sevdiklerini sormuş. Kimi bal, kimi şeker ve pekmez kadar sevdiğini söylemiş. En küçük iki çocuk “Tuz kadar.” demiş. Baba bu cevabı değersiz bulup onları ormana bırakmış.\n\nKardeşler eve dönüş yolunu bulamayınca ormanda yürümüş. Erkek çocuk bir izden su içmiş ve geyiğe dönüşmüş. Kız kardeşi çeşmenin yanındaki kavak ağacına çıkmış. Onu indirmek isteyenler ağacı kesmeye çalışmış. Geyik olan kardeşi gelip ağacı yeniden bütünleştirmiş. Sonunda yaşlı bir kadının sözüyle ağaç eğilmiş; kız aşağı inmiş.\n\nKız daha sonra varlıklı bir aileye gelin olmuş. Onu arayan babasıyla yeniden karşılaşmış. Kızın yaşadığı aile, yoksul babaya bir çift öküz vermiş. Baba öküzleri alıp evine dönmüş.",
+    "text": "Bir baba, yedi çocuğuna kendisini ne kadar sevdiklerini sormuş. Kimi bal, kimi şeker ve pekmez kadar sevdiğini söylemiş. En küçük iki çocuk “Tuz kadar.” demiş. Baba bu cevabı değersiz bulup onları ormana bırakmış.\n\nKardeşler eve dönüş yolunu bulamayınca ormanda yürümüş. Erkek çocuk, su dolu bir izden içince geyiğe dönüşmüş. Kız kardeşi bir çeşmenin yanındaki kavak ağacına çıkmış. Atlarını sulamaya getiren bir adam, sudaki gölgesini görüp kızı fark etmiş. Kız aşağı inmeyince köylüler ağacı kesmeye çalışmış. Gece gelen geyik kardeşi, kesilen yeri yalayarak ağacı yeniden bütünleştirmiş. Sonunda yaşlı bir kadının sözüyle ağaç eğilmiş; kız aşağı inmiş.\n\nKız, onu bulan adamla evlenmiş. Bir gün babası çocuklarını ararken bu eve konuk olmuş. Kızıyla karşılaşınca birbirlerine sarılmışlar. Kızın varlıklı kayınpederi, yoksul babaya bir çift öküz vermiş. Baba evine dönünce çocuklarına, “Tuz kadar seven kardeşiniz sayesinde artık çift sürebileceğim.” demiş.",
+    "preparationNotes": {
+      "treatment": "Anonim masalın Havza varyantından üç kısa paragraflık özet; çağdaş cümleleri birebir kopyalanmadı. Öğretmen değerlendirmeleri metin gövdesinden ayrılarak yalnız açıklama alanlarında tutuldu.",
+      "sourceTitle": "Masallar — Bir Adam ve 7 Evladı",
+      "sourcePublisher": "Samsun İl Kültür ve Turizm Müdürlüğü",
+      "sourceUrl": "https://samsun.ktb.gov.tr/TR-362141/masallar.html",
+      "sourceDate": "",
+      "sourceInspection": "İlgili kaynak bölümü okundu; kayıtlı kısa sürüm tam eserin yerine geçmez.",
+      "vocabulary": [
+        "pekmez",
+        "değersiz",
+        "kavak",
+        "bütünleştirmek",
+        "varlıklı",
+        "öküz"
+      ],
+      "structure": "Yerel masal özeti; yanlış değerlendirme, olağanüstü olaylar ve değişen görüş.",
+      "candidates": [],
+      "limits": "Yerel varyant korunmuştur; başka Tuz Kadar Sevgi sürümlerindeki tuzsuz yemek sahnesi eklenmedi. Çocukların ormanda bırakılması olumlu davranış diye sunulmaz. Kaynakta erkek kardeşin tekrar insana dönüşmesi anlatılmadığından böyle bir son eklenmedi. Dil düzenlemesi: Dönüşüm ve yardım olayları korundu; hazır ana fikir veren kapanış çıkarıldı.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 135,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "pekmez",
+        "form": "pekmez"
+      },
+      {
+        "word": "değersiz",
+        "form": "değersiz"
+      },
+      {
+        "word": "kavak",
+        "form": "kavak"
+      },
+      {
+        "word": "bütünleştirmek",
+        "form": "bütünleştirmiş"
+      },
+      {
+        "word": "varlıklı",
+        "form": "varlıklı"
+      },
+      {
+        "word": "öküz",
+        "form": "öküz"
+      }
+    ],
+    "reason": "Havza varyantı yeniden okundu. Kızın bulunması, evliliği ve babanın tuz cevabına dönüşü arasındaki atlanan bağlantılar geri getirildi; başka varyantlardaki tuzsuz yemek sahnesi eklenmedi."
+  },
+  {
+    "id": "maarif-local-literature-v2-N002",
+    "previousText": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da geçimini sağlayabildi; işleri iyi gitmeyi sürdürdü.",
+    "text": "Yoksul bir ayakkabıcının elinde yalnız bir çift ayakkabıya yetecek deri kalmıştı. Akşam deriyi kesip sabah dikmek üzere masasına bıraktı. Uyandığında ayakkabıları hazır buldu. Dikişleri öyle düzgündü ki onları satın alan müşteri beklenenden fazla para ödedi. Ayakkabıcı bu parayla iki çift için deri aldı. Ertesi sabah onlar da dikilmişti. Bu yardım sürdükçe işleri düzeldi.\n\nAyakkabıcı ile karısı, geceleri kimin çalıştığını öğrenmek için saklanıp bekledi. Gece yarısı gelen iki küçük yardımcı, kesilmiş derileri ustalıkla dikerek ayakkabıları tamamladı. Üzerlerinde giysi olmadığını gören karı koca, onlara birer hediye hazırlamaya karar verdi. Kadın küçük giysiler dikti; ayakkabıcı da küçük ayakkabılar yaptı.\n\nHediyeleri masada bulan yardımcılar sevinçle giyindi. Dans ederek evden çıktılar ve bir daha gelmediler. Ayakkabıcı ise bundan sonra da işlerini sürdürdü, kazandığı parayla geçimini sağlayabildi.",
+    "preparationNotes": {
+      "treatment": "Eski masal baskısından kısaltılmış Türkçe yeniden anlatım; doğrudan alıntı değildir.",
+      "sourceTitle": "Grimm’s Fairy Tales — The Elves and the Shoemaker",
+      "sourcePublisher": "Project Gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/files/52521/52521-h/52521-h.htm",
+      "sourceDate": "1927",
+      "sourceInspection": "Kaynağın ayakkabıcı masalı bütünüyle okundu. İki yardımcı, giysi ve ayakkabı hediyeleri, ayrılış ve geçimin sürmesi kontrol edildi.",
+      "vocabulary": [
+        "deri",
+        "dikiş",
+        "ustalık",
+        "geçim",
+        "saklanmak",
+        "sürdürmek"
+      ],
+      "structure": "Yoksulluk ve gizli yardım, yardımcıların görülmesi, karşılıklı hediye ve ayakkabıcının yaşamının düzelmesiyle sonuçlanan masal.",
+      "candidates": [],
+      "limits": "Olağanüstü yardımcılar gerçek yaşam bilgisi gibi değerlendirilmez. Kaynağın hediye sonrası ayrılış sonucu korundu; yardımcıların geri döndüğü bir son eklenmedi.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 121,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "deri",
+        "form": "deri"
+      },
+      {
+        "word": "dikiş",
+        "form": "Dikişleri"
+      },
+      {
+        "word": "ustalık",
+        "form": "ustalıkla"
+      },
+      {
+        "word": "geçim",
+        "form": "geçimini"
+      },
+      {
+        "word": "saklanmak",
+        "form": "saklanıp"
+      },
+      {
+        "word": "sürdürmek",
+        "form": "sürdürdü"
+      }
+    ],
+    "reason": "Aynı sonucu yineleyen son cümle, işin sürmesiyle geçimin sağlanması arasındaki bağa dönüştürüldü."
+  },
+  {
+    "id": "turkish-myth-uygur-tree-v1",
+    "previousText": "Uygurların yurdunda Hulin adında bir dağ varmış. Tuğla ve Selenge ırmakları bu dağın çevresinden akarmış. İki ırmağın arasında yaşayan insanlar, bir gece gökten inen ışığın bir ağacın üzerine düştüğünü görmüşler.\n\nO günden sonra ağacın gövdesinde bir şişkinlik belirmiş. Işık uzun süre ağacın üzerinde kalmış. İnsanlar oraya gelip bu değişikliği izlemişler. Derken gövde yarılmış; içinden beş çocuk çıkmış.\n\nHalk çocukları yanına alıp büyütmüş. Çocuklar zamanla yetişkin olmuşlar. En küçükleri Buğu Han adıyla anılmış. Daha sonra ülkenin hükümdarı olmuş; ağacın içinden çıkan beş çocuktan biri, halkın başına geçmiş.",
+    "text": "Uygurların yurdunda Hulin adında bir dağ varmış. Tuğla ve Selenge ırmakları bu dağın çevresinden akarmış. İki ırmağın arasında yaşayan insanlar, bir gece gökten inen ışığın bir ağacın üzerine düştüğünü görmüşler.\n\nO günden sonra ağacın gövdesinde bir şişkinlik belirmiş. Işık uzun süre ağacın üzerinde kalmış. İnsanlar oraya gelip bu değişikliği izlemişler. Derken gövde yarılmış; içinden beş çocuk çıkmış.\n\nHalk çocukları yanına alıp büyütmüş. Çocuklar zamanla yetişkin olmuşlar. En küçükleri Buğu Han adıyla anılmış. Daha sonra ülkenin hükümdarı olmuş.",
+    "preparationNotes": {
+      "treatment": "Seçilen destan bölümünün doğal hikâye diliyle kısa yeniden anlatımı; doğrudan alıntı değildir. Sonunda ana fikir veya ders açıklaması yoktur.",
+      "sourceTitle": "Göç Destanı — ağacın içinden çıkan beş çocuk bölümü",
+      "sourcePublisher": "Türk Dili ve Edebiyatı eğitim platformu (turkedebiyati.org)",
+      "sourceUrl": "https://www.turkedebiyati.org/goc-destani/",
+      "sourceDate": "Yayın tarihi belirtilmemiş; erişim 2026-10-14",
+      "sourceInspection": "İlgili olay bölümü incelendi; farklı rivayetlerden ek olay alınmadı.",
+      "vocabulary": [
+        "gövde",
+        "şişkinlik",
+        "hükümdar",
+        "yurt",
+        "yetişkin",
+        "belirmek"
+      ],
+      "structure": "Üç paragraf; olayla başlayan, gelişme ve sonuçla biten hikâye anlatımı.",
+      "candidates": [],
+      "limits": "Destan bölümü tarihsel belge değildir. Kesin takvim yılları ve açık kavram tanımları eklenmedi. Sonraki çıkarımların öğretmen tarafından incelenmesi gerekir.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 77,
+      "teacherApproved": false
+    },
+    "vocabularyEvidence": [
+      {
+        "word": "gövde",
+        "form": "gövdesinde"
+      },
+      {
+        "word": "şişkinlik",
+        "form": "şişkinlik"
+      },
+      {
+        "word": "hükümdar",
+        "form": "hükümdarı"
+      },
+      {
+        "word": "yurt",
+        "form": "yurdunda"
+      },
+      {
+        "word": "yetişkin",
+        "form": "yetişkin"
+      },
+      {
+        "word": "belirmek",
+        "form": "belirmiş"
+      }
+    ],
+    "reason": "Buğu Han’ın hükümdar olmasını ikinci kez anlatan kapanış kısaltıldı."
+  }
+]

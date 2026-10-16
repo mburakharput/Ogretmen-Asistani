@@ -1,3 +1,4 @@
+import {hasProcessReadingPacket} from "./reading-process-questions";
 import {officialGradeFiveOutcomes} from './meb-2026-official-catalog';
 import {resolveSkillsForOutcome,resolveTaskTemplatesForSkill} from './grade5-question-skill-resolution';
 import {responseFormats} from './grade5-question-variety-catalog';
@@ -16,7 +17,7 @@ export function detailedQuestionCoverage(questions:Question[],year?:string){
     const fingerprint=(q:Question)=>JSON.stringify([q.text.trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR'),q.sharedPassage?.text.trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')||'',q.images?.map(i=>i.src)||[]]);
     const distinct=new Set(componentMatches.map(fingerprint));
     const approved=new Set(componentMatches.filter(q=>q.approved).map(fingerprint)).size;
-    return [{id:[outcome.code,componentId,skill.id,task.template.id,format.id].join('|'),componentId,component:outcome.processComponents.find(c=>c.id===componentId)?.text||'Çıktı bütünü',skillId:skill.id,skill:skill.measurableBehavior,taskId:task.template.id,task:task.template.description,questionType:format.id,type:definition.name,answerType:definition.expectedAnswerFormat,paper:task.template.ordinaryPaperQuestionEligible&&definition.assessmentMode!=="performance",count:distinct.size,approved,unclassified:matches.length-componentMatches.length,missing:Math.max(0,minimumQuestionsPerScope-approved)}];
+    return [{id:[outcome.code,componentId,skill.id,task.template.id,format.id].join('|'),componentId,component:outcome.processComponents.find(c=>c.id===componentId)?.text||'Çıktı bütünü',skillId:skill.id,skill:skill.measurableBehavior,taskId:task.template.id,task:task.template.description,questionType:format.id,type:definition.name,answerType:definition.expectedAnswerFormat,paper:(task.template.ordinaryPaperQuestionEligible||(format.id==="short-open"&&hasProcessReadingPacket(task.template.id)))&&definition.assessmentMode!=="performance",count:distinct.size,approved,unclassified:matches.length-componentMatches.length,missing:Math.max(0,minimumQuestionsPerScope-approved)}];
    }));
   }));
   return {outcome,scopes,missing:scopes.reduce((n,s)=>n+s.missing,0),ready:scopes.filter(s=>!s.missing).length};

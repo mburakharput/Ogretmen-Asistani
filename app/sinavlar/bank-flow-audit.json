@@ -1,0 +1,555 @@
+{
+  "date": "2026-10-16",
+  "scope": "Depoda erişilebilen 61 hazır metin. Kişisel başlıklar değiştirilmiyor; kişisel gövdeler üzerine yazılmıyor.",
+  "records": [
+    {
+      "id": "maarif-local-text-v1-B001",
+      "title": "Yaprakların Saklı Renkleri",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Renk değişimi, mevsim ve yaprak dökümü aynı konu içinde tamamlanıyor; klorofil açıklaması merkezî bilgi olduğundan korundu.",
+      "wordCount": 92,
+      "textHash": "f6b3d84d4f077a714b309b11a36ee9815ef994e007df87c51091a6ae460c9dba"
+    },
+    {
+      "id": "maarif-local-text-v1-B002",
+      "title": "Keçilerin Geniş Görüşü",
+      "genre": "information",
+      "status": "revised",
+      "reason": "Son cümlede önceki açıklama yineleniyordu; kapanış, otlarken göz bebeklerinin duruşunu korumasına bırakıldı.",
+      "wordCount": 69,
+      "textHash": "713f1f56af1b5c6b13d5de67c496680c1be7a0e62110022b7095bce524e42940"
+    },
+    {
+      "id": "maarif-local-text-v1-B003",
+      "title": "Kovandaki Haberleşme",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Arının dönüşü, dansı ve kokusunun bilgi taşıması birbirine bağlı; son bölüm haberleşme konusunu tamamlıyor.",
+      "wordCount": 89,
+      "textHash": "12326b09c98556378cfc498da1ac39f2d8c888456149465a0c5f4aec6a7c7bbb"
+    },
+    {
+      "id": "maarif-local-text-v1-O001",
+      "title": "Aslan ile Fare",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İki karşılaşmanın neden–sonucu açık; aslanın son tepkisiyle kapanış var, anlatıcıdan ek ders gerekmiyor.",
+      "wordCount": 84,
+      "textHash": "5b1376685dcb5b42ea889d25f8c545e68b4da2d5ffcb356f3d12085e52a868e0"
+    },
+    {
+      "id": "maarif-local-text-v1-O002",
+      "title": "Karga ile Testi",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Susuzluk, taşları atma ve suya ulaşma sırası kesintisiz; son uçuş olayı tamamlıyor.",
+      "wordCount": 73,
+      "textHash": "5df2a20c08ae09c76603cc81b08603bcd4e51b9623b118e23c6b22e0c0058cfa"
+    },
+    {
+      "id": "maarif-local-text-v1-O003",
+      "title": "Rüzgâr ile Güneş",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İddia, iki deneme ve kazananın belli olması doğal bir son oluşturuyor.",
+      "wordCount": 68,
+      "textHash": "55eaa097a1f4316cae0e01f3b70eebb2260d84e59d87af710c81514082762541"
+    },
+    {
+      "id": "maarif-local-text-v1-O004",
+      "title": "Tilki ile Turna",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Karşılıklı iki yemek daveti tamamlanıyor; ayrıca öğüt eklenmedi.",
+      "wordCount": 80,
+      "textHash": "4e1ec0cd08847564c685685528171caa00c25cb96dce483ca6aa85ca7d75016d"
+    },
+    {
+      "id": "maarif-local-text-v1-O005",
+      "title": "Bir Demet Dal",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Babanın benzetmesi anlatıcının eklediği açıklama değil olayın kendi konuşması; korundu.",
+      "wordCount": 73,
+      "textHash": "5c06e114664bdabe13f4755c48749a354570b196b2ddb6c3b4ef63e38aa71d1c"
+    },
+    {
+      "id": "maarif-local-text-v1-O006",
+      "title": "Sihirli Tencere",
+      "genre": "story",
+      "status": "revised",
+      "reason": "Üst üste gelen “söyleyen sözleri söyledi” anlatımı düzeltildi; taşmanın durmasıyla sokaklarda kalan yiyecek arasındaki bağlantı korundu.",
+      "wordCount": 124,
+      "textHash": "3b0dd720962aff389b7fdf142fb7bead3c4af7e341f83f196057f2b645baca21"
+    },
+    {
+      "id": "maarif-local-text-v1-B004",
+      "title": "Elma Dilimlerinin Değişen Rengi",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Enzim açıklaması meyvenin kararmasını anlamak için merkezîdir; korunma yolları aynı sürecin devamıdır.",
+      "wordCount": 79,
+      "textHash": "389f64de323d8342cdc862c7f436631d080f8f923701293c1cc35b79e7bd224a"
+    },
+    {
+      "id": "maarif-local-text-v1-B005",
+      "title": "Gagalar ve Beslenme",
+      "genre": "information",
+      "status": "revised",
+      "reason": "Bireyin gagası besine göre hemen değişiyormuş izlenimi veren kapanış, metinde açıklanan iki gaga biçiminin işlevlerine bağlandı.",
+      "wordCount": 88,
+      "textHash": "1153e37dd2a555fe7f02fd42110211c85f0ba1336ef23e6dbb4f54f79716b002"
+    },
+    {
+      "id": "maarif-local-text-v1-O007",
+      "title": "Tavşan ile Kaplumbağa",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Yarışın başlangıcı, tavşanın uyuması ve kaplumbağanın bitişi birbirine bağlıdır.",
+      "wordCount": 72,
+      "textHash": "8271a4eb8af000606da8ea68666771c7e183cd7098906dd9583326aeb07ddfeb"
+    },
+    {
+      "id": "maarif-local-text-v1-O008",
+      "title": "Meşe ile Sazlar",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Meşenin sorusu, sazların karşılığı ve rüzgârdaki hareketle sahne kapanıyor.",
+      "wordCount": 59,
+      "textHash": "b88e97ff90410317dd9842fb3c899b29f7c94bf71e25239cc5f72d298ef0e79f"
+    },
+    {
+      "id": "maarif-local-text-v1-O009",
+      "title": "Doğuran Kazan",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Kazanı ikinci kez isteme ve son karşı soru fıkranın nüktesini tamamlıyor; açıklama eklenmedi.",
+      "wordCount": 102,
+      "textHash": "cbf4aaa7d78de86c168d5ecaa23acb1bf6a9905d15fd0730ef5aba5b8279e7a7"
+    },
+    {
+      "id": "maarif-local-text-v1-O010",
+      "title": "Boyanacak Çit",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İsteksizlikten arkadaşların sıraya girmesine kadar hile anlaşılır; gölgede oturuş sonucu gösteriyor.",
+      "wordCount": 93,
+      "textHash": "e407340a4738b699416a65bcc7fd92d7d7db5b8dd92553e01ca11678db85e675"
+    },
+    {
+      "id": "maarif-local-text-v1-B006",
+      "title": "Bir Gözlemin Hatırası",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Keşif sanılan gözlem, öğretmenin açıklaması ve anlatıcının sonraki kararı aynı olayın devamıdır.",
+      "wordCount": 83,
+      "textHash": "9c2d8a68c263b75009208a9e391d1c57c17f182e978654d2b0e470690e22ef84"
+    },
+    {
+      "id": "maarif-local-text-v1-B007",
+      "title": "Adanın İki Yüzü",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Kıyıdan görülen kuru ada ile vadideki yeşilliğin karşılaştırılması kapanışa bağlanıyor.",
+      "wordCount": 97,
+      "textHash": "d6b3c3ff5221297beb70fa0092af08eb9dc48353600ca92c321ee6d53c0779ac"
+    },
+    {
+      "id": "maarif-local-text-v1-B008",
+      "title": "Cahit Arf’ın Bilim Yolculuğu",
+      "genre": "information",
+      "status": "revised",
+      "reason": "Kesik görev listesi gibi ilerleyen cümleler yaşam sırasına bağlandı; yeni başarı veya tarih eklenmedi.",
+      "wordCount": 79,
+      "textHash": "3504b17a28e350cd830973426f6a3ae010e9b649b600acd44f35a01e582478c6"
+    },
+    {
+      "id": "maarif-local-text-v1-B009",
+      "title": "Kitap Değişim Günü",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Duyuru türüne uygun olarak katılım, yer/zaman ve iletişim bilgisi tamamdır; öykü sonu aranmaz.",
+      "wordCount": 82,
+      "textHash": "8b42a9f98b2f5c96680210cbcb4a6203a51c822bf8971807bcb6523984627c40"
+    },
+    {
+      "id": "maarif-local-text-v1-B010",
+      "title": "Tohum Gözlem Defteri",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Gözlem yönergesindeki son karşılaştırma ve kayıt uyarısı görevi tamamlar; yan konu değildir.",
+      "wordCount": 92,
+      "textHash": "d1be8791ffcf86466d904314bcd2be9e3f2de8d1fdae619c7efe05bd29da87a7"
+    },
+    {
+      "id": "maarif-local-text-v1-B011",
+      "title": "Kütüphane Ziyareti İçin E-posta",
+      "genre": "information",
+      "status": "retained",
+      "reason": "E-posta talebi ve yanıt bekleme bölümü tamam; hitap ve imza türün parçası olarak korundu.",
+      "wordCount": 83,
+      "textHash": "c26fe8ff3706a22f1f9a6d87dcb4fb5dfbc8d8f0bfd29469442b2b47b6303c02"
+    },
+    {
+      "id": "maarif-local-text-v1-B012",
+      "title": "Arkadaşıma Kitap Mektubu",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Mektup, kitap önerisini ve karşılıklı yazışma davetini tamamlıyor; kitap sonunu anlatmaması bilinçli.",
+      "wordCount": 80,
+      "textHash": "48e1140a4bb8f63eab254d31140353429a7ac601321363a4bbabe11d5ec1ecf2"
+    },
+    {
+      "id": "maarif-local-turkish-v1-S001",
+      "title": "İncecikten Bir Kar Yağar — Seçme Dörtlükler",
+      "genre": "poem",
+      "status": "retained",
+      "reason": "Özgün iki dörtlüğün ses ve imge düzeni korunur; şiire düzyazı sonucu eklenmez.",
+      "wordCount": 29,
+      "textHash": "66ba18416e87fc5d5de5910421f73ef77e9437576245d4f1ef41459161c70a36"
+    },
+    {
+      "id": "maarif-local-turkish-v1-S002",
+      "title": "Ala Geyik — Başlangıç Bölümü",
+      "genre": "poem",
+      "status": "retained",
+      "reason": "Başlangıç bölümü olduğu başlıkta açık; özgün şiirin dizelerine yapay olay sonu eklenmez.",
+      "wordCount": 39,
+      "textHash": "db5eca8ef38867902d1356f8958a2f8b21989d423c046bcd7c97f72ae5977f03"
+    },
+    {
+      "id": "maarif-local-turkish-v1-O011",
+      "title": "Ergenekon’dan Çıkış",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Sığınma, nüfusun artışı, demiri eritme ve dışarı çıkış nedenleri birbirine bağlı.",
+      "wordCount": 100,
+      "textHash": "5126baf5d23266a9cee9060d6afaf24209d60c6486deb1f0bf8e370e79bacac5"
+    },
+    {
+      "id": "maarif-local-turkish-v1-O012",
+      "title": "Oğuz Kağan’ın Kurultayı",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Kurultayın oturma düzenini gösteren sahne parçasıdır; kaynağın vermediği şölen veya konuşma eklenmez.",
+      "wordCount": 68,
+      "textHash": "53ad2a9571db6a62ac1aefb7b281b07d5349e359b6b459236f0e404315d70bef"
+    },
+    {
+      "id": "maarif-local-turkish-v1-O013",
+      "title": "Boğaç Han’ın Adı",
+      "genre": "story",
+      "status": "revised",
+      "reason": "Adın verilmesine yol açan başarı belirsiz bırakılmıştı; MEB kaynak parçasındaki boğayla mücadele bağlantısı somutlaştırıldı.",
+      "wordCount": 67,
+      "textHash": "f4444642eb7427e79fbe5d9e6052534f5e75fcb67c87b08b60e7e3b3398cd8c0"
+    },
+    {
+      "id": "maarif-local-turkish-v1-O014",
+      "title": "Köroğlu ve Tay",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Yusufun cezalandırılması, tayın büyümesi ve Kıratla mücadeleye çıkış açık; son cümle taya dönerek kapanıyor.",
+      "wordCount": 138,
+      "textHash": "010c5d2b558ba9e0a2c83a14c347b967c479b837cf7b7dd352fcec8f3a4dc381"
+    },
+    {
+      "id": "maarif-local-turkish-v1-O015",
+      "title": "Tuz Kadar Sevgi",
+      "genre": "story",
+      "status": "revised",
+      "reason": "Havza varyantı yeniden okundu. Kızın bulunması, evliliği ve babanın tuz cevabına dönüşü arasındaki atlanan bağlantılar geri getirildi; başka varyantlardaki tuzsuz yemek sahnesi eklenmedi.",
+      "wordCount": 135,
+      "textHash": "379403b7c5bf9df96b15ba9b97d86ef27a6583e93703e2a75f83393080edfaf9"
+    },
+    {
+      "id": "maarif-local-turkish-v1-O016",
+      "title": "Sarıkız’ın Duyduğu Ses",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Üç gecedeki arayış ile sıcak suyun ortaya çıkışı efsane bağında tamam; ikinci efsane karıştırılmaz.",
+      "wordCount": 138,
+      "textHash": "056827847231363ed9dc39bd591f06b2f625e6ae42e4934efc92f7524af024ab"
+    },
+    {
+      "id": "maarif-local-literature-v2-N001",
+      "title": "Karınca ile Güvercin",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İki yardım olayı ayrı ayrı tamam; avcının boş kalan tuzağıyla doğal son var.",
+      "wordCount": 74,
+      "textHash": "9a3dd3c4c8443ef554d529048b6d3eeddeef4c3686e64425cfadde77342c3817"
+    },
+    {
+      "id": "maarif-local-literature-v2-N002",
+      "title": "Ayakkabıcı ile Küçük Yardımcılar",
+      "genre": "story",
+      "status": "revised",
+      "reason": "Aynı sonucu yineleyen son cümle, işin sürmesiyle geçimin sağlanması arasındaki bağa dönüştürüldü.",
+      "wordCount": 121,
+      "textHash": "38dfc4600517577a73a095b1a553a822387c54a67ac35e191dc486cd0faf3680"
+    },
+    {
+      "id": "maarif-local-literature-v2-N003",
+      "title": "Kralın Yeni Giysileri",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Sahtekârların koşulu, gizleme davranışı ve çocuğun açıklaması bağlantılı; kralın yürüyüşü masalın kendi sonudur.",
+      "wordCount": 101,
+      "textHash": "8babd6e37ec778def628ee84dcd8c9ffc677ffda39c79a7123b6af482d4fda75"
+    },
+    {
+      "id": "maarif-local-literature-v2-N004",
+      "title": "Treni Durduran Çocuklar",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Raydaki engel, kırmızı işaret, trenin durması ve yolcuların kurtulması açıkça bağlanıyor.",
+      "wordCount": 86,
+      "textHash": "c4fdcb98b28f9d44347b810e76d0e76395923b7197fc3e18d2b511fce825c0cf"
+    },
+    {
+      "id": "maarif-local-literature-v2-N005",
+      "title": "İlk Namaz — Çocukluk Hatırası",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Çocukluk sabahı dua, ders ve uykuya dönüşle tamamlanıyor; son ses ve aydınlanma sahneyi kapatıyor.",
+      "wordCount": 120,
+      "textHash": "a1831b0047636c3be5366e4f69ebe46a64f74e5d23066c55f1ddcb9e47d53a82"
+    },
+    {
+      "id": "maarif-local-literature-v2-N006",
+      "title": "Göle Maya Çalmak",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Son karşı soru fıkranın nüktesidir; sonuç açıklaması eklemek gereksiz.",
+      "wordCount": 47,
+      "textHash": "ea4f5be17756c595aee724316e0618c52a907325542a12ff76540394401e5136"
+    },
+    {
+      "id": "maarif-local-literature-v2-N007",
+      "title": "Ben Yürürüm Yana Yana — İki Dörtlük",
+      "genre": "poem",
+      "status": "retained",
+      "reason": "İki özgün dörtlük ve tekrar dizeleri korundu; şiir diline düzyazı ölçütü uygulanmadı.",
+      "wordCount": 34,
+      "textHash": "60e1bbecb84031fb1cd3177ea6f181d111a7b4a9fada26c201b37f8f133ed3e1"
+    },
+    {
+      "id": "maarif-local-literature-v2-N008",
+      "title": "Pamuk Tavşan: Sahildeki Harita",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Harita işaretlerinin öğretmenin sürprizine çıkması açıklanıyor; karganın dönüşü son olayı tamamlıyor.",
+      "wordCount": 98,
+      "textHash": "6ac6f4e0882256675b6f04982dbbcc9acb22abadc95b387fa6fc92ed592b9134"
+    },
+    {
+      "id": "maarif-local-literature-v2-N009",
+      "title": "Yaren Leylek’in Fotoğrafı",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Fotoğraf ilgisi, balıkçının daveti ve fotoğraflarla duyulma sırası bağlantılı; ilk paragraf konuya hazırlık sağlıyor.",
+      "wordCount": 98,
+      "textHash": "7ba2f2d503288342882fde6b29862cb4e50bfb3a80e40d39cd8f261fc5ef76da"
+    },
+    {
+      "id": "maarif-local-text-v1-O017",
+      "title": "Silifke’de Keklikleri Sazına Toplayan Ozan",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Beyin koşulu, ozanın başarısı ve ödül sahnesi kapanışı tamamlıyor.",
+      "wordCount": 80,
+      "textHash": "63700a7b1d9d32d6c89ce8ea57749ee60e45742138a809f235578a424bfcc4eb"
+    },
+    {
+      "id": "maarif-local-text-v1-B013",
+      "title": "Kıyıdaki Kalenin Geçmişi",
+      "genre": "information",
+      "status": "revised",
+      "reason": "Kaynakların bilgi verdiğini tekrar eden genel son cümle çıkarıldı; kapanış kalenin tarihindeki somut değişimle tamamlandı.",
+      "wordCount": 51,
+      "textHash": "83cf1ada47c4bcabaa7a301c94d8a294c2fadf5f357d212e7e0f47f4f4e1d87f"
+    },
+    {
+      "id": "maarif-local-text-v1-B014",
+      "title": "Göksu Deltasında Yaşam",
+      "genre": "information",
+      "status": "revised",
+      "reason": "Ramsar bilgisini yineleyen son iki cümle, kuşların yaşam alanlarıyla bağlanan tek cümleye dönüştürüldü.",
+      "wordCount": 73,
+      "textHash": "985f8d1e0c806f841d31c32814bf3d7f656cf0d58ea5089e95f3704fd11c1a0d"
+    },
+    {
+      "id": "maarif-local-turkish-v1-S003",
+      "title": "Mersin Ninnisi — Dört Dize",
+      "genre": "poem",
+      "status": "retained",
+      "reason": "Ninninin dört özgün dizesi ve tekrar sözü korundu; hikâye çözümü beklenmez.",
+      "wordCount": 19,
+      "textHash": "01c3a3122eccca5b7e6954580f32d904fe9acf8ffeec3a9cf2777110f409f22e"
+    },
+    {
+      "id": "maarif-local-turkish-v1-S004",
+      "title": "Karacaoğlan’a Atfedilen Dörtlük",
+      "genre": "poem",
+      "status": "retained",
+      "reason": "Çiçeklerin tepkileri dörtlüğün imgesini tamamlıyor; atıf belirsizliği metin dışında korunuyor.",
+      "wordCount": 14,
+      "textHash": "840eb24bae1bf1b54162c946fc7375b248a9d49a59fc87fe864b4777aa9520f7"
+    },
+    {
+      "id": "maarif-local-turkish-v1-S005",
+      "title": "Aşkın Aldı Benden Beni — Dört Dize",
+      "genre": "poem",
+      "status": "retained",
+      "reason": "Dört özgün dizedeki sesleniş ve tekrar korunur; açıklama dizesi eklenmez.",
+      "wordCount": 16,
+      "textHash": "d95ab26127ecefa7a8099b0c60ce7206e83240de62d74a43568a99fc347c26bf"
+    },
+    {
+      "id": "maarif-local-history-v1-O001",
+      "title": "Seymenlerin Karşıladığı Gün",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Yol koşulları, Ankara karşılaması ve karargâha yerleşme kronolojik olarak tamam.",
+      "wordCount": 75,
+      "textHash": "9e840fa46beab380c9ef14193c703daad255059e2c4bcd31c7e4aab4541748db"
+    },
+    {
+      "id": "maarif-local-history-v1-O002",
+      "title": "Nezahet Baysel ve Ona Verilen Tüfek",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Taşınabilir tüfek ile geciken madalya, yaşam öyküsünün iki bağlantılı dönemidir; torunlara teslim kapanıştır.",
+      "wordCount": 98,
+      "textHash": "27c3dad0b05ae668ba22aa30d9838ee7bb95ab8b970dd709f7792f1ae33042b2"
+    },
+    {
+      "id": "maarif-local-history-v1-O003",
+      "title": "Şerife Bacı’nın Kağnısındaki Cephane",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Yolculuk ve kayıp sonucu tamam; rivayet ayrıntılarındaki belirsizlik tarihî kesinliğe dönüştürülmez.",
+      "wordCount": 91,
+      "textHash": "6c7529df2fb9907d62a6d2cc913a7cd763e0d727e7908ef869db031c71a822c6"
+    },
+    {
+      "id": "maarif-local-folktale-v1-O001",
+      "title": "Keloğlan, Ese ve Köse’nin Masal Yarışı",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Takip, yarışmacı sanılma, masalla açığa çıkan hile ve sorgulama açık; ödül olayın sonudur.",
+      "wordCount": 117,
+      "textHash": "17e3b0e06cda612260cb666618a50a9a863d59b1cb7a3e60c3c4591666a1507d"
+    },
+    {
+      "id": "maarif-local-folktale-v1-O002",
+      "title": "Nasreddin Hoca ve Düdükler",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Para veren çocuk ve düdük sonucu nüktede birleşiyor; dışarıdan öğüt eklenmez.",
+      "wordCount": 78,
+      "textHash": "36c7fd00112982ee8b32aa9e78d6cb105b099c94e043c5c37202f7c744102b29"
+    },
+    {
+      "id": "maarif-local-folktale-v1-O003",
+      "title": "Nasreddin Hoca ve Kürkü",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İki karşılamanın farkı ve kürke yöneltilen söz nüktede tamamlanıyor.",
+      "wordCount": 83,
+      "textHash": "5b225f32b50702aebcd9b06f4b65bf13c8d405e3b042e19a6f81c7cb64dac40b"
+    },
+    {
+      "id": "prepared-fable-scorpion-frog-v1",
+      "title": "Akrep ile Kurbağa",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İstek, ikna, sokma ve birlikte batma neden–sonucu tamam; ölümün ardından açıklama eklenmez.",
+      "wordCount": 94,
+      "textHash": "d5a5fc903ed1a67c280c9204ac20bc198ba175d715fd84ab41dc9669d1aa2b39"
+    },
+    {
+      "id": "regional-legend-kizkalesi-v1",
+      "title": "Kızkalesi Efsanesi",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Kehanet, korunma önlemi ve sepetteki yılan aynı olayda sonuca bağlanıyor.",
+      "wordCount": 107,
+      "textHash": "b0f15f0c8a3ec497ecb9a8c812195ecf13f97e2ef5a14e8515297f24e673cd37"
+    },
+    {
+      "id": "regional-legend-sahmeran-tarsus-v1",
+      "title": "Şahmeran ve Cemşab",
+      "genre": "story",
+      "status": "retained",
+      "reason": "İhanet, sır, zorlanma ve padişahın iyileşmesi kaynak varyantının sınırında tamam; yeni çare tarifi eklenmez.",
+      "wordCount": 128,
+      "textHash": "e49fd955f12e444c8d2533a49487ddec061fe03907674ea17938c56454c8d696"
+    },
+    {
+      "id": "regional-legend-lokman-misis-v1",
+      "title": "Lokman Hekim’in Kaybolan Defteri",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Arayış, bitkinin bulunması ve defterin kaybı tutarlı; doğayla konuşmanın kesilmesi efsanenin kapanışı.",
+      "wordCount": 123,
+      "textHash": "f8a2d89a74a87e16f20c0b310402c8450890f7d214a07be8ddcc8eff12386084"
+    },
+    {
+      "id": "turkish-myth-oguz-kurt-v1",
+      "title": "Oğuz Kağan ve Yol Gösteren Kurt",
+      "genre": "story",
+      "status": "retained",
+      "reason": "Yol gösteren kurt ile ırmağı salda aşma yolculuğun iki aşaması; geçişle sahne tamamlanıyor.",
+      "wordCount": 91,
+      "textHash": "05f4fa5b605ebdb69fade68faf41d05372b2dc145de46a3d7db5a2c776653dfc"
+    },
+    {
+      "id": "turkish-myth-uygur-tree-v1",
+      "title": "Işığın Geldiği Ağaç",
+      "genre": "story",
+      "status": "revised",
+      "reason": "Buğu Han’ın hükümdar olmasını ikinci kez anlatan kapanış kısaltıldı.",
+      "wordCount": 77,
+      "textHash": "8cef73178068e7490a54759377b7f42176c305090db46f2434c1639d0dbebb01"
+    },
+    {
+      "id": "science-reading-2026-10-16-owl",
+      "title": "Gece Uçan Sessiz Kanatlar",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Önceki onaylanan düzenleme korundu: tüy yapısı ve azalan ses, avına yaklaşmaya bağlanıyor.",
+      "wordCount": 100,
+      "textHash": "98000d05fcf43d34fbc703c66302ac91a83cb4c9d358e1eb92f9e7f1d52d6224"
+    },
+    {
+      "id": "science-reading-2026-10-16-tardigrade",
+      "title": "Yosunun İçindeki Küçük Yolcu",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Önceki onaylanan düzenleme korundu: mikroskop tanımı yok; su ayılarının yeniden hareketiyle biter.",
+      "wordCount": 118,
+      "textHash": "7e193c690d0130c1add81299f8b97fab21bf66d2e42f75f2ff0771532098e6f3"
+    },
+    {
+      "id": "science-reading-2026-10-16-cloud-forest",
+      "title": "Yapraklara Gelen Su",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Önceki onaylanan düzenleme korundu: ölçüm aracına sapmadan suyun ters yöndeki hareketiyle tamamlanıyor.",
+      "wordCount": 112,
+      "textHash": "2a79c05718bfefc650bd0170a12c0b75437e80cdd9bd944cac9794be3c8e7ccf"
+    },
+    {
+      "id": "science-reading-2026-10-16-colour",
+      "title": "Derideki Renk Keseleri",
+      "genre": "information",
+      "status": "retained",
+      "reason": "Önceki onaylanan düzenleme korundu: pigment ve kas açıklaması renk değişiminin merkezinde kalıyor.",
+      "wordCount": 114,
+      "textHash": "a40dce1c2835b47754e67446982aa48bf3d6a7ad5ede99a6d687642f2be2f451"
+    }
+  ]
+}

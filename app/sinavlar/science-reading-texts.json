@@ -1,0 +1,238 @@
+[
+  {
+    "id": "science-reading-2026-10-16-owl",
+    "title": "Gece Uçan Sessiz Kanatlar",
+    "text": "Bir kuş yakınımızdan havalandığında kanat seslerini duyabiliriz. Baykuşun uçuşunu duymaksa daha zordur. Avına yaklaşırken çıkardığı ses, birçok kuşunkinden çok daha azdır. Bu sessizliğin ardında kanatlarının büyüklüğü ve tüylerinin yapısı vardır.\n\nBaykuşun geniş kanatları, yavaş uçarken daha az kanat çırpmasını sağlar. Kanatlarının önündeki tüyler tarak dişleri gibi sıralanır. Arka taraftakiler ise yumuşak, esnek ve aralıklıdır. Üst yüzeyi kaplayan kadifemsi tüyler de kanadın çevresindeki hava hareketini etkiler.\n\nUçuş sırasında kanatların çevresinde düzensiz hava akımları oluşur. Bu hareketler ses çıkarır. Baykuşun yumuşak ve aralıklı tüyleri, hava akımlarının dağılmasına yardımcı olarak sesi azaltır. Böylece baykuş, kanatlarını çırpmayı sürdürürken bile avına sesini pek duyurmadan yaklaşabilir.",
+    "source": "TÜBİTAK Bilim Genç · Baykuşlar Nasıl Çok Sessiz Uçar? · https://bilimgenc.tubitak.gov.tr/makale/baykuslar-nasil-cok-sessiz-ucar",
+    "author": "Kaynağa dayalı editoryal uyarlama",
+    "grade": 5,
+    "genre": "information",
+    "subtype": "Makale",
+    "tags": "baykuş, kanat, ses, hayvanlar, hava akımı, esnek, kadifemsi",
+    "createdAt": "2026-10-16T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynak bilgilerine dayalı özgün kısa anlatım; doğrudan alıntı değildir. Kaynak yazarı Dr. Tuba Sarıgül; uyarlama ona ait özgün yazı gibi sunulmaz.",
+      "sourceTitle": "Baykuşlar Nasıl Çok Sessiz Uçar?",
+      "sourcePublisher": "TÜBİTAK Bilim Genç",
+      "sourceUrl": "https://bilimgenc.tubitak.gov.tr/makale/baykuslar-nasil-cok-sessiz-ucar",
+      "sourceDate": "2018-03-19",
+      "sourceInspection": "16 Ekim 2026: makale gövdesi, yazar ve tarih doğrudan incelendi.",
+      "vocabulary": [
+        "av",
+        "esnek",
+        "aralıklı",
+        "kadifemsi",
+        "akım",
+        "dağılmak"
+      ],
+      "structure": "Gözlenebilir durumdan açıklamaya; kanat yapısı ile hava hareketi arasındaki neden–sonuç; tüy yapılarının karşılaştırılması.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Bu sessizliğin ardında kanatlarının büyüklüğü ve tüylerinin yapısı vardır."
+        },
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Avına yaklaşırken çıkardığı ses, birçok kuşunkinden çok daha azdır."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Baykuşun yumuşak ve aralıklı tüyleri, hava akımlarının dağılmasına yardımcı olarak sesi azaltır."
+        },
+        {
+          "component": "T.O.5.19/a",
+          "evidence": "Kanatlarının önündeki tüyler tarak dişleri gibi sıralanır."
+        },
+        {
+          "component": "T.O.5.20/a",
+          "evidence": "Baykuşun geniş kanatları, yavaş uçarken daha az kanat çırpmasını sağlar."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "Arka taraftakiler ise yumuşak, esnek ve aralıklıdır."
+        }
+      ],
+      "limits": "Tam sessizlik genellenmez. Tarak benzetmesi bağlama bağlıdır. Konuyu bölen türbülans tanımı çıkarıldı; hava hareketi ve ses bağı korundu.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/a–b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 100,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "science-reading-2026-10-16-tardigrade",
+    "title": "Yosunun İçindeki Küçük Yolcu",
+    "text": "Bir kayanın üstündeki yosun parçası, dışarıdan bakınca yalnızca yeşil bir örtü gibi görünür. Oysa içinde gözümüzle kolayca seçemediğimiz canlılar yaşayabilir. Su ayısı da bunlardan biridir. Tardigrad adıyla da bilinen bu küçük canlının pençeli dört çift bacağı vardır. Boyu bir milimetreden küçük olanlar da bulunur.\n\nSu ayıları nemli yosunlarda ve dökülmüş yaprakların arasında yaşayabilir. Hareketli kalabilmeleri için bedenlerinin çevresinde ince bir su tabakası bulunması gerekir. Ortam kuruduğunda bazıları kriptobiyoz adı verilen bir duruma geçer. Yaşamsal faaliyetleri neredeyse duracak kadar yavaşlar; canlı, hareket etmeden bekler.\n\nKurumuş yosuna su eklendiğinde bu bekleyiş sona erebilir. Koşullar uygun hâle gelince su ayıları yeniden hareketlenir. Yosundan alınan bir örneği mikroskopla inceleyen biri, az önce kıpırtısız duran bu küçük canlıların bacaklarını oynatıp yürümeye başladığını görebilir.",
+    "source": "TÜBİTAK Bilim Genç · Su Ayısını Gözlemleyelim · https://bilimgenc.tubitak.gov.tr/makale/su-ayisini-gozlemleyelim",
+    "author": "Kaynağa dayalı editoryal uyarlama",
+    "grade": 5,
+    "genre": "information",
+    "subtype": "Makale",
+    "tags": "su ayısı, tardigrad, yosun, mikroskop, kriptobiyoz, küçük canlılar",
+    "createdAt": "2026-10-16T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynak bilgilerine dayalı özgün kısa anlatım; doğrudan alıntı değildir. Kaynak yazarı Dr. Sevda Seçer Esmer.",
+      "sourceTitle": "Su Ayısını Gözlemleyelim",
+      "sourcePublisher": "TÜBİTAK Bilim Genç",
+      "sourceUrl": "https://bilimgenc.tubitak.gov.tr/makale/su-ayisini-gozlemleyelim",
+      "sourceDate": "2021-12-24",
+      "sourceInspection": "16 Ekim 2026: makale gövdesi, yazar, tarih ve gözlem açıklaması doğrudan incelendi.",
+      "vocabulary": [
+        "yosun",
+        "pençe",
+        "nemli",
+        "faaliyet",
+        "kriptobiyoz",
+        "mikroskop"
+      ],
+      "structure": "Canlı ve yaşam alanı; kuruma sırasında korunma; suyla yeniden hareketlenmenin gözlenmesi. Mikroskobun tanımıyla ayrı konu açılmaz.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/a",
+          "evidence": "Su ayıları nemli yosunlarda ve dökülmüş yaprakların arasında yaşayabilir."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Ortam kuruduğunda bazıları kriptobiyoz adı verilen bir duruma geçer."
+        },
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Yaşamsal faaliyetleri neredeyse duracak kadar yavaşlar; canlı, hareket etmeden bekler."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Hareketli kalabilmeleri için bedenlerinin çevresinde ince bir su tabakası bulunması gerekir."
+        },
+        {
+          "component": "T.O.5.20/a",
+          "evidence": "Tardigrad adıyla da bilinen bu küçük canlının pençeli dört çift bacağı vardır."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "Yaşamsal faaliyetleri neredeyse duracak kadar yavaşlar; canlı, hareket etmeden bekler."
+        }
+      ],
+      "limits": "Uzayda sürekli yaşayabildikleri veya her koşulda dayanabildikleri söylenmedi. Kriptobiyoz uyku ya da ölüm diye adlandırılmadı. Kuru örneğe su eklemek her bireyin kesin canlanacağı anlamına gelmez. Deney yaptırılmaz.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/a–b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 118,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "science-reading-2026-10-16-cloud-forest",
+    "title": "Yapraklara Gelen Su",
+    "text": "Bir ağacın suyu köklerinden aldığını biliriz. Su, gövdeden geçip dallara ve yapraklara doğru ilerler. Ancak sisli ormanlarda yaşayan kimi ağaçlarda bu yolculuk ters yönde de gerçekleşir: Ağaç, yapraklarından da su alır.\n\nDağların yüksek kesimlerindeki bulut ormanlarında hava çoğu zaman nemlidir. Buna rağmen toprak kuru kalabilir. Kökler yeterince su bulamazken yaprakların yüzeyi sisle ıslanır. Kosta Rika'daki Monteverde Bulut Ormanı'nda da ağaçlar, bu suyu yapraklarından alarak ihtiyaçlarının bir bölümünü karşılar.\n\nAraştırmacılar, suyun ağaç içinde hangi yönde ilerlediğini görmek için dallara küçük algılayıcılar yerleştirdi. Yapraklar ıslakken yaptıkları ölçümler, suyun önce dallara, ardından gövdeye geçtiğini gösterdi. Köklerden başlayan alışılmış yolun tersine, bu kez su yukarıdan aşağıya ilerliyordu. Üstelik yapraklardan alınan su miktarı her ağaçta aynı değildi.",
+    "source": "TÜBİTAK Bilim Genç · Ağaçlar Yapraklarıyla da Su İçebiliyor · https://bilimgenc.tubitak.gov.tr/makale/agaclar-yapraklariyla-da-su-icebiliyor",
+    "author": "Kaynağa dayalı editoryal uyarlama",
+    "grade": 5,
+    "genre": "information",
+    "subtype": "Makale",
+    "tags": "bulut ormanı, sis, yaprak, su, algılayıcı, araştırma",
+    "createdAt": "2026-10-16T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynak bilgilerine dayalı özgün kısa anlatım; doğrudan alıntı değildir. Kaynak yazarı Dr. Özlem Kılıç Ekici.",
+      "sourceTitle": "Ağaçlar Yapraklarıyla da Su İçebiliyor",
+      "sourcePublisher": "TÜBİTAK Bilim Genç",
+      "sourceUrl": "https://bilimgenc.tubitak.gov.tr/makale/agaclar-yapraklariyla-da-su-icebiliyor",
+      "sourceDate": "2017-08-29",
+      "sourceInspection": "16 Ekim 2026: makale gövdesi, yazar, tarih ve algılayıcıyla ölçüm bölümü doğrudan incelendi.",
+      "vocabulary": [
+        "gövde",
+        "sis",
+        "nemli",
+        "yüzey",
+        "algılayıcı",
+        "ölçüm"
+      ],
+      "structure": "Suyun iki yöndeki hareketi; sisli ortamda su ihtiyacı; ölçümlerin gösterdiği hareket yolu. Algılayıcı tanımıyla akış kesilmez.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/a",
+          "evidence": "Dağların yüksek kesimlerindeki bulut ormanlarında hava çoğu zaman nemlidir."
+        },
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Yapraklar ıslakken yaptıkları ölçümler, suyun önce dallara, ardından gövdeye geçtiğini gösterdi."
+        },
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Köklerden başlayan alışılmış yolun tersine, bu kez su yukarıdan aşağıya ilerliyordu."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Kökler yeterince su bulamazken yaprakların yüzeyi sisle ıslanır."
+        },
+        {
+          "component": "T.O.5.18/a",
+          "evidence": "Kosta Rika'daki Monteverde Bulut Ormanı'nda da ağaçlar, bu suyu yapraklarından alarak ihtiyaçlarının bir bölümünü karşılar."
+        },
+        {
+          "component": "T.O.5.20/a",
+          "evidence": "Araştırmacılar, suyun ağaç içinde hangi yönde ilerlediğini görmek için dallara küçük algılayıcılar yerleştirdi."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "Üstelik yapraklardan alınan su miktarı her ağaçta aynı değildi."
+        }
+      ],
+      "limits": "Bütün ağaçların suyu yalnız yapraklardan aldığı genellenmedi; köklerin işlevi korunur. Verilmeyen sayısal sonuç ve ölçüm tablosu sorulmaz. Kaynağın eski tür sayıları aktarılmadı.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/a–b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 112,
+      "teacherApproved": false
+    }
+  },
+  {
+    "id": "science-reading-2026-10-16-colour",
+    "title": "Derideki Renk Keseleri",
+    "text": "Bir mürekkep balığının derisindeki renkler çok kısa sürede değişebilir. Bu değişim sırasında derinin içinde neler olduğunu gözümüzle göremeyiz. Oysa görünen rengin değişmesinde, derideki küçük renk keseleri ile onları çevreleyen kaslar birlikte çalışır.\n\nMürekkep balığının derisindeki özel hücrelerde, pigment adı verilen renk verici maddeler bulunur. Bu maddeler keselerin içindedir. Keselerin çevresini saran ince kas lifleri kasıldığında, keselerin büyüklüğü ve biçimi değişir. Deride görülen renklerin hızla değişmesi de bu hareketle bağlantılıdır.\n\nAncak renk değiştiren bütün canlılarda aynı işleyiş görülmez. Bazı canlılarda renk maddeleri hücrelerin içinde yer değiştirir; bazılarında ışığın yansıtılma biçimi etkili olur. Mürekkep balığındaysa keselerin çevresindeki kaslar, renk değişiminde görev alır. Dışarıdan yalnız bir renk değişikliği gördüğümüz anda, derinin içindeki bu küçük yapılar hareket etmektedir.",
+    "source": "TÜBİTAK Bilim Genç · Bazı Canlılar Nasıl Renk Değiştirebiliyor? · https://bilimgenc.tubitak.gov.tr/makale/bazi-canlilar-nasil-renk-degistirebiliyor",
+    "author": "Kaynağa dayalı editoryal uyarlama",
+    "grade": 5,
+    "genre": "information",
+    "subtype": "Makale",
+    "tags": "mürekkep balığı, renk, pigment, hücre, kas, deniz canlıları",
+    "createdAt": "2026-10-16T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynak bilgilerine dayalı özgün kısa anlatım; doğrudan alıntı değildir. Kaynak yazarı Dr. Tuba Sarıgül. Kaynaktaki örnek canlı mürekkep balığı olarak korundu.",
+      "sourceTitle": "Bazı Canlılar Nasıl Renk Değiştirebiliyor?",
+      "sourcePublisher": "TÜBİTAK Bilim Genç",
+      "sourceUrl": "https://bilimgenc.tubitak.gov.tr/makale/bazi-canlilar-nasil-renk-degistirebiliyor",
+      "sourceDate": "2015-12-11",
+      "sourceInspection": "16 Ekim 2026: makale gövdesi, yazar, tarih ve mürekkep balığında kas–pigment kesesi açıklaması doğrudan incelendi.",
+      "vocabulary": [
+        "hücre",
+        "pigment",
+        "kese",
+        "lif",
+        "yansıtılmak",
+        "işleyiş"
+      ],
+      "structure": "Derideki renk değişimi; pigment keseleri ve kas hareketi; diğer mekanizmalarla kısa karşılaştırma ve keselerin hareketine dönüş.",
+      "candidates": [
+        {
+          "component": "T.O.5.6/b",
+          "evidence": "Mürekkep balığının derisindeki özel hücrelerde, pigment adı verilen renk verici maddeler bulunur."
+        },
+        {
+          "component": "T.O.5.10/a",
+          "evidence": "Bazı canlılarda renk maddeleri hücrelerin içinde yer değiştirir; bazılarında ışığın yansıtılma biçimi etkili olur."
+        },
+        {
+          "component": "T.O.5.14/b",
+          "evidence": "Keselerin çevresini saran ince kas lifleri kasıldığında, keselerin büyüklüğü ve biçimi değişir."
+        },
+        {
+          "component": "T.O.5.20/a",
+          "evidence": "Mürekkep balığının derisindeki özel hücrelerde, pigment adı verilen renk verici maddeler bulunur."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "Bu maddeler keselerin içindedir."
+        }
+      ],
+      "limits": "Bütün renk değiştirme mekanizmaları kasılmaya bağlanmadı. Pigment tanımı açık bilgidir, bağımsız anlam tahmini diye etiketlenmez. Metin dışındaki renk türleri ve hücre adları istenmez.",
+      "readiness": "T.O.5.1, T.O.5.3, T.O.5.4, T.O.5.5, T.O.5.6 ve T.O.5.20/a–b için hazır soru kayıtları güncel metinle incelendi. Uygun sorular menüde açılır; desteklenmeyen veya ek materyal gereken kurgular ayrıdır. Öğretmen kontrolü bekler.",
+      "wordCount": 114,
+      "teacherApproved": false
+    }
+  }
+]

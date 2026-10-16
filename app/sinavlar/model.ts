@@ -6,6 +6,7 @@ import { validQuestionImage } from "./question-layout";
 import { crossword, puzzleError } from "./question-puzzle";
 import { paperTaskEligible, archivedPaperTaskEligible, taskBindings } from "./question-task-adaptation";
 import type {GenerationReview} from './reading-generation-pipeline';
+import {compatibleReadingStimuli,selectCompatibleReadingQuestions} from './reading-stimulus-compatibility';
 export type SharedPassage = {
   image?: QuestionImage;
   imagePosition?: "side" | "above";
@@ -31,6 +32,7 @@ export type Question = {
   pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
   generationReview?: GenerationReview;
   generationModel?: string;
+  readingTaskPacket?: {candidateId:string;version:string;sourceText:string};
   characterEffect?: {record:import('./reading-evidence-records').CharacterEffectEvidence;forms:import('./character-effect-questions').CharacterEffectForms;mode:import('./character-effect-questions').CharacterEffectQuestionMode;sourceText:string;relationChecked:boolean};
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
@@ -87,6 +89,7 @@ export function candidates(pool: Question[], s: Scenario, outcome: string) {
 }
 export function examErrors(questions: Question[], s: Scenario, context: 'creation' | 'archive' = 'creation') {
   const errors = scenarioErrors(s);
+  if(context==='creation'&&questions.some((q,i)=>questions.slice(i+1).some(other=>!compatibleReadingStimuli(q,other))))errors.push('Tahmin sorusunun devamını açığa çıkaran başka bir soru seçilmiş. Aynı metin için yalnız aynı durak noktasındaki tahmin sorularını birlikte kullanın.');
   for (const r of s.requirements) if (questions.filter(q => q.outcome === r.outcome).length !== r.count) errors.push(`${r.outcome}: ${r.count} soru gerekli.`);
   if (new Set(questions.map(q => q.id)).size !== questions.length) errors.push('Aynı soru tekrar seçilmiş.');
   for (const q of questions) {
@@ -99,7 +102,7 @@ export function examErrors(questions: Question[], s: Scenario, context: 'creatio
   return [...new Set(errors)];
 }
 export function selectQuestions(pool: Question[], s: Scenario) {
-  return s.requirements.flatMap(r => candidates(pool,s,r.outcome).slice(0,r.count)).map(q => ({...q}));
+  return selectCompatibleReadingQuestions(pool.filter(q=>candidates([q],s,q.outcome).length>0),s.requirements);
 }
 export function parseRequirements(text: string): Requirement[] {
   return text.split('\n').filter(line => line.trim()).map(line => {

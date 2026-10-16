@@ -1,0 +1,20 @@
+import {officialGradeFiveOutcomes} from './meb-2026-official-catalog';
+import {readingMenuComponentState,readingMenuOutcomeLabel,type ReadingQuestionMenuOption} from './reading-question-menu';
+
+const styles={ready:'border-emerald-300 bg-emerald-50 text-emerald-950',unsupported:'border-red-300 bg-red-50 text-red-950','needs-material':'border-amber-300 bg-amber-50 text-amber-950',pending:'border-slate-300 bg-slate-50 text-slate-800'};
+export default function ReadingQuestionMenu({options,outcome,component,taskId,disabled,onOutcome,onComponent,onTask}:{options:ReadingQuestionMenuOption[];outcome:string;component:string;taskId:string;disabled:boolean;onOutcome:(code:string)=>void;onComponent:(id:string)=>void;onTask:(id:string)=>void}){
+ const outcomes=[...new Set(options.map(o=>o.skill.outcomeCode))];
+ const rows=options.filter(o=>o.skill.outcomeCode===outcome);
+ const components=[...new Set(rows.flatMap(o=>o.components))];
+ const tasks=rows.filter(o=>o.components.includes(component));
+ const active=tasks.find(o=>o.task.template.id===taskId);
+ return <div className="space-y-3">
+  <label className="block">Çıktı<select className="mt-1 w-full rounded-xl border bg-white p-2" disabled={disabled} value={outcome} onChange={e=>onOutcome(e.target.value)}><option value="">Çıktı seç…</option>{outcomes.map(code=><option key={code} value={code}>{code} · {readingMenuOutcomeLabel(options.filter(o=>o.skill.outcomeCode===code))} · {officialGradeFiveOutcomes.find(o=>o.code===code)?.title||options.find(o=>o.skill.outcomeCode===code)?.skill.name}</option>)}</select></label>
+  <p className="text-xs text-slate-600">İncelemeler tamamlanana kadar bütün çıktılar gösterilir. Hazır soru bulunmaması, metnin o çıktıya uygun olmadığı anlamına gelmez.</p>
+  <p className="text-xs text-slate-600">Yeşil: hazır soru · Kırmızı: şu anda soru hazırlanamaz · Sarı: ek materyal gerekli · Gri: inceleme bekliyor. Renkler seçilen metnin güncel durumunu gösterir.</p>
+  {!!components.length&&<div role="radiogroup" aria-label="Alt bileşen" className="space-y-2"><p className="font-semibold">Alt bileşen</p>{components.map(id=>{const group=readingMenuComponentState(rows.filter(o=>o.components.includes(id)));return <button type="button" role="radio" data-menu-status={group.tone==="green"?"ready":group.tone==="red"?"unsupported":"pending"} aria-checked={component===id} key={id} disabled={disabled} onClick={()=>onComponent(id)} className={`reading-question-status block w-full rounded-xl border p-3 text-left text-sm disabled:opacity-50 ${group.tone==='green'?styles.ready:group.tone==='red'?styles.unsupported:styles.pending} ${component===id?'ring-2 ring-blue-600 ring-offset-1':''}`}><span className="block font-semibold">{id} · {officialGradeFiveOutcomes.flatMap(o=>o.processComponents).find(c=>c.id===id)?.text||rows.find(o=>o.components.includes(id))?.skill.name}</span><span className="mt-1 block text-xs">{group.label}</span></button>;})}</div>}
+  {!!tasks.length&&<div role="radiogroup" aria-label="Kurgu" className="space-y-2"><p className="font-semibold">Kurgular · {tasks.length}</p>{tasks.map(option=><button type="button" role="radio" data-menu-status={option.status} aria-checked={taskId===option.task.template.id} key={option.task.template.id} disabled={disabled} onClick={()=>onTask(option.task.template.id)} className={`reading-question-status block w-full rounded-xl border p-2 text-left text-sm disabled:opacity-50 ${styles[option.status]} ${taskId===option.task.template.id?'ring-2 ring-blue-600 ring-offset-1':''}`}><span className="font-bold">{option.task.template.description}</span><span className="mt-1 block text-xs">{option.status==='ready'?`${option.candidateCount} hazır soru`:option.status==='unsupported'?'Soru hazırlanamaz':option.status==='needs-material'?'Ek materyal gerekli':'İnceleme bekliyor'}</span></button>)}</div>}
+  {active&&<p role="status" className={`rounded-xl border p-3 text-sm ${styles[active.status]}`}>{active.reason}</p>}
+  {!outcome&&<p className="text-sm text-slate-600">Alt bileşenleri ve bütün kurgularını görmek için çıktı seç.</p>}
+ </div>;
+}

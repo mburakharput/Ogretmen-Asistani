@@ -2,6 +2,7 @@ import type { Question, Scenario } from "./model";
 import { resolveQuestionLayout } from "./question-layout";
 import { answerUnits } from "./exam-scoring";
 import { puzzleWord } from "./question-puzzle";
+import {compatibleReadingSelection} from './reading-stimulus-compatibility';
 
 export function questionFormat(question: Question): string {
   const kind = resolveQuestionLayout(question.layout, question.text)?.kind;
@@ -18,7 +19,7 @@ export function randomScenarioQuestions(pool: Question[], scenario: Scenario, ra
   const counts = new Map<string, number>();
   for (const requirement of scenario.requirements) {
     for (let index = 0; index < requirement.count; index++) {
-      const candidates = pool.filter(q => q.outcome === requirement.outcome && !used.has(q.id));
+      const candidates = pool.filter(q => q.outcome === requirement.outcome && !used.has(q.id)&&compatibleReadingSelection(q,selected));
       if (!candidates.length) break;
       const formats = [...new Set(candidates.map(questionFormat))];
       const weights = formats.map(format => 1 / (1 + (counts.get(format) || 0) * 3));

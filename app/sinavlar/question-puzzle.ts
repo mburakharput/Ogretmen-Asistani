@@ -2,7 +2,7 @@ import type { PuzzleEntry } from "./question-layout";
 export type PuzzlePlacement = { index: number; row: number; col: number; vertical: boolean; word: string };
 export type PuzzleGrid = { cells: string[][]; placements: PuzzlePlacement[] };
 export function puzzleWord(value: string): string {
-  return value.normalize("NFC").toLocaleUpperCase("tr-TR").replace(/[\s'-]/g, "");
+  return value.normalize("NFC").toLocaleUpperCase("tr-TR").replace(/Â/g,"A").replace(/Î/g,"İ").replace(/Û/g,"U").replace(/[\s'-]/g, "");
 }
 export function puzzleError(entries: PuzzleEntry[]): string {
   if (!entries.length || entries.length > 10) return "Bulmacaya 1–10 sözcük ekle.";

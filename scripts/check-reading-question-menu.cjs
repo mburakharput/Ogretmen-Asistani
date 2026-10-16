@@ -1,0 +1,50 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
+for(const extension of ['.ts','.tsx'])require.extensions[extension]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}}).outputText,f);
+const {readingQuestionMenu,readingMenuComponentState}=require('../app/sinavlar/reading-question-menu.ts');
+const texts=require('./reviewed-reading-fixtures.cjs')('process');
+const {readingBlueprints}=require('../app/sinavlar/reviewed-reading-catalog.ts');
+const {surfaceMeaningReview}=require('../app/sinavlar/surface-meaning-review.ts');
+for(const t of texts){
+ const rows=readingQuestionMenu(t);
+ assert.ok(readingBlueprints.every(b=>rows.some(o=>o.task.template.id===b.id)),t.title+' bütün kurgu kataloğu');
+ assert.equal(new Set(rows.map(o=>o.task.template.id)).size,rows.length);
+ const surface=rows.filter(o=>o.skill.outcomeCode==='T.O.5.6');assert.equal(surface.length,10);
+ for(const letter of ['a','b'])assert.equal(surface.filter(o=>o.components.includes('T.O.5.6/'+letter)).length,5);
+ for(const r of surface){
+  const stored=surfaceMeaningReview(t).entry.records.find(x=>x.taskId===r.task.template.id);
+  assert.equal(r.candidateCount,stored.drafts.length);
+  assert.equal(r.canPrepare,stored.status==='ready-draft');
+  assert.equal(r.status,stored.status==='ready-draft'?'ready':stored.status);
+ }
+ assert.ok(rows.every(o=>o.reason&&(!o.canPrepare||['ready','pending'].includes(o.status))));
+ assert.ok(rows.filter(o=>o.status==='ready').every(o=>o.candidateCount>0));
+}
+const first=texts[0];
+const fresh={...first,id:'new-personal-text',title:'Yeni metnim',preparationNotes:undefined,text:'Bir çocuk okul kütüphanesine gitti. Masada duran kitabı alıp okumaya başladı. Öğleden sonra arkadaşına okuduklarını anlattı.'};
+const freshMenu=readingQuestionMenu(fresh);
+assert.equal(freshMenu.length,readingQuestionMenu(first).length,'Yeni metinde kurgular kaybolmaz.');
+const freshSurface=freshMenu.filter(o=>o.skill.outcomeCode==='T.O.5.6');
+assert.equal(freshSurface.length,10);assert.ok(freshSurface.every(o=>o.status==='pending'&&!o.canPrepare&&o.candidateCount===0),'Yeni metin hazır veya uygunsuz ilan edilmez.');
+assert.equal(readingMenuComponentState(freshSurface.slice(0,5)).tone,'neutral');
+assert.equal(readingQuestionMenu({...first,text:first.text+' Metin değişti.'}).filter(o=>o.skill.outcomeCode==='T.O.5.6'&&o.status==='ready').length,0);
+const renamed=readingQuestionMenu({...first,title:'Öğretmenin başlığı'});assert.deepEqual(renamed.map(o=>o.status),readingQuestionMenu(first).map(o=>o.status));
+const leaf=readingQuestionMenu(first).filter(o=>o.components.includes('T.O.5.6/b'));
+assert.equal(leaf.length,5);assert.equal(leaf.filter(o=>o.status==='ready').length,1);assert.equal(readingMenuComponentState(leaf).tone,'green');
+const poem=texts.find(t=>t.id==='maarif-local-turkish-v1-S003');
+const poemRows=readingQuestionMenu(poem).filter(o=>o.components.includes('T.O.5.6/b'));assert.equal(poemRows.length,5);assert.ok(poemRows.every(o=>o.status==='unsupported'));assert.equal(readingMenuComponentState(poemRows).tone,'red');
+const knownStrategy=readingQuestionMenu(first).filter(o=>o.skill.outcomeCode==='T.O.5.3');assert.equal(knownStrategy.length,10);assert.ok(knownStrategy.some(o=>o.canPrepare&&o.status==='ready'));assert.ok(knownStrategy.filter(o=>!o.canPrepare).every(o=>['unsupported','needs-material'].includes(o.status)));
+const visual=readingQuestionMenu(first).find(o=>o.task.template.id==='reviewed-reading:T.O.5.6:a:5');assert.equal(visual.status,'needs-material');assert.equal(visual.canPrepare,false);
+assert.ok(freshMenu.every(o=>!o.canPrepare),'Yeni metin için hazır kayıt yoksa üretim kapalıdır.');
+assert.ok(texts.every(t=>readingQuestionMenu(t).every(o=>!o.canPrepare||o.status==='ready')),'Yalnız hazır kayıtlı seçenekler açılır.');
+const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const Menu=require('../app/sinavlar/ReadingQuestionMenu.tsx').default;
+const render=(options,component,taskId)=>renderToStaticMarkup(React.createElement(Menu,{options:options.filter(o=>o.skill.outcomeCode==='T.O.5.6'),outcome:'T.O.5.6',component,taskId,disabled:false,onOutcome:()=>{},onComponent:()=>{},onTask:()=>{}}));
+const leafHtml=render(readingQuestionMenu(first),'T.O.5.6/b','reviewed-reading:T.O.5.6:b:2');
+assert.equal((leafHtml.match(/role="radio"/g)||[]).length,7,'İki alt bileşen ve beş kurgunun tamamı gösterilir.');
+assert.equal((leafHtml.match(/data-menu-status="unsupported"/g)||[]).length,4,'Uygun olmayan dört kurgu gizlenmeden kırmızı gösterilir.');
+assert.ok(leafHtml.includes('Soru hazırlanamaz'));assert.ok(leafHtml.includes('kişiye açıkça bağlanmış görüş'));
+const freshHtml=render(freshMenu,'T.O.5.6/a','reviewed-reading:T.O.5.6:a:1');
+assert.equal((freshHtml.match(/data-menu-status="pending"/g)||[]).length,7);
+assert.ok(!freshHtml.includes('data-menu-status="ready"'));
+assert.ok(freshHtml.includes('henüz incelenmedi'));
+console.log('57 metinde bütün katalog, beşli kurgular, renk durumları; yeni/değişen metin, eksik materyal ve üretim engelleri doğrulandı.');

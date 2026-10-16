@@ -1,4 +1,8 @@
 import patches from "./reading-review-patches.json";
+import scienceTexts from "./science-reading-texts.json";
+import previousScienceTexts from "./science-reading-previous-texts.json";
+import {applyBankFlowReview} from "./bank-flow-review";
+import questionNoteRevisions from "./reading-question-note-revisions.json";
 import type {ReadingText} from "./reading-bank";
 
 const coffeeWords=["etken","yanıt","bireysel","tüketim","alışkanlık","düzenli"];
@@ -11,6 +15,13 @@ function sameValue(a:unknown,b:unknown):boolean {
  return Object.keys(first).length===Object.keys(second).length&&Object.keys(first).every(key=>Object.hasOwn(second,key)&&sameValue(first[key],second[key]));
 }
 function reviewedText(text:ReadingText):ReadingText {
+ const flowReviewed=applyBankFlowReview(text);
+ if(flowReviewed!==text)return flowReviewed;
+ const noteRevision=questionNoteRevisions.find(r=>r.id===text.id&&r.sourceText===text.text&&r.previousReadiness===text.preparationNotes?.readiness);
+ if(noteRevision&&text.preparationNotes)return {...text,preparationNotes:{...text.preparationNotes,readiness:noteRevision.readiness}};
+ const previousScience=previousScienceTexts.find(previous=>previous.id===text.id&&previous.text===text.text);
+ const revisedScience=previousScience&&scienceTexts.find(revised=>revised.id===text.id);
+ if(revisedScience)return {...text,text:revisedScience.text,preparationNotes:revisedScience.preparationNotes,tags:revisedScience.tags};
  const patch=patches.find(p=>p.id===text.id&&p.previousText===text.text);
  if(patch&&text.preparationNotes){
   const reviewed={...text,text:patch.text,preparationNotes:{...text.preparationNotes,...patch.notesPatch}};

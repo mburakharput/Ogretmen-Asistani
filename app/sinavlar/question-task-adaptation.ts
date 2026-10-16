@@ -3,6 +3,7 @@ import { compactReviewedWording } from "./short-question-wording";
 import { reviewQuestion } from "./question-pool-review";
 import { resolveTaskTemplatesForSkill, resolveTaskTemplatesForOutcome, historicalTaskBinding } from "./grade5-question-skill-resolution";
 import { questionTypeCatalog } from "./outcome-skill-catalog";
+import {validProcessReadingPacket,isProcessReadingTask} from './reading-process-questions';
 
 export function taskBindings(q: Question) {
   const available = resolveTaskTemplatesForOutcome(q.outcome);
@@ -10,12 +11,13 @@ export function taskBindings(q: Question) {
 }
 export function paperTaskEligible(q: Question) {
   if(q.grade===5&&q.outcome.startsWith('T.O.5.')&&!q.taskTemplateIds?.some(id=>id.startsWith('reviewed-reading:')))return false;
+  if((q.readingTaskPacket||q.generationModel==='controlled-reading-process')&&q.taskTemplateIds?.some(isProcessReadingTask)&&!validProcessReadingPacket(q))return false;
   return archivedPaperTaskEligible(q);
 }
 // Reading an existing exam is not permission to select its questions in a new exam.
 export function archivedPaperTaskEligible(q: Question) {
   if (!q.taskTemplateIds?.length) return true; // Historical exams and 6–8 records retain their original contract.
-  return taskBindings(q).every(item => item?.template.ordinaryPaperQuestionEligible);
+  return taskBindings(q).every(item => item?.template.ordinaryPaperQuestionEligible||(!!item&&isProcessReadingTask(item.template.id)&&validProcessReadingPacket(q)));
 }
 const graph = "Bir haftada ödünç alınan kitaplar\nHer ■ iki kitabı gösterir.\nÖykü: ■■■■\nŞiir: ■■\nBilim: ■■■";
 const normalize = (s: string) => s.replace(/\s+/g," ").trim();

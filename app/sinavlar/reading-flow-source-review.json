@@ -1,0 +1,118 @@
+{
+  "version": "reading-flow-review-2026-10-16-v1",
+  "blueprintVersion": "reading-review-2026-10-13",
+  "records": [
+    {
+      "id": "maarif-local-text-v1-B002",
+      "previousHash": "ee1c8ea6d659c89e97147c0cbdb55f0635aac84c24ff17fd46ec4cce015015e2",
+      "currentHash": "713f1f56af1b5c6b13d5de67c496680c1be7a0e62110022b7095bce524e42940",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Olay/bilgi ilişkileri korunur; değişen alıntılar yeni gövdeyle karşılaştırılır. Öğretmen onayı değildir."
+    },
+    {
+      "id": "maarif-local-text-v1-B005",
+      "previousHash": "bac4e5e92bddeff0d9e43a39237d5f50ce4db98119b516c904ebe343d1eb0db5",
+      "currentHash": "1153e37dd2a555fe7f02fd42110211c85f0ba1336ef23e6dbb4f54f79716b002",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Metinde artık bulunmayan engel sözcüğü gruplardan çıkarılır; kalan beş sözcükle gruplar kurulur."
+    },
+    {
+      "id": "maarif-local-text-v1-B008",
+      "previousHash": "41132d2e05b6e6f58ab34007d6b8719276af24e493e467397db79c3638ff9a5b",
+      "currentHash": "3504b17a28e350cd830973426f6a3ae010e9b649b600acd44f35a01e582478c6",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Yaşam sırası ve kurum örnekleri yeni cümlelere bağlanır; ilk paragrafta verilmeyen görev bilgisi tahmin ipucu yapılmaz."
+    },
+    {
+      "id": "maarif-local-text-v1-O006",
+      "previousHash": "7aeadd5a6b85159ae6506ada534bab8ba46fd443f614beafe22b18b707b81311",
+      "currentHash": "3b0dd720962aff389b7fdf142fb7bead3c4af7e341f83f196057f2b645baca21",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Pişirmeyi başlatma ve durdurma sözlerine ilişkin iki koşulun yeni anlatımdaki karşılığı ayrı kontrol edilir."
+    },
+    {
+      "id": "maarif-local-text-v1-B013",
+      "previousHash": "62e3c839d05ac2995de27b5ae0fe89a52893df807209c2b72b664b535d9a2a64",
+      "currentHash": "83cf1ada47c4bcabaa7a301c94d8a294c2fadf5f357d212e7e0f47f4f4e1d87f",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Olay/bilgi ilişkileri korunur; değişen alıntılar yeni gövdeyle karşılaştırılır. Öğretmen onayı değildir."
+    },
+    {
+      "id": "maarif-local-text-v1-B014",
+      "previousHash": "3939067b07ebb64b91f4ab1646273a17adc818aa75b6c0e572f34a798958bff8",
+      "currentHash": "985f8d1e0c806f841d31c32814bf3d7f656cf0d58ea5089e95f3704fd11c1a0d",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Olay/bilgi ilişkileri korunur; değişen alıntılar yeni gövdeyle karşılaştırılır. Öğretmen onayı değildir."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O013",
+      "previousHash": "cb375cb6c7f6a8443d3c783904bfd75d4d7666f04d6147baa94b27c2cd729c35",
+      "currentHash": "f4444642eb7427e79fbe5d9e6052534f5e75fcb67c87b08b60e7e3b3398cd8c0",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Olay/bilgi ilişkileri korunur; değişen alıntılar yeni gövdeyle karşılaştırılır. Öğretmen onayı değildir."
+    },
+    {
+      "id": "maarif-local-turkish-v1-O015",
+      "previousHash": "6048001848bb7f013fcded7b502cae4fbee86fefbae9ef520713f1da27c442d1",
+      "currentHash": "379403b7c5bf9df96b15ba9b97d86ef27a6583e93703e2a75f83393080edfaf9",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Olay/bilgi ilişkileri korunur; değişen alıntılar yeni gövdeyle karşılaştırılır. Öğretmen onayı değildir."
+    },
+    {
+      "id": "maarif-local-literature-v2-N002",
+      "previousHash": "3017e5e46da202e1cab7b12737e5dbdfb19af4b54e888bb02c8db2c60224b957",
+      "currentHash": "38dfc4600517577a73a095b1a553a822387c54a67ac35e191dc486cd0faf3680",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Olay/bilgi ilişkileri korunur; değişen alıntılar yeni gövdeyle karşılaştırılır. Öğretmen onayı değildir."
+    },
+    {
+      "id": "turkish-myth-uygur-tree-v1",
+      "previousHash": "19590b1bd8c7d944d8de10f2ac21201b76af406f89739d279be3cf378d9ea4cb",
+      "currentHash": "8cef73178068e7490a54759377b7f42176c305090db46f2434c1639d0dbebb01",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Hükümdar anlamını açıklayan ipucu kaldırılmıştır. Anlam tahmini kapatılır; anlamı verilen sözcük bulma korunur."
+    },
+    {
+      "id": "science-reading-2026-10-16-owl",
+      "previousHash": null,
+      "currentHash": "98000d05fcf43d34fbc703c66302ac91a83cb4c9d358e1eb92f9e7f1d52d6224",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Yeni kaynak: amaç/strateji, başlık ve kısa bölümden tahmin, gerçek anlam ipuçları, yüzey anlam ve söz varlığı kurguları ayrı incelendi. Dış bilgi veya görsel gerektiren görevler hazır sayılmaz."
+    },
+    {
+      "id": "science-reading-2026-10-16-tardigrade",
+      "previousHash": null,
+      "currentHash": "7e193c690d0130c1add81299f8b97fab21bf66d2e42f75f2ff0771532098e6f3",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Yeni kaynak: amaç/strateji, başlık ve kısa bölümden tahmin, gerçek anlam ipuçları, yüzey anlam ve söz varlığı kurguları ayrı incelendi. Dış bilgi veya görsel gerektiren görevler hazır sayılmaz."
+    },
+    {
+      "id": "science-reading-2026-10-16-cloud-forest",
+      "previousHash": null,
+      "currentHash": "2a79c05718bfefc650bd0170a12c0b75437e80cdd9bd944cac9794be3c8e7ccf",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Yeni kaynak: amaç/strateji, başlık ve kısa bölümden tahmin, gerçek anlam ipuçları, yüzey anlam ve söz varlığı kurguları ayrı incelendi. Dış bilgi veya görsel gerektiren görevler hazır sayılmaz."
+    },
+    {
+      "id": "science-reading-2026-10-16-colour",
+      "previousHash": null,
+      "currentHash": "a40dce1c2835b47754e67446982aa48bf3d6a7ad5ede99a6d687642f2be2f451",
+      "grade": 5,
+      "decision": "content-reviewed-draft",
+      "note": "Yeni kaynak: amaç/strateji, başlık ve kısa bölümden tahmin, gerçek anlam ipuçları, yüzey anlam ve söz varlığı kurguları ayrı incelendi. Dış bilgi veya görsel gerektiren görevler hazır sayılmaz."
+    }
+  ]
+}

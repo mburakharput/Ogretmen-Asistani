@@ -8,10 +8,9 @@ import AccountSaveStatus from "./AccountSaveStatus";
 import ReadingTextDetails from "./ReadingTextDetails";
 import TextSkillQuestionGenerator from "./TextSkillQuestionGenerator";
 import RegionalLegendQuestions from "./RegionalLegendQuestions";
-import LocalAiNotice,{useLocalAiAvailable} from "./LocalAiNotice";
 import {EditScope,requestEditExit,useBrowserExitWarning} from "./edit-exit-guard";
 export default function ReadingQuestionPage({textId}:{textId:string}){
- const account=useAccountExamStore(),profile=useAccountProfile(),localAi=useLocalAiAvailable();
+ const account=useAccountExamStore(),profile=useAccountProfile();
  const [busy,setBusy]=useState(false);
  useBrowserExitWarning();
  const passage=account.store.passages?.find(p=>p.id===textId),year=profile.academicYear||school.academicYear;
@@ -21,9 +20,9 @@ export default function ReadingQuestionPage({textId}:{textId:string}){
   <AccountSaveStatus {...account}/>
   {!account.ready?<p>Kayıtlı metin açılıyor…</p>:!passage?<p role="alert">Bu metin havuzda bulunamadı. Metin havuzundan yeniden seç.</p>:<>
    <div className="grid items-start gap-5 lg:grid-cols-2"><section data-reading-genre={passage.genre} className="reading-theme rounded-2xl border bg-white p-5"><h2 className="reading-card-title text-xl font-bold">{passage.title}</h2><p className="mt-1 text-sm text-slate-600">{passage.grade}. sınıf · {passage.subtype}</p><div className="my-5 max-h-[32rem] overflow-y-auto whitespace-pre-wrap text-base leading-8">{passage.text}</div><ReadingTextDetails text={passage}/></section>
-   <TextSkillQuestionGenerator key={passage.id+passage.text} bankMode passage={passage} year={year} store={account.store} disabled={account.locked||!account.ready} localAi={localAi} onPersist={account.persist} onBusyChange={setBusy}/></div>
+   <TextSkillQuestionGenerator key={passage.id+passage.text} bankMode passage={passage} year={year} store={account.store} disabled={account.locked||!account.ready} onPersist={account.persist} onBusyChange={setBusy}/></div>
    <RegionalLegendQuestions passage={passage} store={account.store} year={year} disabled={account.locked||busy||!account.ready} onPersist={account.persist}/>
-   {!localAi&&<LocalAiNotice feature="Metinden soru hazırlama" local={localAi}/>}
+
   </>}
  </main></EditScope>;
 }

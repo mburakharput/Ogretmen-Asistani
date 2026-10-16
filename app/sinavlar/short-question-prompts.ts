@@ -1,4 +1,5 @@
 export function shortQuestionPrompt(text:string,kind="standard"):string {
+ if(kind==='definition-words'&&/sözlükteki biçim|metindeki veya sözlükteki/iu.test(text))return text;
  if(kind==="word-meanings"&&/anlamlarını\s+yazınız\s*[.:]?\s*$/iu.test(text)&&!/cümle.*kullan|örnek.*ver|neden/iu.test(text))return "Metne göre sözcüklerin anlamlarını yazınız.";
  if(kind==="definition-words"&&/anlam|açıklama/iu.test(text)&&/sözcük|kelime/iu.test(text)&&!/cümle|neden|örnek|açıklayınız|karşılaştır|işaretle/iu.test(text))return /metin/iu.test(text)?"Anlamlarına uygun sözcükleri metinden bulup yazınız.":"Anlamlarına uygun sözcükleri yazınız.";
  return text.replace("Metnin konusunu temsil eden üç anahtar sözcük veya söz grubu yazınız. Bunlardan birinin neden anahtar olduğunu açıklayınız.","Metnin üç anahtar sözcüğünü veya söz grubunu yazınız. Birini neden seçtiğinizi açıklayınız.")

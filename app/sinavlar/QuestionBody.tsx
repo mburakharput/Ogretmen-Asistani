@@ -81,7 +81,7 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
       </div>)}
     </div> : kind === "word-meanings" || kind === "definition-words" ? <div className="draft-word-answers">
       {entries.map((entry,i) => <div className="draft-word-item" key={i}>
-        <p className="draft-text"><strong>{entry.replace(/[:：]\s*$/u, "")}:</strong></p>
+        <p className="draft-text"><strong>{i+1}. {entry.replace(/[:：]\s*$/u, "")}:</strong></p>
         {!printAnswers && <Lines count={Math.max(1,each(i))} blank={blank} />}
       </div>)}
     </div> : !printAnswers ? <Lines count={lines} blank={blank} /> : null}

@@ -8,10 +8,11 @@ import type {ReadingText} from './reading-bank';
 import {formatReadingExampleBasedPilotExample,isReadingExampleBasedPilotTask,readingExampleBasedPilotExample} from './reading-example-pilot';
 import {timeBehaviorTaskId,timeBehaviorGuidance} from './time-behavior-guidance';
 import {formatTeacherExampleForModel,readingTeacherExample} from './reading-teacher-examples';
+import {isSurfaceMeaningTask,surfaceMeaningQuestion} from './surface-meaning-review';
 
 export const reviewChecks=['targetBehavior','textGrounding','answerConsistency','rubricAlignment','simpleWording'] as const;
 export type GenerationReview={version:string;status:'automated-checks-passed'|'structural-checks-passed';checks:Partial<Record<typeof reviewChecks[number],boolean>>;reason:string;evidence:string[]};
-export type ReviewedSkillResult=SkillResult & {modelUsed?:string;layout?:QuestionLayout;generationReview?:GenerationReview};
+export type ReviewedSkillResult=SkillResult & {modelUsed?:string;maxPoints?:number;layout?:QuestionLayout;generationReview?:GenerationReview;readingTaskPacket?:{candidateId:string;version:string;sourceText:string};readingStimulus?:{id:string;text:string}};
 export type ModelRequestOptions={schema:Record<string,unknown>;maxTokens:number;stage?:'plan'|'generation'|'repair'|'review'};
 type JsonModel=(prompt:string,options?:ModelRequestOptions)=>Promise<unknown>;
 const normalized=(text:string)=>text.replace(/\s+/g,' ').trim();
@@ -46,7 +47,7 @@ export function validateTimeBehaviorPlan(raw:unknown,passage:ReadingText){
 function compactRules(text:string,letter:string){
  return text.split(/\n\s*\n/).filter(p=>!/^##|^Kurgu çeşitliliği|^Son inceleme|^Araştırma|^Bu .*inceleme/.test(p.trim())).filter(p=>{const m=p.trim().match(/^([abcç])(?:['’]| için| aday)/);return !m||m[1]===letter;}).join('\n');
 }
-export async function generateReviewedReadingQuestion(args:{passage:ReadingText;skillId:string;taskId:string;questionType:string;model:JsonModel;questionVariationId?:QuestionVariationId;detailedReview?:boolean;experimentalTimeBehaviorPilot?:boolean;experimentalTeacherExamplePack?:boolean}):Promise<ReviewedSkillResult>{
+export async function generateReviewedReadingQuestion(args:{passage:ReadingText;skillId:string;taskId:string;questionType:string;model:JsonModel;questionVariationId?:QuestionVariationId;surfaceCandidateId?:string;detailedReview?:boolean;experimentalTimeBehaviorPilot?:boolean;experimentalTeacherExamplePack?:boolean}):Promise<ReviewedSkillResult>{
  const {passage,skillId,taskId,questionType,model}=args,blueprint=readingBlueprint(taskId);
  const pilotExample=readingExampleBasedPilotExample(taskId);
  const timeTask=taskId===timeBehaviorTaskId;
@@ -55,6 +56,7 @@ export async function generateReviewedReadingQuestion(args:{passage:ReadingText;
  const planTeaching=teacherRecord?JSON.stringify({target:teacherRecord.target,positive:{passageText:teacherRecord.positive.passageText,relation:teacherRecord.positive.answer},negative:teacherRecord.negative}):'';
  if(pilotExample&&questionType!=='short-open')throw Error('Örnek temelli pilot yalnız klasik kısa cevaplı soru üretir.');
  if(!blueprint||skillId!=='reviewed-reading-skill:'+blueprint.componentId)throw Error('Güncel alt bileşen ve kurgu eşleşmesi geçersiz.');
+ if(isSurfaceMeaningTask(taskId))return surfaceMeaningQuestion(passage,taskId,questionType,args.questionVariationId||'standard',args.surfaceCandidateId);
  const unsupported=(reason:string):ReviewedSkillResult=>({skillId,taskTemplateId:taskId,supported:false,reason,questionType:'',prompt:'',answer:'',criteria:[],evidence:''});
  // The revised prompt still misclassifies chronology as a causal time condition.
  // Keep ordinary generation off; only an explicitly scoped local evaluation may bypass this gate.

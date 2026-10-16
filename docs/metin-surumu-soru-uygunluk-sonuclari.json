@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-16",
+  "reviewedTexts": 14,
+  "totalQuestions": 678,
+  "texts": [
+    {
+      "id": "maarif-local-text-v1-B002",
+      "title": "Keçilerin Geniş Görüşü",
+      "questions": 48
+    },
+    {
+      "id": "maarif-local-text-v1-O006",
+      "title": "Sihirli Tencere",
+      "questions": 51
+    },
+    {
+      "id": "maarif-local-text-v1-B005",
+      "title": "Gagalar ve Beslenme",
+      "questions": 44
+    },
+    {
+      "id": "maarif-local-text-v1-B008",
+      "title": "Cahit Arf’ın Bilim Yolculuğu",
+      "questions": 51
+    },
+    {
+      "id": "maarif-local-turkish-v1-O013",
+      "title": "Boğaç Han’ın Adı",
+      "questions": 41
+    },
+    {
+      "id": "maarif-local-turkish-v1-O015",
+      "title": "Tuz Kadar Sevgi",
+      "questions": 47
+    },
+    {
+      "id": "maarif-local-literature-v2-N002",
+      "title": "Ayakkabıcı ile Küçük Yardımcılar",
+      "questions": 55
+    },
+    {
+      "id": "maarif-local-text-v1-B013",
+      "title": "Kıyıdaki Kalenin Geçmişi",
+      "questions": 50
+    },
+    {
+      "id": "maarif-local-text-v1-B014",
+      "title": "Göksu Deltasında Yaşam",
+      "questions": 46
+    },
+    {
+      "id": "turkish-myth-uygur-tree-v1",
+      "title": "Işığın Geldiği Ağaç",
+      "questions": 45
+    },
+    {
+      "id": "science-reading-2026-10-16-owl",
+      "title": "Gece Uçan Sessiz Kanatlar",
+      "questions": 47
+    },
+    {
+      "id": "science-reading-2026-10-16-tardigrade",
+      "title": "Yosunun İçindeki Küçük Yolcu",
+      "questions": 51
+    },
+    {
+      "id": "science-reading-2026-10-16-cloud-forest",
+      "title": "Yapraklara Gelen Su",
+      "questions": 53
+    },
+    {
+      "id": "science-reading-2026-10-16-colour",
+      "title": "Derideki Renk Keseleri",
+      "questions": 49
+    }
+  ]
+}

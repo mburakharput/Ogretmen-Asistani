@@ -1,0 +1,25 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+const texts=require('./reviewed-reading-fixtures.cjs')('process');
+const {recordedReadingSelection,selectionDrafts}=require('../app/sinavlar/recorded-reading-drafts.ts');
+const {questionErrors}=require('../app/sinavlar/model.ts');
+const passage=texts.find(t=>t.id==='maarif-local-text-v1-B003');
+const select=taskId=>recordedReadingSelection({passage,year:'2026–2027',taskId,taskName:'Seçilen kurgu',skillId:'reviewed-reading-skill:'+taskId.split(':')[1]+'/'+taskId.split(':')[2],questionType:'short-open',variationId:'standard'});
+const purpose=select('reviewed-reading:T.O.5.1:a:1'),place=select('reviewed-reading:T.O.5.6:a:1'),condition=select('reviewed-reading:T.O.5.6:a:3');
+for(const [result,count] of [[purpose,2],[place,2],[condition,1]]){assert.equal(result.drafts.length,count);assert.deepEqual(result.issues,[]);for(const d of result.drafts)assert.deepEqual(questionErrors(d.question),[]);}
+const edited={...place.drafts[0],checked:true,touched:true,question:{...place.drafts[0].question,answer:'Kendi düzenlediğim cevap.'}};
+const cache=[...purpose.drafts,edited,...condition.drafts];
+const current=selectionDrafts(place.drafts,cache,[]);
+assert.equal(current.length,2,'Diğer çıktı ve kurguların soruları birikmez.');
+assert.ok(current.every(d=>d.question.taskTemplateIds[0]==='reviewed-reading:T.O.5.6:a:1'));
+assert.equal(current[0].question.answer,'Kendi düzenlediğim cevap.');assert.equal(current[0].checked,true);
+assert.ok(selectionDrafts(condition.drafts,cache,[]).every(d=>d.question.taskTemplateIds[0]==='reviewed-reading:T.O.5.6:a:3'));
+assert.equal(selectionDrafts(select('reviewed-reading:T.O.5.6:a:1').drafts,cache,[])[0],edited,'Kurguya dönünce düzenleme ve seçim korunur.');
+assert.equal(select('reviewed-reading:T.O.5.6:a:2').drafts.length,0,'Uygun olmayan kurguda önceki sorular gösterilmez.');
+const stored={...place.drafts[1].question,id:'previously-saved',approved:false};
+const reused=selectionDrafts(place.drafts,[],[stored]);assert.equal(reused[1].question.id,'previously-saved','Kayıtlı soru tekrar kaydedilecek yeni bir soru gibi sunulmaz.');
+const outdated={...stored,answer:'Önceki sürümdeki cevap.',generationReview:{...stored.generationReview,version:'old-review'}};
+assert.notEqual(selectionDrafts(place.drafts,[],[outdated])[1].question.id,'previously-saved','Eski incelemenin cevap anahtarı yeni sorunun yerine geçirilmez.');
+assert.equal(place.drafts.length,2);assert.equal(cache.length,4,'Önizleme kaynakları veya saklanan düzenlemeleri silmez.');
+assert.deepEqual(select('reviewed-reading:T.O.5.6:a:1').drafts.map(d=>d.question.id),place.drafts.map(d=>d.question.id),'Seçim değişiminde soru kimlikleri sabit kalır.');
+console.log('Otomatik kurgu önizlemesi, çıktı/kurgu ayrımı, düzenlemeleri koruma ve kayıtlı soruyu yeniden kullanma doğrulandı.');

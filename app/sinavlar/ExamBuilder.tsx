@@ -25,6 +25,7 @@ import { scoreExamQuestions } from "./exam-scoring";
 import { writingLast, scenarioOrder } from "./question-order";
 import { randomScenarioQuestions } from "./random-question-selection";
 import { paperTaskEligible } from "./question-task-adaptation";
+import {selectCompatibleReadingQuestions} from './reading-stimulus-compatibility';
 
 type Props = {
   isActive?:boolean;
@@ -67,21 +68,7 @@ export function draftQuestions(
   random: boolean
 ) {
   if (random) return randomScenarioQuestions(pool, scenario);
-  const available = pool;
-  const used = new Set<string>();
-
-  return scenario.requirements.flatMap((requirement) => {
-    const chosen = available
-      .filter(
-        (q) =>
-          q.outcome === requirement.outcome &&
-          !used.has(q.id)
-      )
-      .slice(0, requirement.count);
-
-    chosen.forEach((q) => used.add(q.id));
-    return chosen;
-  });
+  return selectCompatibleReadingQuestions(pool,scenario.requirements);
 }
 
 export function customScenario(
