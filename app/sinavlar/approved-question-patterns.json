@@ -1,0 +1,1215 @@
+{
+  "version": "approved-pattern-migration-2026-10-17",
+  "records": [
+    {
+      "sourceIndex": 0,
+      "targetOutcome": "T.O.5.1",
+      "skillId": "reviewed-reading-skill:T.O.5.1/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.1/b/K01",
+      "decision": "needs-real-process",
+      "reason": "Seçim b olarak daraltıldı; güvenilirlik analizi ve sabit iki gerekçe zorunluluğu kaldırıldı.",
+      "text": "Su tasarrufu konusunda güvenilir bilgi edinmek istiyorsunuz. Önünüzde yazar ve tarih bilgisi bulunan bir çocuk ansiklopedisi, kaynağı belirsiz bir paylaşım ve bir masal kitabı var. Amacınıza uygun materyali seçiniz. İhtiyaç duyarsanız bir yardımcı kaynak da belirtiniz.",
+      "passage": "",
+      "answer": "Bilgi edinme amacına uygun ansiklopedi güçlü seçenektir. Yardımcı kaynak gerçek ihtiyaca bağlıdır; metin özellikleriyle desteklenmiş başka uygun seçim kabul edilir.",
+      "criteria": [
+        "Amaca uygun gerçek seçim",
+        "Analiz edilen ihtiyaçla uyum"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 1,
+      "targetOutcome": "T.O.5.3",
+      "skillId": "reviewed-reading-skill:T.O.5.3/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.3/b/K01",
+      "decision": "needs-real-process",
+      "reason": "Hazır üç aşama yükü kaldırıldı; sadece yöntem adını söyleme gerçek seçim/uygulama sayılmadı.",
+      "text": "Su tasarrufu ile ilgili bir metinden önemli bilgileri öğrenip daha sonra hatırlamak istiyorsunuz. Amacınıza uygun okuma yolunu seçiniz ve kullanınız.",
+      "passage": "",
+      "answer": "Not alarak, işaretleyerek veya amaca uygun başka öğretilmiş yol; seçim ve kullanım izi aranır. Üç okuma basamağının tümü zorunlu değildir.",
+      "criteria": [
+        "Amaca uygun seçim",
+        "Gerçek kullanım izi"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 2,
+      "targetOutcome": "T.O.5.4",
+      "skillId": "reviewed-reading-skill:T.O.5.4/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.4/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Tahmin ile gerekçelendirme ayrıldı; bu örnek b için tutuldu.",
+      "text": "Başlığa göre öyküde neler anlatılıyor olabilir?",
+      "passage": "Henüz okunmamış öykünün başlığı: Kitap Köşesi",
+      "answer": "Başlıkla tutarlı, mümkün içerik tahminleri. Gerçek devamı bilme şartı yok; birden çok tahmin kabul edilir.",
+      "criteria": [
+        "Başlıkla ilişki",
+        "Mantıklı ve çelişkisiz tahmin"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 4,
+      "targetOutcome": "T.O.5.7",
+      "skillId": "reviewed-reading-skill:T.O.5.7/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.7/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Hesaplama yükü ve konu dışı fark işlemi çıkarıldı; yalnız açık görsel veri ilişkisi tutuldu.",
+      "text": "Grafiğe göre hangi kategoride miktar en fazladır?",
+      "passage": "Bir haftada ödünç alınan kitaplar\nHer ■ iki birimi gösterir.\nÖykü       ■■■■\nŞiir          ■■\nBilim       ■■■",
+      "answer": "Öykü. Kaynakta görülen en yüksek miktar ilişkisi doğru belirtilir.",
+      "criteria": [
+        "Görseldeki açık miktar ilişkisini doğru belirleme"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 5,
+      "targetOutcome": "T.O.5.11",
+      "skillId": "reviewed-reading-skill:T.O.5.11/c",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.11/c/K01",
+      "decision": "adapted-draft",
+      "reason": "Ölçüt ve grup adları zaten verilmişti; a veya ç başarısı sayılmadı. Yalnız c gruplandırması korundu.",
+      "text": "Bir metinde şu unsurlar anlatılıyor: cam kavanoz, muz kabuğu, gazete, elma kabuğu. Bu unsurları “geri dönüştürülebilir atık / organik atık” başlıkları altında sınıflandırınız.",
+      "passage": "",
+      "answer": "Geri dönüştürülebilir: cam kavanoz, gazete. Organik: muz kabuğu, elma kabuğu.",
+      "criteria": [
+        "Verilen ölçütü tutarlı uygulama",
+        "Doğru grup üyeliği"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 6,
+      "targetOutcome": "T.O.5.13",
+      "skillId": "reviewed-reading-skill:T.O.5.13/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.13/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Aynı sorudaki özetleme yükü çıkarıldı; kişi/yer/zaman kurgusuyla sınırlandı.",
+      "text": "Öykünün kişi, yer ve zamanını belirtiniz.",
+      "passage": "Pazartesi öğle arasında Ela okul kütüphanesine gitti. Mert ile küçük öğrencilere bir kitap köşesi hazırlayacaklardı. Kitapları taşırken raf devrildi; bütün kitaplar yere saçıldı. Ela önce telaşlandı, sonra arkadaşlarını yardıma çağırdı. Birlikte kitapları türlerine göre ayırıp sağlam bir rafa yerleştirdiler. Küçük öğrenciler geldiğinde kitap köşesi hazırdı.",
+      "answer": "Kişiler: Ela, Mert. Yer: okul kütüphanesi. Zaman: pazartesi öğle arası.",
+      "criteria": [
+        "Kişiler",
+        "Metnin desteklediği yer",
+        "Metnin desteklediği zaman"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 7,
+      "targetOutcome": "T.O.5.15",
+      "skillId": "reviewed-reading-skill:T.O.5.15/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.15/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Sabit üç kelime ve b ilişkisini ayrıca açıklama zorunluluğu çıkarıldı; a seçimi tutuldu.",
+      "text": "Metnin temel içeriğini yansıtan anahtar kelimeleri yazınız.",
+      "passage": "Su tasarrufu, suyu gereksiz yere harcamadan ihtiyacımız kadar kullanmaktır. Musluğu gereksiz yere açık bırakmamak ve sızıntıları onarmak buna örnektir. Açık bırakılan musluk, kapatılan musluğa göre daha çok su tüketir. Küçük alışkanlıklar bir araya geldiğinde büyük bir tasarruf sağlar.",
+      "answer": "su, tasarruf, alışkanlık. Konuyu doğrudan temsil eden farklı sözcükler ve metinle ilişkili gerekçeler kabul edilir.",
+      "criteria": [
+        "İçeriği temsil eden seçimler"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 9,
+      "targetOutcome": "T.O.5.17",
+      "skillId": "reviewed-reading-skill:T.O.5.17/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.17/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Dış yapı belirleme a olarak sınırlandı; düzyazıyla fark ve söyleyiş açıklaması ek yükü çıkarıldı.",
+      "text": "Şiirde kaç dize ve kaç dörtlük vardır?",
+      "passage": "Sabah güneşi açar\nÇiçekler ışığa bakar\nKüçük bir kuş dalından\nYeni bir güne uçar",
+      "answer": "4 dize, 1 dörtlük.",
+      "criteria": [
+        "Dize sayısı",
+        "Dörtlük düzeni"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 10,
+      "targetOutcome": "T.O.5.18",
+      "skillId": "reviewed-reading-skill:T.O.5.18/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.18/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Katkı açıklaması b ayrı tutuldu; a yöntem/kullanım eşleştirmesi olarak bağlandı.",
+      "text": "Metindeki tanımlama ve örneklendirmeyi ilgili ifadelerle gösteriniz.",
+      "passage": "Su tasarrufu, suyu gereksiz yere harcamadan ihtiyacımız kadar kullanmaktır. Musluğu gereksiz yere açık bırakmamak ve sızıntıları onarmak buna örnektir. Açık bırakılan musluk, kapatılan musluğa göre daha çok su tüketir. Küçük alışkanlıklar bir araya geldiğinde büyük bir tasarruf sağlar.",
+      "answer": "Tanımlama: İlk cümle, su tasarrufu kavramının ne olduğunu açıklar. Örneklendirme: musluğu gereksiz yere açık bırakmamak, sızıntıları onarmak; kavramı somutlaştırır.",
+      "criteria": [
+        "Yöntemin doğru belirlenmesi",
+        "Kaynak ifadeyle eşleştirme"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 11,
+      "targetOutcome": "T.O.5.19",
+      "skillId": "reviewed-reading-skill:T.O.5.19/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.19/a/K01",
+      "decision": "adapted-draft",
+      "reason": "5. sınıf kapsamındaki sanat korunup metinle eşleştirildi; belirsiz genel gerekçe yerine ilgili ifade seçimi istendi.",
+      "text": "Bu ifadede hangi söz sanatı vardır? İlgili sözü gösteriniz.",
+      "passage": "Rüzgâr pencereme usulca bir şarkı söyledi.",
+      "answer": "kişileştirme: Rüzgâra insana ait şarkı söyleme özelliği verilmiştir.",
+      "criteria": [
+        "Uygun sanat",
+        "Sanatı gösteren gerçek ifade"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 12,
+      "targetOutcome": "T.O.5.20",
+      "skillId": "reviewed-reading-skill:T.O.5.20/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Bağlamsız eş/zıt listesine indirgenmedi; yeni cümle üretme yükü ayrıldı.",
+      "text": "İstenen kelimelerin anlam ilişkilerini bu cümledeki kullanımlarıyla açıklayınız.",
+      "passage": "Ece küçük çantasını aldı ve hızlı adımlarla yürüdü.\nİncelenecek ilişkiler:  küçük: zıt anlamlısı / hızlı: eş anlamlısı",
+      "answer": "Küçük → büyük; hızlı → süratli veya çabuk. Yeni cümle verilen anlamı korumalıdır. Kelime ilişkilerinin cümledeki kullanımla bağı gösterilir; ayrı yaratıcı yazı başarısı puanlanmaz.",
+      "criteria": [
+        "Bağlama uygun anlam ilişkisi",
+        "İlişkinin kaynak kullanımıyla açıklanması"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 13,
+      "targetOutcome": "T.O.5.22",
+      "skillId": "reviewed-reading-skill:T.O.5.22/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.22/a/K01",
+      "decision": "needs-real-process",
+      "reason": "Üçüncü kişi senaryosu, gerçek öz değerlendirme göreviyle değiştirildi; gerçek süreç oluşmadan tamamlandı sayılmaz.",
+      "text": "Kendi okuma çalışmanızda güçlü bulduğunuz ve geliştirmek istediğiniz yönleri örneklerle açıklayınız.",
+      "passage": "",
+      "answer": "Tek model cevap yok; öğrencinin gerçek okuma kaydına dayalı yargı ve örnek gerekir. Senaryodaki başkasına tavsiye verme kendi sürecini değerlendirme sayılmaz.",
+      "criteria": [
+        "Kendi performansına dayalı yargı",
+        "Gerçek örnekle gerekçe"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 14,
+      "targetOutcome": "T.Y.5.1",
+      "skillId": "approved-writing-skill:T.Y.5.1/a",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.1/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Üç madde, dört cümle, taslak ve düzeltme zorunlulukları çıkarıldı; yazma kararları a ile sınırlandı.",
+      "text": "Su tasarrufu hakkında yazacağınız yazının amacını, okuyucusunu, içeriğini, ortamını ve araçlarını belirleyiniz.",
+      "passage": "",
+      "answer": "Amaç ve öğrenci tarafından belirlenen okuyucuyla uyumlu içerik; erişilebilir ortam/araç kararı. Tek doğru plan yok.",
+      "criteria": [
+        "Amaç ve okuyucu seçimi",
+        "İçerikle uyum",
+        "Ortam ve araç uygunluğu"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 15,
+      "targetOutcome": "T.Y.5.3",
+      "skillId": "approved-writing-skill:T.Y.5.3/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.3/b/K02",
+      "decision": "adapted-draft",
+      "reason": "Yöntem peşinen verildiğinden bağımsız yöntem seçimi ölçülmüyordu; gerçek üretim işlemine göre T.Y.5.3/b’ye yeniden sınıflandı.",
+      "text": "Bir okul bahçesini renk, ses ve görünüş ayrıntılarıyla okuyucunun zihninde canlandırınız.",
+      "passage": "",
+      "answer": "Bahçeyi canlandıran somut duyu ayrıntıları beklenir.",
+      "criteria": [
+        "Hedef yapıya uygun içerik düzeni",
+        "Anlatım bütünlüğü"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 16,
+      "targetOutcome": "T.Y.5.4",
+      "skillId": "approved-writing-skill:T.Y.5.4/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.4/c/K01",
+      "decision": "needs-real-material",
+      "reason": "Başlık/slogan/iki cümle kotası çıkarıldı; ögeyi içerikle bütünleştirme c korundu.",
+      "text": "Su tasarrufu için yazı ve görselin anlamlı biçimde birleştiği bir afiş hazırlayınız.",
+      "passage": "",
+      "answer": "Yazıyla ilgili öge gerçekten üründe kullanılır; yerleşim/açıklama ile içerik bağlantısı anlaşılır. Çizim güzelliği puanlanmaz.",
+      "criteria": [
+        "Gerçek öge kullanımı",
+        "Yazı-öge anlam bağlantısı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 17,
+      "targetOutcome": "T.Y.5.5",
+      "skillId": "approved-writing-skill:T.Y.5.5/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.5/c/K01",
+      "decision": "adapted-draft",
+      "reason": "6–8 cümle ve zorunlu başlık kaldırıldı; verilen sıra dışı unsur öğrencinin a seçimi olarak sayılmadı.",
+      "text": "Bir sabah çantanızın konuşmaya başladığını hayal ediniz. Bu başlangıçtan hareketle özgün bir öykü yazınız.",
+      "passage": "",
+      "answer": "Kaynak başlangıcıyla tutarlı, özgün ayrıntılı ve bütünlüklü öykü; gözlem, deneyim veya hayal gücü işlevli kullanılabilir. Tek model cevap yok.",
+      "criteria": [
+        "Özgün ayrıntılar",
+        "İlişkili ve bütünlüklü kurgu"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 18,
+      "targetOutcome": "T.Y.5.6",
+      "skillId": "approved-writing-skill:T.Y.5.6/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.6/c/K01",
+      "decision": "adapted-draft",
+      "reason": "Sabit cümle kotası ve fazladan ipucu yazma şartı kaldırıldı; başlangıç ayrı materyal alanına taşındı.",
+      "text": "Başlangıçtaki bilgilerle tutarlı tahminlerinize yer veren bir devam yazınız.",
+      "passage": "Ela, kitap köşesine geldiğinde rafta küçük bir zarf gördü. Zarfın üzerinde sınıfının adı yazıyordu.",
+      "answer": "Başlangıçtaki kişi, yer ve nesnelerle çelişmeyen bir tahmine dayalı devam ve açıkça belirtilen ipucu beklenir. Farklı sonuçlar kabul edilir.",
+      "criteria": [
+        "Kaynakla tutarlı tahmin",
+        "Tahminin yazıda işlevli kullanımı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 19,
+      "targetOutcome": "T.Y.5.8",
+      "skillId": "approved-writing-skill:T.Y.5.8/ç",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.8/ç/K01",
+      "decision": "adapted-draft",
+      "reason": "Hazır başlıklar kaldırıldı; ç bileşenindeki adlandırma ve yazıda kullanım görünür kılındı.",
+      "text": "Unsurları uygun gruplara ayırıp gruplarınıza ad veriniz. Bu gruplardan yararlanarak kısa bir yazı yazınız.",
+      "passage": "Unsurlar: ",
+      "answer": "Geri dönüştürülebilir: cam kavanoz, gazete. Organik: muz kabuğu, elma kabuğu. Sınıflandırmayı gösteren düzenli bir yazı ve ortak özellik açıklaması beklenir. Verilen adları kopyalama yerine öğrenci kendi uygun adını verir; başka geçerli sınıflamalar kaynak/görevle uyumluysa kabul edilir.",
+      "criteria": [
+        "Uygun grup adları",
+        "Sınıflandırmanın yazı içinde kullanılması"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 20,
+      "targetOutcome": "T.Y.5.13",
+      "skillId": "approved-writing-skill:T.Y.5.13/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.13/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Deyim verildiğinden a seçim başarısı değil b kullanım başarısı olarak bağlandı; ek tür kotası yok.",
+      "text": "bir sınıf etkinliği konusunda kısa bir paragraf yazınız. “el ele vermek” deyimini anlamına uygun kullanınız. Aynı sözcüğü gereksiz yere tekrarlamadan anlatımınızı farklı sözcüklerle zenginleştiriniz.",
+      "passage": "",
+      "answer": "“el ele vermek” deyimi “yardımlaşmak” anlamında kullanılmalıdır. Konuya uygun ve sözcük çeşitliliği bulunan farklı paragraflar kabul edilir.",
+      "criteria": [
+        "Sözün doğru anlamı",
+        "Kendi paragrafında bağlama uygun işlevli kullanım"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 21,
+      "targetOutcome": "T.Y.5.15",
+      "skillId": "approved-writing-skill:outcome:T.Y.5.15",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.15/K01",
+      "decision": "adapted-draft",
+      "reason": "5. sınıf tablosu dışındaki zorunlu bağlantı türleri ve cümle kotası çıkarıldı.",
+      "text": "Su tasarrufu hakkında ayrıca, örneğin ifadelerinden uygun olanları işlevine göre kullanarak bir paragraf yazınız.",
+      "passage": "",
+      "answer": "Kullanılan ifadenin gerçek ekleme/örnek/zaman ilişkisine uygun olduğu tutarlı paragraf. Bütün ifadeleri zorla ekleme veya belirli uzunluk şartı yok.",
+      "criteria": [
+        "İfadenin 5. sınıf kapsamındaki işlevine uygunluğu",
+        "Cümleler arası anlamlı bağlantı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 22,
+      "targetOutcome": "T.Y.5.16",
+      "skillId": "approved-writing-skill:outcome:T.Y.5.16",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.16/K02",
+      "decision": "adapted-draft",
+      "reason": "Yazım uygulamasına daraltıldı; noktalama başarısı ayrı kurgu olarak otomatik sayılmadı.",
+      "text": "Cümleleri büyük harf ve kelime yazımına dikkat ederek yeniden yazınız.",
+      "passage": "ela ankaraya gitti\nali de gelecek mi",
+      "answer": "Ela Ankara'ya gitti.\nAli de gelecek mi?",
+      "criteria": [
+        "Öğretilmiş büyük harf kullanımı",
+        "Bağlamda doğru yazım"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 23,
+      "targetOutcome": "T.Y.5.17",
+      "skillId": "approved-writing-skill:T.Y.5.17/a",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.17/a/K01",
+      "decision": "needs-real-process",
+      "reason": "Başkasının hazır eksikliklerini yineleme gerçek öz değerlendirme yerine geçmediğinden görev değiştirildi.",
+      "text": "Kendi taslağınızda güçlü bulduğunuz ve geliştirmek istediğiniz yönleri örneklerle açıklayınız.",
+      "passage": "",
+      "answer": "Öğrencinin gerçekten yazdığı taslağa dayalı güçlü ve gelişmeye açık yön, somut örnek ve gerekçe. Gerçek taslak yoksa değerlendirme tamamlanmaz.",
+      "criteria": [
+        "Kendi yazma sürecine dayalı yargı",
+        "Taslak örnekleriyle gerekçe"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 24,
+      "targetOutcome": "T.O.5.1",
+      "skillId": "reviewed-reading-skill:T.O.5.1/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.1/b/K01",
+      "decision": "needs-real-process",
+      "reason": "Seçim b olarak daraltıldı; güvenilirlik analizi ve sabit iki gerekçe zorunluluğu kaldırıldı.",
+      "text": "Geri dönüşüm konusunda güvenilir bilgi edinmek istiyorsunuz. Önünüzde yazar ve tarih bilgisi bulunan bir çocuk ansiklopedisi, kaynağı belirsiz bir paylaşım ve bir masal kitabı var. Amacınıza uygun materyali seçiniz. İhtiyaç duyarsanız bir yardımcı kaynak da belirtiniz.",
+      "passage": "",
+      "answer": "Bilgi edinme amacına uygun ansiklopedi güçlü seçenektir. Yardımcı kaynak gerçek ihtiyaca bağlıdır; metin özellikleriyle desteklenmiş başka uygun seçim kabul edilir.",
+      "criteria": [
+        "Amaca uygun gerçek seçim",
+        "Analiz edilen ihtiyaçla uyum"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 25,
+      "targetOutcome": "T.O.5.3",
+      "skillId": "reviewed-reading-skill:T.O.5.3/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.3/b/K01",
+      "decision": "needs-real-process",
+      "reason": "Hazır üç aşama yükü kaldırıldı; sadece yöntem adını söyleme gerçek seçim/uygulama sayılmadı.",
+      "text": "Geri dönüşüm ile ilgili bir metinden önemli bilgileri öğrenip daha sonra hatırlamak istiyorsunuz. Amacınıza uygun okuma yolunu seçiniz ve kullanınız.",
+      "passage": "",
+      "answer": "Not alarak, işaretleyerek veya amaca uygun başka öğretilmiş yol; seçim ve kullanım izi aranır. Üç okuma basamağının tümü zorunlu değildir.",
+      "criteria": [
+        "Amaca uygun seçim",
+        "Gerçek kullanım izi"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 26,
+      "targetOutcome": "T.O.5.4",
+      "skillId": "reviewed-reading-skill:T.O.5.4/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.4/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Tahmin ile gerekçelendirme ayrıldı; bu örnek b için tutuldu.",
+      "text": "Başlığa göre öyküde neler anlatılıyor olabilir?",
+      "passage": "Henüz okunmamış öykünün başlığı: Uçurtma",
+      "answer": "Başlıkla tutarlı, mümkün içerik tahminleri. Gerçek devamı bilme şartı yok; birden çok tahmin kabul edilir.",
+      "criteria": [
+        "Başlıkla ilişki",
+        "Mantıklı ve çelişkisiz tahmin"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 28,
+      "targetOutcome": "T.O.5.6",
+      "skillId": "reviewed-reading-skill:T.O.5.6/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.6/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Yer/zaman cevabı a diye yeniden etiketlenmedi; açık bilgi b olarak bağlandı.",
+      "text": "Metne göre olay nerede ve ne zaman gerçekleşmiştir? İki bilgiyi ayrı ayrı yazınız.",
+      "passage": "Cumartesi sabahı Eren ile Duru mahalle parkına gitti. Eren yaptığı uçurtmayı ilk kez uçuracaktı. Birden esen rüzgâr uçurtmayı ağaca sürükledi. Eren ağaca tırmanmak istedi, Duru bunun tehlikeli olduğunu söyledi. İkisi park görevlisinden yardım istedi. Görevli uzun bir çubukla uçurtmayı indirdi. Çocuklar bu kez ağaçlardan uzak, açık alanda oynamaya başladı.",
+      "answer": "Yer: mahalle parkı. Zaman: cumartesi sabahı.",
+      "criteria": [
+        "Açık yer bilgisi",
+        "Açık zaman bilgisi"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 29,
+      "targetOutcome": "T.O.5.7",
+      "skillId": "reviewed-reading-skill:T.O.5.7/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.7/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Hesaplama yükü ve konu dışı fark işlemi çıkarıldı; yalnız açık görsel veri ilişkisi tutuldu.",
+      "text": "Grafiğe göre hangi kategoride miktar en fazladır?",
+      "passage": "Kulüp etkinliğine katılım\nHer ■ iki birimi gösterir.\nResim     ■■■\nMüzik      ■■■■■\nSatranç  ■■",
+      "answer": "Müzik. Kaynakta görülen en yüksek miktar ilişkisi doğru belirtilir.",
+      "criteria": [
+        "Görseldeki açık miktar ilişkisini doğru belirleme"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 30,
+      "targetOutcome": "T.O.5.11",
+      "skillId": "reviewed-reading-skill:T.O.5.11/c",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.11/c/K01",
+      "decision": "adapted-draft",
+      "reason": "Ölçüt ve grup adları zaten verilmişti; a veya ç başarısı sayılmadı. Yalnız c gruplandırması korundu.",
+      "text": "Bir metinde şu unsurlar anlatılıyor: kedi, çam, serçe, papatya. Bu unsurları “hayvan / bitki” başlıkları altında sınıflandırınız.",
+      "passage": "",
+      "answer": "Hayvan: kedi, serçe. Bitki: çam, papatya.",
+      "criteria": [
+        "Verilen ölçütü tutarlı uygulama",
+        "Doğru grup üyeliği"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 31,
+      "targetOutcome": "T.O.5.13",
+      "skillId": "reviewed-reading-skill:T.O.5.13/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.13/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Aynı sorudaki özetleme yükü çıkarıldı; kişi/yer/zaman kurgusuyla sınırlandı.",
+      "text": "Öykünün kişi, yer ve zamanını belirtiniz.",
+      "passage": "Cumartesi sabahı Eren ile Duru mahalle parkına gitti. Eren yaptığı uçurtmayı ilk kez uçuracaktı. Birden esen rüzgâr uçurtmayı ağaca sürükledi. Eren ağaca tırmanmak istedi, Duru bunun tehlikeli olduğunu söyledi. İkisi park görevlisinden yardım istedi. Görevli uzun bir çubukla uçurtmayı indirdi. Çocuklar bu kez ağaçlardan uzak, açık alanda oynamaya başladı.",
+      "answer": "Kişiler: Eren, Duru. Yer: mahalle parkı. Zaman: cumartesi sabahı.",
+      "criteria": [
+        "Kişiler",
+        "Metnin desteklediği yer",
+        "Metnin desteklediği zaman"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 32,
+      "targetOutcome": "T.O.5.15",
+      "skillId": "reviewed-reading-skill:T.O.5.15/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.15/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Sabit üç kelime ve b ilişkisini ayrıca açıklama zorunluluğu çıkarıldı; a seçimi tutuldu.",
+      "text": "Metnin temel içeriğini yansıtan anahtar kelimeleri yazınız.",
+      "passage": "Geri dönüşüm, kullanılmış bazı maddelerin işlenerek yeniden kullanılabilir hâle getirilmesidir. Kâğıdı ve camı uygun kutularda toplamak buna örnektir. Ayrı toplanan atıklar, karışık atıklara göre daha kolay işlenir. Bu çalışma hem ham madde kullanımını azaltır hem çevreyi korumaya yardımcı olur.",
+      "answer": "geri dönüşüm, atık, çevre. Konuyu doğrudan temsil eden farklı sözcükler ve metinle ilişkili gerekçeler kabul edilir.",
+      "criteria": [
+        "İçeriği temsil eden seçimler"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 34,
+      "targetOutcome": "T.O.5.17",
+      "skillId": "reviewed-reading-skill:T.O.5.17/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.17/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Dış yapı belirleme a olarak sınırlandı; düzyazıyla fark ve söyleyiş açıklaması ek yükü çıkarıldı.",
+      "text": "Şiirde kaç dize ve kaç dörtlük vardır?",
+      "passage": "Yağmur iner usulca\nToprak kokar bahçede\nBir çocuk gülümserken\nDamla parlar pencerede",
+      "answer": "4 dize, 1 dörtlük.",
+      "criteria": [
+        "Dize sayısı",
+        "Dörtlük düzeni"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 35,
+      "targetOutcome": "T.O.5.18",
+      "skillId": "reviewed-reading-skill:T.O.5.18/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.18/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Katkı açıklaması b ayrı tutuldu; a yöntem/kullanım eşleştirmesi olarak bağlandı.",
+      "text": "Metindeki tanımlama ve örneklendirmeyi ilgili ifadelerle gösteriniz.",
+      "passage": "Geri dönüşüm, kullanılmış bazı maddelerin işlenerek yeniden kullanılabilir hâle getirilmesidir. Kâğıdı ve camı uygun kutularda toplamak buna örnektir. Ayrı toplanan atıklar, karışık atıklara göre daha kolay işlenir. Bu çalışma hem ham madde kullanımını azaltır hem çevreyi korumaya yardımcı olur.",
+      "answer": "Tanımlama: İlk cümle, geri dönüşüm kavramının ne olduğunu açıklar. Örneklendirme: kâğıdı ve camı uygun kutularda toplamak; kavramı somutlaştırır.",
+      "criteria": [
+        "Yöntemin doğru belirlenmesi",
+        "Kaynak ifadeyle eşleştirme"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 36,
+      "targetOutcome": "T.O.5.19",
+      "skillId": "reviewed-reading-skill:T.O.5.19/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.19/a/K01",
+      "decision": "adapted-draft",
+      "reason": "5. sınıf kapsamındaki sanat korunup metinle eşleştirildi; belirsiz genel gerekçe yerine ilgili ifade seçimi istendi.",
+      "text": "Bu ifadede hangi söz sanatı vardır? İlgili sözü gösteriniz.",
+      "passage": "Çocuk, bir kuş gibi hafif adımlarla koşuyordu.",
+      "answer": "benzetme: Çocuğun hafif hareketi kuşa benzetilmiştir.",
+      "criteria": [
+        "Uygun sanat",
+        "Sanatı gösteren gerçek ifade"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 37,
+      "targetOutcome": "T.O.5.20",
+      "skillId": "reviewed-reading-skill:T.O.5.20/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Bağlamsız eş/zıt listesine indirgenmedi; yeni cümle üretme yükü ayrıldı.",
+      "text": "İstenen kelimelerin anlam ilişkilerini bu cümledeki kullanımlarıyla açıklayınız.",
+      "passage": "Yeni görev kolaydı; öğrenciler sevinçle işe başladı.\nİncelenecek ilişkiler:  kolay: zıt anlamlısı / sevinç: eş anlamlısı",
+      "answer": "Kolay → zor; sevinç → mutluluk veya neşe. Yeni cümle verilen anlamı korumalıdır. Kelime ilişkilerinin cümledeki kullanımla bağı gösterilir; ayrı yaratıcı yazı başarısı puanlanmaz.",
+      "criteria": [
+        "Bağlama uygun anlam ilişkisi",
+        "İlişkinin kaynak kullanımıyla açıklanması"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 38,
+      "targetOutcome": "T.O.5.22",
+      "skillId": "reviewed-reading-skill:T.O.5.22/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.22/a/K01",
+      "decision": "needs-real-process",
+      "reason": "Üçüncü kişi senaryosu, gerçek öz değerlendirme göreviyle değiştirildi; gerçek süreç oluşmadan tamamlandı sayılmaz.",
+      "text": "Kendi okuma çalışmanızda güçlü bulduğunuz ve geliştirmek istediğiniz yönleri örneklerle açıklayınız.",
+      "passage": "",
+      "answer": "Tek model cevap yok; öğrencinin gerçek okuma kaydına dayalı yargı ve örnek gerekir. Senaryodaki başkasına tavsiye verme kendi sürecini değerlendirme sayılmaz.",
+      "criteria": [
+        "Kendi performansına dayalı yargı",
+        "Gerçek örnekle gerekçe"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 39,
+      "targetOutcome": "T.Y.5.1",
+      "skillId": "approved-writing-skill:T.Y.5.1/a",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.1/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Üç madde, dört cümle, taslak ve düzeltme zorunlulukları çıkarıldı; yazma kararları a ile sınırlandı.",
+      "text": "Geri dönüşüm hakkında yazacağınız yazının amacını, okuyucusunu, içeriğini, ortamını ve araçlarını belirleyiniz.",
+      "passage": "",
+      "answer": "Amaç ve öğrenci tarafından belirlenen okuyucuyla uyumlu içerik; erişilebilir ortam/araç kararı. Tek doğru plan yok.",
+      "criteria": [
+        "Amaç ve okuyucu seçimi",
+        "İçerikle uyum",
+        "Ortam ve araç uygunluğu"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 40,
+      "targetOutcome": "T.Y.5.3",
+      "skillId": "approved-writing-skill:T.Y.5.3/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.3/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Yöntem peşinen verildiğinden bağımsız yöntem seçimi ölçülmüyordu; gerçek üretim işlemine göre T.Y.5.3/b’ye yeniden sınıflandı.",
+      "text": "Sınıfta kitap ödünç alma işleminin nasıl yapılacağını açıklayınız.",
+      "passage": "",
+      "answer": "İşlemi anlaşılır bir sıra ve yeterli bilgiyle açıklama beklenir.",
+      "criteria": [
+        "Hedef yapıya uygun içerik düzeni",
+        "Anlatım bütünlüğü"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 41,
+      "targetOutcome": "T.Y.5.3",
+      "skillId": "approved-writing-skill:T.Y.5.3/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.3/b/K03",
+      "decision": "adapted-draft",
+      "reason": "Zorunlu uzunluk/iki bilgi/sonuç önerisi çıkarıldı; bozuk model cevap yerine ölçütlü anahtar yazıldı.",
+      "text": "Geri dönüşüm hakkında konuyu tanıtan bir paragraf yazınız.",
+      "passage": "",
+      "answer": "Konuyu tanımaya yardımcı doğru temel bilgileri seçip okuyucuya anlaşılır düzende sunan bütünlüklü paragraf. Tek model metin yok.",
+      "criteria": [
+        "Tanıtıcı bilgi seçimi",
+        "Hedef okuyucuya uygun düzen",
+        "Bütünlük"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 42,
+      "targetOutcome": "T.Y.5.4",
+      "skillId": "approved-writing-skill:T.Y.5.4/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.4/c/K01",
+      "decision": "needs-real-material",
+      "reason": "Başlık/slogan/iki cümle kotası çıkarıldı; ögeyi içerikle bütünleştirme c korundu.",
+      "text": "Geri dönüşüm için yazı ve görselin anlamlı biçimde birleştiği bir afiş hazırlayınız.",
+      "passage": "",
+      "answer": "Yazıyla ilgili öge gerçekten üründe kullanılır; yerleşim/açıklama ile içerik bağlantısı anlaşılır. Çizim güzelliği puanlanmaz.",
+      "criteria": [
+        "Gerçek öge kullanımı",
+        "Yazı-öge anlam bağlantısı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 43,
+      "targetOutcome": "T.Y.5.5",
+      "skillId": "approved-writing-skill:T.Y.5.5/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.5/c/K01",
+      "decision": "adapted-draft",
+      "reason": "6–8 cümle ve zorunlu başlık kaldırıldı; verilen sıra dışı unsur öğrencinin a seçimi olarak sayılmadı.",
+      "text": "Mahallenizdeki bir ağacın size geçmişini anlattığını hayal ediniz. Bu başlangıçtan hareketle özgün bir öykü yazınız.",
+      "passage": "",
+      "answer": "Kaynak başlangıcıyla tutarlı, özgün ayrıntılı ve bütünlüklü öykü; gözlem, deneyim veya hayal gücü işlevli kullanılabilir. Tek model cevap yok.",
+      "criteria": [
+        "Özgün ayrıntılar",
+        "İlişkili ve bütünlüklü kurgu"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 44,
+      "targetOutcome": "T.Y.5.6",
+      "skillId": "approved-writing-skill:T.Y.5.6/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.6/c/K01",
+      "decision": "adapted-draft",
+      "reason": "Sabit cümle kotası ve fazladan ipucu yazma şartı kaldırıldı; başlangıç ayrı materyal alanına taşındı.",
+      "text": "Başlangıçtaki bilgilerle tutarlı tahminlerinize yer veren bir devam yazınız.",
+      "passage": "Eren uçurtmanın ipinde bağlı bir not gördü. Notta parkın girişindeki saate dikkat etmesi yazıyordu.",
+      "answer": "Başlangıçtaki kişi, yer ve nesnelerle çelişmeyen bir tahmine dayalı devam ve açıkça belirtilen ipucu beklenir. Farklı sonuçlar kabul edilir.",
+      "criteria": [
+        "Kaynakla tutarlı tahmin",
+        "Tahminin yazıda işlevli kullanımı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 45,
+      "targetOutcome": "T.Y.5.8",
+      "skillId": "approved-writing-skill:T.Y.5.8/ç",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.8/ç/K01",
+      "decision": "adapted-draft",
+      "reason": "Hazır başlıklar kaldırıldı; ç bileşenindeki adlandırma ve yazıda kullanım görünür kılındı.",
+      "text": "Unsurları uygun gruplara ayırıp gruplarınıza ad veriniz. Bu gruplardan yararlanarak kısa bir yazı yazınız.",
+      "passage": "Unsurlar: ",
+      "answer": "Hayvan: kedi, serçe. Bitki: çam, papatya. Sınıflandırmayı gösteren düzenli bir yazı ve ortak özellik açıklaması beklenir. Verilen adları kopyalama yerine öğrenci kendi uygun adını verir; başka geçerli sınıflamalar kaynak/görevle uyumluysa kabul edilir.",
+      "criteria": [
+        "Uygun grup adları",
+        "Sınıflandırmanın yazı içinde kullanılması"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 46,
+      "targetOutcome": "T.Y.5.13",
+      "skillId": "approved-writing-skill:T.Y.5.13/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.13/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Deyim verildiğinden a seçim başarısı değil b kullanım başarısı olarak bağlandı; ek tür kotası yok.",
+      "text": "bir canlıya yardım konusunda kısa bir paragraf yazınız. “göz kulak olmak” deyimini anlamına uygun kullanınız. Aynı sözcüğü gereksiz yere tekrarlamadan anlatımınızı farklı sözcüklerle zenginleştiriniz.",
+      "passage": "",
+      "answer": "“göz kulak olmak” deyimi “korumak, ilgilenmek” anlamında kullanılmalıdır. Konuya uygun ve sözcük çeşitliliği bulunan farklı paragraflar kabul edilir.",
+      "criteria": [
+        "Sözün doğru anlamı",
+        "Kendi paragrafında bağlama uygun işlevli kullanım"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 47,
+      "targetOutcome": "T.Y.5.15",
+      "skillId": "approved-writing-skill:outcome:T.Y.5.15",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.15/K01",
+      "decision": "adapted-draft",
+      "reason": "5. sınıf tablosu dışındaki zorunlu bağlantı türleri ve cümle kotası çıkarıldı.",
+      "text": "Geri dönüşüm hakkında önce, sonra, sonunda ifadelerinden uygun olanları işlevine göre kullanarak bir paragraf yazınız.",
+      "passage": "",
+      "answer": "Kullanılan ifadenin gerçek ekleme/örnek/zaman ilişkisine uygun olduğu tutarlı paragraf. Bütün ifadeleri zorla ekleme veya belirli uzunluk şartı yok.",
+      "criteria": [
+        "İfadenin 5. sınıf kapsamındaki işlevine uygunluğu",
+        "Cümleler arası anlamlı bağlantı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 48,
+      "targetOutcome": "T.Y.5.16",
+      "skillId": "approved-writing-skill:outcome:T.Y.5.16",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.16/K02",
+      "decision": "adapted-draft",
+      "reason": "Yazım uygulamasına daraltıldı; noktalama başarısı ayrı kurgu olarak otomatik sayılmadı.",
+      "text": "Cümleleri büyük harf ve kelime yazımına dikkat ederek yeniden yazınız.",
+      "passage": "eren izmirden geldi\nduru da burada mı",
+      "answer": "Eren İzmir'den geldi.\nDuru da burada mı?",
+      "criteria": [
+        "Öğretilmiş büyük harf kullanımı",
+        "Bağlamda doğru yazım"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 49,
+      "targetOutcome": "T.Y.5.17",
+      "skillId": "approved-writing-skill:T.Y.5.17/a",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.17/a/K01",
+      "decision": "needs-real-process",
+      "reason": "Başkasının hazır eksikliklerini yineleme gerçek öz değerlendirme yerine geçmediğinden görev değiştirildi.",
+      "text": "Kendi taslağınızda güçlü bulduğunuz ve geliştirmek istediğiniz yönleri örneklerle açıklayınız.",
+      "passage": "",
+      "answer": "Öğrencinin gerçekten yazdığı taslağa dayalı güçlü ve gelişmeye açık yön, somut örnek ve gerekçe. Gerçek taslak yoksa değerlendirme tamamlanmaz.",
+      "criteria": [
+        "Kendi yazma sürecine dayalı yargı",
+        "Taslak örnekleriyle gerekçe"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 50,
+      "targetOutcome": "T.O.5.1",
+      "skillId": "reviewed-reading-skill:T.O.5.1/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.1/b/K01",
+      "decision": "needs-real-process",
+      "reason": "Seçim b olarak daraltıldı; güvenilirlik analizi ve sabit iki gerekçe zorunluluğu kaldırıldı.",
+      "text": "Düzenli okuma konusunda güvenilir bilgi edinmek istiyorsunuz. Önünüzde yazar ve tarih bilgisi bulunan bir çocuk ansiklopedisi, kaynağı belirsiz bir paylaşım ve bir masal kitabı var. Amacınıza uygun materyali seçiniz. İhtiyaç duyarsanız bir yardımcı kaynak da belirtiniz.",
+      "passage": "",
+      "answer": "Bilgi edinme amacına uygun ansiklopedi güçlü seçenektir. Yardımcı kaynak gerçek ihtiyaca bağlıdır; metin özellikleriyle desteklenmiş başka uygun seçim kabul edilir.",
+      "criteria": [
+        "Amaca uygun gerçek seçim",
+        "Analiz edilen ihtiyaçla uyum"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 51,
+      "targetOutcome": "T.O.5.3",
+      "skillId": "reviewed-reading-skill:T.O.5.3/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.3/b/K01",
+      "decision": "needs-real-process",
+      "reason": "Hazır üç aşama yükü kaldırıldı; sadece yöntem adını söyleme gerçek seçim/uygulama sayılmadı.",
+      "text": "Düzenli okuma ile ilgili bir metinden önemli bilgileri öğrenip daha sonra hatırlamak istiyorsunuz. Amacınıza uygun okuma yolunu seçiniz ve kullanınız.",
+      "passage": "",
+      "answer": "Not alarak, işaretleyerek veya amaca uygun başka öğretilmiş yol; seçim ve kullanım izi aranır. Üç okuma basamağının tümü zorunlu değildir.",
+      "criteria": [
+        "Amaca uygun seçim",
+        "Gerçek kullanım izi"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 52,
+      "targetOutcome": "T.O.5.4",
+      "skillId": "reviewed-reading-skill:T.O.5.4/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.4/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Tahmin ile gerekçelendirme ayrıldı; bu örnek b için tutuldu.",
+      "text": "Başlığa göre öyküde neler anlatılıyor olabilir?",
+      "passage": "Henüz okunmamış öykünün başlığı: Kaybolan Saksı",
+      "answer": "Başlıkla tutarlı, mümkün içerik tahminleri. Gerçek devamı bilme şartı yok; birden çok tahmin kabul edilir.",
+      "criteria": [
+        "Başlıkla ilişki",
+        "Mantıklı ve çelişkisiz tahmin"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 54,
+      "targetOutcome": "T.O.5.6",
+      "skillId": "reviewed-reading-skill:T.O.5.6/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.6/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Yer/zaman cevabı a diye yeniden etiketlenmedi; açık bilgi b olarak bağlandı.",
+      "text": "Metne göre olay nerede ve ne zaman gerçekleşmiştir? İki bilgiyi ayrı ayrı yazınız.",
+      "passage": "Çarşamba ders bitiminde Zeynep ile Ali okul bahçesine çıktı. Bir hafta önce diktikleri fidana su vereceklerdi. Ancak saksı yerinde değildi. Zeynep, fidanın kaybolduğunu düşünerek üzüldü. Ali bahçıvana sormayı önerdi. Bahçıvan, soğuktan korumak için saksıyı seraya taşıdığını anlattı. Çocuklar seraya gidip fidanı suladı ve saksının üzerine sınıflarının adını yazdı.",
+      "answer": "Yer: okul bahçesi. Zaman: çarşamba ders bitimi.",
+      "criteria": [
+        "Açık yer bilgisi",
+        "Açık zaman bilgisi"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 55,
+      "targetOutcome": "T.O.5.7",
+      "skillId": "reviewed-reading-skill:T.O.5.7/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.7/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Hesaplama yükü ve konu dışı fark işlemi çıkarıldı; yalnız açık görsel veri ilişkisi tutuldu.",
+      "text": "Grafiğe göre hangi kategoride miktar en fazladır?",
+      "passage": "Toplanan atık miktarı\nHer ■ iki birimi gösterir.\nKâğıt      ■■■■■■\nCam         ■■■■\nPlastik    ■■■",
+      "answer": "Kâğıt. Kaynakta görülen en yüksek miktar ilişkisi doğru belirtilir.",
+      "criteria": [
+        "Görseldeki açık miktar ilişkisini doğru belirleme"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 56,
+      "targetOutcome": "T.O.5.11",
+      "skillId": "reviewed-reading-skill:T.O.5.11/c",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.11/c/K01",
+      "decision": "adapted-draft",
+      "reason": "Ölçüt ve grup adları zaten verilmişti; a veya ç başarısı sayılmadı. Yalnız c gruplandırması korundu.",
+      "text": "Bir metinde şu unsurlar anlatılıyor: başkasının sözünü kesmek, söz istemek, konuşanı dinlemek, arkadaşını alaya almak. Bu unsurları “iletişimi destekleyen / iletişimi zorlaştıran davranış” başlıkları altında sınıflandırınız.",
+      "passage": "",
+      "answer": "Destekleyen: söz istemek, konuşanı dinlemek. Zorlaştıran: söz kesmek, alaya almak.",
+      "criteria": [
+        "Verilen ölçütü tutarlı uygulama",
+        "Doğru grup üyeliği"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 57,
+      "targetOutcome": "T.O.5.13",
+      "skillId": "reviewed-reading-skill:T.O.5.13/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.13/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Aynı sorudaki özetleme yükü çıkarıldı; kişi/yer/zaman kurgusuyla sınırlandı.",
+      "text": "Öykünün kişi, yer ve zamanını belirtiniz.",
+      "passage": "Çarşamba ders bitiminde Zeynep ile Ali okul bahçesine çıktı. Bir hafta önce diktikleri fidana su vereceklerdi. Ancak saksı yerinde değildi. Zeynep, fidanın kaybolduğunu düşünerek üzüldü. Ali bahçıvana sormayı önerdi. Bahçıvan, soğuktan korumak için saksıyı seraya taşıdığını anlattı. Çocuklar seraya gidip fidanı suladı ve saksının üzerine sınıflarının adını yazdı.",
+      "answer": "Kişiler: Zeynep, Ali. Yer: okul bahçesi. Zaman: çarşamba ders bitimi.",
+      "criteria": [
+        "Kişiler",
+        "Metnin desteklediği yer",
+        "Metnin desteklediği zaman"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 58,
+      "targetOutcome": "T.O.5.15",
+      "skillId": "reviewed-reading-skill:T.O.5.15/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.15/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Sabit üç kelime ve b ilişkisini ayrıca açıklama zorunluluğu çıkarıldı; a seçimi tutuldu.",
+      "text": "Metnin temel içeriğini yansıtan anahtar kelimeleri yazınız.",
+      "passage": "Düzenli okuma, belirli zamanlarda okumaya devam etme alışkanlığıdır. Her gün bir öykü veya bir bilgilendirici metin okumak buna örnektir. Düzenli okuyan biri, seyrek okuyana göre daha çok yeni sözcükle karşılaşır. Okunan metin üzerine düşünmek de bu alışkanlığın yararını artırır.",
+      "answer": "okuma, alışkanlık, sözcük. Konuyu doğrudan temsil eden farklı sözcükler ve metinle ilişkili gerekçeler kabul edilir.",
+      "criteria": [
+        "İçeriği temsil eden seçimler"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 60,
+      "targetOutcome": "T.O.5.17",
+      "skillId": "reviewed-reading-skill:T.O.5.17/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.17/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Dış yapı belirleme a olarak sınırlandı; düzyazıyla fark ve söyleyiş açıklaması ek yükü çıkarıldı.",
+      "text": "Şiirde kaç dize ve kaç dörtlük vardır?",
+      "passage": "Kitabımı açarım\nYeni yollar bulurum\nHer sayfada bir dostla\nSessiz sessiz konuşurum",
+      "answer": "4 dize, 1 dörtlük.",
+      "criteria": [
+        "Dize sayısı",
+        "Dörtlük düzeni"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 61,
+      "targetOutcome": "T.O.5.18",
+      "skillId": "reviewed-reading-skill:T.O.5.18/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.18/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Katkı açıklaması b ayrı tutuldu; a yöntem/kullanım eşleştirmesi olarak bağlandı.",
+      "text": "Metindeki tanımlama ve örneklendirmeyi ilgili ifadelerle gösteriniz.",
+      "passage": "Düzenli okuma, belirli zamanlarda okumaya devam etme alışkanlığıdır. Her gün bir öykü veya bir bilgilendirici metin okumak buna örnektir. Düzenli okuyan biri, seyrek okuyana göre daha çok yeni sözcükle karşılaşır. Okunan metin üzerine düşünmek de bu alışkanlığın yararını artırır.",
+      "answer": "Tanımlama: İlk cümle, düzenli okuma kavramının ne olduğunu açıklar. Örneklendirme: her gün bir öykü veya bir bilgilendirici metin okumak; kavramı somutlaştırır.",
+      "criteria": [
+        "Yöntemin doğru belirlenmesi",
+        "Kaynak ifadeyle eşleştirme"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 63,
+      "targetOutcome": "T.O.5.20",
+      "skillId": "reviewed-reading-skill:T.O.5.20/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Bağlamsız eş/zıt listesine indirgenmedi; yeni cümle üretme yükü ayrıldı.",
+      "text": "İstenen kelimelerin anlam ilişkilerini bu cümledeki kullanımlarıyla açıklayınız.",
+      "passage": "Uzun yolda yaşlı bir yolcuya yardım ettik.\nİncelenecek ilişkiler:  uzun: zıt anlamlısı / yaşlı: eş anlamlısı",
+      "answer": "Uzun → kısa; yaşlı → ihtiyar. Yeni cümle verilen anlamı korumalıdır. Kelime ilişkilerinin cümledeki kullanımla bağı gösterilir; ayrı yaratıcı yazı başarısı puanlanmaz.",
+      "criteria": [
+        "Bağlama uygun anlam ilişkisi",
+        "İlişkinin kaynak kullanımıyla açıklanması"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 64,
+      "targetOutcome": "T.O.5.22",
+      "skillId": "reviewed-reading-skill:T.O.5.22/a",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.22/a/K01",
+      "decision": "needs-real-process",
+      "reason": "Üçüncü kişi senaryosu, gerçek öz değerlendirme göreviyle değiştirildi; gerçek süreç oluşmadan tamamlandı sayılmaz.",
+      "text": "Kendi okuma çalışmanızda güçlü bulduğunuz ve geliştirmek istediğiniz yönleri örneklerle açıklayınız.",
+      "passage": "",
+      "answer": "Tek model cevap yok; öğrencinin gerçek okuma kaydına dayalı yargı ve örnek gerekir. Senaryodaki başkasına tavsiye verme kendi sürecini değerlendirme sayılmaz.",
+      "criteria": [
+        "Kendi performansına dayalı yargı",
+        "Gerçek örnekle gerekçe"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 65,
+      "targetOutcome": "T.Y.5.1",
+      "skillId": "approved-writing-skill:T.Y.5.1/a",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.1/a/K01",
+      "decision": "adapted-draft",
+      "reason": "Üç madde, dört cümle, taslak ve düzeltme zorunlulukları çıkarıldı; yazma kararları a ile sınırlandı.",
+      "text": "Düzenli okuma hakkında yazacağınız yazının amacını, okuyucusunu, içeriğini, ortamını ve araçlarını belirleyiniz.",
+      "passage": "",
+      "answer": "Amaç ve öğrenci tarafından belirlenen okuyucuyla uyumlu içerik; erişilebilir ortam/araç kararı. Tek doğru plan yok.",
+      "criteria": [
+        "Amaç ve okuyucu seçimi",
+        "İçerikle uyum",
+        "Ortam ve araç uygunluğu"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 66,
+      "targetOutcome": "T.Y.5.3",
+      "skillId": "approved-writing-skill:T.Y.5.3/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.3/b/K04",
+      "decision": "adapted-draft",
+      "reason": "Yöntem peşinen verildiğinden bağımsız yöntem seçimi ölçülmüyordu; gerçek üretim işlemine göre T.Y.5.3/b’ye yeniden sınıflandı.",
+      "text": "Bir arkadaşınıza yardım ettiğiniz bir olayı başlangıç, gelişme ve sonuç sırasıyla anlatınız.",
+      "passage": "",
+      "answer": "Kişi ve eylemlerle ilerleyen tutarlı olay sırası beklenir.",
+      "criteria": [
+        "Hedef yapıya uygun içerik düzeni",
+        "Anlatım bütünlüğü"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 67,
+      "targetOutcome": "T.Y.5.3",
+      "skillId": "approved-writing-skill:T.Y.5.3/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.3/b/K03",
+      "decision": "adapted-draft",
+      "reason": "Zorunlu uzunluk/iki bilgi/sonuç önerisi çıkarıldı; bozuk model cevap yerine ölçütlü anahtar yazıldı.",
+      "text": "Düzenli okuma hakkında konuyu tanıtan bir paragraf yazınız.",
+      "passage": "",
+      "answer": "Konuyu tanımaya yardımcı doğru temel bilgileri seçip okuyucuya anlaşılır düzende sunan bütünlüklü paragraf. Tek model metin yok.",
+      "criteria": [
+        "Tanıtıcı bilgi seçimi",
+        "Hedef okuyucuya uygun düzen",
+        "Bütünlük"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 68,
+      "targetOutcome": "T.Y.5.4",
+      "skillId": "approved-writing-skill:T.Y.5.4/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.4/c/K01",
+      "decision": "needs-real-material",
+      "reason": "Başlık/slogan/iki cümle kotası çıkarıldı; ögeyi içerikle bütünleştirme c korundu.",
+      "text": "Düzenli okuma için yazı ve görselin anlamlı biçimde birleştiği bir afiş hazırlayınız.",
+      "passage": "",
+      "answer": "Yazıyla ilgili öge gerçekten üründe kullanılır; yerleşim/açıklama ile içerik bağlantısı anlaşılır. Çizim güzelliği puanlanmaz.",
+      "criteria": [
+        "Gerçek öge kullanımı",
+        "Yazı-öge anlam bağlantısı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 69,
+      "targetOutcome": "T.Y.5.5",
+      "skillId": "approved-writing-skill:T.Y.5.5/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.5/c/K01",
+      "decision": "adapted-draft",
+      "reason": "6–8 cümle ve zorunlu başlık kaldırıldı; verilen sıra dışı unsur öğrencinin a seçimi olarak sayılmadı.",
+      "text": "Gelecekte açılacak bir okulda bir gün geçirdiğinizi hayal ediniz. Bu başlangıçtan hareketle özgün bir öykü yazınız.",
+      "passage": "",
+      "answer": "Kaynak başlangıcıyla tutarlı, özgün ayrıntılı ve bütünlüklü öykü; gözlem, deneyim veya hayal gücü işlevli kullanılabilir. Tek model cevap yok.",
+      "criteria": [
+        "Özgün ayrıntılar",
+        "İlişkili ve bütünlüklü kurgu"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 70,
+      "targetOutcome": "T.Y.5.6",
+      "skillId": "approved-writing-skill:T.Y.5.6/c",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.6/c/K01",
+      "decision": "adapted-draft",
+      "reason": "Sabit cümle kotası ve fazladan ipucu yazma şartı kaldırıldı; başlangıç ayrı materyal alanına taşındı.",
+      "text": "Başlangıçtaki bilgilerle tutarlı tahminlerinize yer veren bir devam yazınız.",
+      "passage": "Zeynep seraya girdiğinde fidanının yanında yeni bir saksı gördü. Saksının üzerinde bir soru vardı.",
+      "answer": "Başlangıçtaki kişi, yer ve nesnelerle çelişmeyen bir tahmine dayalı devam ve açıkça belirtilen ipucu beklenir. Farklı sonuçlar kabul edilir.",
+      "criteria": [
+        "Kaynakla tutarlı tahmin",
+        "Tahminin yazıda işlevli kullanımı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 71,
+      "targetOutcome": "T.Y.5.8",
+      "skillId": "approved-writing-skill:T.Y.5.8/ç",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.8/ç/K01",
+      "decision": "adapted-draft",
+      "reason": "Hazır başlıklar kaldırıldı; ç bileşenindeki adlandırma ve yazıda kullanım görünür kılındı.",
+      "text": "Unsurları uygun gruplara ayırıp gruplarınıza ad veriniz. Bu gruplardan yararlanarak kısa bir yazı yazınız.",
+      "passage": "Unsurlar: ",
+      "answer": "Destekleyen: söz istemek, konuşanı dinlemek. Zorlaştıran: söz kesmek, alaya almak. Sınıflandırmayı gösteren düzenli bir yazı ve ortak özellik açıklaması beklenir. Verilen adları kopyalama yerine öğrenci kendi uygun adını verir; başka geçerli sınıflamalar kaynak/görevle uyumluysa kabul edilir.",
+      "criteria": [
+        "Uygun grup adları",
+        "Sınıflandırmanın yazı içinde kullanılması"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 72,
+      "targetOutcome": "T.Y.5.13",
+      "skillId": "approved-writing-skill:T.Y.5.13/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.13/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Deyim verildiğinden a seçim başarısı değil b kullanım başarısı olarak bağlandı; ek tür kotası yok.",
+      "text": "bir arkadaşını dinlemek konusunda kısa bir paragraf yazınız. “kulak vermek” deyimini anlamına uygun kullanınız. Aynı sözcüğü gereksiz yere tekrarlamadan anlatımınızı farklı sözcüklerle zenginleştiriniz.",
+      "passage": "",
+      "answer": "“kulak vermek” deyimi “dikkatle dinlemek” anlamında kullanılmalıdır. Konuya uygun ve sözcük çeşitliliği bulunan farklı paragraflar kabul edilir.",
+      "criteria": [
+        "Sözün doğru anlamı",
+        "Kendi paragrafında bağlama uygun işlevli kullanım"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 73,
+      "targetOutcome": "T.Y.5.15",
+      "skillId": "approved-writing-skill:outcome:T.Y.5.15",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.15/K01",
+      "decision": "adapted-draft",
+      "reason": "5. sınıf tablosu dışındaki zorunlu bağlantı türleri ve cümle kotası çıkarıldı.",
+      "text": "Düzenli okuma hakkında ayrıca, örneğin ifadelerinden uygun olanları işlevine göre kullanarak bir paragraf yazınız.",
+      "passage": "",
+      "answer": "Kullanılan ifadenin gerçek ekleme/örnek/zaman ilişkisine uygun olduğu tutarlı paragraf. Bütün ifadeleri zorla ekleme veya belirli uzunluk şartı yok.",
+      "criteria": [
+        "İfadenin 5. sınıf kapsamındaki işlevine uygunluğu",
+        "Cümleler arası anlamlı bağlantı"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 74,
+      "targetOutcome": "T.Y.5.16",
+      "skillId": "approved-writing-skill:outcome:T.Y.5.16",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.16/K02",
+      "decision": "adapted-draft",
+      "reason": "Yazım uygulamasına daraltıldı; noktalama başarısı ayrı kurgu olarak otomatik sayılmadı.",
+      "text": "Cümleleri büyük harf ve kelime yazımına dikkat ederek yeniden yazınız.",
+      "passage": "zeynep bursaya gidiyor\nali de gidiyor mu",
+      "answer": "Zeynep Bursa'ya gidiyor.\nAli de gidiyor mu?",
+      "criteria": [
+        "Öğretilmiş büyük harf kullanımı",
+        "Bağlamda doğru yazım"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 75,
+      "targetOutcome": "T.Y.5.17",
+      "skillId": "approved-writing-skill:T.Y.5.17/a",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.17/a/K01",
+      "decision": "needs-real-process",
+      "reason": "Başkasının hazır eksikliklerini yineleme gerçek öz değerlendirme yerine geçmediğinden görev değiştirildi.",
+      "text": "Kendi taslağınızda güçlü bulduğunuz ve geliştirmek istediğiniz yönleri örneklerle açıklayınız.",
+      "passage": "",
+      "answer": "Öğrencinin gerçekten yazdığı taslağa dayalı güçlü ve gelişmeye açık yön, somut örnek ve gerekçe. Gerçek taslak yoksa değerlendirme tamamlanmaz.",
+      "criteria": [
+        "Kendi yazma sürecine dayalı yargı",
+        "Taslak örnekleriyle gerekçe"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 81,
+      "targetOutcome": "T.Y.5.3",
+      "skillId": "approved-writing-skill:T.Y.5.3/b",
+      "taskId": "approved-writing:2026-10-17:T.Y.5.3/b/K03",
+      "decision": "adapted-draft",
+      "reason": "Zorunlu uzunluk/iki bilgi/sonuç önerisi çıkarıldı; bozuk model cevap yerine ölçütlü anahtar yazıldı.",
+      "text": "Su tasarrufu hakkında konuyu tanıtan bir paragraf yazınız.",
+      "passage": "",
+      "answer": "Konuyu tanımaya yardımcı doğru temel bilgileri seçip okuyucuya anlaşılır düzende sunan bütünlüklü paragraf. Tek model metin yok.",
+      "criteria": [
+        "Tanıtıcı bilgi seçimi",
+        "Hedef okuyucuya uygun düzen",
+        "Bütünlük"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    },
+    {
+      "sourceIndex": 82,
+      "targetOutcome": "T.O.5.6",
+      "skillId": "reviewed-reading-skill:T.O.5.6/b",
+      "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.6/b/K01",
+      "decision": "adapted-draft",
+      "reason": "Yer/zaman cevabı a diye yeniden etiketlenmedi; açık bilgi b olarak bağlandı.",
+      "text": "Metne göre olay nerede ve ne zaman gerçekleşmiştir? İki bilgiyi ayrı ayrı yazınız.",
+      "passage": "Pazartesi öğle arasında Ela okul kütüphanesine gitti. Mert ile küçük öğrencilere bir kitap köşesi hazırlayacaklardı. Kitapları taşırken raf devrildi; bütün kitaplar yere saçıldı. Ela önce telaşlandı, sonra arkadaşlarını yardıma çağırdı. Birlikte kitapları türlerine göre ayırıp sağlam bir rafa yerleştirdiler. Küçük öğrenciler geldiğinde kitap köşesi hazırdı.",
+      "answer": "Yer: okul kütüphanesi. Zaman: pazartesi öğle arası.",
+      "criteria": [
+        "Açık yer bilgisi",
+        "Açık zaman bilgisi"
+      ],
+      "approved": false,
+      "exampleOrigin": "existing-local-question-not-MEB-text"
+    }
+  ]
+}

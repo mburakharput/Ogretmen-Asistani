@@ -1,17 +1,18 @@
+import {validProcessReadingPacket,isProcessReadingTask} from './reading-process-questions';
 import type { Question, Store } from "./model";
 import { compactReviewedWording } from "./short-question-wording";
 import { reviewQuestion } from "./question-pool-review";
 import { resolveTaskTemplatesForSkill, resolveTaskTemplatesForOutcome, historicalTaskBinding } from "./grade5-question-skill-resolution";
 import { questionTypeCatalog } from "./outcome-skill-catalog";
-import {validProcessReadingPacket,isProcessReadingTask} from './reading-process-questions';
+import {isApprovedLiteracyOutcome,isApprovedLiteracyTask} from './approved-literacy-catalog';
+import {adaptToApprovedPattern} from './approved-question-pattern-migration';
 
 export function taskBindings(q: Question) {
   const available = resolveTaskTemplatesForOutcome(q.outcome);
   return (q.taskTemplateIds || []).map(id => available.find(item => item.template.id === id) || historicalTaskBinding(q.outcome,id));
 }
 export function paperTaskEligible(q: Question) {
-  if(q.grade===5&&q.outcome.startsWith('T.O.5.')&&!q.taskTemplateIds?.some(id=>id.startsWith('reviewed-reading:')))return false;
-  if((q.readingTaskPacket||q.generationModel==='controlled-reading-process')&&q.taskTemplateIds?.some(isProcessReadingTask)&&!validProcessReadingPacket(q))return false;
+  if(q.grade===5&&isApprovedLiteracyOutcome(q.outcome)&&(!q.taskTemplateIds?.length||!q.taskTemplateIds.every(isApprovedLiteracyTask)))return false;
   return archivedPaperTaskEligible(q);
 }
 // Reading an existing exam is not permission to select its questions in a new exam.
@@ -53,6 +54,7 @@ function taskRubric(q:Question,text:string) {
 // Migration is restricted to question bodies, answers and rubrics manually read in the dated review.
 // A teacher-edited or newly imported question never inherits this migration by keyword or outcome alone.
 export function adaptReviewedQuestion(q: Question, adaptedAt: string, compact = true): Question | null {
+  if(q.grade===5&&isApprovedLiteracyOutcome(q.outcome))return adaptToApprovedPattern(q,adaptedAt);
   if (q.adaptation) {
     const next=adaptReviewedQuestion(q.adaptation.previousQuestion,adaptedAt,compact);
     const previous=adaptReviewedQuestion(q.adaptation.previousQuestion,adaptedAt,false);

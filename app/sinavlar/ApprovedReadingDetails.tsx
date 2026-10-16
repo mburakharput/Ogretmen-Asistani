@@ -1,0 +1,7 @@
+import {approvedBlueprints} from './approved-literacy-catalog';
+import ApprovedQuestionPatternExamples from './ApprovedQuestionPatternExamples';
+export default function ApprovedReadingDetails(){
+ const rows=approvedBlueprints.filter(r=>r.outcomeCode.startsWith('T.O.'));
+ const outcomes=[...new Set(rows.map(r=>r.outcomeCode))];
+ return <><p className="mt-3 text-slate-600">Resmî bileşene dayalı, öğretmen onaylı kurgular · 17.10.2026. Kurgu onayı, bu metnin uygunluğunun veya örnek sorunun onaylandığı anlamına gelmez. Bu metin için uygunluk ayrıca incelenmelidir.</p>{outcomes.map(code=><details key={code} className="mt-3 rounded-xl border p-3"><summary className="cursor-pointer font-semibold">{code} · {rows.filter(r=>r.outcomeCode===code).length} onaylı kurgu</summary>{rows.filter(r=>r.outcomeCode===code).map(r=><details key={r.id} className="mt-3 border-t pt-2"><summary className="cursor-pointer font-semibold">{r.componentId.replace('outcome:','')} · {r.title}</summary><div className="mt-2 space-y-2"><p>{r.guidance}</p><p>{r.commonGuidance}</p><p>Ölçülen davranış: {r.operation}</p><p>Değerlendirme: {r.criteria.join(' · ')}</p><p className="text-amber-800">Bu metinle eşleşme henüz doğrulanmadı.{r.materialMode!=='single-text'?' Ek materyal veya süreç kaydı gerekir.':''}</p>{r.exampleQuestion&&<details><summary className="cursor-pointer">Kurgu örneği · bu metin için üretilmedi</summary><p className="mt-2">{r.exampleQuestion}</p><p>Cevap: {r.exampleAnswer}</p></details>}<ApprovedQuestionPatternExamples taskId={r.id}/></div></details>)}</details>)}</>;
+}

@@ -17,6 +17,7 @@ import {
   type ResolvedSkill,
   type ResolvedTaskTemplate,
 } from "./grade5-question-skill-resolution";
+import {isApprovedLiteracyTask} from './approved-literacy-catalog';
 
 export type ReviewNotice = { id: string; tone: "warning" | "info"; title: string; text: string };
 
@@ -217,7 +218,7 @@ function normalizeTemplate(entry: ResolvedTaskTemplate, outcome: OfficialGradeFi
     return {
       id: item.id,
       maturity: "detailed",
-      statusLabel: templateStatusLabels.detailed,
+      statusLabel: isApprovedLiteracyTask(item.id)?'Resmî bileşene dayalı, öğretmen onaylı kurgu — soru onayı ayrıca gerekir':templateStatusLabels.detailed,
       title: item.description,
       measuredBehavior: item.expectedStudentBehavior,
       material: { kind: item.material.kind, specification: item.material.specification },

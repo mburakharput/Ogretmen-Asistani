@@ -27,7 +27,7 @@ export type Question = {
   name?: string;
   taskTemplateIds?: string[];
   questionVariationId?: import("./question-variations").QuestionVariationId;
-  adaptation?: { version: "2026-10-10"; adaptedAt: string; previousQuestion: Question };
+  adaptation?: { version: "2026-10-10" | "approved-pattern-migration-2026-10-17"; adaptedAt: string; previousQuestion: Question };
   readingTextId?: string;
   pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
   generationReview?: GenerationReview;
@@ -154,7 +154,7 @@ export function decodeStore(raw: string): Store {
     if (q.name!==undefined && (typeof q.name!=="string"||!q.name.trim())) throw Error("Soru adı geçersiz.");
     if (q.taskTemplateIds!==undefined && questionErrors(q).includes("Kurgu ve alt beceri eşleşmesini kontrol et.")) throw Error("Kurgu kaydı geçersiz.");
     if (q.adaptation) {
-      if (q.adaptation.version!=="2026-10-10"||!Number.isFinite(Date.parse(q.adaptation.adaptedAt))||!q.adaptation.previousQuestion||q.adaptation.previousQuestion.adaptation||q.adaptation.previousQuestion.id!==q.id) throw Error("Soru önceki sürümü geçersiz.");
+      if (!["2026-10-10","approved-pattern-migration-2026-10-17"].includes(q.adaptation.version)||!Number.isFinite(Date.parse(q.adaptation.adaptedAt))||!q.adaptation.previousQuestion||q.adaptation.previousQuestion.adaptation||q.adaptation.previousQuestion.id!==q.id) throw Error("Soru önceki sürümü geçersiz.");
       decodeStore(JSON.stringify({version:1,questions:[q.adaptation.previousQuestion],scenarios:[],exams:[]}));
     }
   }
