@@ -1,0 +1,47 @@
+name: Teacher Assistant Windows candidate
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: teacher-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 65
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Prepare Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+      - name: Compile isolated Windows installer
+        shell: pwsh
+        run: ./desktop/build-windows.ps1
+      - name: Verify candidate and checksum
+        shell: pwsh
+        run: |
+          $file = Get-Item release/OgretmenAsistani-1.0.1-Setup-x64.exe
+          if ($file.Length -lt 20000000) { throw 'Installer unexpectedly small.' }
+          $sha = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sha  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OgretmenAsistani-1.0.1-windows-candidate
+          path: release/OgretmenAsistani-1.0.1-Setup-x64.exe*
+          if-no-files-found: error
+          retention-days: 14
