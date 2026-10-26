@@ -1,8 +1,5 @@
 name: Teacher Assistant Windows candidate
 on:
-  pull_request:
-  push:
-    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,8 +12,6 @@ jobs:
     timeout-minutes: 65
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +20,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      # SECURITY HOLD: Remove this workflow's automatic execution until the
+      # exposed sb_secret key has been revoked and variable values corrected.
       - name: Validate public Supabase configuration
         shell: pwsh
         run: |
