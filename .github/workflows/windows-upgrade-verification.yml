@@ -72,6 +72,29 @@ jobs:
           if ($apps.Count -ne 1) { throw "Expected exactly one installed Teacher Assistant app; found $($apps.Count)" }
           if ($apps[0].DisplayVersion -ne '1.0.1') { throw 'Installed app version is not 1.0.1' }
           Write-Host 'Upgrade registry and profile checks passed.'
+      - name: Smoke test installed Electron window and local Next.js server
+        shell: pwsh
+        run: |
+          $exe = 'C:\Program Files\OgretmenAsistani\OgretmenAsistani.exe'
+          if (-not (Test-Path $exe)) { throw 'Upgraded Electron executable missing' }
+          $check = Join-Path $env:TEMP 'ogretmen-asistani-startup-check.json'
+          Remove-Item $check -Force -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru
+          try {
+            $deadline = [DateTime]::UtcNow.AddSeconds(90)
+            while (-not (Test-Path $check) -and -not $p.HasExited -and [DateTime]::UtcNow -lt $deadline) {
+              Start-Sleep -Milliseconds 750
+              $p.Refresh()
+            }
+            if (-not (Test-Path $check)) { throw 'Installed Electron app did not write startup report.' }
+            $result = Get-Content $check -Raw | ConvertFrom-Json
+            if ($result.startup -ne $true -or $result.server -ne $true -or $result.login -ne $true) {
+              throw "Electron startup smoke test failed: $($result.error)"
+            }
+            Write-Host 'Installed Electron window, local server, and login page passed smoke test.'
+          } finally {
+            if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          }
       - name: Prepare verified installer artifact
         shell: pwsh
         run: |
