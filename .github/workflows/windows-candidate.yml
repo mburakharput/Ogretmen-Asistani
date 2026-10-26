@@ -55,19 +55,27 @@ jobs:
           $env:HOSTNAME = '127.0.0.1'
           $env:PORT = '38119'
           $env:NODE_ENV = 'production'
-          $proc = Start-Process -FilePath $node -ArgumentList 'server.js' -WorkingDirectory $app -PassThru -WindowStyle Hidden
+          $stdout = Join-Path $env:RUNNER_TEMP 'teacher-stdout.log'
+          $stderr = Join-Path $env:RUNNER_TEMP 'teacher-stderr.log'
+          $proc = Start-Process -FilePath $node -ArgumentList 'server.js' -WorkingDirectory $app -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
           try {
             $ready = $false
-            for ($i = 0; $i -lt 60; $i++) {
-              if ($proc.HasExited) { throw 'Packaged Node server exited unexpectedly.' }
+            for ($i = 0; $i -lt 50; $i++) {
+              if ($proc.HasExited) { throw 'Packaged server exited early.' }
               try {
                 $response = Invoke-WebRequest 'http://127.0.0.1:38119/' -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 2 -SkipHttpErrorCheck
+                Write-Host "HTTP status: $($response.StatusCode)"
                 if ($response.StatusCode -ge 200 -and $response.StatusCode -lt 500) { $ready = $true; break }
-              } catch { Start-Sleep -Milliseconds 500 }
+              } catch {
+                if ($i -eq 0 -or $i -eq 20) { Write-Host "HTTP probe failed: $($_.Exception.GetType().Name)" }
+              }
+              Start-Sleep -Milliseconds 500
             }
-            if (-not $ready) { throw 'Packaged app did not respond on localhost.' }
+            if (-not $ready) { throw 'Packaged app did not respond with a non-error HTTP status.' }
           } finally {
             Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+            if (Test-Path $stdout) { Get-Content $stdout | Select-Object -Last 25 }
+            if (Test-Path $stderr) { Get-Content $stderr | Select-Object -Last 25 }
           }
       - name: Verify candidate and checksum
         shell: pwsh
