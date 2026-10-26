@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+const data=require('../app/sinavlar/reviewed-reading-flow-data.json');
+const titles=require('../docs/TO56b-tum-havuz-sonuclari-2026-10-17.json').texts;
+let out='# T.O.5.16/b — Bölümler arasındaki olay ve düşünce akışı\n\n';
+out+='61 metin incelendi; 55 metinde 56 soru, altı kısa/eksik şiir seçkisinde gerekçeli kapsam kararı var. T.O.5.16/a katalogda koşullu ve ordinaryPaperQuestionEligible:false olduğu için bu çalışmada hazır yazılı sorusu açılmadı; onaylı katalog değiştirilmedi.\n\n';
+out+='Bölüm sayısı paragraf sayısı değildir; zorunlu üç bölüm uygulanmaz. Sorular önceki bölümün kurduğu durumun sonraki bölümde nasıl açıklandığını, geliştirildiğini, değiştiğini veya sonuçlandığını ister. Yalnız olayları sırayla saymak yeterli değildir. Tam sınırların gerekçeli farklı belirlenmesi kabul edilir. Kısa şiirlerdeki olumsuz karar yalnız mevcut seçkinin bu kurgu kapsamına ilişkindir.\n\n';
+out+='Kovandaki Haberleşme metninde dans bilgisinin ayrıntılandırılması ve dansa eklenen diğer ipuçları farklı geçişler olarak ayrı soruldu. Aynı hedef kopyası sınavda birlikte seçilmez; farklı geçişler birbirine otomatik engel olmaz. Kaynak değişirse kayıt yeniden inceleme ister; yeni metne otomatik uygunluk verilmez. Bütün içerikler öğretmen onayı bekler.\n\n';
+out+='Kontrol: 56 aday, 55 sunucu tarafı ekran gösterimi, 183 gerçek API isteği; koşullu A için 61 olumsuz istek, kaynak değişikliği, sınıf, başlık, katalog, öğretmen onayı ve tekrar hedef korumaları denetlendi. Model/ağ çağrısı yok; canlı tarayıcı etkileşimi denenmedi.\n\n';
+for(const e of data.entries){out+='## '+titles.find(t=>t.textId===e.textId).title+'\n\n';const r=e.records[0];if(r.status==='unsupported'){out+='**Karar:** '+r.reason+'\n\n';continue;}for(const [i,c]of r.candidates.entries()){out+='### '+(i+1)+'. Bölüm bağlantısı\n\n**Soru:** '+c.question+'\n\n**Örnek cevap:** '+c.answer+'\n\n**Ölçütler:**\n\n'+c.criteria.map(x=>'- '+x).join('\n')+'\n\n';}}
+fs.writeFileSync('docs/TO516b-bolum-gecisleri-soru-cevap-2026-10-17.md',out);

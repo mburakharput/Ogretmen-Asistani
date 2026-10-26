@@ -5,6 +5,7 @@ import {teacherTools} from "../../evraklar/araclar/tool-catalog";
 import {validToolArchive} from "../../evraklar/araclar/tool-model";
 import {validAnnualNotes} from "../../planlama/tum-yil/annual-panel-model";
 import {validDevelopmentDraft} from "../../e-okul/development-model";
+import {validListeningDraft} from '../../sinavlar/listening-exam-model';
 
 // Statik şube listesini sınırlar; kullanıcı sahipliği API oturumu ve veritabanı RLS tarafından sağlanmalıdır.
 export function preferenceKeyAllowed(key: string): boolean {
@@ -20,6 +21,7 @@ export function preferenceKeyAllowed(key: string): boolean {
   return true;
 }
 export function preparationPayloadAllowed(key: string, payload: unknown): boolean {
+  if(key==='listening-exam-v1')return validListeningDraft(payload);
   if(key.startsWith("development-draft-v1:"))return validDevelopmentDraft(payload);
   if(key.startsWith("annual-panel-notes-v1:"))return validAnnualNotes(payload);
   if(key.startsWith("teacher-tool-v1:")){const [kind,context=""]=key.slice("teacher-tool-v1:".length).split(":");return validToolArchive(payload,kind)&&payload.documents.every(d=>d.context===context);}

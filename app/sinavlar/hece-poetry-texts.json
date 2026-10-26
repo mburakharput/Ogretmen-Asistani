@@ -1,0 +1,460 @@
+[
+  {
+    "id": "hece-poetry-2026-10-17-nasihat",
+    "title": "Dinle Sana Bir Nasihat Edeyim — İki Dörtlük",
+    "text": "Dinle sana bir nasihat edeyim\nHatırdan, gönülden geçici olma\nYiğidin başına bir iş gelince\nAnı yad ellere açıcı olma\n\nMecliste ârif ol kelâmı dinle\nEl iki söylerse, sen birin söyle\nElinden geldikçe sen eylik eyle\nHatıra dokunup yıkıcı olma",
+    "source": "Kocaali Şiir · Karacaoğlan metin aktarımı · https://siir.kocaali.com/siir/dinle-sana-bir-nasihat-edeyim",
+    "author": "Karacaoğlan",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Şiir",
+    "tags": "öğüt; dinleme; ölçülü konuşma; iyilik; hece şiiri",
+    "createdAt": "2026-10-17T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynakta ardışık olarak bulunan 2 tam dörtlük seçildi; dize sözcükleri değiştirilmedi. Modern beste, kayıt veya yorum metni alınmadı.",
+      "sourceTitle": "Dinle Sana Bir Nasihat Edeyim",
+      "sourcePublisher": "Kocaali Şiir · Karacaoğlan metin aktarımı",
+      "sourceUrl": "https://siir.kocaali.com/siir/dinle-sana-bir-nasihat-edeyim",
+      "sourceDate": "2026-10-17 erişimi",
+      "sourceInspection": "Belirtilen kaynak sürümü okundu; her dizenin 11 hecesi ve dörder dizelik bölüm sınırları ayrı kontrol edildi. Seçki şiirin tamamı değildir.",
+      "vocabulary": [
+        "nasihat",
+        "ârif",
+        "kelâm",
+        "eylik",
+        "yad"
+      ],
+      "structure": "2 dörtlük, 8 dize; 11’li hece. Hece sayısı materyal doğrulamasıdır, otomatik sınav hedefi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dizeler ve dörtlük sınırları kaynak sürümüne bağlı kontrol edildi."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Temel içerik için anahtar kelime incelemesi adayı."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "En az beş söz varlığı hedefinin bağlam karşılıkları editoryal olarak hazırlandı; tahmin süreciyle karıştırılmamalı."
+        }
+      ],
+      "limits": "Anı, birin, yad ve eylik biçimleri kaynak söyleyişidir; ölçü için yeniden yazılmadı. Öğütler anlatıcının açık sözleridir. Başkasının sıkıntısını yaymama öğüdü, zarar veya tehlikeyi güvenilir yetişkinden gizleme talimatı sayılmaz. Eski sözlerin tümü yalnız bağlamdan çıkarılabilir kabul edilmez.",
+      "readiness": "Kaynak, hece ve kıta kontrolü yapıldı. Hazır soru yalnız ayrıca kaydedilip incelenen kurguda açılır; diğer bileşenler inceleme bekler. Öğretmen onayı bekler.",
+      "wordCount": 39,
+      "teacherApproved": false
+    },
+    "poetryReview": {
+      "meter": 11,
+      "stanzaCount": 2,
+      "lineCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "sha256": "fc8e59fee48d44d4bd0f180b328d219ba00a9cae196cb8a62f50829f786ab805",
+      "vocabulary": [
+        {
+          "word": "nasihat",
+          "surface": "nasihat",
+          "meaning": "Birine doğru davranması için verilen öğüt."
+        },
+        {
+          "word": "ârif",
+          "surface": "ârif",
+          "meaning": "Anlayışlı, olup biteni kavrayarak davranan kişi."
+        },
+        {
+          "word": "kelâm",
+          "surface": "kelâmı",
+          "meaning": "Söz, konuşma."
+        },
+        {
+          "word": "eylik",
+          "surface": "eylik",
+          "meaning": "İyilik; yararlı ve güzel davranış."
+        },
+        {
+          "word": "yad",
+          "surface": "yad",
+          "meaning": "Yakın çevreden olmayan, yabancı."
+        }
+      ]
+    }
+  },
+  {
+    "id": "hece-poetry-2026-10-17-lisan",
+    "title": "Lisan — İlk İki Dörtlük",
+    "text": "Güzel dil Türkçe bize,\nBaşka dil gece bize.\nİstanbul konuşması\nEn sâf, en ince bize.\n\nLisanda sayılır öz\nHerkesin bildiği söz;\nMa'nâsı anlaşılan\nLûgate atmadan göz.",
+    "source": "Millî Savunma Üniversitesi · Ayın Yazarı: Ziya Gökalp, s. 1 · https://www.msu.edu.tr/img/DaireBaskanliklari/veritaban%C4%B1/Ziya%20G%C3%96KALP.pdf",
+    "author": "Ziya Gökalp",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Şiir",
+    "tags": "Türkçe; anlaşılır dil; söz; anlam; hece şiiri",
+    "createdAt": "2026-10-17T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynakta ardışık olarak bulunan 2 tam dörtlük seçildi; dize sözcükleri değiştirilmedi. Modern beste, kayıt veya yorum metni alınmadı.",
+      "sourceTitle": "Lisan",
+      "sourcePublisher": "Millî Savunma Üniversitesi · Ayın Yazarı: Ziya Gökalp, s. 1",
+      "sourceUrl": "https://www.msu.edu.tr/img/DaireBaskanliklari/veritaban%C4%B1/Ziya%20G%C3%96KALP.pdf",
+      "sourceDate": "2026-10-17 erişimi",
+      "sourceInspection": "Belirtilen kaynak sürümü okundu; her dizenin 7 hecesi ve dörder dizelik bölüm sınırları ayrı kontrol edildi. Seçki şiirin tamamı değildir.",
+      "vocabulary": [
+        "lisan",
+        "sâf",
+        "ince",
+        "öz",
+        "ma'nâ",
+        "lûgat"
+      ],
+      "structure": "2 dörtlük, 8 dize; 7’li hece. Hece sayısı materyal doğrulamasıdır, otomatik sınav hedefi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dizeler ve dörtlük sınırları kaynak sürümüne bağlı kontrol edildi."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Temel içerik için anahtar kelime incelemesi adayı."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "En az beş söz varlığı hedefinin bağlam karşılıkları editoryal olarak hazırlandı; tahmin süreciyle karıştırılmamalı."
+        }
+      ],
+      "limits": "İlk iki ardışık dörtlük alındı. Tarihî yazımlar değiştirilmedi. Başka dil gece bize sözü şairin kendi diline yakınlığını anlatan benzetmeli bir söyleyiş olarak değerlendirilir; diğer diller hakkında nesnel bilgi sayılmaz. Şiirin ilerideki gösterilmeyen bölümlerinden cevap beklenmez.",
+      "readiness": "Kaynak, hece ve kıta kontrolü yapıldı. Hazır soru yalnız ayrıca kaydedilip incelenen kurguda açılır; diğer bileşenler inceleme bekler. Öğretmen onayı bekler.",
+      "wordCount": 26,
+      "teacherApproved": false
+    },
+    "poetryReview": {
+      "meter": 7,
+      "stanzaCount": 2,
+      "lineCounts": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "sha256": "bb99ab5b50370093bf7852c4b287c73ca72a1c1840605635fc12b65edc28b8be",
+      "vocabulary": [
+        {
+          "word": "lisan",
+          "surface": "Lisanda",
+          "meaning": "Dil; insanların anlaşmak için kullandığı sözlü ve yazılı anlatım sistemi."
+        },
+        {
+          "word": "sâf",
+          "surface": "sâf",
+          "meaning": "Katışıksız, yalın ve duru."
+        },
+        {
+          "word": "ince",
+          "surface": "ince",
+          "meaning": "Söyleyişi zarif ve özenli olan."
+        },
+        {
+          "word": "öz",
+          "surface": "öz",
+          "meaning": "Temel, asıl kabul edilen."
+        },
+        {
+          "word": "ma'nâ",
+          "surface": "Ma'nâsı",
+          "meaning": "Sözcüğün veya sözün anlattığı anlam."
+        },
+        {
+          "word": "lûgat",
+          "surface": "Lûgate",
+          "meaning": "Sözcüklerin anlamlarının yer aldığı sözlük."
+        }
+      ]
+    }
+  },
+  {
+    "id": "hece-poetry-2026-10-17-seyran",
+    "title": "Çıktım Yücesine Seyran Eyledim — İki Dörtlük",
+    "text": "Çıktım yücesine seyran eyledim\nDost ile gezdiğim çöller perişan\nBir başıma olsam gam çekmez idim\nBir ben değil cümle alem perişan\n\nBaşı pare pare dumanlı dağlar\nHastanın halinden ne bilir sağlar\nBozulmuş siyeci virane bağlar\nBülbülün konduğu güller perişan",
+    "source": "Ankara Sosyal Bilimler Üniversitesi · Dünya Şiir Günü 2020/2021, 163. Koşma, basılı s. 30 / PDF s. 67 · https://gaum.asbu.edu.tr/sites/arastirma_merkezleri/gaum.asbu.edu.tr/files/2021-03/D%C3%BCnya%20%C5%9Eiir%20G%C3%BCn%C3%BC%202020-2021.pdf",
+    "author": "Karacaoğlan",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Şiir",
+    "tags": "doğa; özlem; hüzün; yalnızlık; insan ve çevre; hece şiiri",
+    "createdAt": "2026-10-17T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynakta ardışık olarak bulunan 2 tam dörtlük seçildi; dize sözcükleri değiştirilmedi. Modern beste, kayıt veya yorum metni alınmadı.",
+      "sourceTitle": "Çıktım Yücesine Seyran Eyledim",
+      "sourcePublisher": "Ankara Sosyal Bilimler Üniversitesi · Dünya Şiir Günü 2020/2021, 163. Koşma, basılı s. 30 / PDF s. 67",
+      "sourceUrl": "https://gaum.asbu.edu.tr/sites/arastirma_merkezleri/gaum.asbu.edu.tr/files/2021-03/D%C3%BCnya%20%C5%9Eiir%20G%C3%BCn%C3%BC%202020-2021.pdf",
+      "sourceDate": "2026-10-17 erişimi",
+      "sourceInspection": "Belirtilen kaynak sürümü okundu; her dizenin 11 hecesi ve dörder dizelik bölüm sınırları ayrı kontrol edildi. Seçki şiirin tamamı değildir.",
+      "vocabulary": [
+        "seyran",
+        "perişan",
+        "gam",
+        "cümle",
+        "pare",
+        "virane"
+      ],
+      "structure": "2 dörtlük, 8 dize; 11’li hece. Hece sayısı materyal doğrulamasıdır, otomatik sınav hedefi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dizeler ve dörtlük sınırları kaynak sürümüne bağlı kontrol edildi."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Temel içerik için anahtar kelime incelemesi adayı."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "En az beş söz varlığı hedefinin bağlam karşılıkları editoryal olarak hazırlandı; tahmin süreciyle karıştırılmamalı."
+        }
+      ],
+      "limits": "163. Koşmanın ilk iki ardışık dörtlüğü alındı. Alem, pare ve siyeci yazımları seçilen üniversite aktarımından değiştirilmedi. Siyeci için kesin bağlam anlamı doğrulanmadığından sözcük sorusu hazırlanmadı. Perişanlığın doğaya yayılması anlatıcının duygulu bakışıdır; bütün dünyanın nesnel durumuna ilişkin bilimsel bilgi sayılmaz. Hüzün ve insan–doğa ilişkisi verilen dizelerle sınırlı değerlendirilir.",
+      "readiness": "Kaynak, hece ve kıta kontrolü yapıldı. Hazır soru yalnız ayrıca kaydedilip incelenen kurguda açılır; diğer bileşenler inceleme bekler. Öğretmen onayı bekler.",
+      "wordCount": 39,
+      "teacherApproved": false
+    },
+    "poetryReview": {
+      "meter": 11,
+      "stanzaCount": 2,
+      "lineCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "sha256": "27059f5b3cf8dd882989d2781f40a34b9215e72e43c89b4362cbaf6369e5befc",
+      "vocabulary": [
+        {
+          "word": "seyran",
+          "surface": "seyran",
+          "meaning": "Gezip çevreye bakma, seyretme."
+        },
+        {
+          "word": "perişan",
+          "surface": "perişan",
+          "meaning": "Üzücü, dağılmış ve harap durumda olan."
+        },
+        {
+          "word": "gam",
+          "surface": "gam",
+          "meaning": "Keder, üzüntü."
+        },
+        {
+          "word": "cümle",
+          "surface": "cümle",
+          "meaning": "Burada bütün, hep anlamında kullanılan söz."
+        },
+        {
+          "word": "pare",
+          "surface": "pare",
+          "meaning": "Parça; pare pare sözü parça parça anlamındadır."
+        },
+        {
+          "word": "virane",
+          "surface": "virane",
+          "meaning": "Yıkılmış, bakımsız ve harap hâle gelmiş."
+        }
+      ]
+    }
+  },
+  {
+    "id": "hece-poetry-2026-10-17-yesil-basli",
+    "title": "Yeşil Başlı Gövel Ördek — İki Dörtlük",
+    "text": "Yeşil başlı gövel ördek\nUçar gider göle karşı\nEğricesin tel tel etmiş\nDöker gider yare karşı\n\nTelli turnam sökün gelir\nİnci mercan yükün gelir\nElvan elvan kokun gelir\nYâr oturmuş yele karşı",
+    "source": "Vikikaynak · Yeşil Başlı Gövel Ördek · https://tr.wikisource.org/wiki/Ye%C5%9Fil_Ba%C5%9Fl%C4%B1_G%C3%B6vel_%C3%96rdek",
+    "author": "Karacaoğlan",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Şiir",
+    "tags": "doğa; kuşlar; sevgi; renk ve koku; hece şiiri",
+    "createdAt": "2026-10-17T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynakta ardışık olarak bulunan 2 tam dörtlük seçildi; dize sözcükleri değiştirilmedi. Modern beste, kayıt veya yorum metni alınmadı.",
+      "sourceTitle": "Yeşil Başlı Gövel Ördek",
+      "sourcePublisher": "Vikikaynak · Yeşil Başlı Gövel Ördek",
+      "sourceUrl": "https://tr.wikisource.org/wiki/Ye%C5%9Fil_Ba%C5%9Fl%C4%B1_G%C3%B6vel_%C3%96rdek",
+      "sourceDate": "2026-10-17 erişimi",
+      "sourceInspection": "Belirtilen kaynak sürümü okundu; her dizenin 8 hecesi ve dörder dizelik bölüm sınırları ayrı kontrol edildi. Seçki şiirin tamamı değildir.",
+      "vocabulary": [
+        "gövel",
+        "turna",
+        "inci",
+        "mercan",
+        "elvan",
+        "yâr"
+      ],
+      "structure": "2 dörtlük, 8 dize; 8’li hece. Hece sayısı materyal doğrulamasıdır, otomatik sınav hedefi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dizeler ve dörtlük sınırları kaynak sürümüne bağlı kontrol edildi."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Temel içerik için anahtar kelime incelemesi adayı."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "En az beş söz varlığı hedefinin bağlam karşılıkları editoryal olarak hazırlandı; tahmin süreciyle karıştırılmamalı."
+        }
+      ],
+      "limits": "Kaynak sürümün ilk sekiz dizesi alındı. Gövel, eğricesin, yükün ve yele biçimleri başka sürümlerle karıştırılmadı. Eğricesin için kesin bağlam anlamı doğrulanmadığından söz varlığı hedefi yapılmadı. İnci ve mercan imgesi, kuşların gerçekten değerli eşya taşıdığı bilgisi sayılmaz.",
+      "readiness": "Kaynak, hece ve kıta kontrolü yapıldı. Hazır soru yalnız ayrıca kaydedilip incelenen kurguda açılır; diğer bileşenler inceleme bekler. Öğretmen onayı bekler.",
+      "wordCount": 32,
+      "teacherApproved": false
+    },
+    "poetryReview": {
+      "meter": 8,
+      "stanzaCount": 2,
+      "lineCounts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "sha256": "989fea4f43bc8f380156a5dbb4edecd8afcb8145d4505dc2944a439453c44f5c",
+      "vocabulary": [
+        {
+          "word": "gövel",
+          "surface": "gövel",
+          "meaning": "Ördeğin başı için kullanılan yeşile çalan renk nitelemesi."
+        },
+        {
+          "word": "turna",
+          "surface": "turnam",
+          "meaning": "Uzun boyunlu ve uzun bacaklı bir kuş."
+        },
+        {
+          "word": "inci",
+          "surface": "İnci",
+          "meaning": "Burada değer ve güzellik çağrıştıran parlak, yuvarlak süs maddesi."
+        },
+        {
+          "word": "mercan",
+          "surface": "mercan",
+          "meaning": "Burada süs ve güzellik çağrışımıyla kullanılan, deniz kökenli değerli madde."
+        },
+        {
+          "word": "elvan",
+          "surface": "Elvan",
+          "meaning": "Türlü renklerde olan, renk renk."
+        },
+        {
+          "word": "yâr",
+          "surface": "Yâr",
+          "meaning": "Sevilen kişi, sevgili."
+        }
+      ]
+    }
+  },
+  {
+    "id": "hece-poetry-2026-10-17-ilim",
+    "title": "İlim İlim Bilmektir — İki Dörtlük",
+    "text": "İlim ilim bilmektir,\nİlim kendin bilmektir,\nSen kendini bilmezsin,\nYa nice okumaktır\n\nOkumaktan murat ne\nKişi Hak'kı bilmektir,\nÇün okudun, bilmezsin,\nHa bir kuru emektir.",
+    "source": "Şiir Parkı · Yunus Emre, Sabahattin Eyüboğlu, s. 251 künyeli özgün şiir aktarımı · https://www.siirparki.com/yunus7.html",
+    "author": "Yunus Emre",
+    "grade": 5,
+    "genre": "poem",
+    "subtype": "Şiir",
+    "tags": "öğrenme; kendini tanıma; amaç; emek; hece şiiri",
+    "createdAt": "2026-10-17T09:00:00.000Z",
+    "preparationNotes": {
+      "treatment": "Kaynakta ardışık olarak bulunan 2 tam dörtlük seçildi; dize sözcükleri değiştirilmedi. Modern beste, kayıt veya yorum metni alınmadı.",
+      "sourceTitle": "İlim İlim Bilmektir",
+      "sourcePublisher": "Şiir Parkı · Yunus Emre, Sabahattin Eyüboğlu, s. 251 künyeli özgün şiir aktarımı",
+      "sourceUrl": "https://www.siirparki.com/yunus7.html",
+      "sourceDate": "2026-10-17 erişimi",
+      "sourceInspection": "Belirtilen kaynak sürümü okundu; her dizenin 7 hecesi ve dörder dizelik bölüm sınırları ayrı kontrol edildi. Seçki şiirin tamamı değildir.",
+      "vocabulary": [
+        "ilim",
+        "nice",
+        "murat",
+        "kişi",
+        "emek"
+      ],
+      "structure": "2 dörtlük, 8 dize; 7’li hece. Hece sayısı materyal doğrulamasıdır, otomatik sınav hedefi değildir.",
+      "candidates": [
+        {
+          "component": "T.O.5.17/a",
+          "evidence": "Dizeler ve dörtlük sınırları kaynak sürümüne bağlı kontrol edildi."
+        },
+        {
+          "component": "T.O.5.15/a",
+          "evidence": "Temel içerik için anahtar kelime incelemesi adayı."
+        },
+        {
+          "component": "T.O.5.20/b",
+          "evidence": "En az beş söz varlığı hedefinin bağlam karşılıkları editoryal olarak hazırlandı; tahmin süreciyle karıştırılmamalı."
+        }
+      ],
+      "limits": "Kaynak sürümün ilk iki dörtlüğü aynen alındı. Farklı kaynaklardaki kendin/kendini ve ekmektir/emektir varyantları birleştirilmedi; ölçüye uydurmak için sözcük eklenmedi. Hak sözü dinî bağlamdadır; düşünce kaynak söyleyişine bağlı değerlendirilir. Bilgiyi veya okumayı bütünüyle değersiz sayan cevap doğru kabul edilmez.",
+      "readiness": "Kaynak, hece ve kıta kontrolü yapıldı. Hazır soru yalnız ayrıca kaydedilip incelenen kurguda açılır; diğer bileşenler inceleme bekler. Öğretmen onayı bekler.",
+      "wordCount": 25,
+      "teacherApproved": false
+    },
+    "poetryReview": {
+      "meter": 7,
+      "stanzaCount": 2,
+      "lineCounts": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "sha256": "4ae342c3eeefb15b6d1c5e7abea4f7aea87d711f79db928ae97aa26a59fa9280",
+      "vocabulary": [
+        {
+          "word": "ilim",
+          "surface": "İlim",
+          "meaning": "Bilgi; bilme ve öğrenme."
+        },
+        {
+          "word": "nice",
+          "surface": "nice",
+          "meaning": "Burada nasıl anlamında kullanılan soru sözü."
+        },
+        {
+          "word": "murat",
+          "surface": "murat",
+          "meaning": "Bir işten beklenen amaç."
+        },
+        {
+          "word": "kişi",
+          "surface": "Kişi",
+          "meaning": "İnsan, kimse."
+        },
+        {
+          "word": "emek",
+          "surface": "emektir",
+          "meaning": "Bir işi gerçekleştirmek için harcanan çaba."
+        }
+      ]
+    }
+  }
+]

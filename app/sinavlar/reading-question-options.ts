@@ -3,6 +3,7 @@ import {officialGradeFiveOutcomes} from "./meb-2026-official-catalog";
 import {textSkills,generationTypes,unavailableReason} from "./text-skill-generation";
 import {resolveTaskTemplatesForSkill} from "./grade5-question-skill-resolution";
 import {isApprovedLiteracyTask} from './approved-literacy-catalog';
+import {isVisualQuestionTask,visualQuestionReview} from './reviewed-visual-questions';
 
 // These materials can be taken from a single stored passage. Other templates
 // require additional sources, student products, cards, or process evidence.
@@ -14,6 +15,11 @@ export function readingQuestionOptions(passage:ReadingText){
   const outcome=officialGradeFiveOutcomes.find(o=>o.code===skill.outcomeCode);
   const components=ids.length?ids:outcome&&!outcome.processComponents.length?[outcome.code]:[];
   const reviewed=isApprovedLiteracyTask(task.template.id);
+  if(isVisualQuestionTask(task.template.id)){
+   if(visualQuestionReview(passage,task.template.id).status!=='ready')return [];
+   const formats=generationTypes(skill.id,task.template.id).filter(f=>f.id==='short-open');
+   return formats.length?[{skill,task,components,formats}]:[];
+  }
   if(!components.length||(!reviewed&&!components.every(id=>candidates.has(id)))||!(reviewed?task.template.material.kind==='reviewed-single-text':singlePassageMaterials.has(task.template.material.kind))||unavailableReason(skill.id,passage,task.template.id))return [];
   if(task.template.material.kind.startsWith("bilinmeyen-sözcüklü")&&!passage.preparationNotes?.vocabulary.length)return [];
   const formats=generationTypes(skill.id,task.template.id).filter(format=>format.id!=="visual-annotation");

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs><linearGradient id="tile" x2="1" y2="1"><stop stop-color="#234b83"/><stop offset="1" stop-color="#162b53"/></linearGradient><linearGradient id="page" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8f5"/></linearGradient></defs>
+ <rect x="40" y="40" width="944" height="944" rx="224" fill="url(#tile)"/>
+ <path d="M205 339Q354 278 492 371V753Q347 667 205 725Z" fill="url(#page)"/>
+ <path d="M532 371Q670 278 819 339V725Q677 667 532 753Z" fill="url(#page)"/>
+ <path d="M267 418Q355 393 425 434M267 484Q355 459 425 500M267 550Q355 525 425 566" fill="none" stroke="#7b99ba" stroke-width="19" stroke-linecap="round"/>
+ <path d="M594 434Q664 393 752 418M594 500Q664 459 752 484" fill="none" stroke="#7b99ba" stroke-width="19" stroke-linecap="round"/>
+ <path d="M630 644L766 508L809 551L673 687L615 702Z" fill="#e6ae42"/>
+ <path d="M766 508L787 487Q799 475 811 487L830 506Q842 518 830 530L809 551Z" fill="#f5cb72"/>
+ <path d="M482 230L512 170L542 230L608 240L560 287L572 353L512 322L452 353L464 287L416 240Z" fill="#f5cb72"/>
+ <path d="M267 784Q512 856 757 784" fill="none" stroke="#b7cce1" stroke-width="20" stroke-linecap="round"/>
+</svg>

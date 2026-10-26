@@ -1,15 +1,19 @@
+import {keepPassageQuestionsTogether} from './question-order';
+import {validPunctuationQuestion} from './punctuation-target';
 import type { PlanAssessment } from "../planlama/plan-scope";
 import {readingTextError,type ReadingText} from "./reading-bank";
 import { gradeErrors, type ExamGrades } from "./exam-grades";
 import type { QuestionImage, QuestionLayout } from "./question-layout";
 import { validQuestionImage } from "./question-layout";
+import {validVisualQuestion} from './reviewed-visual-questions';
 import { crossword, puzzleError } from "./question-puzzle";
 import { paperTaskEligible, archivedPaperTaskEligible, taskBindings } from "./question-task-adaptation";
 import type {GenerationReview} from './reading-generation-pipeline';
 import {compatibleReadingStimuli,selectCompatibleReadingQuestions} from './reading-stimulus-compatibility';
 export type SharedPassage = {
   image?: QuestionImage;
-  imagePosition?: "side" | "above";
+  imagePosition?: "side" | "right" | "above" | "below";
+  textColumns?: 1 | 2;
   imageWidth?: number;
   id: string;
   text: string;
@@ -31,6 +35,10 @@ export type Question = {
   readingTextId?: string;
   pedagogicalReview?: { status: "reviewed" | "needs-revision"; reason: string; reviewedAt: string };
   generationReview?: GenerationReview;
+  reviewedTarget?: {repeatGroup:string;sourceText:string};
+  punctuationTarget?: import('./punctuation-target').PunctuationTarget;
+  visualTarget?: {textId:string;taskId:string;candidateId:string;repeatGroup:string;sourceText:string;imageId:string;imageSrc:string};
+  directTarget?: {targetId:string;direction:string;repeatGroup:string;sourceText:string;evidence:string;start:number;end:number};
   generationModel?: string;
   readingTaskPacket?: {candidateId:string;version:string;sourceText:string};
   characterEffect?: {record:import('./reading-evidence-records').CharacterEffectEvidence;forms:import('./character-effect-questions').CharacterEffectForms;mode:import('./character-effect-questions').CharacterEffectQuestionMode;sourceText:string;relationChecked:boolean};
@@ -60,11 +68,18 @@ export type Student = { id: string; first_name: string; last_name: string; stude
 export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [], passages:[] });
 export function questionErrors(q: Question): string[] {
   const errors: string[] = [];
+  if(q.punctuationTarget&&!validPunctuationQuestion(q))errors.push('Noktalama sorusunun kaynak bölümü veya soru biçimi değişmiş; yeniden inceleyin.');
+  if(q.visualTarget&&!validVisualQuestion(q))errors.push('Görsel soru kaydı veya görsel değişmiş; yeniden inceleyin.');
+  if(q.reviewedTarget&&(!q.reviewedTarget.repeatGroup||typeof q.reviewedTarget.sourceText!=='string'||q.reviewedTarget.sourceText!==q.sharedPassage?.text))errors.push('İncelenmiş soru hedefinin kaynağı değişmiş; yeniden inceleyin.');
+  if(q.directTarget){
+    const t=q.directTarget;
+    if(!t.targetId||!t.repeatGroup||!['standard','explanation-to-concept','concept-to-explanation'].includes(t.direction)||t.sourceText!==q.sharedPassage?.text||!Number.isInteger(t.start)||!Number.isInteger(t.end)||t.start<0||t.end<=t.start||typeof t.sourceText!=='string'||t.end>t.sourceText.length||t.sourceText.slice(t.start,t.end)!==t.evidence)errors.push('Sorunun hedef ve kaynak dayanağı değişmiş; yeniden inceleyin.');
+  }
   if (q.taskTemplateIds !== undefined && (!Array.isArray(q.taskTemplateIds) || !q.taskTemplateIds.length || q.taskTemplateIds.some(id=>typeof id!=="string") || new Set(q.taskTemplateIds).size!==q.taskTemplateIds.length || taskBindings(q).some(item=>!item) || taskBindings(q).some(item=>!q.skillIds?.includes(item!.layer==="pilot"?item!.template.pilotSkillId:item!.template.skillId)))) errors.push("Kurgu ve alt beceri eşleşmesini kontrol et.");
   if (![q.id,q.subject,q.program,q.outcome,q.text,q.answer,q.rubric,q.source].every(v => typeof v === 'string' && v.trim())) errors.push('Soru, cevap, ölçüt, kaynak ve kazanım alanlarını doldur.');
   if (!Number.isInteger(q.grade) || q.grade < 5 || q.grade > 8) errors.push('Sınıf seviyesi 5–8 olmalı.');
   if (!Number.isInteger(q.points) || q.points < 1 || q.points > 100) errors.push('Bu sürümde soru puanı 1–100 arasında tam sayı olmalı.');
-  if (q.sharedPassage && (typeof q.sharedPassage.id !== 'string' || !q.sharedPassage.id.trim() || typeof q.sharedPassage.text !== 'string' || !q.sharedPassage.text.trim() || (q.sharedPassage.image && !validQuestionImage(q.sharedPassage.image)) || (q.sharedPassage.imagePosition && !['side','above'].includes(q.sharedPassage.imagePosition)) || (q.sharedPassage.imageWidth !== undefined && (!Number.isFinite(q.sharedPassage.imageWidth) || q.sharedPassage.imageWidth < 35 || q.sharedPassage.imageWidth > 150)))) errors.push('Okuma metni veya metin görseli geçersiz.');
+  if (q.sharedPassage && (typeof q.sharedPassage.id !== 'string' || !q.sharedPassage.id.trim() || typeof q.sharedPassage.text !== 'string' || !q.sharedPassage.text.trim() || (q.sharedPassage.image && !validQuestionImage(q.sharedPassage.image)) || (q.sharedPassage.imagePosition && !['side','right','above','below'].includes(q.sharedPassage.imagePosition)) || (q.sharedPassage.textColumns !== undefined && ![1,2].includes(q.sharedPassage.textColumns)) || (q.sharedPassage.imageWidth !== undefined && (!Number.isFinite(q.sharedPassage.imageWidth) || q.sharedPassage.imageWidth < 35 || q.sharedPassage.imageWidth > 150)))) errors.push('Okuma metni veya metin görseli geçersiz.');
   if (q.images && (!Array.isArray(q.images) || q.images.length > 4 || q.images.some(i => !validQuestionImage(i)))) errors.push('Görseller geçersiz veya bir soruda 4 görsel sınırı aşıldı.');
   if (q.layout) {
     const layout = q.layout;
@@ -89,7 +104,7 @@ export function candidates(pool: Question[], s: Scenario, outcome: string) {
 }
 export function examErrors(questions: Question[], s: Scenario, context: 'creation' | 'archive' = 'creation') {
   const errors = scenarioErrors(s);
-  if(context==='creation'&&questions.some((q,i)=>questions.slice(i+1).some(other=>!compatibleReadingStimuli(q,other))))errors.push('Tahmin sorusunun devamını açığa çıkaran başka bir soru seçilmiş. Aynı metin için yalnız aynı durak noktasındaki tahmin sorularını birlikte kullanın.');
+  if(context==='creation'&&questions.some((q,i)=>questions.slice(i+1).some(other=>!compatibleReadingStimuli(q,other))))errors.push('Seçilen sorular aynı bilgiyi tekrar soruyor veya bir tahmin sorusunun devamını açığa çıkarıyor. Aynı hedefin alternatiflerini aynı sınavda birlikte kullanmayın.');
   for (const r of s.requirements) if (questions.filter(q => q.outcome === r.outcome).length !== r.count) errors.push(`${r.outcome}: ${r.count} soru gerekli.`);
   if (new Set(questions.map(q => q.id)).size !== questions.length) errors.push('Aynı soru tekrar seçilmiş.');
   for (const q of questions) {
@@ -102,7 +117,7 @@ export function examErrors(questions: Question[], s: Scenario, context: 'creatio
   return [...new Set(errors)];
 }
 export function selectQuestions(pool: Question[], s: Scenario) {
-  return selectCompatibleReadingQuestions(pool.filter(q=>candidates([q],s,q.outcome).length>0),s.requirements);
+  return keepPassageQuestionsTogether(selectCompatibleReadingQuestions(pool.filter(q=>candidates([q],s,q.outcome).length>0),s.requirements));
 }
 export function parseRequirements(text: string): Requirement[] {
   return text.split('\n').filter(line => line.trim()).map(line => {

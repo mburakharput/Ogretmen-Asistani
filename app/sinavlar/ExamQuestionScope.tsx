@@ -5,13 +5,14 @@ import {taskFormats} from "./current-question-generation";
 import {questionTypeCatalog} from "./outcome-skill-catalog";
 import {taskComponents} from "./current-question-generation";
 import {randomQuestionScope,type QuestionScopeRow} from "./exam-question-scope";
+import {hasVisualQuestions} from './reviewed-visual-questions';
 const field="mt-1 w-full rounded-xl border bg-white p-2 text-sm";
 export default function ExamQuestionScope({outcomes,value,onChange}:{outcomes:string[];value:QuestionScopeRow[];onChange:(rows:QuestionScopeRow[])=>void}){
  return <section className="ui-panel space-y-4"><h3 className="font-bold">Soruların çıktı, alt bileşen ve kurgu kapsamı</h3><p className="text-sm text-slate-600">Her çıktı için ölçülecek bileşeni, alt beceriyi ve kurguyu seç. Soru seçimi yalnız bu eşleşmelerden yapılır.</p>{outcomes.map(code=>{
  const outcome=officialGradeFiveOutcomes.find(o=>o.code===code),row=value.find(r=>r.outcome===code)||{outcome:code,componentId:"",skillId:"",taskId:"",questionType:"",answerType:""};
  const outcomeLevel=!outcome?.processComponents.length&&row.componentId==="outcome:"+code;
  const skills=resolveSkillsForOutcome(code).selectedSkills.filter(s=>outcomeLevel?taskComponents(s.id).length===0:taskComponents(s.id).includes(row.componentId));
- const tasks=resolveTaskTemplatesForSkill(row.skillId).filter(t=>t.template.ordinaryPaperQuestionEligible&&(outcomeLevel?(t.layer==="pilot"?t.template.sourceProcessComponentIds:t.template.processComponentIds).length===0:(t.layer==="pilot"?t.template.sourceProcessComponentIds:t.template.processComponentIds).includes(row.componentId)));
+ const tasks=resolveTaskTemplatesForSkill(row.skillId).filter(t=>(t.template.ordinaryPaperQuestionEligible||hasVisualQuestions(t.template.id))&&(outcomeLevel?(t.layer==="pilot"?t.template.sourceProcessComponentIds:t.template.processComponentIds).length===0:(t.layer==="pilot"?t.template.sourceProcessComponentIds:t.template.processComponentIds).includes(row.componentId)));
  const formats=tasks.some(t=>t.template.id===row.taskId)?taskFormats(row.skillId,row.taskId):[];
  const answer=questionTypeCatalog.find(t=>t.id===row.questionType)?.expectedAnswerFormat;
  const update=(patch:Partial<QuestionScopeRow>)=>onChange([...value.filter(r=>r.outcome!==code),{...row,...patch}]);

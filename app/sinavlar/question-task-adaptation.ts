@@ -1,4 +1,5 @@
 import {validProcessReadingPacket,isProcessReadingTask} from './reading-process-questions';
+import {validVisualQuestion,isVisualQuestionTask} from './reviewed-visual-questions';
 import type { Question, Store } from "./model";
 import { compactReviewedWording } from "./short-question-wording";
 import { reviewQuestion } from "./question-pool-review";
@@ -18,7 +19,7 @@ export function paperTaskEligible(q: Question) {
 // Reading an existing exam is not permission to select its questions in a new exam.
 export function archivedPaperTaskEligible(q: Question) {
   if (!q.taskTemplateIds?.length) return true; // Historical exams and 6–8 records retain their original contract.
-  return taskBindings(q).every(item => item?.template.ordinaryPaperQuestionEligible||(!!item&&isProcessReadingTask(item.template.id)&&validProcessReadingPacket(q)));
+  return taskBindings(q).every(item => item?.template.ordinaryPaperQuestionEligible||(!!item&&isVisualQuestionTask(item.template.id)&&validVisualQuestion(q))||(!!item&&isProcessReadingTask(item.template.id)&&validProcessReadingPacket(q)));
 }
 const graph = "Bir haftada ödünç alınan kitaplar\nHer ■ iki kitabı gösterir.\nÖykü: ■■■■\nŞiir: ■■\nBilim: ■■■";
 const normalize = (s: string) => s.replace(/\s+/g," ").trim();

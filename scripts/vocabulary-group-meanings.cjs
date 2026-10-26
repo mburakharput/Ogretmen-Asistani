@@ -63,3 +63,4 @@ row('turkish-myth-uygur-tree-v1','gövde~gövdesinde~Ağacın dallarını taşı
 module.exports=data;
 
 Object.assign(data,require('./science-question-plans.cjs').vocabulary);
+for(const poem of require('../app/sinavlar/hece-poetry-texts.json'))data[poem.id]=poem.poetryReview.vocabulary;

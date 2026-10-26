@@ -1,3 +1,4 @@
+import {isReviewedLiteracyQuestionTask,reviewedLiteracyQuestion} from './reviewed-literacy-questions';
 import {selectedQuestionVariation,variationPairsSchema,variationLayout,type QuestionVariationId} from "./question-variations";
 import type {QuestionLayout} from "./question-layout";
 import {controlledReadingTasks,controlledReadingQuestion} from "./controlled-reading-generation";
@@ -9,10 +10,11 @@ import {formatReadingExampleBasedPilotExample,isReadingExampleBasedPilotTask,rea
 import {timeBehaviorTaskId,timeBehaviorGuidance} from './time-behavior-guidance';
 import {formatTeacherExampleForModel,readingTeacherExample} from './reading-teacher-examples';
 import {isSurfaceMeaningTask,surfaceMeaningQuestion} from './surface-meaning-review';
+import {isDirectInformationTask,directInformationQuestion} from './direct-information-review';
 
 export const reviewChecks=['targetBehavior','textGrounding','answerConsistency','rubricAlignment','simpleWording'] as const;
 export type GenerationReview={version:string;status:'automated-checks-passed'|'structural-checks-passed';checks:Partial<Record<typeof reviewChecks[number],boolean>>;reason:string;evidence:string[]};
-export type ReviewedSkillResult=SkillResult & {modelUsed?:string;maxPoints?:number;layout?:QuestionLayout;generationReview?:GenerationReview;readingTaskPacket?:{candidateId:string;version:string;sourceText:string};readingStimulus?:{id:string;text:string}};
+export type ReviewedSkillResult=SkillResult & {modelUsed?:string;maxPoints?:number;layout?:QuestionLayout;images?:import('./model').Question['images'];punctuationTarget?:import('./model').Question['punctuationTarget'];visualTarget?:import('./model').Question['visualTarget'];generationReview?:GenerationReview;readingTaskPacket?:{candidateId:string;version:string;sourceText:string};directTarget?:import('./model').Question['directTarget'];reviewedTarget?:import('./model').Question['reviewedTarget'];readingStimulus?:{id:string;text:string}};
 export type ModelRequestOptions={schema:Record<string,unknown>;maxTokens:number;stage?:'plan'|'generation'|'repair'|'review'};
 type JsonModel=(prompt:string,options?:ModelRequestOptions)=>Promise<unknown>;
 const normalized=(text:string)=>text.replace(/\s+/g,' ').trim();
@@ -55,7 +57,9 @@ export async function generateReviewedReadingQuestion(args:{passage:ReadingText;
  const teachingExample=teacherRecord?formatTeacherExampleForModel(taskId,{includeDraft:true}):formatReadingExampleBasedPilotExample(taskId);
  const planTeaching=teacherRecord?JSON.stringify({target:teacherRecord.target,positive:{passageText:teacherRecord.positive.passageText,relation:teacherRecord.positive.answer},negative:teacherRecord.negative}):'';
  if(pilotExample&&questionType!=='short-open')throw Error('Örnek temelli pilot yalnız klasik kısa cevaplı soru üretir.');
- if(!blueprint||skillId!=='reviewed-reading-skill:'+blueprint.componentId)throw Error('Güncel alt bileşen ve kurgu eşleşmesi geçersiz.');
+ if(!blueprint||skillId!==blueprint.skillId)throw Error('Güncel alt bileşen ve kurgu eşleşmesi geçersiz.');
+ if(isReviewedLiteracyQuestionTask(taskId))return reviewedLiteracyQuestion(passage,taskId,questionType,args.questionVariationId||'standard',args.surfaceCandidateId);
+ if(isDirectInformationTask(taskId))return directInformationQuestion(passage,taskId,questionType,args.questionVariationId||'standard',args.surfaceCandidateId);
  if(isSurfaceMeaningTask(taskId))return surfaceMeaningQuestion(passage,taskId,questionType,args.questionVariationId||'standard',args.surfaceCandidateId);
  const unsupported=(reason:string):ReviewedSkillResult=>({skillId,taskTemplateId:taskId,supported:false,reason,questionType:'',prompt:'',answer:'',criteria:[],evidence:''});
  // The revised prompt still misclassifies chronology as a causal time condition.

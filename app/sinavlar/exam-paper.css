@@ -481,6 +481,7 @@
 .draft-question-images figure { margin: 1mm 0; }
 .draft-question-images img { display: block; max-width: 100%; height: auto; object-fit: contain; margin: 0 auto; }
 .draft-image-side { display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); gap: 5mm; align-items: start; }
+.draft-image-side.draft-visual-reading {grid-template-columns:repeat(2,minmax(0,1fr));}
 .draft-two-columns .draft-image-side, .draft-side-group .draft-image-side { display: block; }
 .draft-text-types { display: grid; grid-template-columns: repeat(auto-fit,minmax(45mm,1fr)); gap: 4mm; }
 .draft-types-stacked { display: block; }
@@ -500,11 +501,21 @@
 .draft-layout-error { color: #a00; font-size: 10pt; padding: 2mm; }
 
 .draft-passage-illustrated {display:grid;gap:3mm;align-items:start;}
-.draft-passage-image-side {grid-template-columns:minmax(0,38%) minmax(0,1fr);}
+.draft-passage-image-side {grid-template-columns:repeat(2,minmax(0,1fr));}
+.draft-passage-image-right {grid-template-columns:repeat(2,minmax(0,1fr));}
+.draft-passage-image-right > .draft-passage-image {grid-column:2;grid-row:1;}
+.draft-passage-image-right > .draft-passage-leading-text {grid-column:1;grid-row:1;}
 .draft-passage-image-above {grid-template-columns:minmax(0,1fr);}
+.draft-passage-image-below {grid-template-columns:minmax(0,1fr);}
+.draft-passage-image-below > .draft-passage-image {grid-row:2;}
+.draft-passage-image-below > .draft-passage-leading-text {grid-row:1;}
 .draft-passage-image {margin:0;text-align:center;min-width:0;}
 .draft-passage-image img {display:block;max-width:100%;height:auto;object-fit:contain;margin:0 auto;}
 .draft-passage-illustrated > .draft-text {min-width:0;margin:0;text-align:justify;}
+.draft-passage-continuation {grid-column:1 / -1;column-gap:3mm;column-fill:balance;white-space:pre-wrap;}
+.draft-passage-columns-2 > .draft-passage-continuation,
+.draft-passage-image-above.draft-passage-columns-2 > .draft-passage-leading-text,
+.draft-passage-image-below.draft-passage-columns-2 > .draft-passage-leading-text {column-count:2;column-gap:3mm;column-fill:balance;}
 
 /* Bulmaca ve ipuçları: okunur boyut, yer varsa yan yana. */
 .draft-puzzle {display:flex;flex-wrap:wrap;gap:3mm 5mm;align-items:flex-start;font-size:10.5pt;line-height:1.3;}
@@ -541,6 +552,18 @@
 .draft-smart-question-row {display:grid;grid-template-columns:minmax(0,1fr);gap:5mm;align-items:start;}
 .draft-smart-question-row-two {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .draft-smart-question-cell {min-width:0;}
+.draft-smart-question-row-two:has(> .draft-smart-question-cell + .draft-smart-question-cell),
+.draft-short-row:has(> .draft-mixed-cell + .draft-mixed-cell) {position:relative;}
+.draft-smart-question-row-two:has(> .draft-smart-question-cell + .draft-smart-question-cell)::after,
+.draft-short-row:has(> .draft-mixed-cell + .draft-mixed-cell)::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  border-left:1px dotted #999;
+  pointer-events:none;
+}
 .draft-smart-passage {width:100%;}
 .draft-smart-passage-side-layout {display:grid;grid-template-columns:minmax(0,0.38fr) minmax(0,1fr);gap:5mm;align-items:start;}
 .draft-smart-image-split {display:grid;gap:5mm;align-items:start;}
@@ -561,3 +584,63 @@
 .draft-qr-layout .draft-back-identity{height:18mm;display:flex;justify-content:space-between;align-items:center;font:8pt/1.3 Arial,sans-serif;border-bottom:1px solid #aaa;}
 .draft-qr-layout .draft-page-body,.draft-qr-layout .draft-page-column,.draft-qr-layout .draft-height-ruler{height:220mm;}
 .draft-qr-layout .draft-back-face .draft-page-body,.draft-qr-layout .draft-back-face .draft-page-column,.draft-qr-layout .draft-back-ruler{height:237mm;}
+
+/* Keep puzzle clues beside the grid on A4; the planner reserves a full row. */
+.draft-puzzle {container-type:inline-size;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4mm;flex-wrap:nowrap;}
+.draft-puzzle-grid {grid-column:1;grid-row:1;max-width:100%;--puzzle-cell:min(7mm,calc(48cqw / var(--puzzle-columns,12))) !important;}
+.draft-puzzle-clues {grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere;}
+.draft-puzzle-clues-left .draft-puzzle-clues {grid-column:1;}
+.draft-puzzle-clues-left .draft-puzzle-grid {grid-column:2;}
+
+/* Crosswords keep square cells, including wide intersecting grids. */
+.draft-puzzle {grid-template-columns:minmax(0,var(--puzzle-grid-share,1.05fr)) minmax(0,1fr);}
+.draft-puzzle-grid {justify-self:start;width:calc(var(--puzzle-cell) * var(--puzzle-columns));--puzzle-cell:min(7mm,calc(var(--puzzle-grid-percent,48cqw) / var(--puzzle-columns,12))) !important;}
+
+/* Quiet, monochrome paper hierarchy; identical metrics in preview and print. */
+.draft-header {border-bottom:0.25mm solid #777;column-gap:4mm;}
+.draft-class-label {gap:0.7mm;}
+.draft-class-label span {font-size:7.5pt;letter-spacing:0.6pt;color:#555;}
+.draft-class-label strong {font-size:13pt;line-height:1.15;}
+.draft-centered-heading .draft-year {font-size:7.5pt;line-height:1.3;letter-spacing:0.3pt;color:#555;margin-bottom:1.2mm;}
+.draft-school {font-size:10.5pt;line-height:1.25;font-weight:600;}
+.draft-header h2 {font-size:12pt;line-height:1.2;margin:1mm 0 1.5mm;}
+.draft-centered-heading > p:last-child {font-size:8.5pt;color:#444;}
+.draft-identification-row {font-size:9pt;border-top:1px solid #ccc;padding-top:2.3mm;gap:3mm;}
+.draft-identification-row strong {font-weight:600;}
+.draft-small-qr > span {font-size:7pt;color:#666;}
+.draft-question {padding:4mm 0;}
+.draft-smart-question-row-two .draft-question {padding:3mm 0;}
+.draft-question-start {grid-template-columns:minmax(0,1fr);gap:0;margin:0.5mm 0 2mm;}
+.draft-question-start .draft-score {width:8mm;height:8mm;border:1px solid #aaa;border-radius:0.6mm;}
+.draft-question-label {font-weight:700;margin-right:0.5mm;}
+.draft-question-copy {font-weight:400;line-height:1.35;}
+.draft-question-copy > .draft-text {text-align:left;word-spacing:normal;}
+.draft-question-points {font-size:9pt;font-weight:700;color:#222;}
+.draft-word-item > .draft-text strong {font-weight:400;}
+.draft-word-item {padding:1.2mm 0;}
+.draft-question-givens em {font-style:normal;font-weight:400;}
+.draft-answer-line {border-bottom:1px dotted #aaa;}
+.draft-smart-question-row-two:has(> .draft-smart-question-cell + .draft-smart-question-cell)::after,
+.draft-short-row:has(> .draft-mixed-cell + .draft-mixed-cell)::after {border-left:1px dotted #aaa;}
+.draft-passage {border-color:#c2c2c2;border-radius:1mm;padding:2.5mm;margin:2mm 0;}
+.draft-passage-illustrated > .draft-text {text-align:justify;line-height:1.35;}
+.draft-passage .draft-passage-paragraph {text-align:justify;text-align-last:start;text-wrap:pretty;white-space:pre-line;word-spacing:normal;letter-spacing:normal;hyphens:auto;hyphenate-limit-chars:7 3 3;overflow-wrap:break-word;break-inside:avoid-column;orphans:3;widows:3;}
+.draft-passage-paragraph + .draft-passage-paragraph {margin-top:2mm;}
+.draft-instruction {font-size:9pt;font-weight:600;line-height:1.35;padding:2mm 0 1.5mm;}
+.draft-footer {border-top:1px solid #bbb;font-size:7.5pt;color:#555;}
+.draft-teacher-signature {font-size:8pt;font-weight:400;}
+
+/* A visual question has its prompt above two equal image/answer frames. */
+.draft-balanced-visual {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm;align-items:stretch;margin:1mm 0;}
+.draft-balanced-visual .draft-question-images {aspect-ratio:var(--visual-ratio);min-width:0;}
+.draft-balanced-visual .draft-question-images figure {margin:0;height:100%;}
+.draft-balanced-visual .draft-question-images img {width:100%;height:100%;object-fit:contain;}
+.draft-balanced-visual > [data-answer-zone] {display:flex;min-width:0;}
+.draft-balanced-visual .draft-lines {flex:1;align-self:stretch;min-height:100%;}
+.draft-balanced-visual .draft-answer-lines {background-image:radial-gradient(circle at 1px 1px,#aaa 0.5px,transparent 0.8px);background-size:3px 6mm;background-position:0 6mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+.draft-balanced-visual .draft-answer-line {border-bottom:0;}
+.listening-transcript {width:180mm;max-width:100%;margin:6mm auto;padding:6mm;background:white;color:#111;font:11pt/1.5 Arial,sans-serif;}
+.listening-transcript h2 {font-size:14pt;font-weight:700;margin-bottom:3mm;}
+.listening-transcript h3 {font-size:12pt;font-weight:700;margin-bottom:3mm;}
+.listening-transcript > div {white-space:pre-line;text-align:justify;}
+@media print {.listening-transcript {break-after:page;margin:0;padding:12mm 0;}}

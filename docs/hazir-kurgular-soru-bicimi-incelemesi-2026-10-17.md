@@ -1,0 +1,34 @@
+# Hazır kurguların soru biçimi incelemesi
+
+Bu inceleme mevcut 14 kurgunun tamamını kapsar. Her kurguya aynı sayıda biçim eklenmez. Aynı yönergeyi başka kelimelerle yazmak yeni soru türü sayılmaz. Bir biçimin sınavda kullanılabilmesi için kaynak, cevap, ölçüt ve tekrar hedefi birlikte korunur. Kurgu ve biçim, bağımsız bilgi sayısıyla karıştırılmaz. Soru onayı öğretmene aittir.
+
+| Alt bileşen / kurgu | İncelenen ve kullanılabilen biçimler | Kullanılmayacak biçim / sınır |
+|---|---|---|
+| T.O.5.6/b K01 doğrudan bilgi | Açık kişi, yer, zaman, özellik, işlem, sıra ve açık ilişkiye göre doğal soru; tanımı verilen kavramı bulma; kavramın kaynak açıklamasını yazma. Kayıtlar kaynak bilgisine göre farklıdır. | Yanıtı sorunun içine koyma; örtük nedeni veya yorumu doğrudan bilgi diye isteme; tek kayıttan ilişkisiz alt sorular üretme. Tanımın iki yönü aynı hedefi ölçer. Tek kavramın açık tanımı, aşağıdaki dört sözcüklük söz varlığı çalışması değildir. |
+| T.O.5.6/b K02 açık ana fikir | Açık ana düşünceyi belirtme; bunu anlamını koruyarak kendi sözleriyle ifade etme. Eş değer anlatımlar cevap anahtarında kabul edilir. | İfade alıntısı ile kendi sözleriyle anlatımı iki bağımsız hedef sayma. Metinde yazılmayan dersi veya örtük ana fikri bu kurguya taşıma. Yeni sırf yönerge farkından aday eklenmedi. |
+| T.O.5.15/a K01 anahtar kelime seçimi | Bütün içeriği temsil eden kelime ve kısa söz gruplarını öğrencinin seçip yazması. | Hazır doğru kelime listesini verip yalnız kopyalatma; yalnız sık geçen sözcükleri veya bütün tematik söz varlığını isteme. Eş anlamlı yönergeler yeni biçim diye çoğaltılmadı. |
+| T.O.5.15/b K01 temsil ilişkisi | Öğrencinin seçtiği kelimelerin metinle bağını açıklaması; verilen uygun anahtar kelimelerin metni nasıl temsil ettiğini açıklaması. İkinci biçim 61 kaynağa eklendi. | Sözlük tanımı isteme; kelime seçimini yeniden puanlama. İki biçim ve A seçimi aynı metin hedefinin alternatifidir. |
+| T.O.5.16/b K01 bölüm bağlantısı | Önceki bölümün sonrakini nasıl hazırladığını açıklama; bilgi–örnek, genel bilgi–işleyiş, sorun–çözüm, beklenti–sonuç, karşılaştırma ve tamamlayıcı bilgi geçişlerini kaynağa göre sorma. 56 kaynak özel soru korunur. | Yalnız önce/sonra sıralaması; her paragrafı ana bölüm sayma; koşullu A bölümünü hazır yazılı sorusuna dönüştürme. Biçim seçimi mevcut kaynakta bulunan geçişe bağlıdır. |
+| T.O.5.20/a K01 tematik söz varlığı | Alanı verip metindeki ilgili sözcük ve söz gruplarını yazdırma; kaynakta birden fazla bağımsız alan varsa bunları ayrı sorma. | Alan adını öğrencinin üretmesini istemek aynı işlem değildir; anlam sorusu yerine sayılmaz. Bu soruların hepsinde dört hedef bulunması zorunlu değildir; dört şartı sözcük–anlam gruplarına aittir. |
+| T.O.5.20/b K01 anlam ilişkileri | Kaynakta gerçekten bulunan benzerlik/karşıtlık, bütün–parça, genel–özel, malzeme–ürün, bağlamsal kullanım farkını sözleri birlikte vererek açıklatma; gerektiğinde olaydaki işlevini belirtme. | Metinde olmayan eş sesli ikinci kullanım, olumsuzluğu zıt anlam sayma; tek sözcüğün sözlük karşılığını yazmayı bu ilişki işlemiyle karıştırma. İlişki türleri mevcut 56 kaynak özel soruda ayrı ele alınır. |
+| T.O.5.20/b K03 kalıplaşmış söz | Sözü verip bağlam anlamını ve olayla ilişkisini yazdırma; anlamı verip kaynak sözünü ve kullanımını buldurma. | Gerçek hareketi deyim sayma; söz sanatı veya kişileştirmeyi zorla deyime dönüştürme. Kullanıcının açıklamasına göre tek deyim/atasözü sorulabilir; dört şartı uygulanmaz. |
+| T.O.5.21/a K01 özet hazırlığı | Önemli olay/bilgileri metindeki akışla maddeleme. Öyküde olaylar, bilgi metninde bilgi birimleri esas alınır. | Olay sıralama parçalarını hazır verip yalnız numaralatma ana birim seçimini ortadan kaldırır. Bütün bilgileri hazır vermek bu kurguyu ölçmez. Tür uyarlaması yeni aday diye sayılmadı. |
+| T.O.5.21/b K01 temel–ayrıntı ayrımı | Korunacak bilgileri ve çıkarılabilecek ayrıntıları belirleyip nedenini açıklama. İki yön aynı soruda birlikte ölçülür. | Yalnız çıkarılacakları veya yalnız tutulacakları sorup diğer ölçütü puanlamak; metni kısaltmayı sabit sözcük sayısına indirgeme. İki yön zaten temel soruda bulunduğu için yeni aday eklenmedi. |
+| T.O.5.21/c K01 okuma özeti | Bütün temel anlamı ve akışı koruyan kendi sözleriyle kısa özet. Bilgilendirici ve öyküleyici metin kendi içerikleriyle değerlendirilir. | Gerekçe, eleştiri, yeni son veya kişisel görüş eklettirme; tür değiştirerek başka yazma becerisi ölçme. Sabit uzunluk çeşitleri ayrı biçim sayılmadı. |
+| T.Y.5.10/a K01 yazma planı | Kendi yazısında kullanacağı önemli birimleri ve anlatma sırasını planlama. | Bitmiş özeti plan cevabı sayma; hazır örnek planı kopyalatma; seçilen paragraf cevap biçimini izinsiz başka ürüne dönüştürme. |
+| T.Y.5.10/b K01 yazılı özette bilgi seçimi | Yazısında tutacağı ve kısaltacağı bilgileri seçip bunu kendi cümleleriyle açıklama. | Okuma B cevabını bağımsız ikinci başarı sayma; gerekçesiz hazır seçenek işaretletme. Olumlu ve olumsuz seçim yönleri aynı soruda mevcut. |
+| T.Y.5.10/c K01 yazılı özet | Seçilen temel içeriği kendi cümleleriyle bağlantılı bir paragrafta ifade etme. | Kaynakta olmayan tamamlayıcı bilgi ekletme; okuma özetiyle aynı sınavda tekrar puanlama. Yalnız uzunluk değiştirilerek yeni biçim üretilmedi. |
+
+## Dört veya daha fazla sözcük içeren yeni çalışma
+
+Kullanıcının açık cevap ve bulmaca isteği için T.O.5.20/b altında **K04 — Sözcüklerin metindeki anlamlarıyla yazılı çalışma** ayrı öğretmen kurgu kaydı olarak eklendi. Bu bir yeni resmî MEB alt bileşeni değildir; aynı resmî bileşene bağlı uygulama kurgusudur. K01deki ilişkileri açıklama işlemi değiştirilmedi. Sözlükle kontrol veya öğrencinin gerçekten bilmediği sözcüğü tahmin etmesi iddiası yoktur; T.O.5.5 süreci tamamlandı sayılmaz.
+
+- Sözcükleri satır satır verip metindeki anlamlarını yazdırma.
+- Anlamları satır satır verip metindeki sözcükleri yazdırma.
+- Aynı anlam ipuçlarıyla yatay bulmaca.
+- Aynı anlam ipuçlarıyla dikey bulmaca.
+- Yerleşimi doğrulanan gruplarda kesişen bulmaca.
+
+Her grupta en az dört farklı sözcük vardır. Hazır karşılık seçenekleri verilmez. Deyim/atasözü soruları bu koşulun dışında kalır. Bir metnin bütün söz varlığı listesi alternatif gruplarda kapsanır; listedeki bazı sözcükler gruplar arasında tekrar edebilir. Aynı listenin yönleri/grupları aynı sınava birlikte alınmaz. Çengel yerleşimi kurulamayan gruba sahte veya kopuk grid eklenmez; diğer biçimler korunur. Her doğru karşılık iki puan; aynı sırada öğretmen anahtarı vardır, öğrenci sayfasında cevaplar kapalıdır.
+
+Katalog v07 yalnız bu açıkça istenen ek kurgu nedeniyle sürümlendi. Mevcut kaynak ve karar gövdeleri değiştirilmeden katalog bağı güncellendi; eski onaylı sınav soruları otomatik yeniden onaylanmadı. Yeni metin otomatik incelenmiş sayılmaz. Gövde veya söz varlığı listesi değişirse grup kaydı yeniden inceleme ister.

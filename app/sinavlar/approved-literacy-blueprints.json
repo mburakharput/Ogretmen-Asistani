@@ -1,5 +1,5 @@
 {
-  "version": "teacher-approved-2026-10-17-v06",
+  "version": "teacher-approved-2026-10-17-v07",
   "sourceVersion": "0.6",
   "records": [
     {
@@ -424,7 +424,7 @@
       "skillId": "reviewed-reading-skill:T.O.5.6/b",
       "index": 1,
       "title": "Metinde doğrudan verilen bilgileri belirleme",
-      "guidance": "Hedef işlem: İstenen açık bilgi veya açık ilişkiyi anlamını koruyarak bulma.\n\nMetin/görev uygunluğu: Açık bilgi veya açık okuma çerçevesini destekleyen gerçek ifadeler gerekir. Örtük konu, örtük amaç veya zorunlu çıkarım bu başlığa otomatik alınmaz. a için b’den ayrım ayrıca incelenir.\n\nUygulama kapsamı: İkinci paragraf.\n\nKullanılmayacak durum: Sayı, özellik, yönerge ve açık neden aynı temel işlemin içerik çeşitleridir; bu yüzden ayrı kurgu sayılmaz.\n\nHedef ve komşu bileşen kontrolü: Doğrudan bilgi istenir; örtük gerekçe eklenmez. Önceki “Kasabada” K1 örneği a için doğrulanmış kabul edilmez.\n\nÖlçütler: Tohum bilgisini belirtme; Tane bilgisini belirtme",
+      "guidance": "Hedef işlem: Metinde doğrudan verilen bilgileri anlamını koruyarak belirleme.\n\nUygulama kapsamı: Bütün paragraflarda tanımı verilen kavramlar, açık bilgiler, düşünceler, yönergeler ve açık mesajlar taranır. Her bağımsız bilgi ayrı hedef olabilir; sabit hedef sayısı yoktur. Metin bütününü kapsayan açık ana fikir K02 altında değerlendirilir.\n\nKullanılmayacak durum: Örtük anlam, dış bilgi veya çıkarım gerektiren cevap eklenmez. Örnek paragraf ve örnek kavramlar genel kapsamı sınırlamaz.\n\nTanımlarda açıklama → kavram ve kavram → açıklama aynı kurgunun iki soru yönüdür; aynı kavram için sınavda tekrar sayılır.",
       "commonGuidance": "Kurgu tanımı öğretmen onaylıdır; soru onayı değildir. Uygun kaynak yoksa soru üretme. Konu veya cevap biçimi değişikliği yeni kurgu oluşturmaz. Aynı kanıtı iki bağımsız başarı sayma.",
       "materialMode": "single-text",
       "status": "teacher-approved",
@@ -441,8 +441,8 @@
       ],
       "operation": "İstenen açık bilgi veya açık ilişkiyi anlamını koruyarak bulma.",
       "criteria": [
-        "Tohum bilgisini belirtme",
-        "Tane bilgisini belirtme"
+        "İstenen açık bilgiyi metne uygun belirleme",
+        "Anlamı koruyan eş değer cevapları kabul etme"
       ],
       "exampleQuestion": "Mangalada taş yerine neler kullanılabilir?",
       "exampleAnswer": "Tohum veya tane. Her iki unsur da metinde doğrudan verilmiştir; kendi sözleriyle anlamca eş değer cevap kabul edilir.",
@@ -4109,6 +4109,46 @@
       "exampleScope": "Mevcut yerel soru #4: bir haftada ödünç alınan kitaplar simge grafiği. Grafik soru materyalinde aynen gösterilir; gerçek MEB görseli diye sunulmaz.",
       "exampleSourceIds": [
         "local-question:4"
+      ],
+      "requiresMultipleApplications": false,
+      "ordinaryPaperQuestionEligible": true
+    },
+    {
+      "id": "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04",
+      "approvedRecordId": "T.O.5.20/b/K04",
+      "outcomeCode": "T.O.5.20",
+      "componentId": "T.O.5.20/b",
+      "skillId": "reviewed-reading-skill:T.O.5.20/b",
+      "index": 4,
+      "title": "Sözcüklerin metindeki anlamlarıyla yazılı çalışma",
+      "guidance": "Hedef işlem: Kaynakta kullanılan sözcüklerle bağlama uygun açıklamaları ilişkilendirme.\n\nEn az dört farklı sözcük gerekir. Sözcükten anlama, anlamdan sözcüğe ve doğrulanmış bulmaca aynı hedefin alternatif biçimleridir. Hazır seçenekli eşleştirme yapılmaz; öğrenci cevapları yazar.\n\nBilinmeyen sözcüğü tahmin etme süreci veya sözlükle doğrulama ölçüldüğü iddia edilmez. T.O.5.5 yerine sayılmaz. Anlam ilişkisini açıklayan K01 ile tek sözcüğün bağlam karşılığını yazan bu kurgu ayrıdır.\n\nMetnin söz varlığı notları ve gerçek kullanımları ayrı doğrulanır. Dört uygun sözcük yoksa açılmaz. Deyim ve atasözü K03te tek hedef olarak kalabilir.",
+      "commonGuidance": "Kurgu tanımı öğretmen onaylıdır; soru onayı değildir. Uygun kaynak yoksa soru üretme. Konu veya cevap biçimi değişikliği yeni kurgu oluşturmaz. Aynı kanıtı iki bağımsız başarı sayma.",
+      "materialMode": "single-text",
+      "status": "teacher-approved",
+      "conceptApproval": "teacher-approved",
+      "exampleValidation": "editorial",
+      "sourceFile": "Kullanıcının 4 sözcüklük açık cevap ve bulmaca isteği; 2026-10-17",
+      "genres": [
+        "story",
+        "information",
+        "poem"
+      ],
+      "responseFormatIds": [
+        "short-open",
+        "bullet-list",
+        "table-entry"
+      ],
+      "operation": "Sözcük ile bağlamdaki anlamını doğru ilişkilendirip yazma.",
+      "criteria": [
+        "Her sözcüğün kaynak bağlamına uygun karşılığı",
+        "Numaralandırılmış cevapların doğru ilişkisi",
+        "Metindeki anlamı koruyan farklı anlatımların kabulü"
+      ],
+      "exampleQuestion": "Aşağıdaki sözcüklerin metindeki anlamlarını yazınız.",
+      "exampleAnswer": "En az dört sözcüğün kaynakta kullanılan anlamına uygun karşılıkları; başka anlamları değil.",
+      "exampleScope": "Seçilen metnin doğrulanmış söz varlığı listesi ve kullanımlar.",
+      "exampleSourceIds": [
+        "D"
       ],
       "requiresMultipleApplications": false,
       "ordinaryPaperQuestionEligible": true

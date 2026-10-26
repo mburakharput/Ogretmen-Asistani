@@ -1,0 +1,614 @@
+{
+  "exam": {
+    "id": "preview-scenario-1-20261018",
+    "title": "5. Sınıf Türkçe · Senaryo 1 · Deneme",
+    "classId": "5-d",
+    "date": "2026-10-30",
+    "year": "2026–2027",
+    "term": "1",
+    "number": "1",
+    "duration": 40,
+    "questions": [
+      {
+        "id": "recorded-maarif-local-folktale-v1-O001:direct-03:standard-teacher-approved-2026-10-17-v07-2026–2027-short-open-standard",
+        "subject": "Türkçe",
+        "grade": 5,
+        "program": "2026–2027",
+        "name": "Metinde doğrudan verilen bilgileri belirleme",
+        "taskTemplateIds": [
+          "reviewed-reading:approved-2026-10-17:T.O.5.6/b/K01"
+        ],
+        "outcome": "T.O.5.6",
+        "skillIds": [
+          "reviewed-reading-skill:T.O.5.6/b"
+        ],
+        "questionType": "short-open",
+        "expectedAnswerFormat": "Hedef davranışı doğrudan gösteren, kısa ve tek anlamlı yanıt.",
+        "questionVariationId": "standard",
+        "readingTextId": "maarif-local-folktale-v1-O001",
+        "text": "Keloğlan sığındığı değirmende hangi hileyle karşılaşmış?",
+        "answer": "Keloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş.",
+        "rubric": "Kösenin müşterilerin ununu kendi çuvalına aktardığını belirtme.: 10 puan",
+        "points": 10,
+        "source": "Keloğlan, Ese ve Köse’nin Masal Yarışı · Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama. · Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+        "approved": false,
+        "generationReview": {
+          "version": "teacher-approved-2026-10-17-v07",
+          "status": "structural-checks-passed",
+          "checks": {
+            "textGrounding": true
+          },
+          "reason": "Kaynak ve hedef dayanakları doğrulandı. Model kullanılmadı; öğretmen onayı bekler.",
+          "evidence": [
+            "Keloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş."
+          ]
+        },
+        "generationModel": "controlled-direct-information",
+        "directTarget": {
+          "targetId": "direct-03",
+          "direction": "standard",
+          "repeatGroup": "maarif-local-folktale-v1-O001:direct-03",
+          "sourceText": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+          "evidence": "Keloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş.",
+          "start": 166,
+          "end": 262
+        },
+        "sharedPassage": {
+          "id": "maarif-local-folktale-v1-O001",
+          "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+          "image": {
+            "id": "reading-art-maarif-local-folktale-v1-O001-v1",
+            "src": "/reading-illustrations/maarif-local-folktale-v1-O001-watercolor-v1.webp",
+            "width": 1200,
+            "height": 800,
+            "name": "Keloğlan, Ese ve Köse’nin Masal Yarışı metnine ait suluboya illüstrasyon."
+          },
+          "imagePosition": "side",
+          "imageWidth": 65
+        }
+      },
+      {
+        "id": "recorded-maarif-local-folktale-v1-O001:direct-01:standard-teacher-approved-2026-10-17-v07-2026–2027-short-open-standard",
+        "subject": "Türkçe",
+        "grade": 5,
+        "program": "2026–2027",
+        "name": "Metinde doğrudan verilen bilgileri belirleme",
+        "taskTemplateIds": [
+          "reviewed-reading:approved-2026-10-17:T.O.5.6/b/K01"
+        ],
+        "outcome": "T.O.5.6",
+        "skillIds": [
+          "reviewed-reading-skill:T.O.5.6/b"
+        ],
+        "questionType": "short-open",
+        "expectedAnswerFormat": "Hedef davranışı doğrudan gösteren, kısa ve tek anlamlı yanıt.",
+        "questionVariationId": "standard",
+        "readingTextId": "maarif-local-folktale-v1-O001",
+        "text": "Keloğlan Ese’ye neden gitmiş ve orada ne görmüş?",
+        "answer": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş.",
+        "rubric": "İş aramaya gittiğini belirtme.: 5 puan\nSüte su katıldığını gördüğünü belirtme.: 5 puan",
+        "points": 10,
+        "source": "Keloğlan, Ese ve Köse’nin Masal Yarışı · Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama. · Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+        "approved": false,
+        "generationReview": {
+          "version": "teacher-approved-2026-10-17-v07",
+          "status": "structural-checks-passed",
+          "checks": {
+            "textGrounding": true
+          },
+          "reason": "Kaynak ve hedef dayanakları doğrulandı. Model kullanılmadı; öğretmen onayı bekler.",
+          "evidence": [
+            "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş."
+          ]
+        },
+        "generationModel": "controlled-direct-information",
+        "directTarget": {
+          "targetId": "direct-01",
+          "direction": "standard",
+          "repeatGroup": "maarif-local-folktale-v1-O001:direct-01",
+          "sourceText": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+          "evidence": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş.",
+          "start": 0,
+          "end": 78
+        },
+        "sharedPassage": {
+          "id": "maarif-local-folktale-v1-O001",
+          "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+          "image": {
+            "id": "reading-art-maarif-local-folktale-v1-O001-v1",
+            "src": "/reading-illustrations/maarif-local-folktale-v1-O001-watercolor-v1.webp",
+            "width": 1200,
+            "height": 800,
+            "name": "Keloğlan, Ese ve Köse’nin Masal Yarışı metnine ait suluboya illüstrasyon."
+          },
+          "imagePosition": "side",
+          "imageWidth": 65
+        }
+      },
+      {
+        "id": "recorded-maarif-local-turkish-v1-S005:reviewed-reading:approved-2026-10-17:T.O.5.7/a/K01:visible-clues-visual-questions-v1-2026-10-18-2026–2027-short-open-standard",
+        "subject": "Türkçe",
+        "grade": 5,
+        "program": "2026–2027",
+        "name": "Görselin anlamını kavramaya yardımcı ayrıntıları seçme",
+        "taskTemplateIds": [
+          "reviewed-reading:approved-2026-10-17:T.O.5.7/a/K01"
+        ],
+        "outcome": "T.O.5.7",
+        "skillIds": [
+          "reviewed-reading-skill:T.O.5.7/a"
+        ],
+        "questionType": "short-open",
+        "expectedAnswerFormat": "Hedef davranışı doğrudan gösteren, kısa ve tek anlamlı yanıt.",
+        "questionVariationId": "standard",
+        "images": [
+          {
+            "id": "reading-art-maarif-local-turkish-v1-S005-v1",
+            "src": "/reading-illustrations/maarif-local-turkish-v1-S005-watercolor-v1.webp",
+            "width": 1200,
+            "height": 800,
+            "name": "Soruya ait görsel"
+          }
+        ],
+        "visualTarget": {
+          "textId": "maarif-local-turkish-v1-S005",
+          "taskId": "reviewed-reading:approved-2026-10-17:T.O.5.7/a/K01",
+          "candidateId": "maarif-local-turkish-v1-S005:reviewed-reading:approved-2026-10-17:T.O.5.7/a/K01:visible-clues",
+          "repeatGroup": "reading-art-maarif-local-turkish-v1-S005-v1:illustration-main-scene",
+          "sourceText": "Aşkın aldı beni benden\nBana seni gerek seni\nBen yanarım dünü günü\nBana seni gerek seni",
+          "imageId": "reading-art-maarif-local-turkish-v1-S005-v1",
+          "imageSrc": "/reading-illustrations/maarif-local-turkish-v1-S005-watercolor-v1.webp"
+        },
+        "readingTextId": "maarif-local-turkish-v1-S005",
+        "text": "Kişinin kalabalıktan uzak bir yerde durduğunu hangi ayrıntılar gösteriyor?",
+        "answer": "Kişinin bir ağacın altında tek başına oturması; Yerleşim alanının uzakta, aşağıdaki manzarada kalması. Anlamca eş değer, görselde gerçekten bulunan ayrıntılar kabul edilir.",
+        "rubric": "Kişinin bir ağacın altında tek başına oturması ayrıntısını belirtme: 10 puan\nYerleşim alanının uzakta, aşağıdaki manzarada kalması ayrıntısını belirtme: 10 puan",
+        "points": 20,
+        "source": "Aşkın Aldı Benden Beni — Dört Dize · Yunus Emre · Vikikaynak · Aşkın Aldı Benden Beni · Yunus Emre · https://tr.wikisource.org/wiki/A%C5%9Fk%C4%B1n_Ald%C4%B1_Benden_Beni",
+        "approved": false,
+        "generationReview": {
+          "version": "visual-questions-v1-2026-10-18",
+          "status": "structural-checks-passed",
+          "checks": {
+            "textGrounding": true
+          },
+          "reason": "Görsel sürümü ve kayıtlı gözlemler kontrol edildi. Görsel metinsiz sunulur; soru taslağı öğretmen onayı bekler.",
+          "evidence": [
+            "Kişinin bir ağacın altında tek başına oturması",
+            "Yerleşim alanının uzakta, aşağıdaki manzarada kalması"
+          ]
+        },
+        "generationModel": "controlled-reviewed-visual"
+      },
+      {
+        "id": "recorded-maarif-local-folktale-v1-O001:reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04:210a77a6e0f6a7d2a82fd1cb-reviewed-word-groups-v2-2026-10-17-2026–2027-short-open-standard",
+        "subject": "Türkçe",
+        "grade": 5,
+        "program": "2026–2027",
+        "name": "Sözcüklerin metindeki anlamlarıyla yazılı çalışma",
+        "taskTemplateIds": [
+          "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04"
+        ],
+        "outcome": "T.O.5.20",
+        "skillIds": [
+          "reviewed-reading-skill:T.O.5.20/b"
+        ],
+        "questionType": "short-open",
+        "expectedAnswerFormat": "Hedef davranışı doğrudan gösteren, kısa ve tek anlamlı yanıt.",
+        "questionVariationId": "standard",
+        "layout": {
+          "kind": "definition-words",
+          "prompt": "Anlamları verilen sözcükleri metinden bulup yazınız.",
+          "entries": [
+            "Alışveriş ve eğlence için kurulan büyük, geçici pazar.",
+            "Birinin doğru davranmadığını düşünüp şüphe duymak.",
+            "Un veya tahıl gibi ürünlerin saklandığı depo.",
+            "Bir olayın gerçeğini öğrenmek için sorular sormak.",
+            "Yarışmayı kazanana verilen armağan veya karşılık."
+          ],
+          "imageLayout": "auto"
+        },
+        "readingTextId": "maarif-local-folktale-v1-O001",
+        "text": "Anlamları verilen sözcükleri metinden bulup yazınız.\n\n1. Alışveriş ve eğlence için kurulan büyük, geçici pazar.\n2. Birinin doğru davranmadığını düşünüp şüphe duymak.\n3. Un veya tahıl gibi ürünlerin saklandığı depo.\n4. Bir olayın gerçeğini öğrenmek için sorular sormak.\n5. Yarışmayı kazanana verilen armağan veya karşılık.",
+        "answer": "1. panayır\n2. kuşkulanmak\n3. ambar\n4. sorgulamak\n5. ödül\nMetinde geçen ve verilen anlamı karşılayan başka eş değer sözcükler de kabul edilir. panayır / metindeki biçimi: panayırdaki kuşkulanmak / metindeki biçimi: kuşkulanmış ambar / metindeki biçimi: ambarına sorgulamak / metindeki biçimi: sorgulamaya ödül / metindeki biçimi: Ödülü",
+        "rubric": "1. Alışveriş ve eğlence için kurulan büyük, geçici pazar. → panayır: 4 puan\n2. Birinin doğru davranmadığını düşünüp şüphe duymak. → kuşkulanmak: 4 puan\n3. Un veya tahıl gibi ürünlerin saklandığı depo. → ambar: 4 puan\n4. Bir olayın gerçeğini öğrenmek için sorular sormak. → sorgulamak: 4 puan\n5. Yarışmayı kazanana verilen armağan veya karşılık. → ödül: 4 puan",
+        "points": 20,
+        "source": "Keloğlan, Ese ve Köse’nin Masal Yarışı · Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama. · Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+        "approved": false,
+        "generationReview": {
+          "version": "reviewed-word-groups-v2-2026-10-17",
+          "status": "structural-checks-passed",
+          "checks": {
+            "textGrounding": true
+          },
+          "reason": "Kaynak sürümü ve dayanaklar doğrulandı. İçerik incelemesi öğretmen onayı yerine geçmez.",
+          "evidence": [
+            "Keloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.",
+            "Meydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.",
+            "Keloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+          ]
+        },
+        "generationModel": "controlled-reviewed-literacy",
+        "reviewedTarget": {
+          "repeatGroup": "maarif-local-folktale-v1-O001:whole-word-inventory",
+          "sourceText": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+        },
+        "sharedPassage": {
+          "id": "maarif-local-folktale-v1-O001",
+          "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+          "image": {
+            "id": "reading-art-maarif-local-folktale-v1-O001-v1",
+            "src": "/reading-illustrations/maarif-local-folktale-v1-O001-watercolor-v1.webp",
+            "width": 1200,
+            "height": 800,
+            "name": "Keloğlan, Ese ve Köse’nin Masal Yarışı metnine ait suluboya illüstrasyon."
+          },
+          "imagePosition": "side",
+          "imageWidth": 65
+        }
+      },
+      {
+        "id": "recorded-maarif-local-folktale-v1-O001:approved-writing:2026-10-17:T.Y.5.13/b/K01:context-1-reviewed-writing-vocabulary-v1-2026-10-18-2026–2027-paragraph-standard",
+        "subject": "Türkçe",
+        "grade": 5,
+        "program": "2026–2027",
+        "name": "Seçilen söz varlığını bağlama uygun ve etkili kullanma",
+        "taskTemplateIds": [
+          "approved-writing:2026-10-17:T.Y.5.13/b/K01"
+        ],
+        "outcome": "T.Y.5.13",
+        "skillIds": [
+          "approved-writing-skill:T.Y.5.13/b"
+        ],
+        "questionType": "paragraph",
+        "expectedAnswerFormat": "Birbirine bağlı cümlelerden oluşan paragraf.",
+        "questionVariationId": "standard",
+        "readingTextId": "maarif-local-folktale-v1-O001",
+        "text": "Metinden hareketle bir haksızlığı anlatırken sözlerinizi neden dikkatle seçmeniz gerektiğini anlatan kısa bir paragraf yazınız.",
+        "answer": "Örnek paragraf: Bir haksızlığı anlatırken yalnız öfkemi göstermek yetmez. Ne olduğunu açıkça söylemeli, bilmediğim şeyleri olmuş gibi anlatmamalıyım. Sözlerimi dikkatle seçersem hem derdimi duyurur hem konuyla ilgisi olmayan insanları incitmekten kaçınırım.\n\nAynı anlatım amacını karşılayan farklı paragraflar kabul edilir. Bu örnek kaynakta geçen bir alıntı veya tek doğru cevap değildir.",
+        "rubric": "Kullandığı sözcük ve söz gruplarını cümle içinde anlamlarına uygun kullanması; anlamı bozan seçimlerden kaçınması.: 7 puan\nSöz seçimlerinin soruda verilen anlatım amacına ve kurduğu bağlama uygun olması: bir haksızlığı anlatırken sözlerinizi neden dikkatle seçmeniz gerektiğini.: 7 puan\nSöz seçimlerinin anlatılan duygu, düşünce veya durumu belirginleştirmesi; ilgisiz ya da gereksiz sözlerle anlatımı zorlaştırmaması. Sıfat veya deyim sayısı başarı ölçütü değildir.: 6 puan",
+        "points": 20,
+        "source": "Keloğlan, Ese ve Köse’nin Masal Yarışı · Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama. · Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+        "approved": false,
+        "generationReview": {
+          "version": "reviewed-writing-vocabulary-v1-2026-10-18",
+          "status": "structural-checks-passed",
+          "checks": {
+            "textGrounding": true
+          },
+          "reason": "Kaynak sürümü ve dayanaklar doğrulandı. İçerik incelemesi öğretmen onayı yerine geçmez.",
+          "evidence": [
+            "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+          ]
+        },
+        "generationModel": "controlled-reviewed-literacy",
+        "reviewedTarget": {
+          "repeatGroup": "maarif-local-folktale-v1-O001:writing-vocabulary:context-1",
+          "sourceText": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+        },
+        "sharedPassage": {
+          "id": "maarif-local-folktale-v1-O001",
+          "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+          "image": {
+            "id": "reading-art-maarif-local-folktale-v1-O001-v1",
+            "src": "/reading-illustrations/maarif-local-folktale-v1-O001-watercolor-v1.webp",
+            "width": 1200,
+            "height": 800,
+            "name": "Keloğlan, Ese ve Köse’nin Masal Yarışı metnine ait suluboya illüstrasyon."
+          },
+          "imagePosition": "side",
+          "imageWidth": 65
+        }
+      },
+      {
+        "id": "recorded-maarif-local-text-v1-O004:approved-writing:2026-10-17:T.Y.5.16/K01:punctuation-rewrite-reviewed-writing-conventions-v2-2026-10-18-2026–2027-paragraph-standard",
+        "subject": "Türkçe",
+        "grade": 5,
+        "program": "2026–2027",
+        "name": "Noktalama işaretlerini yazı içinde işlevine uygun kullanma",
+        "taskTemplateIds": [
+          "approved-writing:2026-10-17:T.Y.5.16/K01"
+        ],
+        "outcome": "T.Y.5.16",
+        "skillIds": [
+          "approved-writing-skill:outcome:T.Y.5.16"
+        ],
+        "questionType": "paragraph",
+        "expectedAnswerFormat": "Birbirine bağlı cümlelerden oluşan paragraf.",
+        "questionVariationId": "standard",
+        "punctuationTarget": {
+          "textId": "maarif-local-text-v1-O004",
+          "sourceText": "Günün birinde Tilki, Turna’yı akşam yemeğine çağırmış. Çorbayı geniş, sığ bir tabağa koymuş. Kendisi çorbayı kolayca içiyormuş. Turna gagasını tabağa uzatmış, ama çorbayı alamamış. Tilki onun hâline gülüp durmuş. Turna sofradan aç kalkmış.\n\nBir başka akşam Turna, Tilki’yi çağırmış. Bu kez yemek, ağzı dar ve boynu uzun bir kabın içindeymiş. Turna gagasını uzatıp rahatça yemiş. Tilki de başını kabın içine sokmaya çalışmış. Bir o yana dönmüş, bir bu yana; başı sığmamış. Yemeğin kokusu burnuna geliyormuş, ama bir lokma bile yiyememiş.",
+          "start": 241,
+          "end": 536,
+          "original": "Bir başka akşam Turna, Tilki’yi çağırmış. Bu kez yemek, ağzı dar ve boynu uzun bir kabın içindeymiş. Turna gagasını uzatıp rahatça yemiş. Tilki de başını kabın içine sokmaya çalışmış. Bir o yana dönmüş, bir bu yana; başı sığmamış. Yemeğin kokusu burnuna geliyormuş, ama bir lokma bile yiyememiş.",
+          "masked": "Bir başka akşam Turna Tilkiyi çağırmış Bu kez yemek ağzı dar ve boynu uzun bir kabın içindeymiş Turna gagasını uzatıp rahatça yemiş Tilki de başını kabın içine sokmaya çalışmış Bir o yana dönmüş bir bu yana başı sığmamış Yemeğin kokusu burnuna geliyormuş ama bir lokma bile yiyememiş",
+          "mode": "rewrite",
+          "holes": [
+            {
+              "offset": 21,
+              "mark": ","
+            },
+            {
+              "offset": 28,
+              "mark": "’"
+            },
+            {
+              "offset": 40,
+              "mark": "."
+            },
+            {
+              "offset": 54,
+              "mark": ","
+            },
+            {
+              "offset": 99,
+              "mark": "."
+            },
+            {
+              "offset": 136,
+              "mark": "."
+            },
+            {
+              "offset": 182,
+              "mark": "."
+            },
+            {
+              "offset": 201,
+              "mark": ","
+            },
+            {
+              "offset": 214,
+              "mark": ";"
+            },
+            {
+              "offset": 229,
+              "mark": "."
+            },
+            {
+              "offset": 264,
+              "mark": ","
+            },
+            {
+              "offset": 294,
+              "mark": "."
+            }
+          ]
+        },
+        "readingTextId": "maarif-local-text-v1-O004",
+        "text": "Aşağıdaki bölümü uygun noktalama işaretleriyle yeniden yazınız.\n\nBir başka akşam Turna Tilkiyi çağırmış Bu kez yemek ağzı dar ve boynu uzun bir kabın içindeymiş Turna gagasını uzatıp rahatça yemiş Tilki de başını kabın içine sokmaya çalışmış Bir o yana dönmüş bir bu yana başı sığmamış Yemeğin kokusu burnuna geliyormuş ama bir lokma bile yiyememiş",
+        "answer": "Noktalaması tamamlanmış bölüm:\nBir başka akşam Turna, Tilki’yi çağırmış. Bu kez yemek, ağzı dar ve boynu uzun bir kabın içindeymiş. Turna gagasını uzatıp rahatça yemiş. Tilki de başını kabın içine sokmaya çalışmış. Bir o yana dönmüş, bir bu yana; başı sığmamış. Yemeğin kokusu burnuna geliyormuş, ama bir lokma bile yiyememiş.\n\nBu bir cevap örneğidir. Anlamı ve cümle yapısını koruyan başka doğru noktalama tercihleri de kabul edilir.",
+        "rubric": "Cümlelerin sonuna anlamına uygun noktalama işaretlerini koyması.: 10 puan\nBölüm içindeki diğer işaretleri görevlerine uygun yerlerde kullanması. Anlamı koruyan farklı doğru tercihler kabul edilir; metinde gerekmeyen bir işaretin kullanılması beklenmez.: 10 puan",
+        "points": 20,
+        "source": "Tilki ile Turna · Ezop geleneği; İngilizce çeviri: George Fyler Townsend · Project Gutenberg · Three Hundred Aesop’s Fables — The Fox and the Crane · https://www.gutenberg.org/files/21/21-h/21-h.htm",
+        "approved": false,
+        "generationReview": {
+          "version": "reviewed-writing-conventions-v2-2026-10-18",
+          "status": "structural-checks-passed",
+          "checks": {
+            "textGrounding": true
+          },
+          "reason": "Kaynak sürümü ve dayanaklar doğrulandı. İçerik incelemesi öğretmen onayı yerine geçmez.",
+          "evidence": [
+            "Bir başka akşam Turna, Tilki’yi çağırmış. Bu kez yemek, ağzı dar ve boynu uzun bir kabın içindeymiş. Turna gagasını uzatıp rahatça yemiş. Tilki de başını kabın içine sokmaya çalışmış. Bir o yana dönmüş, bir bu yana; başı sığmamış. Yemeğin kokusu burnuna geliyormuş, ama bir lokma bile yiyememiş."
+          ]
+        },
+        "generationModel": "controlled-reviewed-literacy"
+      }
+    ],
+    "scenario": {
+      "id": "meb-2026-2027-turkce-5-1-1-1",
+      "title": "1. Dönem 1. Yazılı · Senaryo 1",
+      "source": "Kayıtlı MEB senaryosu · https://cdn.eba.gov.tr/yardimcikaynaklar/2026/09/KSDT/turkce2.xlsx",
+      "subject": "Türkçe",
+      "grade": 5,
+      "program": "2026–2027",
+      "requirements": [
+        {
+          "outcome": "T.O.5.6",
+          "count": 2
+        },
+        {
+          "outcome": "T.O.5.7",
+          "count": 1
+        },
+        {
+          "outcome": "T.O.5.20",
+          "count": 1
+        },
+        {
+          "outcome": "T.Y.5.13",
+          "count": 1
+        },
+        {
+          "outcome": "T.Y.5.16",
+          "count": 1
+        }
+      ]
+    },
+    "createdAt": "2026-10-18T11:56:11.072Z"
+  },
+  "missing": [],
+  "puzzleQuestion": {
+    "id": "recorded-maarif-local-folktale-v1-O001:reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04:9381c24a1ec699e770a41a82-reviewed-word-groups-v2-2026-10-17-2026–2027-short-open-standard",
+    "subject": "Türkçe",
+    "grade": 5,
+    "program": "2026–2027",
+    "name": "Sözcüklerin metindeki anlamlarıyla yazılı çalışma",
+    "taskTemplateIds": [
+      "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04"
+    ],
+    "outcome": "T.O.5.20",
+    "skillIds": [
+      "reviewed-reading-skill:T.O.5.20/b"
+    ],
+    "questionType": "short-open",
+    "expectedAnswerFormat": "Hedef davranışı doğrudan gösteren, kısa ve tek anlamlı yanıt.",
+    "questionVariationId": "standard",
+    "layout": {
+      "kind": "puzzle-rows",
+      "prompt": "Anlamları verilen sözcükleri metinden bulup bulmacaya soldan sağa yazınız.",
+      "entries": [],
+      "imageLayout": "auto",
+      "puzzle": [
+        {
+          "clue": "Tahılların öğütülüp un yapıldığı yer.",
+          "answer": "değirmen",
+          "revealed": []
+        },
+        {
+          "clue": "Süt gibi sıvıları aktarmaya yarayan, derin ağızlı büyük kaşık.",
+          "answer": "kepçe",
+          "revealed": []
+        },
+        {
+          "clue": "Alışveriş ve eğlence için kurulan büyük, geçici pazar.",
+          "answer": "panayır",
+          "revealed": []
+        },
+        {
+          "clue": "Birinin doğru davranmadığını düşünüp şüphe duymak.",
+          "answer": "kuşkulanmak",
+          "revealed": []
+        },
+        {
+          "clue": "Un veya tahıl gibi ürünlerin saklandığı depo.",
+          "answer": "ambar",
+          "revealed": []
+        }
+      ],
+      "hideUnusedPuzzleCells": true
+    },
+    "readingTextId": "maarif-local-folktale-v1-O001",
+    "text": "Anlamları verilen sözcükleri metinden bulup bulmacaya soldan sağa yazınız.\n\n1. Tahılların öğütülüp un yapıldığı yer.\n2. Süt gibi sıvıları aktarmaya yarayan, derin ağızlı büyük kaşık.\n3. Alışveriş ve eğlence için kurulan büyük, geçici pazar.\n4. Birinin doğru davranmadığını düşünüp şüphe duymak.\n5. Un veya tahıl gibi ürünlerin saklandığı depo.",
+    "answer": "1. değirmen\n2. kepçe\n3. panayır\n4. kuşkulanmak\n5. ambar\nTürkçe harfler korunur; çok sözcüklü cevaplar karelere boşluksuz yazılır.",
+    "rubric": "1. Tahılların öğütülüp un yapıldığı yer. → değirmen: 2 puan\n2. Süt gibi sıvıları aktarmaya yarayan, derin ağızlı büyük kaşık. → kepçe: 2 puan\n3. Alışveriş ve eğlence için kurulan büyük, geçici pazar. → panayır: 2 puan\n4. Birinin doğru davranmadığını düşünüp şüphe duymak. → kuşkulanmak: 2 puan\n5. Un veya tahıl gibi ürünlerin saklandığı depo. → ambar: 2 puan",
+    "points": 10,
+    "source": "Keloğlan, Ese ve Köse’nin Masal Yarışı · Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama. · Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+    "approved": false,
+    "generationReview": {
+      "version": "reviewed-word-groups-v2-2026-10-17",
+      "status": "structural-checks-passed",
+      "checks": {
+        "textGrounding": true
+      },
+      "reason": "Kaynak sürümü ve dayanaklar doğrulandı. İçerik incelemesi öğretmen onayı yerine geçmez.",
+      "evidence": [
+        "Keloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.",
+        "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.",
+        "Meydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.",
+        "Keloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+      ]
+    },
+    "generationModel": "controlled-reviewed-literacy",
+    "reviewedTarget": {
+      "repeatGroup": "maarif-local-folktale-v1-O001:whole-word-inventory",
+      "sourceText": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+    },
+    "sharedPassage": {
+      "id": "maarif-local-folktale-v1-O001",
+      "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+      "image": {
+        "id": "reading-art-maarif-local-folktale-v1-O001-v1",
+        "src": "/reading-illustrations/maarif-local-folktale-v1-O001-watercolor-v1.webp",
+        "width": 1200,
+        "height": 800,
+        "name": "Keloğlan, Ese ve Köse’nin Masal Yarışı metnine ait suluboya illüstrasyon."
+      },
+      "imagePosition": "side",
+      "imageWidth": 65
+    }
+  },
+  "crosswordQuestion": {
+    "id": "recorded-maarif-local-folktale-v1-O001:reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04:7c6c16c648e51b565a89616b-reviewed-word-groups-v2-2026-10-17-2026–2027-short-open-standard",
+    "subject": "Türkçe",
+    "grade": 5,
+    "program": "2026–2027",
+    "name": "Sözcüklerin metindeki anlamlarıyla yazılı çalışma",
+    "taskTemplateIds": [
+      "reviewed-reading:approved-2026-10-17:T.O.5.20/b/K04"
+    ],
+    "outcome": "T.O.5.20",
+    "skillIds": [
+      "reviewed-reading-skill:T.O.5.20/b"
+    ],
+    "questionType": "short-open",
+    "expectedAnswerFormat": "Hedef davranışı doğrudan gösteren, kısa ve tek anlamlı yanıt.",
+    "questionVariationId": "standard",
+    "layout": {
+      "kind": "puzzle-crossword",
+      "prompt": "Anlamları verilen sözcükleri metinden bulup bulmacaya yazınız.",
+      "entries": [],
+      "imageLayout": "auto",
+      "puzzle": [
+        {
+          "clue": "Tahılların öğütülüp un yapıldığı yer.",
+          "answer": "değirmen",
+          "revealed": []
+        },
+        {
+          "clue": "Süt gibi sıvıları aktarmaya yarayan, derin ağızlı büyük kaşık.",
+          "answer": "kepçe",
+          "revealed": []
+        },
+        {
+          "clue": "Alışveriş ve eğlence için kurulan büyük, geçici pazar.",
+          "answer": "panayır",
+          "revealed": []
+        },
+        {
+          "clue": "Birinin doğru davranmadığını düşünüp şüphe duymak.",
+          "answer": "kuşkulanmak",
+          "revealed": []
+        },
+        {
+          "clue": "Un veya tahıl gibi ürünlerin saklandığı depo.",
+          "answer": "ambar",
+          "revealed": []
+        }
+      ],
+      "hideUnusedPuzzleCells": true
+    },
+    "readingTextId": "maarif-local-folktale-v1-O001",
+    "text": "Anlamları verilen sözcükleri metinden bulup bulmacaya yazınız.\n\n1. Tahılların öğütülüp un yapıldığı yer.\n2. Süt gibi sıvıları aktarmaya yarayan, derin ağızlı büyük kaşık.\n3. Alışveriş ve eğlence için kurulan büyük, geçici pazar.\n4. Birinin doğru davranmadığını düşünüp şüphe duymak.\n5. Un veya tahıl gibi ürünlerin saklandığı depo.",
+    "answer": "1. değirmen\n2. kepçe\n3. panayır\n4. kuşkulanmak\n5. ambar\nTürkçe harfler korunur; çok sözcüklü cevaplar karelere boşluksuz yazılır.",
+    "rubric": "1. Tahılların öğütülüp un yapıldığı yer. → değirmen: 2 puan\n2. Süt gibi sıvıları aktarmaya yarayan, derin ağızlı büyük kaşık. → kepçe: 2 puan\n3. Alışveriş ve eğlence için kurulan büyük, geçici pazar. → panayır: 2 puan\n4. Birinin doğru davranmadığını düşünüp şüphe duymak. → kuşkulanmak: 2 puan\n5. Un veya tahıl gibi ürünlerin saklandığı depo. → ambar: 2 puan",
+    "points": 10,
+    "source": "Keloğlan, Ese ve Köse’nin Masal Yarışı · Keloğlan halk anlatısı; kaynakta yayımlanan çağdaş varyanttan serbest uyarlama. · Nosy Fox Publishing · Keloğlan Ese ve Köse Masalı · https://www.nosyfox.com/keloglan-ese-ve-kose-masali/",
+    "approved": false,
+    "generationReview": {
+      "version": "reviewed-word-groups-v2-2026-10-17",
+      "status": "structural-checks-passed",
+      "checks": {
+        "textGrounding": true
+      },
+      "reason": "Kaynak sürümü ve dayanaklar doğrulandı. İçerik incelemesi öğretmen onayı yerine geçmez.",
+      "evidence": [
+        "Keloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.",
+        "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.",
+        "Meydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.",
+        "Keloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+      ]
+    },
+    "generationModel": "controlled-reviewed-literacy",
+    "reviewedTarget": {
+      "repeatGroup": "maarif-local-folktale-v1-O001:whole-word-inventory",
+      "sourceText": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış."
+    },
+    "sharedPassage": {
+      "id": "maarif-local-folktale-v1-O001",
+      "text": "Keloğlan iş aramak için sütçü Ese’ye gitmiş. Ese’nin süte su kattığını görmüş. Keloğlan seslenince Ese korkup kovayı devirmiş; kepçesini kaparak onun peşine düşmüş.\n\nKeloğlan, Köse’nin değirmenine sığınmış. Köse de müşterilerin ununu kendi çuvalına aktarıyormuş. Keloğlan’ı görünce değneğiyle onu kovalamış. Keloğlan iki adamdan kaçıp panayırdaki kalabalığa karışmış.\n\nMeydanda masal yarışması varmış. Üçünü yarışmacı sanmışlar. Ödülü duyan Ese ile Köse kovalamayı bırakıp olağanüstü masallar anlatmış. Sıra Keloğlan’a gelince, Ese’nin sulandırdığı sütle kuruyan gölü doldurduklarını söylemiş. Ese öfkeyle üzerine yürümüş; Subaşı ondan kuşkulanmış.\n\nKeloğlan, gölden taşan suyu Köse’nin çuvalıyla taşımaya çalıştıklarını anlatmış. Çuvaldaki delikten unların Köse’nin ambarına aktığını da eklemiş. Köse öfkelenince Subaşı iki adamı sorgulamaya götürmüş. Yarışmayı kazanan Keloğlan’a bir eşek vermişler. Ona Karakaçan adını koyup pazara odun taşımış.",
+      "image": {
+        "id": "reading-art-maarif-local-folktale-v1-O001-v1",
+        "src": "/reading-illustrations/maarif-local-folktale-v1-O001-watercolor-v1.webp",
+        "width": 1200,
+        "height": 800,
+        "name": "Keloğlan, Ese ve Köse’nin Masal Yarışı metnine ait suluboya illüstrasyon."
+      },
+      "imagePosition": "side",
+      "imageWidth": 65
+    }
+  },
+  "sourceTitle": "Keloğlan, Ese ve Köse’nin Masal Yarışı",
+  "complete": true
+}

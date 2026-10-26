@@ -13,6 +13,8 @@ function Lines({ count, blank }: { count: number; blank: boolean }) {
   </div>;
 }
 
+const puzzleLabel=(index:number)=>String(index+1);
+
 function Puzzle({ entries, intersect, answers, down, hideUnused, clueSide }: { entries: PuzzleEntry[]; intersect: boolean; answers: boolean; down: boolean; hideUnused: boolean; clueSide?: "left" | "right" }) {
   const error = puzzleError(entries);
   const grid = intersect ? crossword(entries) : null;
@@ -28,18 +30,18 @@ function Puzzle({ entries, intersect, answers, down, hideUnused, clueSide }: { e
   if (grid) for (const p of grid.placements) {
     const key = `${p.row}:${p.col}`; starts.set(key,[...(starts.get(key)||[]),p.index+1]);
   }
-  return <div className={`draft-puzzle ${clueSide === "left" ? "draft-puzzle-clues-left" : "draft-puzzle-clues-right"} ${hideUnused || intersect ? "draft-puzzle-hide-unused" : ""}`}>
-    <table className="draft-puzzle-grid" style={{ "--puzzle-cell": `${Math.min(8,90 / (width + (!grid && !down ? 1 : 0)))}mm` } as CSSProperties}><tbody>{down && <tr>{entries.map((_,i)=><th key={i}>{i+1}.</th>)}</tr>}{rows.map((row,r) => <tr key={r}>
-      {!grid && !down && <th>{r+1}.</th>}
+  return <div style={{"--puzzle-grid-share":width>20?"1.5fr":"1.05fr","--puzzle-grid-percent":width>20?"58cqw":"48cqw"} as CSSProperties} className={`draft-puzzle ${clueSide === "left" ? "draft-puzzle-clues-left" : "draft-puzzle-clues-right"} ${hideUnused || intersect ? "draft-puzzle-hide-unused" : ""}`}>
+    <table className="draft-puzzle-grid" style={{ "--puzzle-columns": width + (!grid && !down ? 1 : 0), "--puzzle-cell": `${Math.min(8,90 / (width + (!grid && !down ? 1 : 0)))}mm` } as CSSProperties}><tbody>{down && <tr>{entries.map((_,i)=><th key={i}>{puzzleLabel(i)}</th>)}</tr>}{rows.map((row,r) => <tr key={r}>
+      {!grid && !down && <th>{puzzleLabel(r)}</th>}
       {row.map((letter,c) => <td key={c} className={letter ? "" : "draft-puzzle-block"}>
-        {!!starts.get(`${r}:${c}`)?.length && <small>{starts.get(`${r}:${c}`)!.join(",")}</small>}
+        {!!starts.get(`${r}:${c}`)?.length && <small>{starts.get(`${r}:${c}`)!.map(n=>puzzleLabel(n-1)).join(",")}</small>}
         {letter && (answers || (grid ? revealed.has(`${r}:${c}`) : (down ? entries[c].revealed.includes(r+1) : entries[r].revealed.includes(c+1)))) ? letter : ""}
       </td>)}
     </tr>)}</tbody></table>
     <div className="draft-puzzle-clues">{grid ? [false,true].map(vertical => <div key={String(vertical)}>
       <strong>{vertical ? "Yukarıdan aşağıya" : "Soldan sağa"}</strong>
-      {grid.placements.filter(p => p.vertical===vertical).sort((a,b)=>a.index-b.index).map(p => <p key={p.index}>{p.index+1}. {entries[p.index].clue}{answers && ` — ${p.word}`}</p>)}
-    </div>) : <div><strong>{down ? "Yukarıdan aşağıya" : "Soldan sağa"}</strong>{entries.map((e,i) => <p key={i}>{i+1}. {e.clue}{answers && ` — ${puzzleWord(e.answer)}`}</p>)}</div>}</div>
+      {grid.placements.filter(p => p.vertical===vertical).sort((a,b)=>a.index-b.index).map(p => <p key={p.index}>{puzzleLabel(p.index)}) {entries[p.index].clue}{answers && ` — ${p.word}`}</p>)}
+    </div>) : <div><strong>{down ? "Yukarıdan aşağıya" : "Soldan sağa"}</strong>{entries.map((e,i) => <p key={i}>{puzzleLabel(i)}) {e.clue}{answers && ` — ${puzzleWord(e.answer)}`}</p>)}</div>}</div>
   </div>;
 }
 
@@ -64,6 +66,7 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
   const entries = layout?.entries.map(v => v.trim()).filter(Boolean) || [];
   const kind = layout?.kind || "standard";
   const specialized = kind !== "standard";
+  const displayedAnswer=question.answer;
   const prompt = examReadingLanguage(shortQuestionPrompt(cleanImageMarkers(specialized ? layout?.prompt || text : text),kind),readingPosition);
   const given=kind==="standard"?questionGivens(prompt):{instruction:prompt,givens:[] as string[]};
   const images = (question.images || []).filter(validQuestionImage);
@@ -81,15 +84,23 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
       </div>)}
     </div> : kind === "word-meanings" || kind === "definition-words" ? <div className="draft-word-answers">
       {entries.map((entry,i) => <div className="draft-word-item" key={i}>
-        <p className="draft-text"><strong>{i+1}. {entry.replace(/[:：]\s*$/u, "")}:</strong></p>
+        <p className="draft-text"><strong><span aria-hidden="true">• </span>{entry.replace(/[.:：]+\s*$/u, "")}:</strong></p>
         {!printAnswers && <Lines count={Math.max(1,each(i))} blank={blank} />}
       </div>)}
-    </div> : !printAnswers ? <Lines count={lines} blank={blank} /> : null}
+    </div> : !printAnswers ? <Lines count={question.punctuationTarget?.mode==="fill"?0:lines} blank={blank} /> : null}
   </div>;
   const questionStart = <div className="draft-question-start">
-    <div className="draft-question-copy"><p className="draft-text"><strong className="draft-question-label">Soru {number} |</strong>{" "}{given.instruction.replace(/:\s*$/u,".")}{" "}<span className="draft-question-points">({question.points} puan)</span></p>{given.givens.length>0&&<ul className="draft-question-givens">{given.givens.map((line,index)=><li key={index}><em>{line}</em></li>)}</ul>}</div>
-    {!printAnswers && <span className="draft-score" aria-label={`Soru ${number} puanı`} />}
+    <div className="draft-question-copy"><p className="draft-text"><strong className="draft-question-label">Soru {number} –</strong>{" "}{given.instruction.replace(/:\s*$/u,".")}{" "}<span className="draft-question-points">({question.points} puan)</span></p>{given.givens.length>0&&<ul className="draft-question-givens">{given.givens.map((line,index)=><li key={index}><em>{line}</em></li>)}</ul>}</div>
   </div>;
+  if(images.length===1&&!specialized&&!printAnswers){
+    const visual=<Images images={images} side={false} fitColumn />;
+    return <article className="draft-question" data-question-id={question.id}>
+      {questionStart}
+      <div className="draft-balanced-visual" style={{"--visual-ratio":`${images[0].width} / ${images[0].height}`} as CSSProperties}>
+        {imagePlacement?.side==='right'?<>{answers}{visual}</>:<>{visual}{answers}</>}
+      </div>
+    </article>;
+  }
   if (imagePlacement && images.length > 0) {
     const columns = imagePlacement.side === "left"
       ? `${imagePlacement.imageColumnRatio}fr ${imagePlacement.questionColumnRatio}fr`
@@ -101,7 +112,7 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
       {missingImage && <p data-layout-error className="draft-layout-error">Bu soru bir görsele başvuruyor. Soruyu düzenleyip ilgili görseli ekle.</p>}
       {answers}
       {printAnswers && <div className="draft-answer-key">
-        <p className="draft-text"><strong>Cevap: </strong>{question.answer}</p>
+        <p className="draft-text"><strong>Cevap: </strong>{displayedAnswer}</p>
         <p className="draft-text"><strong>Puanlama: </strong>{question.rubric}</p>
         <p className="draft-text"><strong>Kazanım: </strong>{question.outcome}</p>
       </div>}
@@ -118,11 +129,11 @@ export default function QuestionBody({ question, text, number, lines, blank, pri
     {questionStart}
     {invalid && <p data-layout-error className="draft-layout-error">Soru görünümündeki yönerge ve verilenleri doldur.</p>}
     {missingImage && <p data-layout-error className="draft-layout-error">Bu soru bir görsele başvuruyor. Soruyu düzenleyip ilgili görseli ekle.</p>}
-    {images.length > 0 ? <div className={side ? "draft-image-answer draft-image-side" : "draft-image-answer"}>
-      <Images images={images} side={side} preferredWidth={layout?.imageWidth} />{answers}
+    {images.length > 0 ? <div className={side ? `draft-image-answer draft-image-side ${question.visualTarget?"draft-visual-reading":""}` : "draft-image-answer"}>
+      <Images images={images} side={side} preferredWidth={layout?.imageWidth||(question.visualTarget?95:undefined)} />{answers}
     </div> : answers}
     {printAnswers && <div className="draft-answer-key">
-      <p className="draft-text"><strong>Cevap: </strong>{question.answer}</p>
+      <p className="draft-text"><strong>Cevap: </strong>{displayedAnswer}</p>
       <p className="draft-text"><strong>Puanlama: </strong>{question.rubric}</p>
       <p className="draft-text"><strong>Kazanım: </strong>{question.outcome}</p>
     </div>}

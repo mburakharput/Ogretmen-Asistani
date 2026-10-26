@@ -1,3 +1,4 @@
+import {keepPassageQuestionsTogether,sharedQuestionPassageKey} from './question-order';
 import type { Question } from "./model";
 import {
   recommendAnswerArea,
@@ -95,6 +96,7 @@ function normalizedText(value: string): string {
 }
 
 function passageFor(question: Question): QuestionPassage | undefined {
+  if(question.visualTarget||question.punctuationTarget)return undefined;
   const legacy = question.text.match(
     /^Ortak okuma metni:\s*\n([\s\S]+?)\n\s*\n([\s\S]+)$/iu
   );
@@ -104,11 +106,7 @@ function passageFor(question: Question): QuestionPassage | undefined {
   if (!text && !readingTextId && !sharedId) return undefined;
 
   return {
-    key: readingTextId
-      ? `reading:${readingTextId}`
-      : sharedId
-        ? `shared:${sharedId}`
-        : `passage:${normalizedText(text)}`,
+    key:sharedQuestionPassageKey(question)||`passage:${normalizedText(text)}`,
     text,
     image: question.sharedPassage?.image,
   };
@@ -182,11 +180,12 @@ function makePlacement(
       ? { lines: manual.answerLines }
       : {}
   );
+  const widthRecommendation=recommendAnswerArea({...question,text:prompt});
   const requestedWidth = manual.width || "auto";
   const inferredFull =
-    images.length > 0 ||
-    mustBeFullWidth(recommended.answerFormat, recommended.minimumLines) ||
-    recommended.minimumLines > maxHalfLines(preference);
+    images.length > 0 || question.layout?.kind.startsWith("puzzle-") ||
+    mustBeFullWidth(widthRecommendation.answerFormat, widthRecommendation.lines) ||
+    widthRecommendation.lines > maxHalfLines(preference);
   const width = requestedWidth === "full"
     ? "full"
     : requestedWidth === "half"
@@ -233,9 +232,10 @@ function makePlacement(
 }
 
 export function planExamLayout(
-  questions: Question[],
+  inputQuestions: Question[],
   options: PlannerOptions = {}
 ): ExamLayoutPlan {
+  const questions=keepPassageQuestionsTogether(inputQuestions);
   const preference = options.preference || "balanced";
   const manual = options.manual || {};
   const passageByKey = new Map<string, PlannedPassageGroup>();

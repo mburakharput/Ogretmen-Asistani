@@ -1,5 +1,24 @@
 import type { Question } from "./model";
 
+export function sharedQuestionPassageKey(question:Question):string|undefined {
+  if(question.visualTarget||question.punctuationTarget)return undefined;
+  const legacy=question.text.match(/^Ortak okuma metni:\s*\n([\s\S]+?)\n\s*\n([\s\S]+)$/iu);
+  const text=question.sharedPassage?.text.trim()||legacy?.[1]?.trim();
+  return text?JSON.stringify([question.readingTextId||question.sharedPassage?.id||'legacy',text.replace(/\s+/gu,' ')]):undefined;
+}
+
+/** Stable grouping: each passage appears where its first question was found. */
+export function keepPassageQuestionsTogether(questions:Question[]):Question[]{
+  const groups:Question[][]=[],shared=new Map<string,Question[]>();
+  for(const question of questions){
+    const key=sharedQuestionPassageKey(question);
+    let group=key?shared.get(key):undefined;
+    if(!group){group=[];groups.push(group);if(key)shared.set(key,group);}
+    group.push(question);
+  }
+  return groups.flat();
+}
+
 export function writingLast(questions: Question[]): Question[] {
   const groups: Question[][] = [];
   const shared = new Map<string, Question[]>();

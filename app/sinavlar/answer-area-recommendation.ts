@@ -133,8 +133,8 @@ function classify(value: string): AnswerFormat | undefined {
 function fromQuestionType(value: unknown): AnswerFormat | undefined {
   const type = normalized(value).replace(/_/gu, "-");
   if (!type) return undefined;
-  if (["short-answer", "short-response", "tek-kelime"].includes(type)) return "short-answer";
-  if (["item-list", "multiple-short-facts", "problem-solution-pair"].includes(type)) return "multiple-short-facts";
+  if (["short-open", "short-answer", "short-response", "tek-kelime"].includes(type)) return "short-answer";
+  if (["bullet-list", "item-list", "multiple-short-facts", "problem-solution-pair"].includes(type)) return "multiple-short-facts";
   if (["numbered-list", "ordered-list"].includes(type)) return "numbered-list";
   if (["event-sequence", "event-order"].includes(type)) return "event-sequence";
   if (["comparison", "compare"].includes(type)) return "comparison";
@@ -224,6 +224,18 @@ export function recommendAnswerArea(
   question: Question,
   manual: AnswerAreaManualSettings = {}
 ): AnswerAreaRecommendation {
+  if(question.punctuationTarget){
+    const fill=question.punctuationTarget.mode==='fill';
+    const lines=fill?0:Math.max(5,Math.ceil(question.punctuationTarget.original.length/65));
+    return {answerFormat:fill?'custom':'paragraph',lines,minimumLines:lines,layout:{kind:fill?'compact':'paragraph-lines',columns:1},decisionBasis:'instruction',reason:fill?'İşaretler bölümün içindeki boşluklara yazılır.':'Seçilen bölümü yeniden yazmaya yetecek alan ayrılır.',manualOverrides:[]};
+  }
+  const kind=question.layout?.kind;
+  if(kind?.startsWith('puzzle-'))return {answerFormat:'custom',lines:0,minimumLines:0,layout:{kind:'compact',columns:1},decisionBasis:'questionType',reason:'Cevaplar bulmaca kutularına yazılır.',manualOverrides:[]};
+  if(kind==='word-meanings'||kind==='definition-words'){
+    const count=question.layout!.entries.filter(v=>v.trim()).length;
+    const lines=count*(kind==='word-meanings'?2:1);
+    return {answerFormat:'multiple-short-facts',lines,minimumLines:count,layout:{kind:'item-lines',columns:1},requestedItemCount:count,decisionBasis:'questionType',reason:'Her sözcük için ayrı cevap alanı ayrılır.',manualOverrides:[]};
+  }
   const text = [question.text, question.layout?.prompt]
     .filter((part): part is string => typeof part === "string")
     .join(" ");
@@ -241,7 +253,7 @@ export function recommendAnswerArea(
   let answerFormat: AnswerFormat;
   let decisionBasis: AnswerAreaRecommendation["decisionBasis"];
   if (expectedText) {
-    answerFormat = expectedFormat || "custom";
+    answerFormat = expectedFormat || fromQuestionType(question.questionType) || "custom";
     if (ambiguousShortList && itemCount && itemCount > 1) {
       answerFormat = "multiple-short-facts";
     }
@@ -269,6 +281,10 @@ export function recommendAnswerArea(
   let lines = estimatedLines(answerFormat, itemCount, sentenceCount, wordCount);
   if (lineCount) lines = Math.max(lines, lineCount);
 
+  if(answerFormat==='short-answer'&&!lineCount&&!wordCount&&!sentenceCount){
+    const answer=question.answer.split(/\n|Anlamca|Başka|Örnek/u)[0].trim();
+    lines=Math.min(3,Math.max(1,Math.ceil(answer.length/65),itemCount||1));
+  }
   let layoutKind = layoutFor(answerFormat);
   if (answerFormat === "short-answer" && itemCount && itemCount > 1) {
     layoutKind = "item-lines";
@@ -309,7 +325,7 @@ export function recommendAnswerArea(
   return {
     answerFormat,
     lines,
-    minimumLines: lines,
+    minimumLines: manualOverrides.length||lineCount||wordCount||sentenceCount?lines:answerFormat==="paragraph"?Math.max(6,lines-2):answerFormat==="explanation"?3:lines,
     layout: {
       kind: layoutKind,
       columns: layoutKind === "comparison-columns" ? 2 : 1,
@@ -319,4 +335,12 @@ export function recommendAnswerArea(
     reason: reasons.join(" "),
     manualOverrides,
   };
+}
+
+/** Hard bounds prevent short answers expanding to fill an otherwise empty page. */
+export function answerAreaBounds(question:Question){
+ const r=recommendAnswerArea(question);
+ const kind=question.layout?.kind;
+ const maximum=r.lines===0?0:kind==='word-meanings'?r.lines:kind==='definition-words'?r.lines:question.punctuationTarget?Math.max(r.lines,r.minimumLines)+2:r.answerFormat==='short-answer'?Math.max(r.minimumLines,Math.min(3,r.lines+1)):r.answerFormat==='paragraph'?Math.max(r.lines,12):r.answerFormat==='long-text'?Math.max(r.lines,24):Math.max(r.lines,6);
+ return {minimum:r.minimumLines,maximum,weight:r.answerFormat==='paragraph'||r.answerFormat==='long-text'?4:1};
 }

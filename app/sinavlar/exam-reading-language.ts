@@ -8,5 +8,7 @@ export function examReadingLanguage(text:string,position?:"above"|"below"|"side"
  if(/^metindeki\b/iu.test(text))return text.replace(/^metindeki/iu,`${location} metindeki`);
  if(/^metinden\b/iu.test(text))return text.replace(/^metinden/iu,`${location} metinden`);
  if(/^(?:metnin|okuduğunuz\s+metnin)\b/iu.test(text))return text.replace(/^(?:metnin|okuduğunuz\s+metnin)/iu,`${location} metnin`);
- return `${location} metne göre, ${text[0]?.toLocaleLowerCase("tr-TR")||""}${text.slice(1)}`;
+ // A complete question already stands on its own. Rewriting its first letter
+ // would corrupt proper names such as Cahit Arf, İstanbul or Rüzgâr.
+ return text;
 }

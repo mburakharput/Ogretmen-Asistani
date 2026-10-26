@@ -4,7 +4,7 @@ import {textSkills} from '../../sinavlar/text-skill-generation';
 import {generationTask} from '../../sinavlar/current-question-generation';
 import {requireReadingBankGeneration} from '../reading-bank-generation';
 import {requireExamPreparation} from '../exam-preparation';
-import {isRecordedReadingTask,recordedReadingDrafts,recordedReadingQuestion} from '../../sinavlar/recorded-reading-questions';
+import {recordedReadingFormats,isRecordedReadingTask,recordedReadingDrafts,recordedReadingQuestion} from '../../sinavlar/recorded-reading-questions';
 export const runtime='nodejs';
 // This endpoint serves reviewed records only. Missing records never start a model.
 export async function POST(request:Request){try{
@@ -21,7 +21,7 @@ export async function POST(request:Request){try{
  if(body.purpose==='reading-bank')passage=await requireReadingBankGeneration(passage,skill.id,body.taskTemplateId,body.componentId);
  else await requireExamPreparation(body.preparation,[skill.outcomeCode]);
  if(!isRecordedReadingTask(body.taskTemplateId))return NextResponse.json({item:{skillId:skill.id,supported:false,reason:'Bu metin–kurgu için hazır soru kaydı henüz yok. Kayıt eklenene kadar soru hazırlanmaz.',questionType:'',prompt:'',answer:'',criteria:[],evidence:''},items:[]});
- const type=body.questionType||'short-open',variation=body.questionVariationId||'standard';
+ const type=body.questionType||recordedReadingFormats(body.taskTemplateId)[0]||'short-open',variation=body.questionVariationId||'standard';
  const item=recordedReadingQuestion(passage,body.taskTemplateId,type,variation,body.surfaceCandidateId);
  const items=recordedReadingDrafts(passage,body.taskTemplateId).map(d=>({candidateId:d.id,...recordedReadingQuestion(passage,body.taskTemplateId,type,variation,d.id)}));
  return NextResponse.json({item,items});

@@ -11,11 +11,14 @@ import {
 } from "react";
 import {paperQrValue,studentPaperCode,displayPaperCode} from "./paper-identity";
 import { QRCodeSVG } from "qrcode.react";
-import type { Exam, Question, Student } from "./model";
+import type { Exam, Question, Student, SharedPassage } from "./model";
 import "./exam-paper.css";
 import PassageIllustration from "./PassageIllustration";
 import QuestionBody from "./QuestionBody";
+import {keepPassageQuestionsTogether,sharedQuestionPassageKey} from "./question-order";
 import {paperRows} from "./paper-rows";
+import {answerAreaBounds,recommendAnswerArea} from "./answer-area-recommendation";
+import {paginatePaperRows} from "./paper-pagination";
 import { fitAnswerAreas } from "./fit-answer-areas";
 import { answerUnits } from "./exam-scoring";
 import { resolveQuestionLayout, validQuestionImage } from "./question-layout";
@@ -28,11 +31,13 @@ export type PassagePosition = "above" | "below" | "side";
 export type AnswerArea = {
   lines: number;
   blank: boolean;
+  puzzleClueSide?: "left"|"right";
 };
 
 export type PaperLayout = {
   columns: number;
   areas: Record<string, AnswerArea>;
+  passages?: Record<string,{imagePosition:NonNullable<SharedPassage['imagePosition']>;textColumns:1|2}>;
 };
 
 type Props = {
@@ -48,6 +53,8 @@ type Props = {
   layout?: PaperLayout;
   onLayoutChange?: (layout: PaperLayout) => void;
   controls?: boolean;
+  printAllowed?: boolean;
+  assessmentLabel?: string;
   onReady?: (ready: boolean) => void;
   smartLayout?: boolean;
   onSmartLayoutFailure?: (message: string) => void;
@@ -89,10 +96,7 @@ function groupQuestions(questions: Question[]): Group[] {
       continue;
     }
 
-    const key = JSON.stringify([
-      question.sharedPassage?.id || "legacy",
-      passage.replace(/\s+/g, " "),
-    ]);
+    const key = sharedQuestionPassageKey(question)!;
 
     let group = shared.get(key);
 
@@ -165,7 +169,6 @@ function suggestedLines(text: string, maximum: number) {
 export default function ExamPaper(props: Props) {
  const profile=useAccountProfile();
   const {
-    exam,
     school,
     className,
     students,
@@ -176,6 +179,20 @@ export default function ExamPaper(props: Props) {
     onReady,
     variant,
   } = props;
+  const exam=useMemo(()=>({...props.exam,questions:keepPassageQuestionsTogether(props.exam.questions)}),[props.exam]);
+
+  const [localPassages,setLocalPassages]=useState<NonNullable<PaperLayout['passages']>>({});
+  const passageLayouts=props.layout?.passages||localPassages;
+  function passageMedia(passage:SharedPassage|undefined){
+    if(!passage)return passage;
+    const saved=passageLayouts[`${exam.id}:${passage.id}`];
+    return saved?{...passage,...saved}:passage;
+  }
+  function updatePassage(passage:SharedPassage,patch:Partial<NonNullable<PaperLayout['passages']>[string]>){
+    const current=passageMedia(passage)!;
+    const passages={...passageLayouts,[`${exam.id}:${passage.id}`]:{imagePosition:current.imagePosition||'side',textColumns:current.textColumns||2,...patch}};
+    if(props.onLayoutChange)props.onLayoutChange({...props.layout,columns,areas,passages});else setLocalPassages(passages);
+  }
 
   const groups = useMemo(
     () => groupQuestions(exam.questions),
@@ -224,7 +241,7 @@ export default function ExamPaper(props: Props) {
     const next = { ...areas, [key]: area };
 
     if (props.onLayoutChange) {
-      props.onLayoutChange({ columns, areas: next });
+      props.onLayoutChange({ ...props.layout, columns, areas: next });
     } else {
       setLocalAreas(next);
     }
@@ -235,6 +252,7 @@ export default function ExamPaper(props: Props) {
     setAutoFitNotice("");
     if (props.onLayoutChange) {
       props.onLayoutChange({
+        ...props.layout,
         columns: nextColumns,
         areas,
       });
@@ -275,12 +293,13 @@ export default function ExamPaper(props: Props) {
       : [null];
 
   const areaFor = (item: Item): AnswerArea => {
+    if(item.question.punctuationTarget?.mode==="fill")return {lines:0,blank:false};
     const saved = areas[`${exam.id}:${item.question.id}`];
     if (saved) return saved;
     return {
       lines: smartLayout
         ? placementByQuestionId.get(item.question.id)?.answerArea.lines || suggestedLines(item.text, maximum)
-        : suggestedLines(item.text, maximum),
+        : recommendAnswerArea({...item.question,text:item.text}).lines,
       blank: false,
     };
   };
@@ -293,24 +312,11 @@ export default function ExamPaper(props: Props) {
     if (!probe.current || printAnswers) return;
     const items = groups.flatMap(group => group.items);
     const fitItems = items.map(item => {
-        const unit = answerUnits({ ...item.question, text: item.text });
-        const layout = resolveQuestionLayout(item.question.layout, item.text);
-        const puzzle = layout?.kind.startsWith("puzzle-");
-        const entries = layout?.entries.filter(v => v.trim()).length || 0;
-        const specialized = layout && layout.kind !== "standard" && !puzzle;
-        const layoutMinimum = puzzle ? 0 : specialized ? Math.max(1, entries) : unit.writing ? 4 : Math.min(4, Math.max(2, unit.count));
-        const plannerMinimum = smartLayout ? placementByQuestionId.get(item.question.id)?.answerArea.minimumLines || 0 : 0;
-        const minimum = puzzle ? 0 : Math.max(layoutMinimum, plannerMinimum);
-        const maximum = puzzle ? 0 : Math.max(minimum, specialized ? Math.max(1, entries) * (layout.kind === "word-meanings" ? 2 : 1) : unit.writing ? 32 : Math.min(10, Math.max(4, unit.count + 2)));
-        return {
-          id: item.question.id,
-          minimum,
-          maximum,
-          weight: unit.writing ? 4 : Math.max(1, unit.count),
-        };
+        const bounds=answerAreaBounds({...item.question,text:item.text});
+        return {id:item.question.id,...bounds};
       });
     const nextColumns=columnCount;
-    const fitted=fitAnswerAreas(probe.current,fitItems,nextColumns);
+    const fitted=fitAnswerAreas(probe.current,fitItems,nextColumns,smartLayout);
 
     if (!fitted) {
       if (smartLayout) {
@@ -327,7 +333,7 @@ export default function ExamPaper(props: Props) {
       next[key] = { ...areaFor(item), lines: fitted[item.question.id] };
     }
     const changed=nextColumns!==columns||items.some(item=>areas[`${exam.id}:${item.question.id}`]?.lines!==fitted![item.question.id]);
-    if(changed){if (props.onLayoutChange) props.onLayoutChange({ columns:nextColumns, areas: next });else{setLocalAreas(next);setLocalColumns(nextColumns);}}
+    if(changed){if (props.onLayoutChange) props.onLayoutChange({ ...props.layout, columns:nextColumns, areas: next });else{setLocalAreas(next);setLocalColumns(nextColumns);}}
     setAutoFitNotice(nextColumns!==columnCount?"Taşmayı önlemek için karma yerleşime geçildi; geniş sorular tek, kısa sorular iki sütunda dengelendi.":"Cevap alanları iki yüze otomatik dengelendi.");
     setFitWarning("");
   }
@@ -370,16 +376,9 @@ setMeasurementRevision((revision) => revision + 1);
 setMeasuredSmartLayout(smartLayout);
 
 if (smartLayout) {
- const smartPages:number[][]=[[]];let used=0;let oversize=false;
- blocks.forEach((block,index)=>{
-  const row=smartPlan.rows[index];
-  if(row?.pageBreakBefore&&smartPages[smartPages.length-1].length){smartPages.push([]);used=0;}
-  const height=block.getBoundingClientRect().height;
-  if(height>Math.max(frontLimit,backLimit))oversize=true;
-  let limit=smartPages.length===1?frontLimit:backLimit;
-  if(used+height>limit&&used>0){smartPages.push([]);used=0;limit=backLimit;}
-  smartPages[smartPages.length-1].push(index);used+=height;
- });
+ const heights=blocks.map(block=>block.getBoundingClientRect().height);
+ const smartPages=paginatePaperRows(heights,frontLimit,backLimit,smartPlan.rows.map(row=>row.pageBreakBefore));
+ const oversize=heights.some(height=>height>Math.max(frontLimit,backLimit));
  setTooTall(oversize);
  const next=smartPages.map(rows=>[rows]);
  setPages(current=>JSON.stringify(current)===JSON.stringify(next)?current:next);
@@ -517,6 +516,7 @@ blocks.forEach((block, index) => {
   }, [smartLayout, measuredSmartLayout, tooTall, actualOverflow, pages.length, onSmartLayoutFailure, measurementRevision]);
 
   const invalid =
+    props.printAllowed === false ||
     !pages.length ||
     tooTall ||
     actualOverflow ||
@@ -555,7 +555,8 @@ blocks.forEach((block, index) => {
   function renderQuestion(item: Item, readingPosition?:PassagePosition, placement?: QuestionPlacement) {
     const area = areaFor(item);
     const plannedImage = placement?.images[0];
-    return <QuestionBody key={item.question.id} question={item.question} text={item.text}
+    const question=area.puzzleClueSide&&item.question.layout?{...item.question,layout:{...item.question.layout,puzzleClueSide:area.puzzleClueSide}}:item.question;
+    return <QuestionBody key={item.question.id} question={question} text={item.text}
       readingPosition={readingPosition} number={placement?.questionNumber || item.number} lines={area.lines} blank={area.blank} printAnswers={printAnswers}
       imagePlacement={smartLayout && plannedImage ? {side:plannedImage.side,imageColumnRatio:plannedImage.imageColumnRatio,questionColumnRatio:plannedImage.questionColumnRatio} : undefined} />;
   }
@@ -578,28 +579,25 @@ blocks.forEach((block, index) => {
           })
           .filter((item): item is Item => !!item)
       : [];
-    const sourcePassage = passageGroup?.questionIds
+    const sourcePassage = passageMedia(passageGroup?.questionIds
       .map((id) => itemByQuestionId.get(id)?.question.sharedPassage)
-      .find((passage) => !!passage);
-    const illustratedReading = !!sourcePassage?.image && validQuestionImage(sourcePassage.image) && passageItems.length === 1;
+      .filter((passage) => !!passage)
+      .sort((a,b)=>Number(!!b?.image)-Number(!!a?.image))[0]);
+    const illustratedReading = !!sourcePassage?.image && validQuestionImage(sourcePassage.image);
     const passage = passageGroup ? <div className="draft-smart-passage">
       <PassageIllustration text={passageGroup.text} passage={sourcePassage ? { ...sourcePassage, text: passageGroup.text } : undefined} />
-      {passageItems.length > 1 && <p className="draft-instruction">{instruction(passageItems, passagePosition)}</p>}
+      {passageItems.length > 1 && <p className="draft-instruction">{instruction(passageItems, illustratedReading ? "above" : passagePosition)}</p>}
     </div> : null;
     const questions = <div className={`draft-smart-question-row ${row.columns === 2 ? "draft-smart-question-row-two" : ""}`}>
       {items.map((item) => <div className="draft-smart-question-cell" key={item.question.id}>
-        {renderQuestion(item, item.question.sharedPassage || item.text.startsWith("Ortak okuma metni:") ? illustratedReading ? "above" : passagePosition : undefined, placementByQuestionId.get(item.question.id))}
+        {renderQuestion(item, passage && (item.question.sharedPassage || item.text.startsWith("Ortak okuma metni:")) ? illustratedReading ? "above" : passagePosition : undefined, placementByQuestionId.get(item.question.id))}
       </div>)}
     </div>;
 
     if (!passage) return <div className="draft-smart-plan-block" data-layout-reason={row.reason}>{questions}</div>;
-    if (illustratedReading && passageGroup && sourcePassage) {
-      return <div className="draft-smart-plan-block draft-smart-passage-side-layout" data-layout-reason={row.reason}>
-        <PassageIllustration text={passageGroup.text} passage={sourcePassage} imageOnly />
-        <div className="draft-smart-question-column">
-          <div className="draft-smart-passage"><PassageIllustration text={passageGroup.text} /></div>
-          {questions}
-        </div>
+    if (illustratedReading) {
+      return <div className="draft-smart-plan-block" data-layout-reason={row.reason}>
+        {passage}{questions}
       </div>;
     }
     if (passagePosition === "side") {
@@ -624,36 +622,39 @@ blocks.forEach((block, index) => {
       );
     }
 
+    const sourcePassage=passageMedia(group.items.find(item=>item.question.sharedPassage?.image)?.question.sharedPassage || group.items[0]?.question.sharedPassage);
+    const illustratedReading=!!sourcePassage?.image&&validQuestionImage(sourcePassage.image);
+    const readingPosition=illustratedReading?"above":passagePosition;
     const text = (
-      <PassageIllustration text={group.passage} passage={group.items.find(item=>item.question.sharedPassage?.image)?.question.sharedPassage || group.items[0]?.question.sharedPassage} />
+      <PassageIllustration text={group.passage} passage={sourcePassage} />
     );
 
     const direction =
   group.items.length > 1 ? (
     <p className="draft-instruction">
-      {instruction(group.items, passagePosition)}
+      {instruction(group.items, readingPosition)}
     </p>
   ) : null;
 
     return (
       <div
         className={`draft-group ${
-          passagePosition === "side"
+          readingPosition === "side"
             ? "draft-side-group"
             : ""
         }`}
       >
-        {passagePosition === "side" ? (
+        {readingPosition === "side" ? (
           <>
             {text}
             <div>
               {direction}
-              {group.items.map(item=>renderQuestion(item,group.passage?passagePosition:undefined))}
+              {group.items.map(item=>renderQuestion(item,readingPosition))}
             </div>
           </>
         ) : (
           <>
-            {passagePosition === "above" ? (
+            {readingPosition === "above" ? (
               <>
                 {text}
                 {direction}
@@ -665,7 +666,7 @@ blocks.forEach((block, index) => {
               </>
             )}
 
-            {group.items.map(item=>renderQuestion(item,group.passage?passagePosition:undefined))}
+            {group.items.map(item=>renderQuestion(item,readingPosition))}
           </>
         )}
       </div>
@@ -699,7 +700,7 @@ blocks.forEach((block, index) => {
           <h2>{exam.title}</h2>
 
           <p>
-            {exam.term}. dönem · {exam.number}. yazılı
+            {exam.term}. dönem · {exam.number}. {props.assessmentLabel||'yazılı'}
             {" · "}
             Süre: {exam.duration} dakika
           </p>
@@ -763,7 +764,7 @@ blocks.forEach((block, index) => {
           <strong>Sınav kâğıdı düzeni</strong>
 
           <p>
-            Ortak metin ve bağlı sorular aynı yüzde tutulur.
+            Ortak metin bir kez gösterilir; bağlı sorular araya başka soru girmeden sıralanır.
             Her sorunun cevap alanını aşağıdan ayarlayabilirsin.
           </p>
 
@@ -787,6 +788,24 @@ blocks.forEach((block, index) => {
             </select>
           </label>
 
+          {groups.some(group=>group.items.some(item=>item.question.sharedPassage?.image))&&<AppDisclosure>
+            <DisclosureTitle>Metin ve görsel yerleşimi</DisclosureTitle>
+            <p>Sağ veya solda görsel ve metin eşit genişliktedir. Görselin altındaki metin seçtiğin sütun düzeninde devam eder.</p>
+            {groups.map((group,index)=>{
+              const passage=group.items.find(item=>item.question.sharedPassage?.image)?.question.sharedPassage;
+              if(!passage)return null;
+              const current=passageMedia(passage)!;
+              return <div className="draft-area-control" key={passage.id}>
+                <strong>{index+1}. metin</strong>
+                <label>Görselin yeri <select aria-label={`${index+1}. metin görselinin yeri`} value={current.imagePosition||'side'} onChange={event=>updatePassage(passage,{imagePosition:event.target.value as NonNullable<SharedPassage['imagePosition']>})}>
+                  <option value="side">Solda</option><option value="right">Sağda</option><option value="above">Üstte</option><option value="below">Altta</option>
+                </select></label>
+                <label>Metin düzeni <select aria-label={`${index+1}. metnin sütun düzeni`} value={current.textColumns||2} onChange={event=>updatePassage(passage,{textColumns:Number(event.target.value)===1?1:2})}>
+                  <option value={1}>Tek sütun</option><option value={2}>İki eşit sütun</option>
+                </select></label>
+              </div>;
+            })}
+          </AppDisclosure>}
           {!printAnswers && (
             <AppDisclosure>
               <DisclosureTitle>
@@ -804,7 +823,11 @@ blocks.forEach((block, index) => {
                       className="draft-area-control"
                       key={key}
                     >
-                      <label>
+                      {item.question.layout?.kind.startsWith('puzzle-')?<label>{item.number}. soru — anlamların yeri
+                        <select value={area.puzzleClueSide||item.question.layout.puzzleClueSide||'right'} onChange={e=>updateArea(key,{...area,lines:0,puzzleClueSide:e.target.value as 'left'|'right'})}>
+                          <option value="right">Bulmacanın sağında</option><option value="left">Bulmacanın solunda</option>
+                        </select>
+                      </label>:<label>
                         {item.number}. soru — satır
                         <input
                           type="number"
@@ -822,7 +845,7 @@ blocks.forEach((block, index) => {
                             })
                           }
                         />
-                      </label>
+                      </label>}
 
                       <label>
                         <input
@@ -845,7 +868,9 @@ blocks.forEach((block, index) => {
           )}
 
           <p role="status">
-            {invalid
+            {props.printAllowed===false
+              ? "Yazdırmadan önce metni, soruları ve cevapları kontrol ettiğinizi işaretleyiniz."
+              : invalid
               ? !copies.length
                 ? "Öğrenci listesi boş."
                 : smartLayout && (tooTall || actualOverflow || pages.length > 2)
@@ -885,6 +910,7 @@ blocks.forEach((block, index) => {
             className="draft-measure-block"
             data-full-width="true"
             style={{ width: "180mm" }}
+            data-page-break={smartPlan.rows[index].pageBreakBefore?"true":"false"}
             key={`smart-row-${index}`}
           >
             {renderSmartRow(index)}
@@ -946,19 +972,14 @@ blocks.forEach((block, index) => {
                 </div>
 
                 <footer className="draft-footer draft-signed-footer">{student&&!printAnswers&&<div className="draft-backup-qr"><QRCodeSVG value={paperQrValue(exam,student,props.variant||"A",page+1)} size={100} level="H" marginSize={4} title="Yedek kâğıt kimliği"/></div>}<span className="draft-footer-reference">
-                  {className}
                   {student&&!printAnswers&&<><br/>Kâğıt: {displayPaperCode(studentPaperCode(exam,student,props.variant||"A"))}<br/>QR alanlarını boş bırakınız.</>}
-                  {" · "}
-                  {student &&
-                    `Öğrenci no: ${student.student_no} · `}
-                  Sınav: {exam.id.slice(0, 8)}
-                  {" · "}
+                  {student&&!printAnswers&&" · "}
                   {page + 1} / {pageList.length}
                   {!printAnswers &&
                     (page === 0
                       ? " · Ön yüz"
                       : " · Arka yüz")}
-                  </span>{!printAnswers&&page===pages.length-1&&<span className="draft-teacher-signature"><strong>{profile.teacherName}</strong><span> · Başarılar dilerim.</span></span>}
+                  </span>{!printAnswers&&<span className="draft-teacher-signature">{profile.teacherName}<span> · Başarılar dilerim.</span></span>}
                 </footer>
               </section>
             ))}

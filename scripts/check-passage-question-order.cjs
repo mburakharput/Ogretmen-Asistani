@@ -1,0 +1,22 @@
+const fs=require('node:fs'),ts=require('typescript'),assert=require('node:assert/strict');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+const {keepPassageQuestionsTogether:order,sharedQuestionPassageKey:key}=require('../app/sinavlar/question-order.ts');
+const {planExamLayout}=require('../app/sinavlar/exam-layout-planner.ts');
+const data=require('../app/sinavlar/scenario-paper-preview-data.json');
+const original=JSON.stringify(data.exam.questions),sorted=order(data.exam.questions);
+assert.equal(JSON.stringify(data.exam.questions),original);
+assert.equal(sorted.length,data.exam.questions.length);
+assert.deepEqual(order(sorted),sorted);
+const plan=planExamLayout(data.exam.questions);
+assert.deepEqual(plan.placements.map(p=>p.questionId),sorted.map(q=>q.id));
+assert.deepEqual(plan.rows.flatMap(r=>r.questionIds),sorted.map(q=>q.id));
+assert.deepEqual(plan.placements.map(p=>p.questionNumber),sorted.map((_,i)=>i+1));
+for(const group of plan.passageGroups){const indices=group.questionIds.map(id=>sorted.findIndex(q=>q.id===id));assert.equal(Math.max(...indices)-Math.min(...indices)+1,indices.length);}
+const base=data.exam.questions[0],short={...base,questionType:'short-open',expectedAnswerFormat:'Kısa cevap.',answer:'Adana'};
+const first={...short,id:'a1'},second={...short,id:'a2'},other={...short,id:'b1',readingTextId:'other',sharedPassage:{id:'other',text:'Başka metin.'}};
+const mixed=[first,other,second];assert.deepEqual(order(mixed).map(q=>q.id),['a1','a2','b1']);
+assert.deepEqual(planExamLayout(mixed).rows[0].questionIds,['a1','a2']);assert.equal(planExamLayout(mixed).rows[0].columns,2);
+assert.notEqual(key(first),key({...first,sharedPassage:{...first.sharedPassage,text:'Metnin başka sürümü.'}}));
+assert.equal(key(data.exam.questions.find(q=>q.visualTarget)),undefined);
+assert.equal(key(data.exam.questions.find(q=>q.punctuationTarget)),undefined);
+console.log('PASS stable passage blocks, mixed reading/writing outcomes, consecutive numbering, paired short answers, separate source versions, no source grouping for visual/punctuation tasks.');

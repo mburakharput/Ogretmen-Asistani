@@ -1,3 +1,4 @@
+import {paginatePaperRows} from "./paper-pagination";
 import {paperRows} from "./paper-rows";
 export type FitItem = {
   id: string;
@@ -9,7 +10,8 @@ export type FitItem = {
 export function fitAnswerAreas(
   probe: HTMLElement,
   items: FitItem[],
-  columns: number
+  columns: number,
+  smart = false
 ): Record<string, number> | null {
   const front = probe.querySelector<HTMLElement>(".draft-height-ruler");
   const back = probe.querySelector<HTMLElement>(".draft-back-ruler");
@@ -46,6 +48,7 @@ export function fitAnswerAreas(
     }
 
     function fits(): boolean {
+      if(smart){const heights=blocks.map(block=>block.getBoundingClientRect().height);return heights.every(h=>h<=Math.max(frontHeight,backHeight))&&paginatePaperRows(heights,frontHeight,backHeight,blocks.map(b=>b.dataset.pageBreak==="true")).length<=2;}
       if(columns===2){const result=paperRows(blocks.map(block=>({height:block.getBoundingClientRect().height,full:block.dataset.fullWidth=== "true"})),frontHeight,backHeight);return !result.tooTall&&result.pages.length<=2;}
       let column = 0;
       let used = 0;

@@ -1,6 +1,7 @@
 import patches from "./folklore-editorial-patches.json";
 import type {ReadingText} from "./reading-bank";
 import type {Store} from "./model";
+import {retiredPreparedTextIds} from './retired-prepared-texts';
 
 export function canonicalReadingSubtype(subtype?:string){
  const key=subtype?.trim().toLocaleLowerCase("tr");
@@ -11,10 +12,10 @@ export function canonicalReadingSubtype(subtype?:string){
 export function reviewFolkloreStore(store:Store):Store {
  if(!store.passages)return store;
  const passages=reviewFolkloreTexts(store.passages);
- return passages.every((text,index)=>text===store.passages![index])?store:{...store,passages};
+ return passages.length===store.passages.length&&passages.every((text,index)=>text===store.passages![index])?store:{...store,passages};
 }
 export function reviewFolkloreTexts(texts:ReadingText[]):ReadingText[]{
- return texts.map(saved=>{
+ return texts.filter(saved=>!retiredPreparedTextIds.has(saved.id)).map(saved=>{
   let revised=saved;
   const seen=new Set<string>();
   while(!seen.has(revised.text)){

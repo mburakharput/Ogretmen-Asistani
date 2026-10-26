@@ -1,3 +1,5 @@
+import {registeredReadingImage} from './reading-illustrations';
+
 export type QuestionImage = {
   id: string;
   src: string;
@@ -74,7 +76,7 @@ export function validQuestionImage(image: unknown): image is QuestionImage {
   if (!image || typeof image !== "object") return false;
   const value = image as QuestionImage;
   return typeof value.id === "string" && typeof value.name === "string" &&
-    typeof value.src === "string" && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value.src) &&
+    typeof value.src === "string" && (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value.src)||registeredReadingImage(value)) &&
     value.src.length <= 1600000 && Number.isFinite(value.width) && value.width > 0 &&
     Number.isFinite(value.height) && value.height > 0;
 }

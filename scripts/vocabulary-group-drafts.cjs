@@ -35,11 +35,11 @@ module.exports=function vocabularyGroups({t,key,hash,assert}){
   }
  }
  const definitions={
-  1:{kind:'definition-words',prompt:'Aşağıda anlamları verilen sözcükleri metinden bulup yazınız. Metindeki veya sözlükteki biçimlerini kullanınız.'},
+  1:{kind:'definition-words',prompt:'Anlamları verilen sözcükleri metinden bulup yazınız.'},
   2:{kind:'word-meanings',prompt:'Aşağıdaki sözcüklerin metindeki anlamlarını kendi sözlerinizle yazınız.'},
-  3:{kind:'puzzle-rows',prompt:'Anlamlarından yararlanarak sözcükleri metinden bulunuz ve bulmacaya soldan sağa yazınız. Sözcüklerin sözlükteki biçimini kullanınız.'},
-  4:{kind:'puzzle-columns',prompt:'Anlamlarından yararlanarak sözcükleri metinden bulunuz ve bulmacaya yukarıdan aşağıya yazınız. Sözcüklerin sözlükteki biçimini kullanınız.'},
-  5:{kind:'puzzle-crossword',prompt:'Anlamlarından yararlanarak sözcükleri metinden bulunuz ve kesişen karelere yazınız. Sözcüklerin sözlükteki biçimini kullanınız.'}
+  3:{kind:'puzzle-rows',prompt:'Anlamları verilen sözcükleri metinden bulup bulmacaya soldan sağa yazınız.'},
+  4:{kind:'puzzle-columns',prompt:'Anlamları verilen sözcükleri metinden bulup bulmacaya yukarıdan aşağıya yazınız.'},
+  5:{kind:'puzzle-crossword',prompt:'Anlamları verilen sözcükleri metinden bulup bulmacaya yazınız.'}
  };
  for(const [index,format]of Object.entries(definitions)){
   const groups=index==='5'?crossings:base;

@@ -1,0 +1,76 @@
+{
+  "name": "ogretmen-asistani-desktop",
+  "version": "1.0.0",
+  "description": "Öğretmen Asistanı Windows masaüstü uygulaması",
+  "author": "Mehmet Burak HARPUT",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "icons": "node make-icons.cjs",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "tr.ogretmenasistani.desktop",
+    "productName": "Öğretmen Asistanı",
+    "executableName": "OgretmenAsistani",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "updater.cjs",
+      "update-config.json",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "!**/.env*",
+          "!**/*.log"
+        ]
+      },
+      {
+        "from": "resources/server-runtime.json",
+        "to": "server-runtime.json"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": "nsis",
+      "artifactName": "OgretmenAsistani-${version}-Setup-x64.exe",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Öğretmen Asistanı",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "runAfterFinish": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "installerSidebar": "assets/installer-sidebar.bmp",
+      "uninstallerSidebar": "assets/installer-sidebar.bmp"
+    },
+    "publish": null,
+    "afterPack": "./after-pack.cjs"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.5"
+  }
+}

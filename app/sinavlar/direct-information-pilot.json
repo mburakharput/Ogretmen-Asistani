@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "textId": "maarif-local-text-v1-B001",
+  "sourceText": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz. Oysa birkaç hafta önce aynı yapraklar yeşildir. Yaprağa yeşil rengini veren maddeye klorofil denir. Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.\n\nYaprakta başka renkleri oluşturan maddeler de bulunur. İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz. Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur. Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.\n\nMevsim ilerledikçe birçok yaprak dalından ayrılır. Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
+  "catalogueVersion": "teacher-approved-2026-10-17-v07",
+  "status": "targets-found",
+  "coverage": {
+    "definition": {
+      "checked": true,
+      "reason": "Bir açık tanım bulundu; diğer renk maddelerine isim verilmemiş."
+    },
+    "explicit-information": {
+      "checked": true,
+      "reason": "Üç paragrafın tamamı tarandı: renkler, önceki renk, klorofilin görevi, diğer renk maddeleri, renklerin görülme koşulları ve yaprakların değişim sırası ayrı hedefler olarak değerlendirildi."
+    },
+    "explicit-thought": {
+      "checked": true,
+      "reason": "Bağımsız görüş bildiren açık düşünce belirlenmedi."
+    },
+    "instruction": {
+      "checked": true,
+      "reason": "Okura verilmiş işlem yönergesi yok. İlk cümledeki gözlem anlatımı yönerge sayılmadı."
+    },
+    "explicit-message": {
+      "checked": true,
+      "reason": "Açıkça ifade edilmiş öğüt veya mesaj bulunmadı."
+    },
+    "explicit-main-idea": {
+      "checked": true,
+      "reason": "Metnin bütününü kapsayan açık ana fikir cümlesi belirlenmedi; çıkarımla ana fikir eklenmedi."
+    }
+  },
+  "targets": [
+    {
+      "id": "renkler",
+      "kind": "explicit-information",
+      "label": "Sonbahardaki yaprak renkleri",
+      "quote": "Sonbaharda ağaçların altında sarı, turuncu ve kırmızı yapraklar görürüz.",
+      "start": 0,
+      "end": 72,
+      "question": "Sonbaharda görülen yaprakların renklerini yazınız.",
+      "answerQuote": "sarı, turuncu ve kırmızı",
+      "criteria": [
+        "“sarı, turuncu ve kırmızı” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "onceki-renk",
+      "kind": "explicit-information",
+      "label": "Önceki renk",
+      "quote": "Oysa birkaç hafta önce aynı yapraklar yeşildir.",
+      "start": 73,
+      "end": 120,
+      "question": "Metne göre yapraklar birkaç hafta önce hangi renktedir?",
+      "answerQuote": "yeşil",
+      "criteria": [
+        "“yeşil” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "klorofil",
+      "kind": "definition",
+      "label": "Klorofil tanımı",
+      "quote": "Yaprağa yeşil rengini veren maddeye klorofil denir.",
+      "start": 121,
+      "end": 172,
+      "question": "Yaprağa yeşil rengini veren maddeye ne ad verilir?",
+      "answerQuote": "klorofil",
+      "criteria": [
+        "Yaprağa yeşil renk veren maddeyi klorofil olarak belirtme."
+      ],
+      "definition": {
+        "concept": "klorofil",
+        "explanation": "Yaprağa yeşil rengini veren madde",
+        "questionFromExplanation": "Yaprağa yeşil rengini veren maddeye ne ad verilir?",
+        "questionFromConcept": "Metne göre klorofil nedir?"
+      }
+    },
+    {
+      "id": "gorev",
+      "kind": "explicit-information",
+      "label": "Klorofilin görevi",
+      "quote": "Bu madde, bitkinin güneş ışığından yararlanarak besin üretmesinde de görev alır.",
+      "start": 173,
+      "end": 253,
+      "question": "Metne göre klorofil, bitkinin hangi işinde görev alır?",
+      "answerQuote": "bitkinin güneş ışığından yararlanarak besin üretmesinde",
+      "criteria": [
+        "“bitkinin güneş ışığından yararlanarak besin üretmesinde” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "yaz-renk",
+      "kind": "explicit-information",
+      "label": "Yazın renklerin seçilememesi",
+      "quote": "İlkbahar ve yaz aylarında klorofilin etkisi daha belirgindir; bu yüzden sarı ve turuncu tonları kolayca seçemeyiz.",
+      "start": 310,
+      "end": 424,
+      "question": "İlkbahar ve yaz aylarında sarı ve turuncu tonlarını neden kolayca seçemeyiz?",
+      "answerQuote": "klorofilin etkisi daha belirgindir",
+      "criteria": [
+        "“klorofilin etkisi daha belirgindir” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "sonbahar",
+      "kind": "explicit-information",
+      "label": "Renklerin görünür olması",
+      "quote": "Sonbaharda ışık koşulları değişip klorofil azalınca bu renkler görünür olur.",
+      "start": 425,
+      "end": 501,
+      "question": "Sonbaharda sarı ve turuncu renkler hangi değişikliklerle görünür olur?",
+      "answerQuote": "ışık koşulları değişip klorofil azalınca",
+      "criteria": [
+        "“ışık koşulları değişip klorofil azalınca” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "kirmizi",
+      "kind": "explicit-information",
+      "label": "Kırmızı tonların oluşması",
+      "quote": "Kırmızı tonların oluşmasında ise farklı renk maddeleri rol oynar.",
+      "start": 502,
+      "end": 567,
+      "question": "Kırmızı tonların oluşmasında ne rol oynar?",
+      "answerQuote": "farklı renk maddeleri",
+      "criteria": [
+        "“farklı renk maddeleri” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "diger-maddeler",
+      "kind": "explicit-information",
+      "label": "Diğer renk maddeleri",
+      "quote": "Yaprakta başka renkleri oluşturan maddeler de bulunur.",
+      "start": 255,
+      "end": 309,
+      "question": "Yaprakta klorofil dışında ne tür maddeler bulunur?",
+      "answerQuote": "başka renkleri oluşturan maddeler",
+      "criteria": [
+        "Klorofil dışında başka renkleri oluşturan maddelerin bulunduğunu belirtme."
+      ]
+    },
+    {
+      "id": "yaprak-ayrilmasi",
+      "kind": "explicit-information",
+      "label": "Yaprakların dallardan ayrılması",
+      "quote": "Mevsim ilerledikçe birçok yaprak dalından ayrılır.",
+      "start": 569,
+      "end": 619,
+      "question": "Mevsim ilerledikçe yapraklarda ne olur?",
+      "answerQuote": "birçok yaprak dalından ayrılır",
+      "criteria": [
+        "“birçok yaprak dalından ayrılır” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    },
+    {
+      "id": "renk-sirasi",
+      "kind": "explicit-information",
+      "label": "Renk değişimi ve birikme sırası",
+      "quote": "Önce dallardaki renkler değişir, sonra aynı renkler ağacın altında birikir.",
+      "start": 620,
+      "end": 695,
+      "question": "Metnin sonuna göre dallardaki renkler değiştikten sonra ne olur?",
+      "answerQuote": "aynı renkler ağacın altında birikir",
+      "criteria": [
+        "“aynı renkler ağacın altında birikir” bilgisini anlamını koruyarak belirtme; eş değer ifadeleri kabul etme."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2340 @@
+{
+  "version": "to56b-full-bank-2026-10-17",
+  "catalogueVersion": "teacher-approved-2026-10-17-v06",
+  "componentId": "T.O.5.6/b",
+  "totals": {
+    "texts": 61,
+    "targets": 451,
+    "questionVariants": 455,
+    "K01": 450,
+    "K02": 5,
+    "definitions": 4
+  },
+  "tests": {
+    "integrationChecks": 142,
+    "apiRequests": 184,
+    "modelImports": 0,
+    "networkCalls": 0,
+    "browserInteractionTest": false
+  },
+  "texts": [
+    {
+      "textId": "maarif-local-text-v1-B001",
+      "title": "Yaprakların Saklı Renkleri",
+      "sourceSha256": "f6b3d84d4f077a714b309b11a36ee9815ef994e007df87c51091a6ae460c9dba",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 10,
+      "questionVariants": 11,
+      "K01": 11,
+      "K02": 0,
+      "definitions": 1,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bir açık tanım bulundu; diğer renk maddelerine isim verilmemiş."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Üç paragrafın tamamı tarandı: renkler, önceki renk, klorofilin görevi, diğer renk maddeleri, renklerin görülme koşulları ve yaprakların değişim sırası ayrı hedefler olarak değerlendirildi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Bağımsız görüş bildiren açık düşünce belirlenmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Okura verilmiş işlem yönergesi yok. İlk cümledeki gözlem anlatımı yönerge sayılmadı."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Açıkça ifade edilmiş öğüt veya mesaj bulunmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Metnin bütününü kapsayan açık ana fikir cümlesi belirlenmedi; çıkarımla ana fikir eklenmedi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B002",
+      "title": "Keçilerin Geniş Görüşü",
+      "sourceSha256": "713f1f56af1b5c6b13d5de67c496680c1be7a0e62110022b7095bce524e42940",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "İki paragrafın tamamı incelendi. Göz bebeğinin biçimi anlatılıyor; tanımla eşleştirilmiş bir kavram veya terim adı verilmiyor. Yatay, avantaj ve yansıma için metinde açık tanım yok; dışarıdan tanım eklenmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Göz bebeğinin biçimi, geniş görüş, başı çevirmeden hareket algılama, tehlikeyi erken fark etme, parlak ışık ve yansımaların azalmasıyla net görme ve baş eğilirken yatay duruşun korunması incelendi. Işığın azalması ile net görme aynı yararın açık neden ve sonucu olduğundan tek soruda ele alındı. Açık arazide otlama, avantaj bilgisinin bağlamı olarak korundu; bundan ayrı ve tekrarlı bir yer sorusu oluşturulmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Bağımsız bir kişisel görüş bildiren cümle yok. Önemli bir avantaj olduğu belirtilen erken tehlike algısı, metinde doğrudan açıklanan yarar olarak kaydedildi; aynı cümleden ikinci bir görüş sorusu çıkarılmadı."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "İlk cümledeki bakarsanız ifadesi gözlemi anlatan bir okur hitabıdır; uygulanacak bir işlem dizisi veya görev yönergesi değildir."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Okura yöneltilen açık öğüt veya davranış mesajı yok. Keçilerin göz yapısından yaşam dersi çıkarılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Metnin tamamındaki görüş alanı, hareket algısı, ışık ve başın konumu işlevlerini bir arada kapsayan açık ana fikir cümlesi yok. Son cümle yalnız baş eğilirken göz bebeğinin duruşunu bildiriyor; bütün metnin ana fikri sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B003",
+      "title": "Kovandaki Haberleşme",
+      "sourceSha256": "12326b09c98556378cfc498da1ac39f2d8c888456149465a0c5f4aec6a7c7bbb",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 10,
+      "questionVariants": 10,
+      "K01": 10,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Üç paragrafın tamamı incelendi. Kovan, petek, bal özü, doğrultu ve kuyruk sallama dansı adları geçiyor ancak kavram–açıklama biçiminde açık bir tanım verilmiyor. Dansın hangi uzaklıkta yapıldığı bir kullanım koşuludur, dansın tanımı sayılmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Besin bulan arının döndüğü yer, bildirdiği bilgi, peteğin üzerindeki haberleşme hareketleri, diğer arıların hareketleri izleyerek kaynağa yönelmesi, dansın uzaklığa göre değişmesi, yakın ve uzak kaynak hareketleri, doğrultunun yön bilgisi, koku ile bal özünün çiçek bilgisi ve bilgilerin birlikte kullanılmasının sonucu tarandı. Aynı hareketi bir kez yöntem bir kez yer sorusu yaparak çoğaltmak yerine peteğin üzerinde ne yapıldığı tek hedef olarak tutuldu. Sonuç cümlesi bağlamıyla birlikte soruldu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Arıların besin bulma ve haberleşme davranışlarını açıklayan bilgiler var; ayrı bir kişisel görüş, öneri veya tartışılabilir değerlendirme cümlesi bulunmadı."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Arıların yaptıkları hareketler anlatılıyor; öğrenciye veya okura verilen bir görev ya da işlem yönergesi yok."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Okura verilmiş açık bir öğüt veya mesaj yok. Arıların birlikte bilgi kullanmasından dayanışma öğüdü çıkarılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle, bilgilerin birlikte kullanılmasının yiyecek aramaya etkisini açıklar. Haberin iletilmesini ve dans biçimlerini bütün metni kapsayan açık bir ana fikir cümlesinde birleştirmez. Bu cümle K01 içinde sonuç bilgisi olarak tutuldu; metin için dışarıdan ana fikir cümlesi yazılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O001",
+      "title": "Aslan ile Fare",
+      "sourceSha256": "5b1376685dcb5b42ea889d25f8c545e68b4da2d5ffcb356f3d12085e52a868e0",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 11,
+      "questionVariants": 11,
+      "K01": 11,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Üç paragrafın tamamında pençe, kükremek veya kemirmek gibi sözcüklerin açık tanımı verilmemiş. Olaylar, kavram tanımı sayılmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Farenin aslanın yüzünden geçmesi, aslanın fareyi yakalaması, farenin isteği, aslanın tepkisi ve serbest bırakması; avcıların bağlaması, kurtulma çabası, farenin sesi duyarak gelmesi, ipleri kemirmesi ve son tepkiler incelendi. Aradan günler geçmesi yalnız belirsiz zaman geçişidir; olay sorularına ek olarak tek başına düşük içerikli bir zaman sorusuna dönüştürülmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Farenin belki bir gün yardım edebileceği düşüncesi ve aslanın küçücük farenin nasıl yardım edebileceğine ilişkin düşüncesi açık ifadelerinden soruldu. Belki sözü korunarak kesin verilmiş bir yardım sözüne dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Beni bırak ifadesi farenin doğrudan isteğidir; anlatı içinde uygulanacak çok aşamalı bir görev veya kural yönergesi yoktur. İstek, farenin söylediği sözleri soran tek hedef içinde tutuldu; aynı söz için ikinci bir soru üretilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "İyiliğin karşılığı veya kimseyi küçümsememe öğüdü bu sürümde açıkça yazmıyor. Olaylardan çıkarılacak dersler bu bileşene alınmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle aslanın bu kez fareye gülmediğini anlatıyor. Bu davranıştan genel bir ana fikir çıkarmak gerekir; açık ana fikir cümlesi olarak K02ye kaydedilmedi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O002",
+      "title": "Karga ile Testi",
+      "sourceSha256": "5df2a20c08ae09c76603cc81b08603bcd4e51b9623b118e23c6b22e0c0058cfa",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Testi, gaga, yudum ve susuzluk sözcüklerinin açık tanımları metinde bulunmuyor. Bunların sözlük anlamı dışarıdan eklenmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Susuzluk, testiye konma, gagayı uzatıp eğilerek yapılan ilk deneme ve suya ulaşamama; küçük taşları gagayla testiye bırakma ve suyun yükselmesi; yükselişi görerek devam etme, sonunda su içme ve susuzluk geçince ayrılma incelendi. Aynı taş kullanma olayı yöntem ve ilk sonucu birlikte ölçen tek hedefte tutuldu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Karganın iç konuşması, söylediği bir düşünce veya açıkça yazılmış planı yok. Taş atma davranışından aklından geçen sözler türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Taş atma ve su içme eylemleri anlatılıyor; okura veya karaktere verilmiş bir işlem yönergesi yok. Çözümün olay sırası, yönergeye dönüştürülmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Sabır, akıl veya azim hakkında açık öğüt bulunmuyor. Bu dersler olaylardan çıkarılabileceği için doğrudan mesaj sorusuna eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle yalnız susuzluğu geçen karganın uçup gitmesini bildiriyor. Metnin bütününü kapsayan açık ana fikir cümlesi yok."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O003",
+      "title": "Rüzgâr ile Güneş",
+      "sourceSha256": "55eaa097a1f4316cae0e01f3b70eebb2260d84e59d87af710c81514082762541",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Pelerin, Rüzgâr veya Güneş için açık bir kavram tanımı yok. Bir karakterin yaptığı veya giydiği, terim tanımı olarak kullanılmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Tartışma ve iki karakterin iddiası, pelerinli yolcu ile yarışın koşulu, ilk denemeyi yapan, Rüzgârın giderek artan çabası ile yolcunun direnmesi ve Rüzgârın yorulması; Güneşin ısıtması, yolcunun önce gevşetip sonra sıcaktan çıkarması ve son hareket incelendi. Yolcunun pelerinli olması yarış koşulunun içinde tutuldu; aynı bilgiden ek kim sorusu üretilmedi. Rüzgârın ilk ve sonraki etkileri tek denemenin sonucu olarak birleştirildi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "İkisi de kendisinin daha güçlü olduğunu söylüyormuş cümlesi iki karakterin açık iddiasıdır. İddia doğrudan soruldu; kimin gerçekte güçlü olduğu çıkarımla bu hedefe eklenmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Diyalogda yarışmanın kazanma koşulunu belirleyen uygulanabilir kural açıkça veriliyor: yolcunun pelerinini çıkartanın kazanması. Bu, öğrenciye verilen yeni bir talimat değil, metindeki kuralı belirleme sorusudur. Tek hedefte tutuldu."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Yumuşak davranmanın zorlamadan üstün olduğu gibi bir öğüt bu sürümde açıkça yazmıyor. Karakterlerin eylemlerinden çıkarılacak ders, açık mesaj sayılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Kapanışta Güneşin gülümsemesi anlatılıyor; metnin bütününü kapsayan açık ana fikir cümlesi yok. Güneşin kazanmasını veya bir yöntemin üstünlüğünü sonuçtan çıkarıp açık ana fikir diye kaydetme yapılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O004",
+      "title": "Tilki ile Turna",
+      "sourceSha256": "4e1ec0cd08847564c685685528171caa00c25cb96dce483ca6aa85ca7d75016d",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "İki paragrafın tamamı incelendi. Sığ, gaga, sofra ve lokma gibi sözcüklerin açık tanımı verilmemiş; kap biçimleri kavram tanımı olarak kullanılmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İlk davet ve sığ tabakta sunum, Tilkinin içebilmesi ve Turnanın içememesi, Tilkinin gülmesi ve Turnanın aç kalkması; tersine dönen davet, uzun boyunlu dar ağızlı kap, Turnanın yemesi, Tilkinin başını sokma çabası ve yiyememesi tarandı. Davetler ilgili sofraların bağlamında tutuldu; kim kimi çağırdı şeklinde ek düşük içerikli sorularla çoğaltılmadı. Tilkinin ikinci sofradaki çabası, başının sığmaması ve yiyememesi tek hedefte birleştirildi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Karakterlerin söylediği bir düşünce veya iç konuşma yok. Tilkinin alaycı davranışı açık eylem olarak soruldu; niyet veya Turnanın intikam planı yazılmadı."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Davetler anlatılıyor, ancak okura veya karaktere söylenen uygulanacak bir görev ya da kuralın sözleri yok. Sunumların olay sırası yönergeye dönüştürülmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Başkalarına kendine yapılmasını istediğin gibi davran öğüdü bu sürümde yazmıyor. Çıkarımla bulunacak ders açık mesaj sayılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle yalnız Tilkinin yemek yiyememesini anlatıyor. Metnin bütününü kapsayan açık ana fikir cümlesi yok. Eski hazırlık notundaki açıklayıcı son paragraf iddiası yerine mevcut metin gövdesi esas alındı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O005",
+      "title": "Bir Demet Dal",
+      "sourceSha256": "5c06e114664bdabe13f4755c48749a354570b196b2ddb6c3b4ef63e38aa71d1c",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 8,
+      "K02": 1,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Demet, bağ ve uzlaştırmak sözcükleri için metinde açık kavram tanımı yok. Dallar üzerinden verilen benzetme sözlük tanımı sayılmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Babanın üzüntüsünün nedeni, önceki konuşmanın sonucu, dal getirme isteği, demeti hazırlama, bağlı demeti kırma görevi ve başarısız deneme; bağın çözülmesi, tek tek verilmesi ve kolayca kırılması tarandı. İki deneme birbirinden ayrıldı; aynı sonuç hem karşılaştırma hem ayrı soru diye çoğaltılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Babanın birlik ve ayrılıkla ilgili düşüncesi son konuşmada açıkça söyleniyor. Aynı ifade açık ana fikir ve mesaj olduğundan yalnız K02de bir hedef olarak tutuldu; K01de ikinci düşünce sorusu üretilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Haydi, bu demeti kırın sözü oğullara verilen açık görevdir. Dalları getirme isteği anlatım içinde açık bilgi olarak, demeti kırma talimatı sözlü yönerge olarak ayrı hedeflerde tutuldu."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Birlikte güçlü, ayrılınca kolay kırılır olma mesajı babanın sözlerinde açıkça var. Bu söz aynı zamanda metnin ana fikrini verdiğinden K02de tek soru olarak kaydedildi; aynı bilgi K01 altında tekrar sorulmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son konuşmadaki birlikte durursanız güçlü, ayrılırsanız kolayca kırılırsınız yargısı; oğulların tartışmasını, bağlı demetin kırılamamasını ve tek dalların kırılmasını kapsar. İki cümle birlikte açık ana fikir hedefi olarak K02ye kaydedildi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O006",
+      "title": "Sihirli Tencere",
+      "sourceSha256": "3b0dd720962aff389b7fdf142fb7bead3c4af7e341f83f196057f2b645baca21",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 11,
+      "questionVariants": 11,
+      "K01": 11,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Tencere veya sihir için açık bir kavram tanımı yok. Tencerenin işleyiş kuralları birer kavram tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Evde yiyecek kalmaması ve ormana gidiş, yaşlı kadının hediyesi, tatlı yiyecek hazırlayan tencerenin eve etkisi; kız yokken annenin çalıştırıp yemek yemesi, durdurma sözlerini bilmemesi, taşmanın aşamaları ve komşuların şaşırması; kızın dönüşüyle durdurma, sokakların dolu kalması ve yol açmak için yemek zorunda kalma tarandı. Tatlı yiyecek bilgisi işleyiş ve taşma bağlamlarında korunup ayrıca tek sözcüklük bir yiyecek adı sorusu yapılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Karakterlerin söylediği bir düşünce veya iç konuşması yok. Çevredekilerin şaşırdığı belirtiliyor, ancak akıllarından geçen cümleler yazılmadı."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Pişirmeyi başlatan ve sona erdiren sözlerin işlevleri açıkça belirtiliyor. İki farklı işlem koşulu ayrı hedeflerdir. Söylenecek sözlerin tam metni verilmediği için başka masal sürümlerindeki komutlar eklenmedi ve öğrenciden bu komutlar istenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Bilmediğin aracı kullanma veya ölçülü olma gibi bir öğüt açıkça yazmıyor. Annenin hatasından çıkarılacak öğüt bu bileşene alınmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle kasabaya dönmek isteyenlerin yol açmak için yemek zorunda kalmasını anlatır. Bütün masalı kapsayan açık ana fikir yargısı yok; bu sonuç K01de somut bilgi olarak soruldu."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B004",
+      "title": "Elma Dilimlerinin Değişen Rengi",
+      "sourceSha256": "389f64de323d8342cdc862c7f436631d080f8f923701293c1cc35b79e7bd224a",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 1,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Enzim, kimyasal tepkimeleri hızlandıran bir proteindir cümlesi açık tanımdır. Tek kavram iki soru yönüyle kaydedildi. Oksijen, doku ve tepkime için metinde olmayan sözlük tanımları eklenmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İlk açık renk ve bekleyince kahverengileşme; oksijenle temasın tepkimeleri başlatması; armut ve muz örnekleri; enzimin görevi ve kahverengi maddelerin oluşması; havayla teması azaltma ile limon suyunun asitli etkisi üç paragrafta tarandı. Enzimin işlevi tanımın içinde tutulup ikinci bir işlev sorusu olarak çoğaltılmadı. Son cümlede yinelenen iki mekanizma ilgili iki hedefte korundu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir kişisel görüş veya öneri iddiası yok; açıklamalar bilimsel süreç ve yöntem bilgisi olarak kaydedildi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Kararmayı yavaşlatma yolları açıklanıyor; uygulanacak basamaklar ve deney koşulları verilmiş bir görev yönergesi yok. Öğrenciye deney yapma, miktar ölçme veya yiyecek tüketme talimatı eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Okura yöneltilmiş açık bir öğüt veya davranış mesajı yok. Metin gıda güvenliği tavsiyesi olarak kullanılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Kararma nedeni, enzim ve yavaşlatma yollarını birlikte kapsayan açık ana fikir cümlesi yok. Son cümle yalnız iki yöntemin aynı amaca farklı mekanizmalarla ulaşmasını özetliyor; tüm metnin açık ana fikri sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B005",
+      "title": "Gagalar ve Beslenme",
+      "sourceSha256": "1153e37dd2a555fe7f02fd42110211c85f0ba1336ef23e6dbb4f54f79716b002",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 5,
+      "questionVariants": 5,
+      "K01": 4,
+      "K02": 1,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Gaga ve besin için açık tanım verilmemiş. Kısa/güçlü ve uzun/ince özellikleri bir kavramın sözlük tanımı olarak etiketlenmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İlk paragrafta yemek dışındaki üç kullanım; ikinci paragrafta kısa ve güçlü gaganın sert kabuklarla, uzun ve ince gaganın çiçekteki besinle ilişkisi; son paragrafta aynı gaganın her işe aynı uygunlukta olmaması tarandı. Tekrarlanan biçim ve işlev örnekleri her gaga türü için bir hedefte tutuldu. Genel biçim–besin yargısı K02de bulunduğundan K01de yeniden sorulmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Yazarın ayrı bir kişisel görüşü yok. Biçimin besine erişime etkisini söyleyen genel yargı bütün metnin açık ana fikri olarak K02de bir kez tutuldu."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Kuşların davranışları ve gaga özellikleri anlatılıyor; yapılacak bir görev veya işlem yönergesi yok. Görsel, deney veya tür adı eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Okura verilen öğüt yok. Her canlının doğaya uyumu gibi kaynakta açıkça söylenmeyen bir mesaj yazılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Gaganın biçimi, kuşun hangi besinlere ulaşabileceğini de etkiler cümlesi merkezdeki ilişkiyi açıkça verir. İlk paragraftaki kullanım bilgileri giriş oluşturur; sonraki iki paragraftaki kabuk/çiçek örnekleri ve uygunluk sınırı bu yargıyı açıklar. K02de tek hedef olarak tutuldu; son paragraftaki aynı örnekler ayrıca yeni ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O007",
+      "title": "Tavşan ile Kaplumbağa",
+      "sourceSha256": "8271a4eb8af000606da8ea68666771c7e183cd7098906dd9583326aeb07ddfeb",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Yarış, bitiş ve fırlamak için metinde açık tanım yok. Davranışlardan çıkarılacak özellik adları kavram tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Tavşanın ilk alayı, Kaplumbağanın teklifi ve iddiası, kabul, Tilkinin yol ve bitişi göstermesi; Tavşanın öne geçip gerideki Kaplumbağaya bakması, uyumaya ilişkin düşüncesi, Kaplumbağanın kesintisiz ilerlemesi; uyanan Tavşanın koşması ve Kaplumbağanın önceden bitirmiş olması tarandı. Teklif ve iddia aynı konuşmada bir hedef, uyanma ve bitişe koşma aynı hareket zincirinde bir hedef tutuldu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Kaplumbağanın Ben seni geçerim iddiası ile Tavşanın uyuyacak vakti olduğunu düşünmesi açıkça veriliyor. İddia gerçekleşmeden kesin sonuç gibi yazılmadı; uyumanın nedeni kibir, küçümseme veya tembellik olarak dışarıdan eklenmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "İstersen yarışalım bir tekliftir; Tilkinin yolu ve bitişi göstermesi hazırlık bilgisidir. Ayrı bir açık görev yönergesi veya ayrıntılı yarış kuralları verilmediği için uydurulmadı."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Azimli ol, yavaş da olsan kazanırsın gibi bir öğüt bu metinde açıkça söylenmiyor. Olaylardan çıkarılacak mesajlar K01e eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle Kaplumbağanın yarışı çoktan bitirdiğini söyler; bütün metni kapsayan genel bir ana fikir cümlesi değildir. Hazır ana fikir veya öğüt eklenmedi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O008",
+      "title": "Meşe ile Sazlar",
+      "sourceSha256": "b88e97ff90410317dd9842fb3c899b29f7c94bf71e25239cc5f72d298ef0e79f",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 4,
+      "questionVariants": 4,
+      "K01": 4,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Meşe, saz ve doğrulmak için açık tanım yok. Gövde hareketi veya ağaç adı bir kavram tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Sert rüzgârda meşenin kökünden sökülüp dereye devrilmesi, sazların ayakta kalması; meşenin sorusu, sazların rüzgâr gelirken eğilip geçince doğrulduklarını ve meşenin eğilmediğini söylemesi; meşenin sazları izlemeyi sürdürmesi tarandı. Son paragrafta yinelenen eğilme/doğrulma davranışı ikinci hedef yapılmadı. İki karakterin fırtınadaki durumu tek soruda, sazların üç parçalı açıklaması tek soruda tutuldu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Meşenin sorusu ve sazların yanıtı açık konuşmalardır; yanıtta gözlenebilir davranışlar açıklanıyor. Gurur, inat veya esneklik hakkında karaktere ait söylenmemiş bir düşünce eklenmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Sazlar kendi davranışlarını anlatıyor; meşeye veya okura eğil emri ya da bir uygulama yönergesi vermiyor. Açıklama, görev talimatına çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Esnek ol, güçlü görünene güvenme veya eğilmek gerekir gibi bir öğüt açıkça yazmıyor. Olayların düşündürdüğü ders doğrudan mesaj sayılmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son paragraf sazların hareketlerini yeniden anlatır. Meşe ve saz olayını genel bir yargıyla kapsayan açık ana fikir cümlesi yok. Karakterin davranış açıklaması, bütün yaşam için öğüde genişletilmedi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O009",
+      "title": "Doğuran Kazan",
+      "sourceSha256": "cbf4aaa7d78de86c168d5ecaa23acb1bf6a9905d15fd0730ef5aba5b8279e7a7",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Kazan, tencere ve ödünç için açık tanım verilmemiş. Doğurma ve ölme ifadeleri bu fıkrada karakterin iddialarıdır; gerçek nesne özelliği veya kavram tanımı olarak alınmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İlk ödünç alış ve geri verirken küçük tencere ekleme, komşunun iki kabı da sessiz alması; ikinci ödünç alışın kabulü, kazan geri gelmeyince kapıya gelme ve kazanın yerini sorma; Hoca ile komşusunun konuşmaları tarandı. İlk ödünç alma olayı küçük tencereli geri verme hedefinin bağlamıdır. Bir gün, beş gün geçmesi kesin toplam süreye dönüştürülmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Hoca önce kazanın doğurduğunu, sonra öldüğünü söylüyor; komşu ölüm iddiasına itiraz ediyor. Son sözde doğurmaya inanma ile ölüme inanmama karşılaştırmasını Hoca dile getiriyor. Komşunun gerçekten neye inandığı veya neden ilk seferde kabul ettiği, anlatıcının kesin hükmü olarak yazılmadı."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Ödünç isteme ve kazanı sorma konuşmaları var; uygulanacak açık işlem yönergesi veya kural yok. Bunlardan bir görev dizisi oluşturulmadı."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Açgözlü olma, çıkarına gelince inanma gibi bir öğüt açıkça yazmıyor. Son sorunun ima ettiği eleştiri, açık mesaj sorusuna dönüştürülmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle Hoca’nın komşusuna yönelttiği sorudur; bütün fıkrayı genel bir ders olarak açıkça ifade etmez. Retorik sorudan çıkarılacak ana fikir K02ye kaydedilmedi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O010",
+      "title": "Boyanacak Çit",
+      "sourceSha256": "e407340a4738b699416a65bcc7fd92d7d7db5b8dd92553e01ca11678db85e675",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 11,
+      "questionVariants": 11,
+      "K01": 11,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Çit, heves, özen veya teklif için metinde açık tanım yok. Çit boyamanın özel iş olduğu sözü Tom’un iddiasıdır; sözlük tanımı sayılmadı."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Cumartesi sabahı araçlarla çit önünde durma, arkadaşlar oynarken boyama görevi ve hevesin kaçması; Ben’in alayı, Tom’un işi sürdürmesi ve sözü, özenli düzeltmeler, Ben’in izleyip istemesi; elma teklifi, Tom’un isteksiz görünerek kabulü, çocukların sırası ve Tom’un gölgede oturması üç paragrafta tarandı. Zaman ve araçlar tek hedefte tutuldu; özenli düzeltme ve diğer çocukların davranışları ayrı eylemler olarak kaydedildi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Çit boyamanın herkese düşmeyen özel bir iş olduğunu Tom açıkça söylüyor. Bu söz Tom’un ifadesi olarak soruldu; anlatıcının doğruladığı bir meslek kuralına dönüştürülmedi. Ben’in fırçayı kullanma isteği açık davranış bilgisidir; düşüncesinin içeriği uydurulmadı."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Çiti boyama işi ve izin isteme anlatılıyor; öğrencinin uygulayacağı veya karaktere söylenen ayrıntılı bir işlem yönergesi yok. Boya hazırlama ya da fırça kullanım kuralları eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "İşi ilgi çekici göster, başkalarını yönlendir veya çalışkan ol gibi bir öğüt açıkça verilmemiş. Tom’un davranışlarından çıkarılacak yorumlar bu alana alınmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Son cümle Tom’un gölgede oturmasını anlatıyor. Kaynak bölümün bütününü kapsayan açık ana fikir cümlesi yok; karakterin özel iş iddiası da anlatının ana fikri sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B006",
+      "title": "Bir Gözlemin Hatırası",
+      "sourceSha256": "9c2d8a68c263b75009208a9e391d1c57c17f182e978654d2b0e470690e22ef84",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Üç paragrafta Henslowla yürüyüşler, gözlem, tüpler, keşif sanma, açıklama, önceden bilinme ve araştırma kararı tarandı. İlk heves ile sonraki karar ayrı tutuldu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B007",
+      "title": "Adanın İki Yüzü",
+      "sourceSha256": "d6b3c3ff5221297beb70fa0092af08eb9dc48353600ca92c321ee6d53c0779ac",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 10,
+      "questionVariants": 10,
+      "K01": 10,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Üç paragraf boyunca varış tarihi ve yer, kıyı görünümü, kuraklık ve canlılar, yağışla bitkilerin değişimi, vadi ve tarihî kalıntılar tarandı. Son karşılaştırma iki manzaranın açık farkıdır; yeni bir genel yargı eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B008",
+      "title": "Cahit Arf’ın Bilim Yolculuğu",
+      "sourceSha256": "3504b17a28e350cd830973426f6a3ae010e9b649b600acd44f35a01e582478c6",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Biyografinin tamamında yaşam yılları, araştırma ve öğrenci yetiştirme, öğrenim/çalışma sırası, kurumlar ve emeklilik sonrası faaliyetler tarandı. Kişinin tanıtımı kavram tanımı sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B009",
+      "title": "Kitap Değişim Günü",
+      "sourceSha256": "8b42a9f98b2f5c96680210cbcb4a6203a51c822bf8971807bcb6523984627c40",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Duyurunun tüm zaman, yer, katılım, kitap niteliği, gizlilik, tanıtım kartı, yerleştirme, paylaşım ve iletişim koşulları ayrı tarandı. Yeni başvuru tarihi veya zorunlu kitap getirme koşulu eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Metinde açıkça belirtilen görevler ve işlem koşulları kaydedildi. Öğrenciden yeni uygulama yapması istenmiyor; metindeki talimatın ne dediği soruluyor. Verilmeyen basamak veya söz eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B010",
+      "title": "Tohum Gözlem Defteri",
+      "sourceSha256": "d1be8791ffcf86466d904314bcd2be9e3f2de8d1fdae619c7efe05bd29da87a7",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Yönergenin ilk sayfa, günlük üç bölüm, gözlem saati, değişiklik olmayan gün, sulama, tahmin, haftalık karşılaştırma ve kaynak sınırı dahil bütün basamakları tarandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Metinde açıkça belirtilen görevler ve işlem koşulları kaydedildi. Öğrenciden yeni uygulama yapması istenmiyor; metindeki talimatın ne dediği soruluyor. Verilmeyen basamak veya söz eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B011",
+      "title": "Kütüphane Ziyareti İçin E-posta",
+      "sourceSha256": "c26fe8ff3706a22f1f9a6d87dcb4fb5dfbc8d8f0bfd29469442b2b47b6303c02",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "E-postada gönderen, ziyaret amacı, deneme isteği, uygun günler/süre, ön hazırlık soruları, örnek kart isteği ve yanıt sonrası plan tarandı. Uygun gün/saat henüz onaylanmış sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B012",
+      "title": "Arkadaşıma Kitap Mektubu",
+      "sourceSha256": "48e1140a4bb8f63eab254d31140353429a7ac601321363a4bbabe11d5ec1ecf2",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Mektupta kitap seçme sorunu, önerilen kitabın konusu, kahramanların bilgi karşılaştırması, tahmin kaydı önerisi, sonu açıklamama ve karşılıklı istekler tarandı. Kitap adı verilmediği için uydurulmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Metinde açıkça belirtilen görevler ve işlem koşulları kaydedildi. Öğrenciden yeni uygulama yapması istenmiyor; metindeki talimatın ne dediği soruluyor. Verilmeyen basamak veya söz eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-S001",
+      "title": "İncecikten Bir Kar Yağar — Seçme Dörtlükler",
+      "sourceSha256": "66ba18416e87fc5d5de5910421f73ef77e9437576245d4f1ef41459161c70a36",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 3,
+      "questionVariants": 3,
+      "K01": 3,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İki dörtlükte karın yağışı, yinelenen ad, gönlün anlatımı ve Elifin betimlenmesi tarandı. İmgeler biyografik gerçek veya fiziksel olay olarak açıklanmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Sevgi imgeleri ve yinelenen Elif adı var; şiiri kapsayan açık genel ana fikir cümlesi yok. Şiirin konusu ana fikir gibi kaydedilmedi."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-S002",
+      "title": "Ala Geyik — Başlangıç Bölümü",
+      "sourceSha256": "db5eca8ef38867902d1356f8958a2f8b21989d423c046bcd7c97f72ae5977f03",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Üç dörtlükte çocukluk, erik, geyiğin kaçışı, akdoğanın yolu şaşırması, göl/çöl ve izi bulma sırası tarandı. Olağanüstü olaylar yalnız şiirin anlattıkları olarak soruldu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-O011",
+      "title": "Ergenekon’dan Çıkış",
+      "sourceSha256": "5126baf5d23266a9cee9060d6afaf24209d60c6486deb1f0bf8e370e79bacac5",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Savaş sonrası sığınma, vadi yolu ve kaynakları, nüfus/sürü artışı, başarısız arama, demircinin çözümü, odun/kömür/körük ve çıkış sonucu tarandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-O012",
+      "title": "Oğuz Kağan’ın Kurultayı",
+      "sourceSha256": "53ad2a9571db6a62ac1aefb7b281b07d5349e359b6b459236f0e404315d70bef",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 5,
+      "questionVariants": 5,
+      "K01": 5,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Kurultay düzeninde sağ/sol direk ve hayvanların tüm eşleri, Bozok/Üçok yerleri ve yeri ayırt etme yolu tarandı. Aynı yön bilgisi ters soruyla tekrar hedef sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-O013",
+      "title": "Boğaç Han’ın Adı",
+      "sourceSha256": "f4444642eb7427e79fbe5d9e6052534f5e75fcb67c87b08b60e7e3b3398cd8c0",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Ziyafete katılım, boğayı yenme, beylerin çağrısı, Dede Korkutun Dirse Hana anlattığı ve istediği, adın gerekçesi ve verilen beylik tarandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-O014",
+      "title": "Köroğlu ve Tay",
+      "sourceSha256": "010c5d2b558ba9e0a2c83a14c347b967c479b837cf7b7dd352fcec8f3a4dc381",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Dört paragrafta seyis ve tay seçimi, iki farklı düşünce, ceza, Ruşen Alinin bakımı, tayın ve çocuğun büyümesi, mücadele ve Köroğlu adının nedeni tarandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-O015",
+      "title": "Tuz Kadar Sevgi",
+      "sourceSha256": "379403b7c5bf9df96b15ba9b97d86ef27a6583e93703e2a75f83393080edfaf9",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Sevgi cevapları, iki çocuğun bırakılması, ormandaki dönüşüm ve keşif, ağacın kesilmesi/onarılması/eğilmesi, evlilik, karşılaşma, armağan ve babanın son sözü tarandı. Sürümde bulunmayan tuzsuz yemek sahnesi eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-O016",
+      "title": "Sarıkız’ın Duyduğu Ses",
+      "sourceSha256": "056827847231363ed9dc39bd591f06b2f625e6ae42e4934efc92f7524af024ab",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Dört paragrafta yer, inek bakımı, samanlıkta ses, anneyle arama, üç gecenin farkı, cevap kararı ve sıcak sular/hamam sonucu tarandı. Uğultunun sahibi için dış kimlik verilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N001",
+      "title": "Karınca ile Güvercin",
+      "sourceSha256": "9a3dd3c4c8443ef554d529048b6d3eeddeef4c3686e64425cfadde77342c3817",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İki karşılıklı yardım olayı tüm adımlarıyla tarandı: suya kapılma, yaprakla kurtulma, avcı, karıncanın sokması, dalların düşmesi ve gürültüyle uçuş. Dolaylı etkiyi tek adım gibi yazmadan açık olay zinciri korundu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N002",
+      "title": "Ayakkabıcı ile Küçük Yardımcılar",
+      "sourceSha256": "38dfc4600517577a73a095b1a553a822387c54a67ac35e191dc486cd0faf3680",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Deri azlığı, ilk hazırlık, hazır ayakkabı ve fazla ödeme, iki çift, gizli gözlem, yardımcıların emeği, giysisizlik/hediye kararı, hediyeler ve son geçim durumu tarandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N003",
+      "title": "Kralın Yeni Giysileri",
+      "sourceSha256": "8babd6e37ec778def628ee84dcd8c9ffc677ffda39c79a7123b6af482d4fda75",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Sahtekârların iddiaları, kralın verdikleri, boş tezgâh, görevliler ve kralın açık korkusu, görünmeyen giysi, çocuğun sözü ve sonraki eylemler tarandı. Kişi iddiaları nesnel gerçek gibi yazılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N004",
+      "title": "Treni Durduran Çocuklar",
+      "sourceSha256": "c4fdcb98b28f9d44347b810e76d0e76395923b7197fc3e18d2b511fce825c0cf",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Üç kardeşin gördüğü engel, zaman kısıtı, bayrak yapımı/yeri, işaret, korkuya rağmen sürdürme, trenin durması ve bilgilendirme, bayılma ve son karşılanma tarandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N005",
+      "title": "İlk Namaz — Çocukluk Hatırası",
+      "sourceSha256": "a1831b0047636c3be5366e4f69ebe46a64f74e5d23066c55f1ddcb9e47d53a82",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 10,
+      "questionVariants": 10,
+      "K01": 10,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Hatıradaki uyanma, gece sanma, oda hazırlığı, annenin yardımı, namaz sonrası sorular, kitap ve son görüntü tarandı. Metinde verilmeyen ibadet basamakları eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N006",
+      "title": "Göle Maya Çalmak",
+      "sourceSha256": "ea4f5be17756c595aee724316e0618c52a907325542a12ff76540394401e5136",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 5,
+      "questionVariants": 5,
+      "K01": 5,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Kıyıya gelişi, mayayı suya dökmesi, görenlerin tepkisi, sorular ve son olasılık sözü tarandı. Göle maya tutacağı bilimsel gerçek veya kesin inanç sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N007",
+      "title": "Ben Yürürüm Yana Yana — İki Dörtlük",
+      "sourceSha256": "60e1bbecb84031fb1cd3177ea6f181d111a7b4a9fada26c201b37f8f133ed3e1",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 4,
+      "questionVariants": 4,
+      "K01": 4,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İki dörtlükte aşkın etkisinin anlatımı, ne âkil ne divane deyişi, üç benzetme ve tekrar edilen sesleniş tarandı. İmgeler gerçek doğa gücü veya tıbbî durum sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N008",
+      "title": "Pamuk Tavşan: Sahildeki Harita",
+      "sourceSha256": "6ac6f4e0882256675b6f04982dbbcc9acb22abadc95b387fa6fc92ed592b9134",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Sandık/harita, hazine kararı, karganın iki farklı aldığı, haritanın yorumu, öğretmen ve dondurma sürprizi ile son çağrı tarandı. İlk hazine sanısı gerçek hazineye dönüştürülmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-literature-v2-N009",
+      "title": "Yaren Leylek’in Fotoğrafı",
+      "sourceSha256": "7ba2f2d503288342882fde6b29862cb4e50bfb3a80e40d39cd8f261fc5ef76da",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Fotoğraf ilgisinin başlangıcı, babanın desteği, amaç, festival, Adem Amcanın anlatısı, fotoğraf, yıllık dönem ve paylaşımın etkisi tarandı. Köylülerin önceden görmemesi korundu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-O017",
+      "title": "Silifke’de Keklikleri Sazına Toplayan Ozan",
+      "sourceSha256": "63700a7b1d9d32d6c89ce8ea57749ee60e45742138a809f235578a424bfcc4eb",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Ozanın obaya gelişi, beyin istediği gösteri ve şartı, ardıca yaslanma, keklik sesi, kuşların konması ve armağan tarandı. Mal ve davar dışında ödül eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Metinde açıkça belirtilen görevler ve işlem koşulları kaydedildi. Öğrenciden yeni uygulama yapması istenmiyor; metindeki talimatın ne dediği soruluyor. Verilmeyen basamak veya söz eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B013",
+      "title": "Kıyıdaki Kalenin Geçmişi",
+      "sourceSha256": "83cf1ada47c4bcabaa7a301c94d8a294c2fadf5f357d212e7e0f47f4f4e1d87f",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 5,
+      "questionVariants": 5,
+      "K01": 5,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İki paragraftaki konum/uzaklık, antik kent ilişkisi, yazıtın işlevi, yapım yılı/kişi ve el değiştirme tarandı. Efsanedeki kral veya yılan bilgisi tarihî metne taşınmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-text-v1-B014",
+      "title": "Göksu Deltasında Yaşam",
+      "sourceSha256": "985f8d1e0c806f841d31c32814bf3d7f656cf0d58ea5089e95f3704fd11c1a0d",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Göksu Deltası burada oluşumu anlatılan yer adıdır; genel delta kavramına ait bağımsız bir sözlük tanımı verilmiş sayılmadı. Ramsar listesinin kapsadığı alanlar açık bilgi olarak tutuldu."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Irmağın döküldüğü yer, kum/toprak birikimiyle ovanın oluşması, yaşam alanları, kuşların farklı kullanımı ve Ramsar listesi tarandı. Yer adının oluşum bilgisi kavram tanımı sorusuna zorlanmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-S003",
+      "title": "Mersin Ninnisi — Dört Dize",
+      "sourceSha256": "01c3a3122eccca5b7e6954580f32d904fe9acf8ffeec3a9cf2777110f409f22e",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 3,
+      "questionVariants": 3,
+      "K01": 3,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Dört dizedeki kaş/göz/yanak betimleri ve anne-baba tanıtımı tarandı. Erik benzetmesi gözün gerçek meyve olması gibi okunmadı; ninni söyleyenin kimliği uydurulmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-S004",
+      "title": "Karacaoğlan’a Atfedilen Dörtlük",
+      "sourceSha256": "840eb24bae1bf1b54162c946fc7375b248a9d49a59fc87fe864b4777aa9520f7",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 2,
+      "questionVariants": 2,
+      "K01": 2,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Bahçeye giriş ve üç çiçeğin verilen hareketleri tarandı. Özneye kaynakta bulunmayan ad veya kimlik eklenmedi; kişileştirmeler gerçek bitki davranışı sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-turkish-v1-S005",
+      "title": "Aşkın Aldı Benden Beni — Dört Dize",
+      "sourceSha256": "d95ab26127ecefa7a8099b0c60ce7206e83240de62d74a43568a99fc347c26bf",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 3,
+      "questionVariants": 3,
+      "K01": 3,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Dört dizedeki aşkın etkisi, ihtiyaç/istek ve dünü günü sürekliliği tarandı. Seni hitabının kimliği dışarıdan tamamlanmadı; yanma imgesi gerçek yaralanma sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-history-v1-O001",
+      "title": "Seymenlerin Karşıladığı Gün",
+      "sourceSha256": "9e840fa46beab380c9ef14193c703daad255059e2c4bcd31c7e4aab4541748db",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Yolculuğun başlangıç/bitiş tarihleri, araç, koşullar, karşılayıcıların yeri, halk ve karargâh tarandı. Metinde olmayan söylev veya karşılama konuşması eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-history-v1-O002",
+      "title": "Nezahet Baysel ve Ona Verilen Tüfek",
+      "sourceSha256": "27c3dad0b05ae668ba22aa30d9838ee7bb95ab8b970dd709f7792f1ae33042b2",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Babasının görevi, cepheye gidiş/üniforma/tüfek, 1921 kararı ve uygulanmaması, ölüm, 2013 araştırması ve madalyanın teslimi tarandı. Kararla teslim aynı olay sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-history-v1-O003",
+      "title": "Şerife Bacı’nın Kağnısındaki Cephane",
+      "sourceSha256": "6c7529df2fb9907d62a6d2cc913a7cd763e0d727e7908ef869db031c71a822c6",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Cephanenin rotası ve yükü, koşullar, anlatıdaki bebek, atkının işlevi, kışlaya varış ve son aktarım tarandı. Anlatıldığına göre ve aynı anlatıda kayıtları tarihsel kesinliğe çevrilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-folktale-v1-O001",
+      "title": "Keloğlan, Ese ve Köse’nin Masal Yarışı",
+      "sourceSha256": "17e3b0e06cda612260cb666618a50a9a863d59b1cb7a3e60c3c4591666a1507d",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İş arayışı, süt ve un hileleri, kaçış ve yanlışlıkla yarışmacı sayılma, iki masal iddiası, Subaşı ve ödül/odun taşıma tarandı. Keloğlanın anlattığı olağanüstü masallar gerçek gözlem diye sunulmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-folktale-v1-O002",
+      "title": "Nasreddin Hoca ve Düdükler",
+      "sourceSha256": "36c7fd00112982ee8b32aa9e78d6cb105b099c94e043c5c37202f7c744102b29",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Pazara gidiş, düdük isteği, bir çocuğun para vermesi, dönüşü bekleme, parayı verene teslim ve son açık söz tarandı. Ödeme sözü yeni genel ahlak yargısına genişletilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Kaynakta açıkça söylenen mesaj kaydedildi; örtük bir ders eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "maarif-local-folktale-v1-O003",
+      "title": "Nasreddin Hoca ve Kürkü",
+      "sourceSha256": "5b225f32b50702aebcd9b06f4b65bf13c8d405e3b042e19a6f81c7cb64dac40b",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "İlk ilgisizlik, giysi değişimi, ikinci karşılanma, kürke yemek uzatma, soru ve Hocanın açık değerlendirmesi tarandı. Dış görünüş hakkındaki genel ana fikir çıkarımla eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "prepared-fable-scorpion-frog-v1",
+      "title": "Akrep ile Kurbağa",
+      "sourceSha256": "d5a5fc903ed1a67c280c9204ac20bc198ba175d715fd84ab41dc9669d1aa2b39",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Karşıya geçme isteği, çekinme, akrebin savı, ikna, sokma ve güç kaybı, iki son söz ve boğulma sonucu tarandı. Akrebin kendine ilişkin açıklaması genel doğa yasası sayılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "regional-legend-kizkalesi-v1",
+      "title": "Kızkalesi Efsanesi",
+      "sourceSha256": "b0f15f0c8a3ec497ecb9a8c812195ecf13f97e2ef5a14e8515297f24e673cd37",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 8,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Efsanedeki kralın duygusu, falcının kehaneti, adadaki kale ve güven düşüncesi, üzüm sepeti, yılanın gizlenmesi, ısırma ve ölüm tarandı. Efsane ile tarihî kale metni birleştirilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "regional-legend-sahmeran-tarsus-v1",
+      "title": "Şahmeran ve Cemşab",
+      "sourceSha256": "e49fd955f12e444c8d2533a49487ddec061fe03907674ea17938c56454c8d696",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 10,
+      "questionVariants": 10,
+      "K01": 10,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Bal mağarası ve terk edilme nedeni, ışıklı delik/bahçe, Şahmeran, özlem/izin şartı, sır, hastalık ve vezirin iddiası, zorlama ve son sonuçlar tarandı. Çarenin kaynakta bulunmayan tarifi eklenmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Metinde açıkça belirtilen görevler ve işlem koşulları kaydedildi. Öğrenciden yeni uygulama yapması istenmiyor; metindeki talimatın ne dediği soruluyor. Verilmeyen basamak veya söz eklenmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "regional-legend-lokman-misis-v1",
+      "title": "Lokman Hekim’in Kaybolan Defteri",
+      "sourceSha256": "f8a2d89a74a87e16f20c0b310402c8450890f7d214a07be8ddcc8eff12386084",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Efsanedeki meslek/bitkilerle konuşma, yerleşme, istek, arama/ses, defter ve bitki, köprüde kayıp ve son sessizlik tarandı. Ölümün çaresi gerçek tedavi bilgisi gibi sunulmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "turkish-myth-oguz-kurt-v1",
+      "title": "Oğuz Kağan ve Yol Gösteren Kurt",
+      "sourceSha256": "05f4fa5b605ebdb69fade68faf41d05372b2dc145de46a3d7db5a2c776653dfc",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 7,
+      "questionVariants": 7,
+      "K01": 7,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Konaklama, ışık/kurt, yol gösterme sözü, hazırlık ve izleme, İtil kıyısı, salı yapan/araç, beğeni ve geçiş tarandı. Kurt dışarıdan tarihsel kişiyle eşleştirilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Açıkça söylenen düşünce, istek veya iddialar karaktere/konuşana bağlı olarak kaydedildi. Olasılık ve görünüş ifadeleri kesin gerçeğe dönüştürülmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "turkish-myth-uygur-tree-v1",
+      "title": "Işığın Geldiği Ağaç",
+      "sourceSha256": "8cef73178068e7490a54759377b7f42176c305090db46f2434c1639d0dbebb01",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 6,
+      "K01": 6,
+      "K02": 0,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Dağ/ırmak konumu, ışık, gövdenin değişmesi ve yarılması, beş çocuk, halkın bakımı ve en küçüğün adı/görevi tarandı. Tek ağaç olayı başka mit sürümleriyle değiştirilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "science-reading-2026-10-16-owl",
+      "title": "Gece Uçan Sessiz Kanatlar",
+      "sourceSha256": "98000d05fcf43d34fbc703c66302ac91a83cb4c9d358e1eb92f9e7f1d52d6224",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 9,
+      "questionVariants": 9,
+      "K01": 8,
+      "K02": 1,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Bütün paragraflarda sessizlik, kanat/tüy ilişkisi, geniş kanadın etkisi, ön/arka/üst tüyler, hava hareketi ve av yaklaşımı tarandı. Genel neden K02ye, ayrıntılar K01e bağlandı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık yargı K02de bir kez tutuldu; aynı ifade mesaj veya düşünce diye K01de tekrar sorulmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Kaynakta açıkça yazılı, metnin merkezindeki bilgileri bütünleyen yargı K02ye bağlandı. Aynı bilgi K01 altında tekrar hedef yapılmadı."
+        }
+      }
+    },
+    {
+      "textId": "science-reading-2026-10-16-tardigrade",
+      "title": "Yosunun İçindeki Küçük Yolcu",
+      "sourceSha256": "7e193c690d0130c1add81299f8b97fab21bf66d2e42f75f2ff0771532098e6f3",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 9,
+      "K01": 9,
+      "K02": 0,
+      "definitions": 1,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Metindeki açık kavram–açıklama bağları kaydedildi. Her kavramın iki soru yönü tek tekrar grubudur; metinde olmayan sözlük tanımları eklenmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Tardigrad adı, bacaklar, bazı bireylerin boyu, yaşam alanları, su tabakası, kuruma/kriptobiyoz ve yeniden hareket, mikroskopla gözlem tarandı. Bazı ve erebilir sınırlamaları korundu."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Metinde açık bir genel öğüt veya mesaj doğrulanmadı. Olaylardan ya da şiir imgelerinden çıkarılacak ders bu alana eklenmedi."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık ana fikir cümlesi doğrulanmadı. Kapanış olayı, karakter sözü veya şiir imgesi kendiliğinden genel ana fikir sayılmadı."
+        }
+      }
+    },
+    {
+      "textId": "science-reading-2026-10-16-cloud-forest",
+      "title": "Yapraklara Gelen Su",
+      "sourceSha256": "2a79c05718bfefc650bd0170a12c0b75437e80cdd9bd944cac9794be3c8e7ccf",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 8,
+      "questionVariants": 8,
+      "K01": 7,
+      "K02": 1,
+      "definitions": 0,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Bütün metinde adlandırılmış bir kavramın açık tanımı doğrulanmadı. Kişi, yer ve olay açıklamaları sözlük tanımına dönüştürülmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Kökten alışılmış yol, yapraktan ters yol, bulut ormanının konum/koşulları, sis ve Monteverde örneği, algılayıcıların amacı, ölçüm sırası ve miktar farkı tarandı. Bazı ağaçlar ifadesi bütün ağaçlara genişletilmedi."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık yargı K02de bir kez tutuldu; aynı ifade mesaj veya düşünce diye K01de tekrar sorulmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Kaynakta açıkça yazılı, metnin merkezindeki bilgileri bütünleyen yargı K02ye bağlandı. Aynı bilgi K01 altında tekrar hedef yapılmadı."
+        }
+      }
+    },
+    {
+      "textId": "science-reading-2026-10-16-colour",
+      "title": "Derideki Renk Keseleri",
+      "sourceSha256": "a40dce1c2835b47754e67446982aa48bf3d6a7ad5ede99a6d687642f2be2f451",
+      "status": "content-reviewed-draft",
+      "teacherApproved": false,
+      "targets": 6,
+      "questionVariants": 7,
+      "K01": 6,
+      "K02": 1,
+      "definitions": 1,
+      "coverage": {
+        "definition": {
+          "checked": true,
+          "reason": "Metindeki açık kavram–açıklama bağları kaydedildi. Her kavramın iki soru yönü tek tekrar grubudur; metinde olmayan sözlük tanımları eklenmedi."
+        },
+        "explicit-information": {
+          "checked": true,
+          "reason": "Görünür hız ve görünmeyen iç hareket, keseler/kasların genel rolü, pigment tanımı ve konumu, kasılmayla kese değişimi ve diğer canlılardaki iki mekanizma tarandı. Son paragraftaki tekrar ayrı hedef yapılmadı."
+        },
+        "explicit-thought": {
+          "checked": true,
+          "reason": "Ayrı bir açık düşünce/iddia hedefi doğrulanmadı. Davranışlardan niyet veya iç konuşma türetilmedi."
+        },
+        "instruction": {
+          "checked": true,
+          "reason": "Bağımsız bir açık işlem yönergesi doğrulanmadı. Olay sıraları, sorular ve anlatılan davranışlar yeni talimata çevrilmedi."
+        },
+        "explicit-message": {
+          "checked": true,
+          "reason": "Bütün metni kapsayan açık yargı K02de bir kez tutuldu; aynı ifade mesaj veya düşünce diye K01de tekrar sorulmadı."
+        },
+        "explicit-main-idea": {
+          "checked": true,
+          "reason": "Kaynakta açıkça yazılı, metnin merkezindeki bilgileri bütünleyen yargı K02ye bağlandı. Aynı bilgi K01 altında tekrar hedef yapılmadı."
+        }
+      }
+    }
+  ]
+}

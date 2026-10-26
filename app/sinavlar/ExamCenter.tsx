@@ -52,7 +52,6 @@ import { MEB_SCENARIOS, randomQuestions } from "./meb-curriculum";
 import ExamPaper from "./ExamPaper";
 import type { PassagePosition } from "./ExamPaper";
 import ReadingTextBank from "./ReadingTextBank";
-import QuestionAnswerAssistant from "./QuestionAnswerAssistant";
 import QuestionMediaEditor from "./QuestionMediaEditor";
 import ExamBuilder from "./ExamBuilder";
 import PreparationNavigation from "./PreparationNavigation";
@@ -587,7 +586,7 @@ function deleteAllQuestions() {
           {tab !== "home" ? <button type="button" className="ui-button ui-button-secondary" onClick={()=>navigateTab("home")}>← Geri</button> : <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab))event.preventDefault();}}>← Geri</ReturnLink>}
           {nextTab && <button type="button" className="ui-button ui-button-primary max-w-full whitespace-normal" onClick={()=>navigateTab(nextTab)}>İleri → {tabs.find(([id])=>id===nextTab)?.[1]}</button>}
         </div>
-        {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><a className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</a></div>}
+        {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><a className="ui-button ui-button-secondary" href="/sinavlar/dinleme">Dinleme sınavı hazırla</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</a></div>}
         {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
  groups={[
   {title: "Dosya ve yedekler", ids: ["backups", "files"]},
@@ -771,21 +770,6 @@ function deleteAllQuestions() {
 {!question.id&&question.taskTemplateIds?.length&&<div id="question-editor-text-source" tabIndex={-1} className="my-4"><QuestionFromText key={question.taskTemplateIds.join("|")} question={question} store={store} year={year} disabled={!loaded||locked} onPersist={persist}/></div>}
 <QuestionMediaEditor key={question.id || "new-question"} question={question} disabled={!loaded || locked}
   onChange={patch => setQuestion(current => ({ ...current, ...patch, approved: false }))} />
-<QuestionAnswerAssistant
-  question={question}
-  disabled={!loaded || locked}
-  onApply={(original, patch) => {
-    setQuestion((current) =>
-      JSON.stringify(current) === JSON.stringify(original)
-        ? {
-            ...current,
-            ...patch,
-            approved: false,
-          }
-        : current
-    );
-  }}
-/>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <Field title="Ders">
                       <input

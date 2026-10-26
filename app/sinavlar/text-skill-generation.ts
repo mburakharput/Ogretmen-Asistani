@@ -4,10 +4,12 @@ import {wordingIssue} from "./short-question-wording";
 import {currentGenerationSkills,generationTask,taskFormats} from "./current-question-generation";
 import {blueprintSupportsGenre,readingBlueprint} from './reviewed-reading-catalog';
 import {isApprovedLiteracyTask} from './approved-literacy-catalog';
+import {isVisualQuestionTask,visualQuestionReview} from './reviewed-visual-questions';
 export type SkillResult={skillId:string; taskTemplateId?:string; supported:boolean; reason:string; questionType:string; prompt:string; answer:string; criteria:string[]; evidence:string};
 export function textSkills(grade:number){return grade===5?currentGenerationSkills():outcomeSkillCatalog.filter(s=>s.outcomeCode.startsWith(`T.O.${grade}.`)||s.outcomeCode.startsWith(`T.Y.${grade}.`));}
 export function generationTypes(skillId:string,taskId?:string){const ids=taskId?taskFormats(skillId,taskId).map(f=>f.id):outcomeSkillCatalog.find(s=>s.id===skillId)?.questionTypeIds||[];return questionTypeCatalog.filter(t=>ids.includes(t.id)&&t.assessmentMode!=="performance"&&t.id!=="puzzle-crossword");}
 export function unavailableReason(skillId:string,passage:ReadingText,taskId?:string){
+ if(taskId&&isVisualQuestionTask(taskId)){const review=visualQuestionReview(passage,taskId);return review.status==='ready'?'':review.reason;}
  if(taskId&&isApprovedLiteracyTask(taskId)&&!blueprintSupportsGenre(taskId,passage.genre))return 'Bu kurgu metnin türüne uygun değil; öyküleyici, bilgilendirici ve şiir görevleri ayrı değerlendirilir.';
  if(taskId&&!generationTask(skillId,taskId).template.ordinaryPaperQuestionEligible)return "Bu kurgu süreç veya performans kanıtı gerektirir; tek metinden yazılı soru üretilemez.";
  if(!generationTypes(skillId,taskId).length)return "Bu beceri uygulama/gözlem gerektirir; yazılı metin sorusu olarak üretilemez.";

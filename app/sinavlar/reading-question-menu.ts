@@ -1,3 +1,6 @@
+import {isReviewedLiteracyQuestionTask,reviewedLiteracyQuestionReview} from './reviewed-literacy-questions';
+import {isVisualQuestionTask,visualQuestionReview} from './reviewed-visual-questions';
+import {isDirectInformationTask,directInformationReview,directInformationCandidates} from './direct-information-review';
 import type {ReadingText} from './reading-bank';
 import {textSkills,generationTypes,unavailableReason} from './text-skill-generation';
 import {resolveTaskTemplatesForSkill} from './grade5-question-skill-resolution';
@@ -11,7 +14,7 @@ import {knownCharacterEffectItems} from './automatic-character-effect';
 import {characterEffectTaskId} from './character-effect-questions';
 import {isProcessReadingTask,processReadingReview} from './reading-process-questions';
 
-export type ReadingMenuStatus='ready'|'unsupported'|'needs-material'|'pending';
+export type ReadingMenuStatus='ready'|'unsupported'|'needs-material'|'pending'|'failed';
 // Display the whole catalog. This does not grant permission to generate a task.
 export function readingQuestionMenu(passage:ReadingText){
  const available=readingQuestionOptions(passage);
@@ -25,6 +28,19 @@ export function readingQuestionMenu(passage:ReadingText){
   const formats=eligible?.formats||generationTypes(skill.id,task.template.id).filter(f=>f.id!=='visual-annotation');
   const base={skill,task,components,formats};
   const row=(status:ReadingMenuStatus,reason:string,candidateCount=0,canPrepare=false)=>({...base,status,reason,candidateCount,canPrepare});
+  if(isVisualQuestionTask(task.template.id)){
+   const review=visualQuestionReview(passage,task.template.id);
+   return [row(review.status,review.reason,review.record?.candidates.length||0,!!review.record)];
+  }
+  if(isReviewedLiteracyQuestionTask(task.template.id)){
+   const review=reviewedLiteracyQuestionReview(passage,task.template.id);
+   return [row(review.status,review.reason,review.record?.candidates.length||0,!!review.record)];
+  }
+  if(isDirectInformationTask(task.template.id)){
+   const review=directInformationReview(passage),targets=directInformationCandidates(passage,task.template.id);
+   const count=new Set(targets.map(t=>t.targetId)).size;
+   return [count?row('ready',review.reason,count,true):row(!review.analysis?(review.failed?'failed':'pending'):review.analysis.status==='needs-material'?'needs-material':review.analysis.status==='analysis-failed'?'failed':'unsupported',!review.analysis?review.reason:'İncelemede bu kurguya uygun açık hedef bulunmadı.')];
+  }
   if(isProcessReadingTask(task.template.id)){
    const r=process.entry?.records.find(r=>r.taskId===task.template.id);
    if(!r)return [row('pending',process.stale?'Metin veya kurgu değişmiş; görev paketleri yeniden incelenmeli.':'Bu metin için incelenmiş görev paketi yok.')];
@@ -58,12 +74,13 @@ export type ReadingQuestionMenuOption=ReturnType<typeof readingQuestionMenu>[num
 export function readingMenuOutcomeLabel(options:ReadingQuestionMenuOption[]){
  const ready=options.filter(o=>o.status==='ready'&&o.canPrepare).reduce((sum,o)=>sum+o.candidateCount,0);
  if(ready)return `${ready} hazır soru${options.some(o=>o.status==='pending')?' · İnceleme sürüyor':''}`;
+ if(options.some(o=>o.status==='failed'))return 'İnceleme tamamlanamadı';
  if(options.some(o=>o.status==='pending'))return 'İnceleme bekliyor';
  if(options.some(o=>o.status==='needs-material'))return 'Ek materyal gerekli';
  return 'İncelendi · Bu metne uygun değil';
 }
 export function readingMenuComponentState(options:ReadingQuestionMenuOption[]){
  const ready=options.filter(o=>o.status==='ready').length;
- const pending=options.some(o=>o.status==='pending');
+ const pending=options.some(o=>o.status==='pending'||o.status==='failed');
  return {ready,total:options.length,tone:ready?'green' as const:pending?'neutral' as const:'red' as const,label:ready?`${ready}/${options.length} kurguda hazır soru`:pending?'İnceleme bekliyor':'Şu anda soru hazırlanamaz'};
 }

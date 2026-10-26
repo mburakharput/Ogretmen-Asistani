@@ -5,6 +5,13 @@ const prediction=(q:Question)=>q.taskTemplateIds?.some(id=>id.startsWith('review
 // A prediction task must not share an exam with a question revealing its
 // source's continuation. Other questions using exactly the same stop are OK.
 export function compatibleReadingStimuli(a:Question,b:Question){
+ const revealsPunctuation=(q:Question,other:Question)=>!!q.punctuationTarget&&(q.punctuationTarget.sourceText===other.sharedPassage?.text||q.punctuationTarget.sourceText===other.punctuationTarget?.sourceText);
+ if(revealsPunctuation(a,b)||revealsPunctuation(b,a))return false;
+ if(a.visualTarget&&b.visualTarget&&a.visualTarget.repeatGroup===b.visualTarget.repeatGroup)return false;
+ const revealsVisualSource=(visual:Question,other:Question)=>!!visual.visualTarget&&!!other.sharedPassage?.text&&(visual.visualTarget.sourceText===other.sharedPassage.text||visual.readingTextId===other.readingTextId);
+ if(revealsVisualSource(a,b)||revealsVisualSource(b,a))return false;
+ if(a.reviewedTarget&&b.reviewedTarget&&a.reviewedTarget.repeatGroup===b.reviewedTarget.repeatGroup&&a.reviewedTarget.sourceText===b.reviewedTarget.sourceText)return false;
+ if(a.directTarget&&b.directTarget&&a.directTarget.repeatGroup===b.directTarget.repeatGroup&&a.directTarget.sourceText===b.directTarget.sourceText)return false;
  if(!prediction(a)&&!prediction(b))return true;
  const sameSource=!!a.readingTextId&&a.readingTextId===b.readingTextId||
   !!a.readingTaskPacket?.sourceText&&(a.readingTaskPacket.sourceText===b.readingTaskPacket?.sourceText||a.readingTaskPacket.sourceText===b.sharedPassage?.text)||

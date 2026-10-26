@@ -1,0 +1,332 @@
+[
+  {
+    "index": 0,
+    "textId": "maarif-local-text-v1-B001",
+    "sha256": "f6b3d84d4f077a714b309b11a36ee9815ef994e007df87c51091a6ae460c9dba"
+  },
+  {
+    "index": 1,
+    "textId": "maarif-local-text-v1-B002",
+    "sha256": "713f1f56af1b5c6b13d5de67c496680c1be7a0e62110022b7095bce524e42940"
+  },
+  {
+    "index": 2,
+    "textId": "maarif-local-text-v1-B003",
+    "sha256": "12326b09c98556378cfc498da1ac39f2d8c888456149465a0c5f4aec6a7c7bbb"
+  },
+  {
+    "index": 3,
+    "textId": "maarif-local-text-v1-O001",
+    "sha256": "5b1376685dcb5b42ea889d25f8c545e68b4da2d5ffcb356f3d12085e52a868e0"
+  },
+  {
+    "index": 4,
+    "textId": "maarif-local-text-v1-O002",
+    "sha256": "5df2a20c08ae09c76603cc81b08603bcd4e51b9623b118e23c6b22e0c0058cfa"
+  },
+  {
+    "index": 5,
+    "textId": "maarif-local-text-v1-O003",
+    "sha256": "55eaa097a1f4316cae0e01f3b70eebb2260d84e59d87af710c81514082762541"
+  },
+  {
+    "index": 6,
+    "textId": "maarif-local-text-v1-O004",
+    "sha256": "4e1ec0cd08847564c685685528171caa00c25cb96dce483ca6aa85ca7d75016d"
+  },
+  {
+    "index": 7,
+    "textId": "maarif-local-text-v1-O005",
+    "sha256": "5c06e114664bdabe13f4755c48749a354570b196b2ddb6c3b4ef63e38aa71d1c"
+  },
+  {
+    "index": 8,
+    "textId": "maarif-local-text-v1-O006",
+    "sha256": "3b0dd720962aff389b7fdf142fb7bead3c4af7e341f83f196057f2b645baca21"
+  },
+  {
+    "index": 9,
+    "textId": "maarif-local-text-v1-B004",
+    "sha256": "389f64de323d8342cdc862c7f436631d080f8f923701293c1cc35b79e7bd224a"
+  },
+  {
+    "index": 10,
+    "textId": "maarif-local-text-v1-B005",
+    "sha256": "1153e37dd2a555fe7f02fd42110211c85f0ba1336ef23e6dbb4f54f79716b002"
+  },
+  {
+    "index": 11,
+    "textId": "maarif-local-text-v1-O007",
+    "sha256": "8271a4eb8af000606da8ea68666771c7e183cd7098906dd9583326aeb07ddfeb"
+  },
+  {
+    "index": 12,
+    "textId": "maarif-local-text-v1-O008",
+    "sha256": "b88e97ff90410317dd9842fb3c899b29f7c94bf71e25239cc5f72d298ef0e79f"
+  },
+  {
+    "index": 13,
+    "textId": "maarif-local-text-v1-O009",
+    "sha256": "cbf4aaa7d78de86c168d5ecaa23acb1bf6a9905d15fd0730ef5aba5b8279e7a7"
+  },
+  {
+    "index": 14,
+    "textId": "maarif-local-text-v1-O010",
+    "sha256": "e407340a4738b699416a65bcc7fd92d7d7db5b8dd92553e01ca11678db85e675"
+  },
+  {
+    "index": 15,
+    "textId": "maarif-local-text-v1-B006",
+    "sha256": "9c2d8a68c263b75009208a9e391d1c57c17f182e978654d2b0e470690e22ef84"
+  },
+  {
+    "index": 16,
+    "textId": "maarif-local-text-v1-B007",
+    "sha256": "d6b3c3ff5221297beb70fa0092af08eb9dc48353600ca92c321ee6d53c0779ac"
+  },
+  {
+    "index": 17,
+    "textId": "maarif-local-text-v1-B008",
+    "sha256": "3504b17a28e350cd830973426f6a3ae010e9b649b600acd44f35a01e582478c6"
+  },
+  {
+    "index": 18,
+    "textId": "maarif-local-text-v1-B009",
+    "sha256": "8b42a9f98b2f5c96680210cbcb4a6203a51c822bf8971807bcb6523984627c40"
+  },
+  {
+    "index": 19,
+    "textId": "maarif-local-text-v1-B010",
+    "sha256": "d1be8791ffcf86466d904314bcd2be9e3f2de8d1fdae619c7efe05bd29da87a7"
+  },
+  {
+    "index": 20,
+    "textId": "maarif-local-text-v1-B011",
+    "sha256": "c26fe8ff3706a22f1f9a6d87dcb4fb5dfbc8d8f0bfd29469442b2b47b6303c02"
+  },
+  {
+    "index": 21,
+    "textId": "maarif-local-text-v1-B012",
+    "sha256": "48e1140a4bb8f63eab254d31140353429a7ac601321363a4bbabe11d5ec1ecf2"
+  },
+  {
+    "index": 22,
+    "textId": "maarif-local-turkish-v1-S001",
+    "sha256": "66ba18416e87fc5d5de5910421f73ef77e9437576245d4f1ef41459161c70a36"
+  },
+  {
+    "index": 23,
+    "textId": "maarif-local-turkish-v1-S002",
+    "sha256": "db5eca8ef38867902d1356f8958a2f8b21989d423c046bcd7c97f72ae5977f03"
+  },
+  {
+    "index": 24,
+    "textId": "maarif-local-turkish-v1-O011",
+    "sha256": "5126baf5d23266a9cee9060d6afaf24209d60c6486deb1f0bf8e370e79bacac5"
+  },
+  {
+    "index": 25,
+    "textId": "maarif-local-turkish-v1-O012",
+    "sha256": "53ad2a9571db6a62ac1aefb7b281b07d5349e359b6b459236f0e404315d70bef"
+  },
+  {
+    "index": 26,
+    "textId": "maarif-local-turkish-v1-O013",
+    "sha256": "f4444642eb7427e79fbe5d9e6052534f5e75fcb67c87b08b60e7e3b3398cd8c0"
+  },
+  {
+    "index": 27,
+    "textId": "maarif-local-turkish-v1-O014",
+    "sha256": "010c5d2b558ba9e0a2c83a14c347b967c479b837cf7b7dd352fcec8f3a4dc381"
+  },
+  {
+    "index": 28,
+    "textId": "maarif-local-turkish-v1-O015",
+    "sha256": "379403b7c5bf9df96b15ba9b97d86ef27a6583e93703e2a75f83393080edfaf9"
+  },
+  {
+    "index": 29,
+    "textId": "maarif-local-turkish-v1-O016",
+    "sha256": "056827847231363ed9dc39bd591f06b2f625e6ae42e4934efc92f7524af024ab"
+  },
+  {
+    "index": 30,
+    "textId": "maarif-local-literature-v2-N001",
+    "sha256": "9a3dd3c4c8443ef554d529048b6d3eeddeef4c3686e64425cfadde77342c3817"
+  },
+  {
+    "index": 31,
+    "textId": "maarif-local-literature-v2-N002",
+    "sha256": "38dfc4600517577a73a095b1a553a822387c54a67ac35e191dc486cd0faf3680"
+  },
+  {
+    "index": 32,
+    "textId": "maarif-local-literature-v2-N003",
+    "sha256": "8babd6e37ec778def628ee84dcd8c9ffc677ffda39c79a7123b6af482d4fda75"
+  },
+  {
+    "index": 33,
+    "textId": "maarif-local-literature-v2-N004",
+    "sha256": "c4fdcb98b28f9d44347b810e76d0e76395923b7197fc3e18d2b511fce825c0cf"
+  },
+  {
+    "index": 34,
+    "textId": "maarif-local-literature-v2-N005",
+    "sha256": "a1831b0047636c3be5366e4f69ebe46a64f74e5d23066c55f1ddcb9e47d53a82"
+  },
+  {
+    "index": 35,
+    "textId": "maarif-local-literature-v2-N006",
+    "sha256": "ea4f5be17756c595aee724316e0618c52a907325542a12ff76540394401e5136"
+  },
+  {
+    "index": 36,
+    "textId": "maarif-local-literature-v2-N007",
+    "sha256": "60e1bbecb84031fb1cd3177ea6f181d111a7b4a9fada26c201b37f8f133ed3e1"
+  },
+  {
+    "index": 37,
+    "textId": "maarif-local-literature-v2-N008",
+    "sha256": "6ac6f4e0882256675b6f04982dbbcc9acb22abadc95b387fa6fc92ed592b9134"
+  },
+  {
+    "index": 38,
+    "textId": "maarif-local-literature-v2-N009",
+    "sha256": "7ba2f2d503288342882fde6b29862cb4e50bfb3a80e40d39cd8f261fc5ef76da"
+  },
+  {
+    "index": 39,
+    "textId": "maarif-local-text-v1-O017",
+    "sha256": "63700a7b1d9d32d6c89ce8ea57749ee60e45742138a809f235578a424bfcc4eb"
+  },
+  {
+    "index": 40,
+    "textId": "maarif-local-text-v1-B013",
+    "sha256": "83cf1ada47c4bcabaa7a301c94d8a294c2fadf5f357d212e7e0f47f4f4e1d87f"
+  },
+  {
+    "index": 41,
+    "textId": "maarif-local-text-v1-B014",
+    "sha256": "985f8d1e0c806f841d31c32814bf3d7f656cf0d58ea5089e95f3704fd11c1a0d"
+  },
+  {
+    "index": 42,
+    "textId": "maarif-local-turkish-v1-S003",
+    "sha256": "01c3a3122eccca5b7e6954580f32d904fe9acf8ffeec3a9cf2777110f409f22e"
+  },
+  {
+    "index": 43,
+    "textId": "maarif-local-turkish-v1-S004",
+    "sha256": "840eb24bae1bf1b54162c946fc7375b248a9d49a59fc87fe864b4777aa9520f7"
+  },
+  {
+    "index": 44,
+    "textId": "maarif-local-turkish-v1-S005",
+    "sha256": "d95ab26127ecefa7a8099b0c60ce7206e83240de62d74a43568a99fc347c26bf"
+  },
+  {
+    "index": 45,
+    "textId": "maarif-local-history-v1-O001",
+    "sha256": "9e840fa46beab380c9ef14193c703daad255059e2c4bcd31c7e4aab4541748db"
+  },
+  {
+    "index": 46,
+    "textId": "maarif-local-history-v1-O002",
+    "sha256": "27c3dad0b05ae668ba22aa30d9838ee7bb95ab8b970dd709f7792f1ae33042b2"
+  },
+  {
+    "index": 47,
+    "textId": "maarif-local-history-v1-O003",
+    "sha256": "6c7529df2fb9907d62a6d2cc913a7cd763e0d727e7908ef869db031c71a822c6"
+  },
+  {
+    "index": 48,
+    "textId": "maarif-local-folktale-v1-O001",
+    "sha256": "17e3b0e06cda612260cb666618a50a9a863d59b1cb7a3e60c3c4591666a1507d"
+  },
+  {
+    "index": 49,
+    "textId": "maarif-local-folktale-v1-O002",
+    "sha256": "36c7fd00112982ee8b32aa9e78d6cb105b099c94e043c5c37202f7c744102b29"
+  },
+  {
+    "index": 50,
+    "textId": "maarif-local-folktale-v1-O003",
+    "sha256": "5b225f32b50702aebcd9b06f4b65bf13c8d405e3b042e19a6f81c7cb64dac40b"
+  },
+  {
+    "index": 51,
+    "textId": "prepared-fable-scorpion-frog-v1",
+    "sha256": "d5a5fc903ed1a67c280c9204ac20bc198ba175d715fd84ab41dc9669d1aa2b39"
+  },
+  {
+    "index": 52,
+    "textId": "regional-legend-kizkalesi-v1",
+    "sha256": "b0f15f0c8a3ec497ecb9a8c812195ecf13f97e2ef5a14e8515297f24e673cd37"
+  },
+  {
+    "index": 53,
+    "textId": "regional-legend-sahmeran-tarsus-v1",
+    "sha256": "e49fd955f12e444c8d2533a49487ddec061fe03907674ea17938c56454c8d696"
+  },
+  {
+    "index": 54,
+    "textId": "regional-legend-lokman-misis-v1",
+    "sha256": "f8a2d89a74a87e16f20c0b310402c8450890f7d214a07be8ddcc8eff12386084"
+  },
+  {
+    "index": 55,
+    "textId": "turkish-myth-oguz-kurt-v1",
+    "sha256": "05f4fa5b605ebdb69fade68faf41d05372b2dc145de46a3d7db5a2c776653dfc"
+  },
+  {
+    "index": 56,
+    "textId": "turkish-myth-uygur-tree-v1",
+    "sha256": "8cef73178068e7490a54759377b7f42176c305090db46f2434c1639d0dbebb01"
+  },
+  {
+    "index": 57,
+    "textId": "science-reading-2026-10-16-owl",
+    "sha256": "98000d05fcf43d34fbc703c66302ac91a83cb4c9d358e1eb92f9e7f1d52d6224"
+  },
+  {
+    "index": 58,
+    "textId": "science-reading-2026-10-16-tardigrade",
+    "sha256": "7e193c690d0130c1add81299f8b97fab21bf66d2e42f75f2ff0771532098e6f3"
+  },
+  {
+    "index": 59,
+    "textId": "science-reading-2026-10-16-cloud-forest",
+    "sha256": "2a79c05718bfefc650bd0170a12c0b75437e80cdd9bd944cac9794be3c8e7ccf"
+  },
+  {
+    "index": 60,
+    "textId": "science-reading-2026-10-16-colour",
+    "sha256": "a40dce1c2835b47754e67446982aa48bf3d6a7ad5ede99a6d687642f2be2f451"
+  },
+  {
+    "index": 61,
+    "textId": "hece-poetry-2026-10-17-nasihat",
+    "sha256": "fc8e59fee48d44d4bd0f180b328d219ba00a9cae196cb8a62f50829f786ab805"
+  },
+  {
+    "index": 62,
+    "textId": "hece-poetry-2026-10-17-lisan",
+    "sha256": "bb99ab5b50370093bf7852c4b287c73ca72a1c1840605635fc12b65edc28b8be"
+  },
+  {
+    "index": 63,
+    "textId": "hece-poetry-2026-10-17-seyran",
+    "sha256": "27059f5b3cf8dd882989d2781f40a34b9215e72e43c89b4362cbaf6369e5befc"
+  },
+  {
+    "index": 64,
+    "textId": "hece-poetry-2026-10-17-yesil-basli",
+    "sha256": "989fea4f43bc8f380156a5dbb4edecd8afcb8145d4505dc2944a439453c44f5c"
+  },
+  {
+    "index": 65,
+    "textId": "hece-poetry-2026-10-17-ilim",
+    "sha256": "4ae342c3eeefb15b6d1c5e7abea4f7aea87d711f79db928ae97aa26a59fa9280"
+  }
+]
