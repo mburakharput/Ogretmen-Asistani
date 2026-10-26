@@ -35,7 +35,9 @@ var
 begin
   Result :=
     RegQueryStringValue(HKLM64, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\5b976f9d-b4d8-52fc-bcbb-29e1b4938123', 'UninstallString', UninstallCmd) or
-    RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\5b976f9d-b4d8-52fc-bcbb-29e1b4938123', 'UninstallString', UninstallCmd);
+    RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\5b976f9d-b4d8-52fc-bcbb-29e1b4938123', 'UninstallString', UninstallCmd) or
+    FileExists(ExpandConstant('{autopf}\OgretmenAsistani\Uninstall OgretmenAsistani.exe')) or
+    FileExists(ExpandConstant('{commonpf}\OgretmenAsistani\Uninstall OgretmenAsistani.exe'));
 end;
 
 function InitializeSetup(): Boolean;
