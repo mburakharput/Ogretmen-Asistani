@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {createClient} from "../../../utils/supabase/server";
 import {decodeStore} from "../../sinavlar/model";
 import {stableBackupJSON} from "../../sinavlar/cloud-backup-data";
+import {isAllowedExamWriteOrigin} from "../sinav-hesap-kayit/origin-guard";
 export const runtime="nodejs";
 const table="exam_cloud_backups",metadata="id,created_at,label,bytes,question_count,passage_count,exam_count";
 const uuid=(id:string)=>/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id);
@@ -14,13 +15,13 @@ export async function GET(request:Request){try{
  const {data,error}=await db.from(table).select(metadata).eq("user_id",user.id).order("created_at",{ascending:false}).limit(100).abortSignal(AbortSignal.timeout(15000));if(error)return json({error:fail(error),userId:user.id},503);return json({userId:user.id,backups:data||[]});
  }catch{return json({error:"Bulut bağlantısı zaman aşımına uğradı. Yeniden dene."},503);}}
 export async function POST(request:Request){try{
- if(request.headers.get("origin")&&new URL(request.headers.get("origin")!).host!==new URL(request.url).host)return json({error:"Geçersiz istek."},403);
+ if(!isAllowedExamWriteOrigin(request))return json({error:"Geçersiz istek."},403);
  const db=await createClient(),auth=await db.auth.getUser();if(auth.error||!auth.data.user)return json({error:"Bulut yedekleme için hesabına giriş yap."},401);
  const raw=await request.text();if(Buffer.byteLength(raw)>10*1024*1024)return json({error:"Bir bulut yedeği en fazla 10 MB olabilir."},413);const body=JSON.parse(raw),label=typeof body.label==="string"?body.label.trim():"Elle oluşturulan yedek";if(!label||label.length>120)return json({error:"Yedek adı 1–120 karakter olmalı."},400);
  let store;try{store=decodeStore(JSON.stringify(body.store));}catch(e){return json({error:e instanceof Error?e.message:"Yedek verisi geçersiz."},400);}const canonical=stableBackupJSON(store),bytes=Buffer.byteLength(canonical);if(bytes>10*1024*1024)return json({error:"Yedek 10 MB sınırını aşıyor."},413);
  const {data,error}=await db.from(table).insert({user_id:auth.data.user.id,label,payload:store,sha256:createHash("sha256").update(canonical).digest("hex"),bytes,question_count:store.questions.length,passage_count:store.passages?.length||0,exam_count:store.exams.length}).select(metadata).abortSignal(AbortSignal.timeout(25000)).single();if(error)return json({error:fail(error)},503);return json({backup:data,userId:auth.data.user.id});
  }catch{return json({error:"Bulut yedeği oluşturulamadı. Kayıtlar bilgisayarında korunuyor."},503);}}
 export async function DELETE(request:Request){try{
- if(request.headers.get("origin")&&new URL(request.headers.get("origin")!).host!==new URL(request.url).host)return json({error:"Geçersiz istek."},403);const db=await createClient(),auth=await db.auth.getUser();if(auth.error||!auth.data.user)return json({error:"Hesabına giriş yap."},401);const id=new URL(request.url).searchParams.get("id")||"";if(!uuid(id))return json({error:"Yedek kimliği geçersiz."},400);
+ if(!isAllowedExamWriteOrigin(request))return json({error:"Geçersiz istek."},403);const db=await createClient(),auth=await db.auth.getUser();if(auth.error||!auth.data.user)return json({error:"Hesabına giriş yap."},401);const id=new URL(request.url).searchParams.get("id")||"";if(!uuid(id))return json({error:"Yedek kimliği geçersiz."},400);
  const {data,error}=await db.from(table).delete().eq("user_id",auth.data.user.id).eq("id",id).select("id").abortSignal(AbortSignal.timeout(15000));if(error)return json({error:fail(error)},503);if(!data?.length)return json({error:"Yedek bu hesapta bulunamadı."},404);return json({deleted:true});
  }catch{return json({error:"Bulut yedeği silinemedi."},503);}}

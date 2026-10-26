@@ -1,0 +1,27 @@
+name: Teacher Assistant checks
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+concurrency:
+  group: teacher-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: TypeScript validation
+        run: npx tsc --noEmit
+      - name: ESLint
+        run: npx eslint app/api/sinav-hesap-kayit/origin-guard.ts app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.tsx app/ayarlar/update-version.ts
+      - name: Origin and update regression tests
+        run: npx --yes tsx --test app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.test.ts

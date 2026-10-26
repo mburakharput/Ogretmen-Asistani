@@ -1,6 +1,7 @@
 import {NextResponse} from "next/server";
 import {createClient} from "../../../utils/supabase/server";
 import {decodeStore} from "../../sinavlar/model";
+import {isAllowedExamWriteOrigin} from "./origin-guard";
 export const runtime="nodejs";
 const json=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store, private"}});
 const failure="Hesap kayıtlarına bağlanılamadı. SQL kurulumu ve internet bağlantısını kontrol et.";
@@ -14,7 +15,7 @@ export async function GET(){try{
  return json({userId:auth.data.user.id,revision:data?.revision||0,updatedAt:data?.updated_at||null,store});
  }catch{return json({error:failure},503);}}
 export async function PUT(request:Request){try{
- if(request.headers.get("origin")&&new URL(request.headers.get("origin")!).host!==new URL(request.url).host)return json({error:"Geçersiz istek."},403);
+ if(!isAllowedExamWriteOrigin(request))return json({error:"Geçersiz istek."},403);
  const db=await createClient(),auth=await db.auth.getUser();if(auth.error||!auth.data.user)return json({error:"Hesabına yeniden giriş yap. Bekleyen kayıtlar bilgisayarında korunuyor."},401);
  if((Number(request.headers.get("content-length"))||0)>12*1024*1024)return json({error:"Kayıt 10 MB sınırını aşıyor."},413);
  const raw=await request.text();if(Buffer.byteLength(raw)>12*1024*1024)return json({error:"Kayıt 10 MB sınırını aşıyor."},413);const body=JSON.parse(raw);
