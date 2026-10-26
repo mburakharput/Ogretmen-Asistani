@@ -3,8 +3,7 @@ $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $node = Join-Path $dir 'node.exe'
 $app = Join-Path $dir 'app'
 if (-not (Test-Path $node) -or -not (Test-Path (Join-Path $app 'server.js'))) {
-    [System.Windows.MessageBox]::Show('Kurulum eksik; uygulamayı yeniden kurun.')
-    exit 1
+    throw 'Kurulum eksik; uygulamayı yeniden kurun.'
 }
 $port = 38117
 $client = New-Object System.Net.Sockets.TcpClient
