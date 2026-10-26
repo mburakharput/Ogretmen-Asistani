@@ -72,6 +72,30 @@ jobs:
           if ($apps.Count -ne 1) { throw "Expected exactly one installed Teacher Assistant app; found $($apps.Count)" }
           if ($apps[0].DisplayVersion -ne '1.0.1') { throw 'Installed app version is not 1.0.1' }
           Write-Host 'Upgrade registry and profile checks passed.'
+      - name: Prepare verified installer artifact
+        shell: pwsh
+        run: |
+          $exe = Get-Item 'release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe'
+          $digest = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  $($exe.Name)" | Set-Content -Encoding ascii "$($exe.FullName).sha256"
+          [ordered]@{
+            app = 'OgretmenAsistani'
+            version = '1.0.1'
+            source_commit = $env:GITHUB_SHA
+            run_id = $env:GITHUB_RUN_ID
+            installer = $exe.Name
+            sha256 = $digest
+            legacy_upgrade_test_passed = $true
+            ui_and_session_test_passed = $false
+          } | ConvertTo-Json | Set-Content -Encoding utf8 'release-electron/build-provenance.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OgretmenAsistani-1.0.1-electron-UPGRADE-TESTED
+          path: |
+            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe
+            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe.sha256
+            release-electron/build-provenance.json
+          if-no-files-found: error
       - name: Capture sanitized verification result
         if: always()
         shell: pwsh
