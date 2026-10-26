@@ -1,6 +1,9 @@
 name: Teacher Assistant 1.0.0 to 1.0.1 upgrade verification
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/windows-upgrade-verification.yml']
 permissions:
   contents: read
 jobs:
