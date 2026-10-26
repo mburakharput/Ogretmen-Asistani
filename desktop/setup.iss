@@ -27,3 +27,23 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powers
 Name: "desktopicon"; Description: "Masaüstü kısayolu oluştur"; GroupDescription: "Ek kısayollar:"
 [Run]
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Launch-TeacherAssistant.ps1"""; Flags: postinstall skipifsilent nowait
+
+[Code]
+function OldInstallationPresent(): Boolean;
+var
+  UninstallCmd: String;
+begin
+  Result :=
+    RegQueryStringValue(HKLM64, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\5b976f9d-b4d8-52fc-bcbb-29e1b4938123', 'UninstallString', UninstallCmd) or
+    RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\5b976f9d-b4d8-52fc-bcbb-29e1b4938123', 'UninstallString', UninstallCmd);
+end;
+
+function InitializeSetup(): Boolean;
+begin
+  Result := True;
+  if OldInstallationPresent() then
+  begin
+    MsgBox('Öğretmen Asistanı 1.0.0 kurulumu tespit edildi. Bu 1.0.1 paketi henüz mevcut kurulumun üzerine güvenli yükseltme için doğrulanmadı. Verilerinizi korumak için kurulum durduruldu. Eski sürümü kaldırmayın.', mbCriticalError, MB_OK);
+    Result := False;
+  end;
+end;
