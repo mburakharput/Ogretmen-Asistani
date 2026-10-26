@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {isNewerVersion} from "./UpdateCheck";
+import {isNewerVersion} from "./update-version";
 
 test("newer patch release is detected",()=>{
   assert.equal(isNewerVersion("1.0.1","1.0.0"),true);
