@@ -1,0 +1,22 @@
+name: Student roster safety checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: TypeScript validation
+        run: npx tsc --noEmit
+      - name: ESLint
+        run: npm run lint
+      - name: Roster safety tests
+        run: npx --yes tsx --test app/e-okul/roster-sync-model.test.ts app/data/student-roster.test.ts
