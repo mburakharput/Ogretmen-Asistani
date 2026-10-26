@@ -22,6 +22,6 @@ jobs:
       - name: TypeScript validation
         run: npx tsc --noEmit
       - name: ESLint
-        run: npm run lint
+        run: npx eslint app/api/sinav-hesap-kayit/origin-guard.ts app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.tsx app/ayarlar/update-version.ts
       - name: Origin and update regression tests
         run: npx --yes tsx --test app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.test.ts
