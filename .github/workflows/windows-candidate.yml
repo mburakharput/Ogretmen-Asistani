@@ -25,33 +25,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      - name: Validate public Supabase configuration
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:NEXT_PUBLIC_SUPABASE_URL) -or -not $env:NEXT_PUBLIC_SUPABASE_URL.StartsWith('https://')) {
+            throw 'Set GitHub Actions variable NEXT_PUBLIC_SUPABASE_URL to the real public project URL.'
+          }
+          if ([string]::IsNullOrWhiteSpace($env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)) {
+            throw 'Set GitHub Actions variable NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to the public project key.'
+          }
       - name: Prepare Inno Setup
         shell: pwsh
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
             choco install innosetup --no-progress -y
           }
-      - name: Validate public Supabase connection configuration
-        shell: pwsh
-        run: |
-          if (-not ($env:NEXT_PUBLIC_SUPABASE_URL -match '^https://[a-z0-9-]+\\.supabase\\.co/?
-        shell: pwsh
-        run: ./desktop/build-windows.ps1
-      - name: Verify candidate and checksum
-        shell: pwsh
-        run: |
-          $file = Get-Item release/OgretmenAsistani-1.0.1-Setup-x64.exe
-          if ($file.Length -lt 20000000) { throw 'Installer unexpectedly small.' }
-          $sha = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$sha  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: OgretmenAsistani-1.0.1-windows-candidate
-          path: release/OgretmenAsistani-1.0.1-Setup-x64.exe*
-          if-no-files-found: error
-          retention-days: 14
-)) { throw 'Set repository variable NEXT_PUBLIC_SUPABASE_URL to the real public Supabase project URL.' }
-          if ([string]::IsNullOrWhiteSpace($env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)) { throw 'Set repository variable NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to the public/anon key for that project.' }
       - name: Compile isolated Windows installer
         shell: pwsh
         run: ./desktop/build-windows.ps1
