@@ -13,7 +13,6 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 APP = "OgretmenAsistani"
-PUBLIC = "027f52bad31e07e2da6edbb73f9846727d361b2c03fb33ef2b1e8f5f39cecf2d"
 
 
 def main() -> None:
@@ -33,12 +32,15 @@ def main() -> None:
         key = Ed25519PrivateKey.from_private_bytes(bytes.fromhex(content.decode("ascii").strip()))
     if not isinstance(key, Ed25519PrivateKey):
         raise SystemExit("Signing key must be Ed25519.")
-    pub = key.public_key().public_bytes(
-        encoding=serialization.Encoding.Raw,
-        format=serialization.PublicFormat.Raw,
-    )
-    if pub.hex() != PUBLIC:
-        raise SystemExit("The key does not match legacy v1.0.0 updater public key.")
+    old_manifest = Path("OgretmenAsistani-1.0.0-manifest.json")
+    old_signature = Path("OgretmenAsistani-1.0.0-manifest.json.sig")
+    if not old_manifest.is_file() or not old_signature.is_file():
+        raise SystemExit("Place the original 1.0.0 manifest and .sig files next to this script.")
+    try:
+        old_sig = bytes.fromhex(old_signature.read_text(encoding="ascii").strip())
+        key.public_key().verify(old_sig, old_manifest.read_bytes())
+    except Exception as exc:
+        raise SystemExit("Key does not verify the original v1.0.0 manifest signature.") from exc
 
     data = installer.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
