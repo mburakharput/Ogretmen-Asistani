@@ -6,15 +6,7 @@ const RELEASES_URL = "https://github.com/mburakharput/uygulama-guncellemeleri/re
 const API_URL = "https://api.github.com/repos/mburakharput/uygulama-guncellemeleri/releases?per_page=100";
 const CURRENT_VERSION = process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0";
 type Release = { tag_name?: string; html_url?: string; draft?: boolean; prerelease?: boolean; assets?: Array<{name:string;browser_download_url:string}> };
-function numbers(value: string): number[] | null {
-  return /^\d+\.\d+\.\d+$/.test(value) ? value.split(".").map(Number) : null;
-}
-export function isNewerVersion(candidate: string, current: string): boolean {
-  const next = numbers(candidate), previous = numbers(current);
-  if (!next || !previous) return false;
-  for(let i=0;i<3;i++){ if(next[i]!==previous[i]) return next[i]>previous[i]; }
-  return false;
-}
+import {isNewerVersion} from './update-version';
 export default function UpdateCheck() {
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
