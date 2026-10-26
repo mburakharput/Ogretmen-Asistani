@@ -1,0 +1,88 @@
+name: Teacher Assistant 1.0.0 to 1.0.1 upgrade verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download published legacy installer
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $url = 'https://github.com/mburakharput/uygulama-guncellemeleri/releases/download/OgretmenAsistani-v1.0.0/OgretmenAsistani-1.0.0-Setup-x64.exe'
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\legacy.exe"
+          $checksumUrl = $url + '.sha256'
+          Invoke-WebRequest -Uri $checksumUrl -OutFile "$env:RUNNER_TEMP\legacy.sha256"
+          $actual = (Get-FileHash "$env:RUNNER_TEMP\legacy.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expected = ((Get-Content "$env:RUNNER_TEMP\legacy.sha256" -Raw) -split '\s+')[0].ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Legacy installer SHA-256 mismatch' }
+      - name: Install 1.0.0 on disposable Windows runner
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:RUNNER_TEMP\legacy.exe" -ArgumentList '/S', '/allusers' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Legacy installer failed: $($p.ExitCode)" }
+          $oldExe = 'C:\Program Files\OgretmenAsistani\OgretmenAsistani.exe'
+          if (-not (Test-Path $oldExe)) { throw 'Legacy app executable missing' }
+          New-Item "$env:APPDATA\ogretmen-asistani-desktop" -ItemType Directory -Force | Out-Null
+          'migration-test-marker' | Set-Content "$env:APPDATA\ogretmen-asistani-desktop\upgrade-check.txt" -Encoding ascii
+          Write-Host '1.0.0 installed and test marker written.'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build Electron successor with public runtime configuration
+        shell: pwsh
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          if (-not $env:NEXT_PUBLIC_SUPABASE_URL.StartsWith('https://') -or $env:NEXT_PUBLIC_SUPABASE_URL.Contains('/rest/')) { throw 'Invalid URL' }
+          if (-not $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.StartsWith('sb_publishable_')) { throw 'Invalid public key' }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'Next build failed' }
+          New-Item '.next/standalone/.next/static' -ItemType Directory -Force | Out-Null
+          Copy-Item '.next/static/*' '.next/standalone/.next/static' -Recurse -Force
+          if (Test-Path public) { Copy-Item public '.next/standalone/public' -Recurse -Force }
+          @{
+            NEXT_PUBLIC_SUPABASE_URL = $env:NEXT_PUBLIC_SUPABASE_URL
+            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+          } | ConvertTo-Json -Compress | Set-Content -Encoding utf8 'desktop/electron/server-runtime.json'
+          npm install --no-save --package-lock=false electron@35 electron-builder@26
+          if ($LASTEXITCODE -ne 0) { throw 'Tool install failed' }
+          npx electron-builder --win nsis --x64 --config desktop/electron-builder.yml --publish never
+          if ($LASTEXITCODE -ne 0) { throw 'Electron build failed' }
+      - name: Install 1.0.1 over 1.0.0
+        shell: pwsh
+        run: |
+          $candidate = (Resolve-Path 'release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe').Path
+          $p = Start-Process $candidate -ArgumentList '/S', '/allusers' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Upgrade installer failed: $($p.ExitCode)" }
+          if (-not (Test-Path "$env:APPDATA\ogretmen-asistani-desktop\upgrade-check.txt")) { throw 'Legacy user profile marker was lost' }
+          $apps = @(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match 'OgretmenAsistani|Öğretmen Asistanı' })
+          $apps | Select-Object DisplayName,DisplayVersion,InstallLocation,PSChildName | Format-Table | Out-Host
+          if ($apps.Count -ne 1) { throw "Expected exactly one installed Teacher Assistant app; found $($apps.Count)" }
+          if ($apps[0].DisplayVersion -ne '1.0.1') { throw 'Installed app version is not 1.0.1' }
+          Write-Host 'Upgrade registry and profile checks passed.'
+      - name: Capture sanitized verification result
+        if: always()
+        shell: pwsh
+        run: |
+          [ordered]@{
+            workflow = 'legacy-upgrade-verification'
+            run_id = $env:GITHUB_RUN_ID
+            source_sha = $env:GITHUB_SHA
+            finished_utc = [DateTime]::UtcNow.ToString('o')
+            result = if ('${{ job.status }}' -eq 'success') {'passed'} else {'failed'}
+          } | ConvertTo-Json | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\upgrade-result.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-upgrade-verification-result
+          path: ${{ runner.temp }}/upgrade-result.json
+          if-no-files-found: error
