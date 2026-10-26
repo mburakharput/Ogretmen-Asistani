@@ -1,0 +1,83 @@
+name: Teacher Assistant Electron migration candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'desktop/electron/**'
+      - 'desktop/electron-builder.yml'
+      - '.github/workflows/windows-electron-candidate.yml'
+permissions:
+  contents: read
+concurrency:
+  group: teacher-electron-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Validate public runtime config
+        shell: pwsh
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if (-not $env:NEXT_PUBLIC_SUPABASE_URL.StartsWith('https://') -or $env:NEXT_PUBLIC_SUPABASE_URL.Contains('/rest/')) { throw 'Bad Supabase URL' }
+          if (-not $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.StartsWith('sb_publishable_')) { throw 'Only a publishable key is supported' }
+      - name: Build Next standalone
+        shell: pwsh
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'Next build failed' }
+          if (-not (Test-Path '.next/standalone/server.js')) { throw 'Standalone missing' }
+          New-Item '.next/standalone/.next/static' -ItemType Directory -Force | Out-Null
+          Copy-Item '.next/static/*' '.next/standalone/.next/static' -Recurse -Force
+          if (Test-Path 'public') { Copy-Item 'public' '.next/standalone/public' -Recurse -Force }
+          @{
+            NEXT_PUBLIC_SUPABASE_URL = $env:NEXT_PUBLIC_SUPABASE_URL
+            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+          } | ConvertTo-Json -Compress | Set-Content -Encoding utf8 'desktop/electron/server-runtime.json'
+          if (Get-ChildItem '.next/standalone' -Recurse -File | Where-Object { $_.Name -match '^(release\\.key|.*private.*\\.pem|\\.env.*)$' }) { throw 'Sensitive bundle file detected' }
+      - name: Build isolated Electron NSIS candidate
+        shell: pwsh
+        run: |
+          npm install --no-save --package-lock=false electron@35 electron-builder@26
+          if ($LASTEXITCODE -ne 0) { throw 'Electron tooling install failed' }
+          npx electron-builder --win nsis --x64 --config desktop/electron-builder.yml --publish never
+          if ($LASTEXITCODE -ne 0) { throw 'Electron packaging failed' }
+      - name: Verify candidate and write provenance
+        shell: pwsh
+        run: |
+          $file = Get-Item 'release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe'
+          $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
+          [ordered]@{
+            app = 'OgretmenAsistani'
+            version = '1.0.1'
+            installer = $file.Name
+            sha256 = $hash
+            source_commit = $env:GITHUB_SHA
+            github_run_id = $env:GITHUB_RUN_ID
+            legacy_nsis_upgrade_verified = $false
+            release_authorized = $false
+          } | ConvertTo-Json | Set-Content -Encoding utf8 'release-electron/build-provenance.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OgretmenAsistani-1.0.1-electron-migration-UNVERIFIED
+          path: |
+            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe
+            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe.sha256
+            release-electron/build-provenance.json
+          if-no-files-found: error
+          retention-days: 14
