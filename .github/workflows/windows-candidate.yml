@@ -27,7 +27,14 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          if ($env:NEXT_PUBLIC_SUPABASE_URL -notmatch '^https://[a-z0-9-]+\.supabase\.co/?
+          $u = $env:NEXT_PUBLIC_SUPABASE_URL
+          $k = $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+          if (-not $u -or -not $u.StartsWith('https://') -or $u.Contains('/rest/')) {
+            throw 'Invalid project URL. Use only https://project.supabase.co'
+          }
+          if (-not $k -or -not $k.StartsWith('sb_publishable_')) {
+            throw 'Invalid public key. Only sb_publishable_ is allowed.'
+          }
       - name: Prepare Inno Setup
         shell: pwsh
         run: |
