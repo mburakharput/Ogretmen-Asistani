@@ -1,0 +1,22 @@
+appId: tr.ogretmenasistani.desktop
+productName: OgretmenAsistani
+directories:
+  app: desktop/electron
+  output: release-electron
+files:
+  - main.cjs
+  - package.json
+extraResources:
+  - from: .next/standalone
+    to: server
+  - from: desktop/electron/server-runtime.json
+    to: server-runtime.json
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: true
+  perMachine: true
+  allowElevation: true
+artifactName: OgretmenAsistani-1.0.1-Setup-x64.exe
