@@ -43,6 +43,28 @@ jobs:
       - name: Compile isolated Windows installer
         shell: pwsh
         run: ./desktop/build-windows.ps1
+      - name: Smoke test packaged local web server
+        shell: pwsh
+        run: |
+          $app = (Resolve-Path 'dist/OgretmenAsistani/app').Path
+          $node = (Resolve-Path 'dist/OgretmenAsistani/node.exe').Path
+          $env:HOSTNAME = '127.0.0.1'
+          $env:PORT = '38119'
+          $env:NODE_ENV = 'production'
+          $proc = Start-Process -FilePath $node -ArgumentList 'server.js' -WorkingDirectory $app -PassThru -WindowStyle Hidden
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 60; $i++) {
+              if ($proc.HasExited) { throw 'Packaged Node server exited unexpectedly.' }
+              try {
+                $response = Invoke-WebRequest 'http://127.0.0.1:38119/' -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 2 -SkipHttpErrorCheck
+                if ($response.StatusCode -ge 200 -and $response.StatusCode -lt 500) { $ready = $true; break }
+              } catch { Start-Sleep -Milliseconds 500 }
+            }
+            if (-not $ready) { throw 'Packaged app did not respond on localhost.' }
+          } finally {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+          }
       - name: Verify candidate and checksum
         shell: pwsh
         run: |
