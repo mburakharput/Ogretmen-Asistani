@@ -32,7 +32,8 @@ export default function UpdateCheck() {
       if(!latest||!version){setMessage("Yayımlanmış Öğretmen Asistanı sürümü bulunamadı.");return;}
       if(!isNewerVersion(version,CURRENT_VERSION)){setMessage("Yeni güncelleme bulunamadı.");return;}
       const installer=latest.assets?.find(a=>a.name===`OgretmenAsistani-${version}-Setup-x64.exe`);
-      setDownload(installer?.browser_download_url||latest.html_url||RELEASES_URL);
+      if(!installer){setMessage(`Yeni sürüm ${version} duyurulmuş ancak Windows kurulum dosyası henüz yüklenmemiş.`);return;}
+      setDownload(installer.browser_download_url);
       setMessage(`Yeni sürüm bulundu: ${version}. Kurulumdan önce açık çalışmalarını kaydet.`);
     }catch(error){setMessage(error instanceof Error?error.message:"Güncelleme kontrolü yapılamadı.");}
     finally{setBusy(false);}
