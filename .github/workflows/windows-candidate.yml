@@ -95,9 +95,28 @@ jobs:
           if ($file.Length -lt 20000000) { throw 'Installer unexpectedly small.' }
           $sha = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           "$sha  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
+      - name: Write build provenance
+        shell: pwsh
+        run: |
+          $installer = Get-Item 'release/OgretmenAsistani-1.0.1-Setup-x64.exe'
+          $digest = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $provenance = [ordered]@{
+            app = 'OgretmenAsistani'
+            version = '1.0.1'
+            installer = $installer.Name
+            sha256 = $digest
+            source_repository = $env:GITHUB_REPOSITORY
+            source_commit = $env:GITHUB_SHA
+            github_run_id = $env:GITHUB_RUN_ID
+            generated_utc = [DateTime]::UtcNow.ToString('o')
+            upgrade_from_1_0_0_verified = $false
+          }
+          $provenance | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 'release/build-provenance.json'
       - uses: actions/upload-artifact@v4
         with:
           name: OgretmenAsistani-1.0.1-windows-candidate
-          path: release/OgretmenAsistani-1.0.1-Setup-x64.exe*
+          path: |
+            release/OgretmenAsistani-1.0.1-Setup-x64.exe*
+            release/build-provenance.json
           if-no-files-found: error
           retention-days: 14
