@@ -52,6 +52,13 @@ jobs:
       - name: Build isolated Electron NSIS candidate
         shell: pwsh
         run: |
+          # Next standalone output can omit the Next runtime module when bundled by electron-builder.
+          # Install production dependencies inside the packaged server tree.
+          Copy-Item 'package.json' '.next/standalone/package.json' -Force
+          Copy-Item 'package-lock.json' '.next/standalone/package-lock.json' -Force
+          npm ci --omit=dev --prefix '.next/standalone'
+          if ($LASTEXITCODE -ne 0) { throw 'Standalone production dependency install failed' }
+          if (-not (Test-Path '.next/standalone/node_modules/next/package.json')) { throw 'Next runtime missing from standalone server' }
           Copy-Item (Get-Command node.exe).Source 'desktop/electron/node.exe' -Force
           npm install --no-save --package-lock=false electron@35 electron-builder@26
           if ($LASTEXITCODE -ne 0) { throw 'Electron tooling install failed' }
