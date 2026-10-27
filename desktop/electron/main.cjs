@@ -21,7 +21,9 @@ async function start(){
     env[key]=runtime[key];
   }
   const folder=path.join(resources,'server');
-  server=spawn(process.execPath,[path.join(folder,'server.js')],{env,cwd:folder,windowsHide:true,stdio:'ignore'});
+  const nodeBinary=path.join(resources,'node.exe');
+  if(!fs.existsSync(nodeBinary))throw Error('Paket içinde Node.js çalışma zamanı bulunamadı.');
+  server=spawn(nodeBinary,[path.join(folder,'server.js')],{env,cwd:folder,windowsHide:true,stdio:'ignore'});
   let stopped=false;
   server.once('exit',()=>{stopped=true;});
   let ready=false;
