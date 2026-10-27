@@ -23,12 +23,26 @@ async function start(){
   const folder=path.join(resources,'server');
   const nodeBinary=path.join(resources,'node.exe');
   if(!fs.existsSync(nodeBinary))throw Error('Paket içinde Node.js çalışma zamanı bulunamadı.');
-  server=spawn(nodeBinary,[path.join(folder,'server.js')],{env,cwd:folder,windowsHide:true,stdio:'ignore'});
+  server=spawn(nodeBinary,[path.join(folder,'server.js')],{env,cwd:folder,windowsHide:true,stdio:['ignore','pipe','pipe']});
   let stopped=false;
-  server.once('exit',()=>{stopped=true;});
+  let exitCode=null;
+  let processError=null;
+  let stderr='';
+  server.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString('utf8')).slice(-6000);});
+  server.on('error',err=>{processError=err.code||err.name;stopped=true;});
+  server.once('exit',code=>{exitCode=code;stopped=true;});
+  const diagnostic=()=>{
+    // Avoid exposing credentials or application data in CI logs.
+    const missingModule=stderr.match(/Cannot find module ['"]([^'"]+)['"]/);
+    if(missingModule)return 'Missing module: '+path.basename(missingModule[1]);
+    if(/MODULE_NOT_FOUND/.test(stderr))return 'MODULE_NOT_FOUND';
+    if(/EADDRINUSE/.test(stderr))return 'EADDRINUSE';
+    if(/SyntaxError/.test(stderr))return 'Node.js SyntaxError';
+    return 'Node process exit='+String(exitCode)+' error='+String(processError)+' stderrBytes='+String(stderr.length);
+  };
   let ready=false;
   for(let i=0;i<120;i++){
-    if(stopped)throw Error('Yerel uygulama sunucusu başlatılamadı.');
+    if(stopped)throw Error('Yerel uygulama sunucusu başlatılamadı. '+diagnostic());
     try { const r=await fetch(origin+'/giris',{signal:AbortSignal.timeout(1500)});if(r.ok){ready=true;break;} } catch{}
     await sleep(500);
   }
