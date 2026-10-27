@@ -83,6 +83,24 @@ jobs:
           if ($apps.Count -ne 1) { throw "Expected exactly one installed Teacher Assistant app; found $($apps.Count)" }
           if ($apps[0].DisplayVersion -ne '1.0.1') { throw 'Installed app version is not 1.0.1' }
           Write-Host 'Upgrade registry and profile checks passed.'
+      - name: Verify installed Next runtime files
+        shell: pwsh
+        run: |
+          $resources = 'C:\Program Files\OgretmenAsistani\resources'
+          $server = Join-Path $resources 'server'
+          $entry = Join-Path $server 'server.js'
+          $next = Join-Path $server 'node_modules\next\package.json'
+          Write-Host "Server entry present: $(Test-Path $entry)"
+          Write-Host "Next package present: $(Test-Path $next)"
+          if (Test-Path $server) {
+            Get-ChildItem -LiteralPath $server -Force | Select-Object Name,Mode | Format-Table | Out-Host
+            if (Test-Path (Join-Path $server 'node_modules')) {
+              Write-Host "Node modules entries: $(@(Get-ChildItem (Join-Path $server 'node_modules') -Force).Count)"
+            }
+          }
+          if (-not (Test-Path $entry) -or -not (Test-Path $next)) {
+            throw 'Installed Electron resources omit the standalone Next runtime.'
+          }
       - name: Smoke test installed Electron window and local Next.js server
         shell: pwsh
         run: |
