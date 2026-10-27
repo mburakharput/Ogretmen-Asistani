@@ -61,9 +61,19 @@ async function start(){
   window.once('ready-to-show',()=>window.show());
   await window.loadURL(origin);
   if(process.argv.includes('--smoke-test')){
-    const body=await window.webContents.executeJavaScript('document.body.innerText');
-    if(!/Öğretmen Asistanı|giriş|Giriş/.test(body))throw Error('Açılış ekranı doğrulanamadı.');
-    fs.writeFileSync(path.join(app.getPath('temp'),'ogretmen-asistani-startup-check.json'),JSON.stringify({version:app.getVersion(),startup:true,server:true,login:true}));
+    await window.loadURL(origin+'/giris');
+    const login=await window.webContents.executeJavaScript(`({
+      email:!!document.querySelector('input[type="email"]'),
+      password:!!document.querySelector('input[type="password"]'),
+      submit:!!document.querySelector('button[type="submit"]'),
+      examLink:!!document.querySelector('a[href="/sinavlar"]')
+    })`);
+    if(!login.email||!login.password||!login.submit||!login.examLink)throw Error('Giriş formu veya Sınav Merkezi menüsü yüklenemedi.');
+    const exam=await fetch(origin+'/sinavlar',{redirect:'manual',signal:AbortSignal.timeout(10000)});
+    if(exam.status!==200 && ![301,302,303,307,308].includes(exam.status))throw Error('Sınav Merkezi yönlendirmesi beklenmedik HTTP durumunda: '+exam.status);
+    const privateApi=await fetch(origin+'/api/sinav-hesap-kayit',{redirect:'manual',signal:AbortSignal.timeout(10000)});
+    if(privateApi.status!==401)throw Error('Oturumsuz hesap kayıtları erişimi 401 döndürmedi: '+privateApi.status);
+    fs.writeFileSync(path.join(app.getPath('temp'),'ogretmen-asistani-startup-check.json'),JSON.stringify({version:app.getVersion(),startup:true,server:true,login:true,examRoute:true,unauthenticatedApiDenied:true,authenticatedSessionTested:false}));
     app.quit();
   }
 }
