@@ -117,7 +117,7 @@ jobs:
             }
             if (-not (Test-Path $check)) { throw 'Installed Electron app did not write startup report.' }
             $result = Get-Content $check -Raw | ConvertFrom-Json
-            if ($result.startup -ne $true -or $result.server -ne $true -or $result.login -ne $true) {
+            if ($result.startup -ne $true -or $result.server -ne $true -or $result.login -ne $true -or $result.examRoute -ne $true -or $result.unauthenticatedApiDenied -ne $true) {
               throw "Electron startup smoke test failed: $($result.error)"
             }
             Write-Host 'Installed Electron window, local server, and login page passed smoke test.'
