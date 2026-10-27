@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [master]
-    paths: ['.github/workflows/windows-upgrade-verification.yml']
+    paths:
+      - '.github/workflows/windows-upgrade-verification.yml'
+      - 'desktop/electron/**'
+      - 'desktop/electron-builder.yml'
 permissions:
   contents: read
 jobs:
