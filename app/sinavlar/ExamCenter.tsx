@@ -63,6 +63,7 @@ import ExamScorePhotoImport from "./ExamScorePhotoImport";
 import ExamGradeEntry from "./ExamGradeEntry";
 import SaveExamPreview from "./SaveExamPreview";
 import ExamPrintFlow from "./ExamPrintFlow";
+import {LISTENING_TRANSFER_KEY,listeningTransferQuestions} from "../dinleme-sinavi/listening-transfer";
 
 const KEY = "ogretmen-asistani:sinav-merkezi:v1";
 
@@ -371,6 +372,22 @@ function deleteAllQuestions() {
     }));
   }
 
+  function acceptListeningTransfer() {
+    if (!loaded || locked) return;
+    const raw = sessionStorage.getItem(LISTENING_TRANSFER_KEY);
+    if (!raw) return setMessage("Aktarılacak dinleme sınavı taslağı bulunamadı.");
+    try {
+      const incoming = listeningTransferQuestions(raw);
+      if (!window.confirm(`${incoming.length} dinleme sorusu mevcut soru havuzuna ONAYSIZ taslak olarak eklensin mi? Sınav kâğıdı için mevcut sınav hazırlama akışını kullanacaksınız.`)) return;
+      if (persist({...store,questions:[...store.questions,...incoming]})) {
+        sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
+        setMessage(`${incoming.length} dinleme sorusu soru havuzuna aktarıldı. Soruları inceleyip onayladıktan sonra mevcut Sınav hazırla bölümünü kullanın.`);
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Dinleme soruları aktarılamadı.");
+    }
+  }
+
   function saveQuestion() {
     const item = {
       ...question,
@@ -587,6 +604,7 @@ function deleteAllQuestions() {
           {tab !== "home" ? <button type="button" className="ui-button ui-button-secondary" onClick={()=>navigateTab("home")}>← Geri</button> : <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab))event.preventDefault();}}>← Geri</ReturnLink>}
           {nextTab && <button type="button" className="ui-button ui-button-primary max-w-full whitespace-normal" onClick={()=>navigateTab(nextTab)}>İleri → {tabs.find(([id])=>id===nextTab)?.[1]}</button>}
         </div>
+        {tab === "pool" && <div className="ui-panel print:hidden"><button type="button" className="ui-button ui-button-primary" disabled={!loaded || locked} onClick={acceptListeningTransfer}>🎧 Dinleme sınavı sorularını aktar</button><p className="mt-2 text-sm text-slate-600">Dinleme sınavından hazırladığınız soruları mevcut havuza onaysız taslak olarak ekler. Ardından bu merkezin kendi sınav kâğıdı kullanılır.</p></div>}
         {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><a className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</a></div>}
         {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
  groups={[
