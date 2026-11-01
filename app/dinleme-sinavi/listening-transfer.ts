@@ -16,7 +16,6 @@ export function listeningTransferQuestions(raw: string): Question[] {
       parsed.questions.some(q => !q.question.trim() || !q.answer.trim())) {
     throw new Error("Dinleme metni, sorular veya cevaplar eksik.");
   }
-  const passageId = crypto.randomUUID();
   const crosswordQuestions = parsed.questions.filter(q => q.type === "Sözcük anlamı" && q.format === "crossword");
   const crosswordEntries = crosswordQuestions.map(q => ({clue:q.clue?.trim() || "",answer:q.answer.trim(),revealed:[]}));
   if (crosswordQuestions.length > 1 && (puzzleError(crosswordEntries) || !crossword(crosswordEntries))) {
@@ -35,8 +34,7 @@ export function listeningTransferQuestions(raw: string): Question[] {
       points: Math.floor(100 / parsed.questions.length) + (index < 100 % parsed.questions.length ? 1 : 0),
       source: `Dinleme sınavı: ${parsed.title}`,
       approved: false,
-      // The listening passage is intentionally not added as a printed reading passage.
-      readingTextId: passageId
+      // Listening text belongs to the archived exam, not to a nonexistent reading-bank record.
     };
     if (q.type === "Sözcük anlamı" && q.format && q.format !== "meaning") {
       if (!q.clue?.trim()) throw new Error("Anlamı verilen sözcük ve bulmaca için ipucu doldurun.");
