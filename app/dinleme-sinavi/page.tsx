@@ -165,15 +165,26 @@ export default function ListeningExamPage() {
       <p className="mb-4 text-sm text-slate-600">Burada yalnızca soruları düzenleyin. Sınav kâğıdı mevcut Sınav Merkezi üzerinden hazırlanır.</p>
       {items.map((item,i)=><div key={item.id} className="mb-5 rounded-lg border p-3">
         <div className="mb-2 flex justify-between gap-2"><strong>{i+1}. {item.type}</strong><button type="button" className="text-sm text-red-700" onClick={()=>setItems(current=>current.filter(q=>q.id!==item.id))}>Soruyu kaldır</button></div>
-        {item.type === "Sözcük anlamı" && <div className="mb-2 grid gap-2 sm:grid-cols-2"><label className="text-sm">Sözcük sorusu biçimi<select className="mt-1 w-full rounded border p-2" value={item.format || "meaning"} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,format:e.target.value as "meaning"|"definition"|"crossword"}:q))}><option value="meaning">Sözcüğün anlamını yaz</option><option value="definition">Anlamı ver, sözcüğü bul</option><option value="crossword">Bulmaca (kesişen sözcükler)</option></select></label>{item.format && item.format !== "meaning" && <label className="text-sm">Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={item.clue||""} onChange={e=>update(item.id,"clue",e.target.value)} placeholder="Sözcüğün anlamını yazın"/></label>}</div>}
+        {item.type === "Sözcük anlamı" && <div className="mb-3 space-y-3">
+          <label className="block text-sm">Sözcük sorusu biçimi<select className="mt-1 w-full rounded border p-2" value={item.format==="crossword"?"crossword":"definition"} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,format:e.target.value as "definition"|"crossword"}:q))}><option value="definition">Anlamları ver, sözcükleri yazdır</option><option value="crossword">Kesişen kare bulmaca</option></select></label>
+          <p className="text-sm text-slate-600">Bu bölüm tek sorudur. 4 veya 5 sözcüğün anlamını verin; öğrenciler sözcükleri yazsın veya bulmacaya yerleştirsin.</p>
+          {(item.words||[]).map((entry,j)=><div key={j} className="grid gap-2 rounded border p-2 sm:grid-cols-2">
+            <label className="text-sm">{j+1}. Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={entry.meaning} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,meaning:e.target.value}:w)}:q))}/></label>
+            <label className="text-sm">{j+1}. Doğru sözcük<input className="mt-1 w-full rounded border p-2" value={entry.word} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,word:e.target.value}:w)}:q))}/></label>
+          </div>)}
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={btn} disabled={(item.words?.length||0)>=5} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:[...(q.words||[]),{meaning:"",word:""}]}:q))}>+ Beşinci sözcük</button>
+            <button type="button" className={btn} disabled={(item.words?.length||0)<=4} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).slice(0,4)}:q))}>5'ten 4'e indir</button>
+          </div>
+        </div>}
         <label className="block text-sm">Soru<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>
         <p className="my-2 rounded bg-slate-50 p-2 text-xs"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p>
-        <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>
+        {item.type !== "Sözcük anlamı" && <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>}
       </div>)}
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btn} onClick={()=>setItems(current=>[...current,{id:makeId(),type:"Kısa cevaplı",question:"",answer:"",evidence:""}])}>+ Soru ekle</button>
         <button type="button" className={btn} disabled={!questionsReadyForPrint(items)} onClick={transferToExamCenter}>Mevcut Sınav Merkezi'ne aktar →</button>
         <button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,gender,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
       </div>
-      <p className="mt-3 text-xs text-slate-600">Bulmaca biçimini seçtiğiniz birden çok sözcük uygun harflerde kesişiyorsa tek bulmaca olarak düzenlenir. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
+      <p className="mt-3 text-xs text-slate-600">Dört veya beş sözcük, tek bir anlam sorusu veya kesişen bulmaca olarak aktarılır. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
     </section>
