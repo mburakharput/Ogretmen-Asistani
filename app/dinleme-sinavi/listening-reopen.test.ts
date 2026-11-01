@@ -18,6 +18,7 @@ test("archived listening exam reopens as independent editable draft",()=>{
  assert.equal(draft.speed,1.1);
  assert.equal(draft.gender,"male");
  assert.equal(draft.questions[0].question,exam.questions[0].text);
+ assert.deepEqual(draft.questions[1].words?.map(w=>w.word),["orman","masa","kitap","öğrenci"]);
  assert.deepEqual(parseListeningDraft(JSON.stringify(draft)),draft);
  draft.questions[0].question="Yeni soru?";
  assert.notEqual(draft.questions[0].question,exam.questions[0].text);
@@ -32,12 +33,12 @@ test("ordinary exam without narration cannot reopen",()=>{
 test("merged crossword reopens with all separate clues and exact answers",()=>{
  const exam=createListeningExam(raw,meta);
  exam.questions[1].layout={
-  kind:"puzzle-crossword",prompt:"Bulmacayı çözünüz.",entries:["Ağaçlarla kaplı alan","Bir mobilya"],imageLayout:"auto",
-  puzzle:[{clue:"Ağaçlarla kaplı alan",answer:"orman",revealed:[]},{clue:"Bir mobilya",answer:"masa",revealed:[]}]
+  kind:"puzzle-crossword",prompt:"Bulmacayı çözünüz.",entries:["Ağaçlarla kaplı alan","Bir mobilya","Bir eser","Okulda öğrenen kişi"],imageLayout:"auto",
+  puzzle:[{clue:"Ağaçlarla kaplı alan",answer:"orman",revealed:[]},{clue:"Bir mobilya",answer:"masa",revealed:[]},{clue:"Bir eser",answer:"kitap",revealed:[]},{clue:"Okulda öğrenen kişi",answer:"öğrenci",revealed:[]}]
  };
  const draft=listeningDraftFromExam(exam);
  assert.equal(draft.questions.length,2);
- assert.deepEqual(draft.questions[1].words?.map(w=>w.word),["orman","masa"]);
- assert.deepEqual(draft.questions[1].words?.map(w=>w.meaning),["Ağaçlarla kaplı alan","Bir mobilya"]);
+ assert.deepEqual(draft.questions[1].words?.map(w=>w.word),["orman","masa","kitap","öğrenci"]);
+ assert.deepEqual(draft.questions[1].words?.map(w=>w.meaning),["Ağaçlarla kaplı alan","Bir mobilya","Bir eser","Okulda öğrenen kişi"]);
  assert.equal(draft.questions[1].format,"crossword");
 });
