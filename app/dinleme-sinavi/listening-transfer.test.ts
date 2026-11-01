@@ -33,3 +33,14 @@ test("less than four words and split vocabulary questions are rejected",()=>{
  assert.throws(()=>listeningTransferQuestions(JSON.stringify({...base,questions:[base.questions[0],onlyThree]})),/4 veya 5|Taslak/);
  assert.throws(()=>listeningTransferQuestions(JSON.stringify({...base,questions:[base.questions[0],base.questions[1],base.questions[1]]})),/4 veya 5|Taslak|yinelenen/);
 });
+
+test("five meanings remain a single printed vocabulary question",()=>{
+ const five=[...words,{meaning:"Yazı yazmaya yarayan araç.",word:"kalem"}];
+ const questions=[base.questions[0],{...base.questions[1],words:five}];
+ const result=listeningTransferQuestions(JSON.stringify({...base,questions}));
+ assert.equal(result.length,2);
+ assert.equal(result[1].layout?.kind,"definition-words");
+ assert.equal(result[1].layout?.entries.length,5);
+ assert.equal(result[1].answer.split("\n").length,5);
+ assert.equal(result.reduce((sum,q)=>sum+q.points,0),100);
+});
