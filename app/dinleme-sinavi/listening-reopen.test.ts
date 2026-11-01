@@ -1,0 +1,29 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {createListeningExam} from "./listening-archive";
+import {listeningDraftFromExam} from "./listening-reopen";
+import {parseListeningDraft} from "./listening-draft";
+
+const passage="Çocuklar Adana'da ağaç dikti.";
+const raw=JSON.stringify({title:"5. Sınıf Dinleme Sınavı",grade:5,text:passage,gender:"male",speed:1.1,voiceURI:"",questions:[
+ {id:"1",type:"Kısa cevaplı",question:"Çocuklar nerede ağaç dikti?",answer:"Adana'da.",evidence:passage}
+]});
+const meta={classId:"5-A",classGrade:5,classBranch:"Türkçe",year:"2026-2027",date:"2026-11-01",term:"1",number:"1"};
+
+test("archived listening exam reopens as independent editable draft",()=>{
+ const exam=createListeningExam(raw,meta);
+ const draft=listeningDraftFromExam(exam);
+ assert.equal(draft.text,passage);
+ assert.equal(draft.speed,1.1);
+ assert.equal(draft.gender,"male");
+ assert.equal(draft.questions[0].question,exam.questions[0].text);
+ assert.deepEqual(parseListeningDraft(JSON.stringify(draft)),draft);
+ draft.questions[0].question="Yeni soru?";
+ assert.notEqual(draft.questions[0].question,exam.questions[0].text);
+});
+
+test("ordinary exam without narration cannot reopen",()=>{
+ const exam=createListeningExam(raw,meta);
+ delete exam.listening;
+ assert.throws(()=>listeningDraftFromExam(exam),/dinleme metni/);
+});
