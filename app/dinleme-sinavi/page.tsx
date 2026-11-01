@@ -52,8 +52,19 @@ export default function ListeningExamPage() {
   async function loadFile(file?: File) {
     if (!file) return;
     if (file.size > 1024 * 1024) return setNotice("Metin dosyası 1 MB'dan küçük olmalı.");
-    if (!/\.txt$/i.test(file.name)) return setNotice("Bu ilk sürümde yalnızca TXT yüklenebilir. Word/PDF metnini kutuya yapıştırabilirsiniz.");
-    setText(await file.text());setItems([]);setNotice("Metin yüklendi.");
+    try {
+      let extracted: string;
+      if (/\\.txt$/i.test(file.name)) extracted = await file.text();
+      else if (/\\.docx$/i.test(file.name)) {
+        const mammoth = await import("mammoth/mammoth.browser");
+        const result = await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+        extracted = result.value;
+      } else return setNotice("TXT veya DOCX seçin. PDF içeriğini metin alanına yapıştırabilirsiniz.");
+      if (!extracted.trim()) return setNotice("Seçilen dosyada okunabilir metin bulunamadı.");
+      setText(extracted);setItems([]);setNotice("Metin yüklendi.");
+    } catch {
+      setNotice("Belge okunamadı. Dosyanın geçerli DOCX veya TXT olduğundan emin olun.");
+    }
   }
   async function restoreDraft(file?: File) {
     if (!file) return;
@@ -96,7 +107,7 @@ export default function ListeningExamPage() {
       </div>
       <label className="mt-3 block text-sm">Dinleme metni<textarea className="mt-1 w-full rounded border p-3" rows={10} value={text} onChange={e=>{setText(e.target.value);setItems([]);}} placeholder="Dinleme metnini buraya yazın veya yapıştırın."/></label>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm">TXT metni yükle<input type="file" accept=".txt,text/plain" className="mt-1 block" onChange={e=>void loadFile(e.target.files?.[0])}/></label>
+        <label className="block text-sm">Metin dosyası yükle (TXT / DOCX)<input type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="mt-1 block" onChange={e=>void loadFile(e.target.files?.[0])}/></label>
         <label className="block text-sm">Kaydedilmiş taslağı aç (JSON)<input type="file" accept=".json,application/json" className="mt-1 block" onChange={e=>void restoreDraft(e.target.files?.[0])}/></label>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
