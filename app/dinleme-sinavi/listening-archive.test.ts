@@ -34,3 +34,9 @@ test("selected narration settings are preserved",()=>{
  assert.equal(exam.listening?.gender,"male");
  assert.equal(exam.listening?.speed,1.15);
 });
+
+test("archive uses selected academic year instead of a hard-coded program",()=>{
+ const exam=createListeningExam(data,{...meta,year:"2027-2028"});
+ assert.equal(exam.scenario.program,"2027–2028");
+ assert.ok(exam.questions.every(q=>q.program==="2027–2028"));
+});
