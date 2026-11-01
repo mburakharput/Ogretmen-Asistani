@@ -50,6 +50,7 @@ type Props = {
   controls?: boolean;
   onReady?: (ready: boolean) => void;
   smartLayout?: boolean;
+  singleSide?: boolean;
   onSmartLayoutFailure?: (message: string) => void;
 };
 
@@ -532,9 +533,11 @@ blocks.forEach((block, index) => {
     }));
 
   useEffect(() => {
-    onReady?.(!invalid && (!smartLayout || measuredSmartLayout === true));
+    onReady?.(!invalid && (!props.singleSide || pages.length === 1) && (!smartLayout || measuredSmartLayout === true));
   }, [
     invalid,
+    pages.length,
+    props.singleSide,
     onReady,
     groups,
     smartLayout,
@@ -550,7 +553,7 @@ blocks.forEach((block, index) => {
   ]);
 
   // Çift taraflı toplu baskıda sonraki öğrencinin ön yüzü öncekinin arkasına geçmez.
-  const pageList = personal && !printAnswers && pages.length === 1 ? [...pages, []] : pages;
+  const pageList = personal && !printAnswers && !props.singleSide && pages.length === 1 ? [...pages, []] : pages;
 
   function renderQuestion(item: Item, readingPosition?:PassagePosition, placement?: QuestionPlacement) {
     const area = areaFor(item);
