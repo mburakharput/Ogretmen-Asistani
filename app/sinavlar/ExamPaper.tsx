@@ -553,7 +553,7 @@ blocks.forEach((block, index) => {
   ]);
 
   // Çift taraflı toplu baskıda sonraki öğrencinin ön yüzü öncekinin arkasına geçmez.
-  const pageList = personal && !printAnswers && pages.length === 1 ? [...pages, []] : pages;
+  const pageList = personal && !printAnswers && !props.singleSide && pages.length === 1 ? [...pages, []] : pages;
 
   function renderQuestion(item: Item, readingPosition?:PassagePosition, placement?: QuestionPlacement) {
     const area = areaFor(item);
