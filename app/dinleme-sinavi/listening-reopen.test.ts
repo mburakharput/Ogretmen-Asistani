@@ -31,13 +31,13 @@ test("ordinary exam without narration cannot reopen",()=>{
 
 test("merged crossword reopens with all separate clues and exact answers",()=>{
  const exam=createListeningExam(raw,meta);
- exam.questions[0].layout={
+ exam.questions[1].layout={
   kind:"puzzle-crossword",prompt:"Bulmacayı çözünüz.",entries:["Ağaçlarla kaplı alan","Bir mobilya"],imageLayout:"auto",
   puzzle:[{clue:"Ağaçlarla kaplı alan",answer:"orman",revealed:[]},{clue:"Bir mobilya",answer:"masa",revealed:[]}]
  };
  const draft=listeningDraftFromExam(exam);
  assert.equal(draft.questions.length,2);
- assert.deepEqual(draft.questions.map(q=>q.answer),["orman","masa"]);
- assert.deepEqual(draft.questions.map(q=>q.clue),["Ağaçlarla kaplı alan","Bir mobilya"]);
- assert.ok(draft.questions.every(q=>q.format==="crossword"));
+ assert.deepEqual(draft.questions[1].words?.map(w=>w.word),["orman","masa"]);
+ assert.deepEqual(draft.questions[1].words?.map(w=>w.meaning),["Ağaçlarla kaplı alan","Bir mobilya"]);
+ assert.equal(draft.questions[1].format,"crossword");
 });
