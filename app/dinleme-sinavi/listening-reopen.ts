@@ -11,25 +11,17 @@ export function listeningDraftFromExam(exam:Exam):ListeningDraft {
  if(exam.questions.length>100)throw new Error("Çok fazla soru.");
  return {
   title:exam.title,grade:exam.scenario.grade,text,speed,gender,voiceURI:"",
-  questions:exam.questions.flatMap((q,i)=>{
-   if(q.layout?.kind==="puzzle-crossword" && q.layout.puzzle?.length){
-     return q.layout.puzzle.map((entry,j)=>({
-       id:`archive-${i+1}-${j+1}`,
-       type:"Sözcük anlamı" as const,
-       question:"Aşağıdaki ipucundan hareketle sözcüğü bulmacaya yerleştiriniz.",
-       answer:entry.answer,
-       evidence:"",
-       format:"crossword" as const,
-       clue:entry.clue
-     }));
+  questions:exam.questions.map((q,i)=>{
+   if(q.layout?.kind==="definition-words" || q.layout?.kind==="puzzle-crossword"){
+     const entries=q.layout.kind==="puzzle-crossword"?
+       (q.layout.puzzle||[]).map(item=>({meaning:item.clue,word:item.answer})):
+       q.layout.entries.map((meaning,index)=>({meaning,word:q.answer.split("\\n")[index]?.replace(/^\\d+\\.\\s*/,"")||""}));
+     return {id:`archive-${i+1}`,type:"Sözcük anlamı" as const,
+       question:q.text,answer:"",evidence:"",format:q.layout.kind==="puzzle-crossword"?"crossword" as const:"definition" as const,
+       words:entries};
    }
-   return [{
-     id:`archive-${i+1}`,
-     type:q.layout?.kind==="word-meanings"||q.layout?.kind==="definition-words"||q.layout?.kind.startsWith("puzzle-")?"Sözcük anlamı" as const:"Kısa cevaplı" as const,
-     question:q.text,answer:q.answer,evidence:"",
-     ...(q.layout?.kind==="definition-words"?{format:"definition" as const,clue:q.layout.entries[0]||""}:{}),
-     ...(q.layout?.kind.startsWith("puzzle-")?{format:"crossword" as const,clue:q.layout.puzzle?.[0]?.clue||""}:{})
-   }];
+   return {id:`archive-${i+1}`,type:"Kısa cevaplı" as const,question:q.text,answer:q.answer,evidence:""};
   })
+
  };
 }
