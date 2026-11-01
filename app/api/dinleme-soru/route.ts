@@ -43,7 +43,7 @@ export async function POST(request:Request) {
   if(!Array.isArray(parsed.questions))throw Error("invalid questions");
   const questions=parsed.questions.slice(0,4).filter(q=>
    (q.type==="Kısa cevaplı"||q.type==="Sözcük anlamı") &&
-   [q.question,q.answer,q.evidence].every(s=>typeof s==="string"&&s.trim().length>0&&s.length<1500) &&
+   [q.question,q.evidence].every(s=>typeof s==="string"&&s.trim().length>0&&s.length<1500) && (q.type==="Sözcük anlamı" || (typeof q.answer==="string"&&q.answer.trim().length>0)) &&
    text.includes(q.evidence)
   ).map((q,i)=>({id:`ai-${i+1}`,type:q.type,question:q.question,answer:q.answer,evidence:q.evidence,format:q.type==="Sözcük anlamı"?"definition":undefined,words:q.words}));
   const word=questions.find(q=>q.type==="Sözcük anlamı");
