@@ -80,6 +80,8 @@ export default function ExamPrintFlow({
   const [ab, setAb] = useState(false);
   const [variant, setVariant] = useState<GroupName>("A");
   const [answers, setAnswers] = useState(false);
+  const listening = exam.questions.length > 0 && exam.questions.every(q => q.source.startsWith("Dinleme sınavı:"));
+  const [singleSide, setSingleSide] = useState(listening);
   const [smartLayout, setSmartLayout] = useState(true);
   const [smartFallbackMessage, setSmartFallbackMessage] = useState("");
 
@@ -174,6 +176,7 @@ export default function ExamPrintFlow({
     layout,
     onLayoutChange: setLayout,
     smartLayout,
+    singleSide,
     onSmartLayoutFailure: fallbackSmartLayout,
   };
 
@@ -208,6 +211,10 @@ export default function ExamPrintFlow({
           Akıllı A4 yerleşimi
         </label>}
 
+        {listening && stage === "blank" && <div className="my-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={singleSide} onChange={e=>{setSingleSide(e.target.checked);setReadyA(false);setReadyB(false);}}/> Dinleme sınavını tek A4 yüzüne sığdır</label>
+          <p className="mt-1 text-slate-700">Varsayılan olarak açıktır. Beş sorunun cevap alanları akıllı yerleşimle düzenlenir. Kâğıt önizlemesindeki her soru için satır sayısını ayrıca değiştirebilirsin. Tek yüze sığmayan çıktı yazdırmaya hazır kabul edilmez.</p>
+        </div>}
         {smartFallbackMessage && <p role="alert" className="my-3 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{smartFallbackMessage}</p>}
 
         {stage === "blank" && (
