@@ -64,7 +64,7 @@ import ExamGradeEntry from "./ExamGradeEntry";
 import SaveExamPreview from "./SaveExamPreview";
 import ExamPrintFlow from "./ExamPrintFlow";
 import {LISTENING_TRANSFER_KEY,listeningTransferQuestions} from "../dinleme-sinavi/listening-transfer";
-import {createListeningExam} from "../dinleme-sinavi/listening-archive";
+import {createListeningExam,listeningArchiveConflict} from "../dinleme-sinavi/listening-archive";
 import {LISTENING_REOPEN_KEY,listeningDraftFromExam} from "../dinleme-sinavi/listening-reopen";
 
 const KEY = "ogretmen-asistani:sinav-merkezi:v1";
@@ -398,6 +398,7 @@ function deleteAllQuestions() {
     if(!current) return setMessage("Sınıf seçiniz.");
     try {
       const exam=createListeningExam(raw,{classId,classGrade:current.grade,classBranch:current.branch,year,date,term,number});
+      if(listeningArchiveConflict(store.exams,exam)) {setMessage("Bu sınıf, öğretim yılı, dönem, sınav numarası ve tarih için zaten bir sınav kayıtlı. Tekrar kayıt oluşturmamak için sınav bilgilerini kontrol edin.");return;}
       if(!window.confirm(`${exam.questions.length} dinleme sorusunu okuyup doğruladığınızı, cevap anahtarlarını onayladığınızı ve sınavın ${current.name} için arşive kaydedilmesini onaylıyor musunuz?`))return;
       if(persist({...store,exams:[...store.exams,exam]})){
         sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
