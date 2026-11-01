@@ -6,7 +6,8 @@ import {parseListeningDraft} from "./listening-draft";
 
 const passage="Çocuklar Adana'da ağaç dikti.";
 const raw=JSON.stringify({title:"5. Sınıf Dinleme Sınavı",grade:5,text:passage,gender:"male",speed:1.1,voiceURI:"",questions:[
- {id:"1",type:"Kısa cevaplı",question:"Çocuklar nerede ağaç dikti?",answer:"Adana'da.",evidence:passage}
+ {id:"1",type:"Kısa cevaplı",question:"Çocuklar nerede ağaç dikti?",answer:"Adana'da.",evidence:passage},
+ {id:"words",type:"Sözcük anlamı",question:"Anlamları verilen sözcükleri yazınız.",answer:"",evidence:"",format:"definition",words:[{meaning:"Ağaçlarla kaplı alan.",word:"orman"},{meaning:"Üzerinde yazı yazılan eşya.",word:"masa"},{meaning:"Sayfaları olan eser.",word:"kitap"},{meaning:"Eğitim gören kişi.",word:"öğrenci"}]}
 ]});
 const meta={classId:"5-A",classGrade:5,classBranch:"Türkçe",year:"2026-2027",date:"2026-11-01",term:"1",number:"1"};
 
