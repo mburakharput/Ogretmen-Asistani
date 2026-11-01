@@ -187,6 +187,6 @@ export default function ListeningExamPage() {
         <button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,gender,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
       </div>
       <p className="mt-3 text-xs text-slate-600">Dört veya beş sözcük, tek bir anlam sorusu veya kesişen bulmaca olarak aktarılır. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
-    </section>
+    </section>}
   </main>;
 }
