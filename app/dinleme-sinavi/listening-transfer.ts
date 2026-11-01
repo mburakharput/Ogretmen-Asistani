@@ -32,6 +32,25 @@ export function listeningTransferQuestions(raw: string): Question[] {
       // The listening passage is intentionally not added as a printed reading passage.
       readingTextId: passageId
     };
+    if (q.type === "Sözcük anlamı" && q.format && q.format !== "meaning") {
+      if (!q.clue?.trim()) throw new Error("Anlamı verilen sözcük ve bulmaca için ipucu doldurun.");
+      if (q.format === "definition") {
+        result.layout = {
+          kind: "definition-words",
+          prompt: "Verilen anlamdan hareketle sözcüğü yazınız.",
+          entries: [q.clue.trim()],
+          imageLayout: "auto"
+        };
+      } else {
+        result.layout = {
+          kind: "puzzle-rows",
+          prompt: "Aşağıdaki ipucundan hareketle sözcüğü bulmacaya yerleştiriniz.",
+          entries: [q.clue.trim()],
+          imageLayout: "auto",
+          puzzle: [{clue:q.clue.trim(),answer:q.answer.trim(),revealed:[]}]
+        };
+      }
+    }
     const errors = questionErrors(result);
     if (errors.length) throw new Error(errors.join(" "));
     return result;
