@@ -155,6 +155,8 @@ export default function ExamCenter({
 
 
   const [message, setMessage] = useState("");
+  const [pendingListeningImport,setPendingListeningImport] = useState(false);
+  useEffect(()=>{try{setPendingListeningImport(!!sessionStorage.getItem(LISTENING_TRANSFER_KEY));}catch{setPendingListeningImport(false);}},[pathname]);
   const pathname=usePathname(),router=useRouter();
   const section=pathname.split("/")[2]||"home";
   const tab=section==="scenarios"?"meb-senaryolari":section;
@@ -383,6 +385,7 @@ function deleteAllQuestions() {
       if (!window.confirm(`${incoming.length} dinleme sorusu mevcut soru havuzuna ONAYSIZ taslak olarak eklensin mi? Sınav kâğıdı için mevcut sınav hazırlama akışını kullanacaksınız.`)) return;
       if (persist({...store,questions:[...store.questions,...incoming]})) {
         sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
+        setPendingListeningImport(false);
         setMessage(`${incoming.length} dinleme sorusu soru havuzuna aktarıldı. Soruları inceleyip onayladıktan sonra mevcut Sınav hazırla bölümünü kullanın.`);
       }
     } catch (error) {
@@ -402,6 +405,7 @@ function deleteAllQuestions() {
       if(!window.confirm(`${exam.questions.length} dinleme sorusunu okuyup doğruladığınızı, cevap anahtarlarını onayladığınızı ve sınavın ${current.name} için arşive kaydedilmesini onaylıyor musunuz?`))return;
       if(persist({...store,exams:[...store.exams,exam]})){
         sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
+        setPendingListeningImport(false);
         setPreview(exam);setTab("exams");
         setMessage("Dinleme sınavı mevcut Sınavlarım arşivine kaydedildi. Kâğıt düzenini Sınavlarım üzerinden ayarlayın.");
       }
@@ -624,8 +628,8 @@ function deleteAllQuestions() {
           {tab !== "home" ? <button type="button" className="ui-button ui-button-secondary" onClick={()=>navigateTab("home")}>← Geri</button> : <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab))event.preventDefault();}}>← Geri</ReturnLink>}
           {nextTab && <button type="button" className="ui-button ui-button-primary max-w-full whitespace-normal" onClick={()=>navigateTab(nextTab)}>İleri → {tabs.find(([id])=>id===nextTab)?.[1]}</button>}
         </div>
-        {tab === "pool" && <div className="ui-panel print:hidden"><h3 className="mb-2 font-semibold">Dinleme sınavını arşive kaydet</h3><div className="grid gap-2 sm:grid-cols-4"><label className="text-sm">Sınıf<select value={classId} onChange={e=>setClassId(e.target.value)} className={input}>{classes.filter(c=>c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe").map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label className="text-sm">Sınav tarihi<input type="date" value={date} onChange={e=>setDate(e.target.value)} className={input}/></label><label className="text-sm">Dönem<select value={term} onChange={e=>setTerm(e.target.value)} className={input}><option value="1">1</option><option value="2">2</option></select></label><label className="text-sm">Sınav numarası<input type="number" min={1} value={number} onChange={e=>setNumber(e.target.value)} className={input}/></label></div><button type="button" className="ui-button ui-button-primary mt-3" disabled={!loaded||locked} onClick={archiveListeningTransfer}>Soruları onayla ve mevcut Sınavlarım'a kaydet</button><p className="mt-2 text-sm text-slate-600">Kaydetmeden önce soruları ve yanıtları dinleme ekranında gözden geçirin. Bu işlem ayrı bir sınav kâğıdı oluşturmaz.</p></div>}
-        {tab === "pool" && <div className="ui-panel print:hidden"><button type="button" className="ui-button ui-button-primary" disabled={!loaded || locked} onClick={acceptListeningTransfer}>🎧 Dinleme sınavı sorularını aktar</button><p className="mt-2 text-sm text-slate-600">Dinleme sınavından hazırladığınız soruları mevcut havuza onaysız taslak olarak ekler. Ardından bu merkezin kendi sınav kâğıdı kullanılır.</p></div>}
+        {tab === "pool" && pendingListeningImport && <div className="ui-panel print:hidden"><h3 className="mb-2 font-semibold">Dinleme sınavını arşive kaydet</h3><div className="grid gap-2 sm:grid-cols-4"><label className="text-sm">Sınıf<select value={classId} onChange={e=>setClassId(e.target.value)} className={input}>{classes.filter(c=>c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe").map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label className="text-sm">Sınav tarihi<input type="date" value={date} onChange={e=>setDate(e.target.value)} className={input}/></label><label className="text-sm">Dönem<select value={term} onChange={e=>setTerm(e.target.value)} className={input}><option value="1">1</option><option value="2">2</option></select></label><label className="text-sm">Sınav numarası<input type="number" min={1} value={number} onChange={e=>setNumber(e.target.value)} className={input}/></label></div><button type="button" className="ui-button ui-button-primary mt-3" disabled={!loaded||locked} onClick={archiveListeningTransfer}>Soruları onayla ve mevcut Sınavlarım'a kaydet</button><p className="mt-2 text-sm text-slate-600">Kaydetmeden önce soruları ve yanıtları dinleme ekranında gözden geçirin. Bu işlem ayrı bir sınav kâğıdı oluşturmaz.</p></div>}
+        {tab === "pool" && pendingListeningImport && <div className="ui-panel print:hidden"><button type="button" className="ui-button ui-button-primary" disabled={!loaded || locked} onClick={acceptListeningTransfer}>🎧 Dinleme sınavı sorularını aktar</button><p className="mt-2 text-sm text-slate-600">Dinleme sınavından hazırladığınız soruları mevcut havuza onaysız taslak olarak ekler. Ardından bu merkezin kendi sınav kâğıdı kullanılır.</p></div>}
         {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><a className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</a></div>}
         {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
  groups={[
