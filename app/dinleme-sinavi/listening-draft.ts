@@ -6,6 +6,7 @@ export type ListeningDraft = {
   text: string;
   speed: number;
   voiceURI: string;
+  gender?: "female" | "male";
   questions: ListeningQuestion[];
 };
 
@@ -32,6 +33,7 @@ export function parseListeningDraft(content: string): ListeningDraft {
     typeof data.grade !== "number" || ![5,6,7,8].includes(data.grade) ||
     typeof data.speed !== "number" || data.speed < .75 || data.speed > 1.25 ||
     typeof data.voiceURI !== "string" || data.voiceURI.length > 500 ||
+    (data.gender !== undefined && data.gender !== "female" && data.gender !== "male") ||
     !Array.isArray(data.questions) || data.questions.length > 100 ||
     !data.questions.every(validQuestion)) {
     throw new Error("Taslak alanları eksik veya geçersiz.");
@@ -40,5 +42,5 @@ export function parseListeningDraft(content: string): ListeningDraft {
   if (new Set(questions.map(q => q.id)).size !== questions.length) {
     throw new Error("Taslakta yinelenen soru kimliği var.");
   }
-  return {title:data.title,grade:data.grade,text:data.text,speed:data.speed,voiceURI:data.voiceURI,questions};
+  return {title:data.title,grade:data.grade,text:data.text,speed:data.speed,voiceURI:data.voiceURI,gender:data.gender as "female" | "male" | undefined,questions};
 }
