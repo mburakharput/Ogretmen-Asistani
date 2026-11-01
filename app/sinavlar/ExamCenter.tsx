@@ -65,6 +65,7 @@ import SaveExamPreview from "./SaveExamPreview";
 import ExamPrintFlow from "./ExamPrintFlow";
 import {LISTENING_TRANSFER_KEY,listeningTransferQuestions} from "../dinleme-sinavi/listening-transfer";
 import {createListeningExam} from "../dinleme-sinavi/listening-archive";
+import {LISTENING_REOPEN_KEY,listeningDraftFromExam} from "../dinleme-sinavi/listening-reopen";
 
 const KEY = "ogretmen-asistani:sinav-merkezi:v1";
 
@@ -1137,7 +1138,8 @@ function deleteAllQuestions() {
                       </p>
                     </div>
 
-                    {tab==="grades"&&<>
+                    {tab==="exams" && exam.listening && <button type="button" className={secondary} onClick={()=>{try{sessionStorage.setItem(LISTENING_REOPEN_KEY,JSON.stringify(listeningDraftFromExam(exam)));router.push("/dinleme-sinavi?from=archive");}catch(error){setMessage(error instanceof Error?error.message:"Dinleme metni açılamadı.");}}}>🎧 Dinleme metnini yeniden aç</button>}
+                                        {tab==="grades"&&<>
                     <button type="button" className={secondary} onClick={()=>{if(!requestEditExit("exams"))return;setGradesDirty(false);setGradingId(null);setPreview(null);setPhotoExamId(null);setAnalysisId(analysisId===exam.id?null:exam.id);}}>Kazanım analizi</button>
                     <button type="button" className={button} disabled={!loaded || locked} onClick={()=>{if(gradingId===exam.id)return;if(!requestEditExit("exams"))return;setGradesDirty(false);setAnalysisId(null);setPhotoExamId(null);setGradingId(exam.id);setPreview(null);}}>Puanları gir</button>
                     </>}
