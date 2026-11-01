@@ -42,5 +42,5 @@ export function parseListeningDraft(content: string): ListeningDraft {
   if (new Set(questions.map(q => q.id)).size !== questions.length) {
     throw new Error("Taslakta yinelenen soru kimliği var.");
   }
-  return {title:data.title,grade:data.grade,text:data.text,speed:data.speed,voiceURI:data.voiceURI,gender:data.gender as "female" | "male" | undefined,questions};
+  return {title:data.title,grade:data.grade,text:data.text,speed:data.speed,voiceURI:data.voiceURI,...(data.gender ? {gender:data.gender as "female" | "male"} : {}),questions};
 }
