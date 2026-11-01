@@ -13,7 +13,7 @@ export function listeningDraftFromExam(exam:Exam):ListeningDraft {
   title:exam.title,grade:exam.scenario.grade,text,speed,gender,voiceURI:"",
   questions:exam.questions.map((q,i)=>({
    id:`archive-${i+1}`,
-   type:q.layout?.kind==="word-meanings"||q.layout?.kind==="definition-words"||q.layout?.kind.startsWith("puzzle-")?"Sözcük anlamı":"Kısa cevaplı",
+   type:q.layout?.kind==="word-meanings"||q.layout?.kind==="definition-words"||q.layout?.kind.startsWith("puzzle-")?"Sözcük anlamı" as const:"Kısa cevaplı" as const,
    question:q.text,answer:q.answer,evidence:"",
    ...(q.layout?.kind==="definition-words"?{format:"definition" as const,clue:q.layout.entries[0]||""}:{}),
    ...(q.layout?.kind.startsWith("puzzle-")?{format:"crossword" as const,clue:q.layout.puzzle?.[0]?.clue||""}:{})
