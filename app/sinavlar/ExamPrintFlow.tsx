@@ -80,7 +80,7 @@ export default function ExamPrintFlow({
   const [ab, setAb] = useState(false);
   const [variant, setVariant] = useState<GroupName>("A");
   const [answers, setAnswers] = useState(false);
-  const listening = exam.questions.length > 0 && exam.questions.every(q => q.source.startsWith("Dinleme sınavı:"));
+  const listening = !!exam.listening?.text.trim() || (exam.questions.length > 0 && exam.questions.every(q => q.source.startsWith("Dinleme sınavı:")));
   const [singleSide, setSingleSide] = useState(listening);
   const [smartLayout, setSmartLayout] = useState(true);
   const [smartFallbackMessage, setSmartFallbackMessage] = useState("");
