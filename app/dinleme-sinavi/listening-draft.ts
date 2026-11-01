@@ -14,6 +14,8 @@ const validQuestion = (value: unknown): value is ListeningQuestion => {
   const q = value as Record<string, unknown>;
   return typeof q.id === "string" && q.id.length <= 120 &&
     (q.type === "Kısa cevaplı" || q.type === "Sözcük anlamı") &&
+    (q.format === undefined || q.format === "meaning" || q.format === "definition" || q.format === "crossword") &&
+    (q.clue === undefined || (typeof q.clue === "string" && q.clue.length <= 1000)) &&
     ["question", "answer", "evidence"].every(key =>
       typeof q[key] === "string" && (q[key] as string).length <= 10000);
 };
