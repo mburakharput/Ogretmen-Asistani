@@ -5,7 +5,7 @@ import {examErrors} from "../sinavlar/model";
 
 const data=JSON.stringify({title:"5. Sınıf Dinleme",grade:5,text:"Çocuklar Adana'da ağaç dikti.",questions:[
  {id:"1",type:"Kısa cevaplı",question:"Çocuklar nerede ağaç dikti?",answer:"Adana'da.",evidence:"Çocuklar Adana'da ağaç dikti."},
- {id:"2",type:"Sözcük anlamı",question:"Ağaç sözcüğünü açıklayınız.",answer:"Gövdesi olan bitki.",evidence:"Çocuklar Adana'da ağaç dikti."}
+ {id:"words",type:"Sözcük anlamı",question:"Anlamları verilen sözcükleri yazınız.",answer:"",evidence:"",format:"definition",words:[{meaning:"Ağaçlarla kaplı alan.",word:"orman"},{meaning:"Üzerinde yazı yazılan eşya.",word:"masa"},{meaning:"Sayfaları olan eser.",word:"kitap"},{meaning:"Eğitim gören kişi.",word:"öğrenci"}]}
 ]});
 const meta={classId:"5-A",classGrade:5,classBranch:"Türkçe",year:"2026-2027",date:"2026-11-01",term:"1",number:"1"};
 test("native archive exam is complete and totals one hundred points",()=>{
