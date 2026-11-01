@@ -14,6 +14,8 @@ test("native archive exam is complete and totals one hundred points",()=>{
  assert.equal(exam.questions.every(q=>q.approved),true);
  assert.equal(examErrors(exam.questions,exam.scenario,"archive").length,0);
  assert.equal(exam.classId,meta.classId);
+ assert.equal(exam.listening?.text,"Çocuklar Adana'da ağaç dikti.");
+ assert.equal(exam.listening?.gender,"female");
 });
 test("wrong grade, branch and missing date are rejected",()=>{
  assert.throws(()=>createListeningExam(data,{...meta,classGrade:6}));
@@ -24,4 +26,11 @@ test("wrong grade, branch and missing date are rejected",()=>{
 test("rejects impossible calendar dates and invalid academic year",()=>{
  assert.throws(()=>createListeningExam(data,{...meta,date:"2026-02-30"}));
  assert.throws(()=>createListeningExam(data,{...meta,year:"2026"}));
+});
+
+test("selected narration settings are preserved",()=>{
+ const input=JSON.stringify({...JSON.parse(data),gender:"male",speed:1.15,voiceURI:"tr-TR"});
+ const exam=createListeningExam(input,meta);
+ assert.equal(exam.listening?.gender,"male");
+ assert.equal(exam.listening?.speed,1.15);
 });
