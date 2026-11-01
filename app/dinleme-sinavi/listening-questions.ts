@@ -49,7 +49,7 @@ export function draftListeningQuestions(text: string): ListeningQuestion[] {
     });
     if (wordItems.length === 5) break;
   }
-  return [...short, {id:"words",type:"Sözcük anlamı",question:"Anlamları verilen sözcükleri metinden bularak yazınız.",answer:"",evidence:"",format:"definition",words:wordItems.map(q=>({meaning:"",word:q.question.split("“")[1]?.split("”")[0] || ""}))}];
+  return [...short, {id:"words",type:"Sözcük anlamı",question:"Anlamları verilen sözcükleri metinden bularak yazınız.",answer:"",evidence:"",format:"definition",words:Array.from({length:Math.max(4,wordItems.length)},(_,i)=>({meaning:"",word:wordItems[i]?.question.split("“")[1]?.split("”")[0] || ""}))}];
 }
 
 export function questionsReadyForPrint(questions: ListeningQuestion[]): boolean {
