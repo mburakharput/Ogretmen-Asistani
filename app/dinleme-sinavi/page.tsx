@@ -19,6 +19,7 @@ export default function ListeningExamPage() {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [items, setItems] = useState<ListeningQuestion[]>([]);
   const [playing, setPlaying] = useState(false);
+  const [mp3Busy,setMp3Busy] = useState(false);
   const [notice, setNotice] = useState("");
 
   const seconds = useMemo(() => estimateListeningSeconds(text, speed), [text, speed]);
@@ -48,6 +49,19 @@ export default function ListeningExamPage() {
     window.speechSynthesis.speak(utterance);
     setPlaying(true);
     setNotice("");
+  }
+  async function downloadMp3() {
+    if(!text.trim()) return setNotice("Önce metin girin.");
+    setMp3Busy(true);setNotice("");
+    try {
+      const response=await fetch("/api/dinleme-ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,gender,speed})});
+      if(!response.ok){const result=await response.json();throw new Error(result.error || "MP3 oluşturulamadı.");}
+      const url=URL.createObjectURL(await response.blob());
+      const link=document.createElement("a");link.href=url;link.download="dinleme-sinavi.mp3";link.click();
+      window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+      setNotice("MP3 dosyası oluşturuldu. İndirilenler klasörünü kontrol edin.");
+    } catch(error) {setNotice(error instanceof Error?error.message:"MP3 oluşturulamadı.");}
+    finally {setMp3Busy(false);}
   }
   async function loadFile(file?: File) {
     if (!file) return;
@@ -116,8 +130,8 @@ export default function ListeningExamPage() {
       </div>
       <p className="mt-2 text-sm">Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· ⚠ Hedef aralığın dışında" : ""}</p>
       {!voices.length && <p role="alert" className="mt-2 text-sm text-amber-800">Bu cihazda kullanılabilir Türkçe ses yok. Sesli önizleme için işletim sisteminin Türkçe konuşma sesini yükleyin.</p>}
-      <p className="mt-1 text-xs text-slate-600">Kadın ve erkek sesi seçilebilir. Tarayıcı cinsiyeti bildirmediğinden yalnızca adıyla belirlenebilen sesler gösterilir; tanınmayan sesler yanlış etiketlenmez. Tahmini süre gerçek seslendirmeden farklı olabilir.</p>
-      <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text);const draft=draftListeningQuestions(text);setItems([...pattern,...draft.filter(q=>q.type==="Sözcük anlamı"),...draft.filter(q=>q.type==="Kısa cevaplı").slice(0,Math.max(0,3-pattern.length))].map(q=>({...q,id:makeId()})));setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Soru taslakları oluştur</button></div>
+      <p className="mt-1 text-xs text-slate-600">Kadın ve erkek sesi seçilebilir. Tarayıcı cinsiyeti bildirmediğinden yalnızca adıyla belirlenebilen sesler gösterilir; tanınmayan sesler yanlış etiketlenmez. Tahmini süre gerçek seslendirmeden farklı olabilir. MP3 oluşturma, sunucuda ayrıca yapılandırılmış bir ses servisi gerektirir; metin bu servise gönderilir.</p>
+      <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()||mp3Busy} onClick={()=>void downloadMp3()}>{mp3Busy?"MP3 hazırlanıyor…":"MP3 indir (doğal ses)"}</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text);const draft=draftListeningQuestions(text);setItems([...pattern,...draft.filter(q=>q.type==="Sözcük anlamı"),...draft.filter(q=>q.type==="Kısa cevaplı").slice(0,Math.max(0,3-pattern.length))].map(q=>({...q,id:makeId()})));setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Soru taslakları oluştur</button></div>
     </section>
     {notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
     {items.length > 0 && <section className="rounded-xl border bg-white p-5 print:hidden">
