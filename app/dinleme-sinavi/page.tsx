@@ -85,7 +85,7 @@ export default function ListeningExamPage() {
   const btn = "rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-40";
   return <main className="mx-auto max-w-5xl space-y-5 p-5 text-slate-900">
     <div className="print:hidden"><Link href="/sinavlar" className="text-indigo-700 underline">← Sınav Merkezi</Link></div>
-    <header><h1 className="text-2xl font-bold">🎧 Dinleme Sınavı Oluştur</h1><p className="text-sm text-slate-600 print:hidden">Metni ekleyin, Türkçe seslendirmeyi dinleyin, soruları gözden geçirin ve sınav kâğıdını yazdırın.</p></header>
+    <header><h1 className="text-2xl font-bold">🎧 Dinleme Sınavı Oluştur</h1><p className="text-sm text-slate-600 print:hidden">Metni ekleyin, Türkçe seslendirmeyi dinleyin ve soruları mevcut Sınav Merkezi kâğıdına aktarın.</p></header>
     <section className="rounded-xl border bg-white p-4 print:hidden">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-sm">Sınav başlığı<input className="mt-1 w-full rounded border p-2" value={title} onChange={e=>setTitle(e.target.value)}/></label>
@@ -111,7 +111,7 @@ export default function ListeningExamPage() {
       <p className="mb-4 text-sm text-slate-600">Burada yalnızca soruları düzenleyin. Sınav kâğıdı mevcut Sınav Merkezi üzerinden hazırlanır.</p>
       {items.map((item,i)=><div key={item.id} className="mb-5 rounded-lg border p-3">
         <div className="mb-2 flex justify-between gap-2"><strong>{i+1}. {item.type}</strong><button type="button" className="text-sm text-red-700" onClick={()=>setItems(current=>current.filter(q=>q.id!==item.id))}>Soruyu kaldır</button></div>
-        {item.type === "Sözcük anlamı" && <div className="mb-2 grid gap-2 sm:grid-cols-2"><label className="text-sm">Sözcük sorusu biçimi<select className="mt-1 w-full rounded border p-2" value={item.format || "meaning"} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,format:e.target.value as "meaning"|"definition"|"crossword"}:q))}><option value="meaning">Sözcüğün anlamını yaz</option><option value="definition">Anlamı ver, sözcüğü bul</option><option value="crossword">Bulmaca (harf kutuları)</option></select></label>{item.format && item.format !== "meaning" && <label className="text-sm">Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={item.clue||""} onChange={e=>update(item.id,"clue",e.target.value)} placeholder="Sözcüğün anlamını yazın"/></label>}</div>}
+        {item.type === "Sözcük anlamı" && <div className="mb-2 grid gap-2 sm:grid-cols-2"><label className="text-sm">Sözcük sorusu biçimi<select className="mt-1 w-full rounded border p-2" value={item.format || "meaning"} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,format:e.target.value as "meaning"|"definition"|"crossword"}:q))}><option value="meaning">Sözcüğün anlamını yaz</option><option value="definition">Anlamı ver, sözcüğü bul</option><option value="crossword">Bulmaca (kesişen sözcükler)</option></select></label>{item.format && item.format !== "meaning" && <label className="text-sm">Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={item.clue||""} onChange={e=>update(item.id,"clue",e.target.value)} placeholder="Sözcüğün anlamını yazın"/></label>}</div>}
         <label className="block text-sm">Soru<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>
         <p className="my-2 rounded bg-slate-50 p-2 text-xs"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p>
         <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>
@@ -121,5 +121,5 @@ export default function ListeningExamPage() {
         <button type="button" className={btn} disabled={!questionsReadyForPrint(items)} onClick={transferToExamCenter}>Mevcut Sınav Merkezi'ne aktar →</button>
         <button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
       </div>
-      <p className="mt-3 text-xs text-slate-600">Sorular onaysız taslak olarak aktarılır. Öğretmen soru havuzunda inceleyip onayladıktan sonra mevcut sınav hazırlama ve yazdırma akışını kullanır.</p>
+      <p className="mt-3 text-xs text-slate-600">Bulmaca biçimini seçtiğiniz birden çok sözcük uygun harflerde kesişiyorsa tek bulmaca olarak düzenlenir. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
     </section>
