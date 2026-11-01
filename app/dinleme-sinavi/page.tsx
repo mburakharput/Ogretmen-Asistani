@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "../components/OriginLink";
+import {parseListeningDraft} from "./listening-draft";
 
 import {draftListeningQuestions,estimateListeningSeconds,questionsReadyForPrint,type ListeningQuestion} from "./listening-questions";
 
@@ -48,6 +49,21 @@ export default function ListeningExamPage() {
     if (!/\.txt$/i.test(file.name)) return setNotice("Bu ilk sürümde yalnızca TXT yüklenebilir. Word/PDF metnini kutuya yapıştırabilirsiniz.");
     setText(await file.text());setItems([]);setNotice("Metin yüklendi.");
   }
+  async function restoreDraft(file?: File) {
+    if (!file) return;
+    if (file.size > 1024 * 1024) return setNotice("Taslak dosyası 1 MB sınırını aşıyor.");
+    try {
+      const draft = parseListeningDraft(await file.text());
+      if ((text.trim() || items.length) && !window.confirm("Mevcut çalışmanın yerine yüklenen taslak açılsın mı?")) return;
+      window.speechSynthesis?.cancel();
+      setPlaying(false);
+      setTitle(draft.title);setGrade(draft.grade);setText(draft.text);
+      setSpeed(draft.speed);setVoiceURI(draft.voiceURI);setItems(draft.questions);
+      setNotice("Taslak açıldı. Ses seçimini ve soruları kontrol edin.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Taslak açılamadı.");
+    }
+  }
   const update = (id: string, key: "question" | "answer", value: string) =>
     setItems(current => current.map(q => q.id === id ? {...q, [key]: value} : q));
   const btn = "rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-40";
@@ -60,7 +76,10 @@ export default function ListeningExamPage() {
         <label className="text-sm">Sınıf<select className="mt-1 w-full rounded border p-2" value={grade} onChange={e=>setGrade(Number(e.target.value))}>{[5,6,7,8].map(n=><option key={n}>{n}</option>)}</select></label>
       </div>
       <label className="mt-3 block text-sm">Dinleme metni<textarea className="mt-1 w-full rounded border p-3" rows={10} value={text} onChange={e=>{setText(e.target.value);setItems([]);}} placeholder="Dinleme metnini buraya yazın veya yapıştırın."/></label>
-      <label className="mt-2 block text-sm">TXT dosyası seç <input type="file" accept=".txt,text/plain" className="mt-1 block" onChange={e=>void loadFile(e.target.files?.[0])}/></label>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <label className="block text-sm">TXT metni yükle<input type="file" accept=".txt,text/plain" className="mt-1 block" onChange={e=>void loadFile(e.target.files?.[0])}/></label>
+        <label className="block text-sm">Kaydedilmiş taslağı aç (JSON)<input type="file" accept=".json,application/json" className="mt-1 block" onChange={e=>void restoreDraft(e.target.files?.[0])}/></label>
+      </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="text-sm">Türkçe ses <select value={voiceURI} className="mt-1 w-full rounded border p-2" onChange={e=>setVoiceURI(e.target.value)}>{voices.length ? voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>):<option value="">Türkçe ses bulunamadı</option>}</select></label>
         <label className="text-sm">Okuma hızı: {speed.toFixed(2)}x<input type="range" min=".75" max="1.25" step=".05" className="mt-3 w-full" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></label>
