@@ -15,7 +15,7 @@ export function listeningDraftFromExam(exam:Exam):ListeningDraft {
    if(q.layout?.kind==="definition-words" || q.layout?.kind==="puzzle-crossword"){
      const entries=q.layout.kind==="puzzle-crossword"?
        (q.layout.puzzle||[]).map(item=>({meaning:item.clue,word:item.answer})):
-       q.layout.entries.map((meaning,index)=>({meaning,word:q.answer.split("\\n")[index]?.replace(/^\\d+\\.\\s*/,"")||""}));
+       q.layout.entries.map((meaning,index)=>({meaning,word:q.answer.split("\n")[index]?.replace(/^\d+\.\s*/,"")||""}));
      return {id:`archive-${i+1}`,type:"Sözcük anlamı" as const,
        question:q.text,answer:"",evidence:"",format:q.layout.kind==="puzzle-crossword"?"crossword" as const:"definition" as const,
        words:entries};
