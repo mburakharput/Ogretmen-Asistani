@@ -24,3 +24,14 @@ export function createListeningExam(raw:string,meta:{classId:string;classGrade:n
   listening:{text:draft.text,speed:draft.speed,gender:draft.gender||"female"},
   createdAt:new Date().toISOString()};
 }
+
+/** Prevent accidental double-import into the same exam slot without changing existing records. */
+export function listeningArchiveConflict(existing:Exam[], incoming:Exam):boolean {
+ return existing.some(exam =>
+  exam.classId===incoming.classId &&
+  exam.year===incoming.year &&
+  exam.term===incoming.term &&
+  exam.number===incoming.number &&
+  exam.date===incoming.date
+ );
+}
