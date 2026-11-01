@@ -1,6 +1,7 @@
 import type {Question} from "../sinavlar/model";
 import {questionErrors} from "../sinavlar/model";
 import {parseListeningDraft} from "./listening-draft";
+import {crossword,puzzleError} from "../sinavlar/question-puzzle";
 
 export const LISTENING_TRANSFER_KEY="ogretmen-asistani:listening-transfer:v1";
 
@@ -15,6 +16,8 @@ export function listeningTransferQuestions(raw:string):Question[] {
  const words=vocab[0].words!;
  if(words.some(w=>!w.meaning.trim()||!w.word.trim()))throw new Error("Dört veya beş sözcüğün anlamını ve cevabını tamamlayın.");
  if(new Set(words.map(w=>w.word.trim().toLocaleLowerCase("tr-TR"))).size!==words.length)throw new Error("Sözcükler birbirinden farklı olmalı.");
+ const puzzle=words.map(w=>({clue:w.meaning.trim(),answer:w.word.trim(),revealed:[]}));
+ if(vocab[0].format==="crossword" && (puzzleError(puzzle)||!crossword(puzzle)))throw new Error("Seçilen 4–5 sözcük kesişen bulmaca oluşturmuyor. Sözcükleri değiştirin veya anlamdan sözcük bulma biçimini kullanın.");
  const source="Dinleme sınavı: "+parsed.title;
  const total=short.length+1;
  const items=[...short,vocab[0]].map((q,index)=>{
@@ -26,7 +29,7 @@ export function listeningTransferQuestions(raw:string):Question[] {
    rubric:"Metne uygun ve doğru cevap değerlendirilir.",
    points:Math.floor(100/total)+(index<100%total?1:0),
    source,approved:false,
-   ...(isWord?{layout:{kind:"definition-words" as const,prompt:"Anlamları verilen sözcükleri yazınız.",entries:words.map(w=>w.meaning.trim()),imageLayout:"auto" as const}}:{})
+   ...(isWord?{layout:q.format==="crossword"?{kind:"puzzle-crossword" as const,prompt:"Anlamlardan yararlanarak kesişen bulmacayı çözünüz.",entries:words.map(w=>w.meaning.trim()),imageLayout:"auto" as const,puzzle}:{kind:"definition-words" as const,prompt:"Anlamları verilen sözcükleri yazınız.",entries:words.map(w=>w.meaning.trim()),imageLayout:"auto" as const}}:{})
   };
   const errors=questionErrors(result);
   if(errors.length)throw new Error(errors.join(" "));
