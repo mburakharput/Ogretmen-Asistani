@@ -188,3 +188,5 @@ export default function ListeningExamPage() {
       </div>
       <p className="mt-3 text-xs text-slate-600">Dört veya beş sözcük, tek bir anlam sorusu veya kesişen bulmaca olarak aktarılır. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
     </section>
+  </main>;
+}
