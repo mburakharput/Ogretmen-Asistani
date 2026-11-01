@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {createListeningExam} from "./listening-archive";
+import {createListeningExam,listeningArchiveConflict} from "./listening-archive";
 import {examErrors} from "../sinavlar/model";
 
 const data=JSON.stringify({title:"5. Sınıf Dinleme",grade:5,text:"Çocuklar Adana'da ağaç dikti.",questions:[
@@ -39,4 +39,13 @@ test("archive uses selected academic year instead of a hard-coded program",()=>{
  const exam=createListeningExam(data,{...meta,year:"2027-2028"});
  assert.equal(exam.scenario.program,"2027–2028");
  assert.ok(exam.questions.every(q=>q.program==="2027–2028"));
+});
+
+test("prevents repeated archive import into the same class and exam slot",()=>{
+ const existing=createListeningExam(data,meta);
+ const next=createListeningExam(data,meta);
+ assert.equal(listeningArchiveConflict([existing],next),true);
+ assert.equal(listeningArchiveConflict([existing],{...next,number:"2"}),false);
+ assert.equal(listeningArchiveConflict([existing],{...next,classId:"5-B"}),false);
+ assert.equal(listeningArchiveConflict([] ,next),false);
 });
