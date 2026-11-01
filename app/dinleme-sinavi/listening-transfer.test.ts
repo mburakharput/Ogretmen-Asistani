@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {listeningTransferQuestions} from "./listening-transfer";
+
+const base = {title:"Dinleme",grade:5,text:"Adana'da ağaçlandırma yapıldı.",questions:[{id:"q1",type:"Kısa cevaplı",question:"Nerede ağaçlandırma yapıldı?",answer:"Adana'da.",evidence:"Adana'da ağaçlandırma yapıldı."}]};
+test("listening transfer produces unapproved existing question model",()=>{
+  const items=listeningTransferQuestions(JSON.stringify(base));
+  assert.equal(items.length,1);
+  assert.equal(items[0].approved,false);
+  assert.equal(items[0].points,100);
+  assert.equal(items[0].sharedPassage,undefined);
+});
+test("definition question uses existing definition layout",()=>{
+  const questions=[{id:"w1",type:"Sözcük anlamı",question:"Anlamı verilen sözcüğü yazınız.",answer:"ağaçlandırma",evidence:base.text,format:"definition",clue:"Bir yeri ağaçlarla kaplama işi."}];
+  const result=listeningTransferQuestions(JSON.stringify({...base,questions}));
+  assert.equal(result[0].layout?.kind,"definition-words");
+});
+test("word-box puzzle uses existing puzzle layout",()=>{
+  const questions=[{id:"w1",type:"Sözcük anlamı",question:"İpucuna göre bulmacayı çözünüz.",answer:"orman",evidence:base.text,format:"crossword",clue:"Ağaçlarla kaplı geniş alan."}];
+  const result=listeningTransferQuestions(JSON.stringify({...base,questions}));
+  assert.equal(result[0].layout?.kind,"puzzle-rows");
+});
+test("missing clue is rejected",()=>{
+  const questions=[{id:"w1",type:"Sözcük anlamı",question:"Sözcüğü bulunuz.",answer:"orman",evidence:base.text,format:"definition"}];
+  assert.throws(()=>listeningTransferQuestions(JSON.stringify({...base,questions})),/ipucu/);
+});
