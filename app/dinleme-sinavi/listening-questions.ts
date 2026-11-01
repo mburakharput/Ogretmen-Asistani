@@ -4,6 +4,8 @@ export type ListeningQuestion = {
   question: string;
   answer: string;
   evidence: string;
+  format?: "meaning" | "definition" | "crossword";
+  clue?: string;
 };
 
 export function estimateListeningSeconds(text: string, speed = 1): number {
