@@ -14,3 +14,9 @@ Tarayıcı Web Speech önizlemesinden MP3 kaydedilmez; servis yapılandırılmad
 Dinleme soruları ayrı kâğıtta basılmaz; mevcut Sınav Merkezi soru havuzuna onaysız aktarılır. Tek A4 yüzünü hedefleme ve manuel cevap satırı ayarı mevcut ExamPrintFlow / ExamPaper bileşenlerinde bulunur.
 
 Bu özellik için PR üzerinde yalnızca kod ve testler eklenir. Kullanıcının isteğiyle GitHub Actions elle çalıştırılmaz, imza ve yayın işlemleri yapılmaz.
+
+## İsteğe bağlı yapay zekâ soru önerileri
+
+Sunucuda `OPENAI_API_KEY` tanımlanırsa Dinleme Sınavı ekranında `Yapay zekâ ile soru öner` düğmesi kullanılabilir. İstenirse `OPENAI_LISTENING_MODEL` ayarlanabilir (varsayılan: `gpt-4.1-mini`). Anahtarlar yalnız sunucuda tutulur; istemciye veya GitHub'a yazılmaz. Metin servise gönderildiği için öğretmen paylaşacağı metin üzerinde karar vermelidir. Kullanım kotaya/ücrete tabi olabilir.
+
+Yapay zekâdan 3 kısa cevaplı + 2 sözcük anlamı sorusu istenir. Sonuçların metin içinde birebir görünen dayanak cümleleri denetlenir; yine de doğruluk garantisi yoktur ve öğretmen onayı zorunludur. Anahtar tanımlanmamışsa çevrimdışı soru taslağı işlevi kullanılabilir.
