@@ -41,12 +41,12 @@ export default function ListeningExamPage() {
     const update = () => {
       const turkish = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("tr"));
       setVoices(turkish);
-      setVoiceURI(current => current && turkish.some(v => v.voiceURI === current) ? current : pickVoice(turkish,"female")?.voiceURI || "");
+      setVoiceURI(current => current && turkish.some(v => v.voiceURI === current) ? current : pickVoice(turkish,gender)?.voiceURI || "");
     };
     update();
     window.speechSynthesis.addEventListener("voiceschanged", update);
     return () => {window.speechSynthesis.removeEventListener("voiceschanged", update);window.speechSynthesis.cancel();};
-  }, []);
+  }, [gender]);
   function speak() {
     if (!text.trim()) return setNotice("Önce dinleme metni ekleyin.");
     if (!("speechSynthesis" in window)) return setNotice("Bu tarayıcı seslendirmeyi desteklemiyor.");
