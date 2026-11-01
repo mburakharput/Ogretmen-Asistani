@@ -17,7 +17,7 @@ export default function ListeningExamPage() {
   const [items, setItems] = useState<ListeningQuestion[]>([]);
   const [playing, setPlaying] = useState(false);
   const [notice, setNotice] = useState("");
-  const [printAnswerKey, setPrintAnswerKey] = useState(false);
+
   const seconds = useMemo(() => estimateListeningSeconds(text, speed), [text, speed]);
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
@@ -69,6 +69,19 @@ export default function ListeningExamPage() {
   }
   const update = (id: string, key: "question" | "answer", value: string) =>
     setItems(current => current.map(q => q.id === id ? {...q, [key]: value} : q));
+  function transferToExamCenter() {
+    if (!questionsReadyForPrint(items) || !text.trim()) {
+      setNotice("Aktarmadan önce metni, soruları ve cevapları tamamlayın.");
+      return;
+    }
+    if (!window.confirm("Sorular mevcut Sınav Merkezi soru havuzuna onaysız taslak olarak aktarılacak. Devam edilsin mi?")) return;
+    try {
+      sessionStorage.setItem("ogretmen-asistani:listening-transfer:v1", JSON.stringify({title,grade,text,questions:items}));
+      window.location.assign("/sinavlar/pool?listeningImport=1");
+    } catch {
+      setNotice("Aktarım hazırlanamadı. Tarayıcı oturum depolamasını kontrol edin.");
+    }
+  }
   const btn = "rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-40";
   return <main className="mx-auto max-w-5xl space-y-5 p-5 text-slate-900">
     <div className="print:hidden"><Link href="/sinavlar" className="text-indigo-700 underline">← Sınav Merkezi</Link></div>
@@ -93,19 +106,19 @@ export default function ListeningExamPage() {
       <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!voices.length} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{setItems(draftListeningQuestions(text));setNotice("Metinden kanıt cümleleri seçildi. Kısa cevaplı soruları yazın, sözcük anlamlarını ve cevapları doğrulayın.");}}>Soru taslakları oluştur</button></div>
     </section>
     {notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
-    {items.length > 0 && <section className="rounded-xl border bg-white p-5">
-      <h2 className="mb-2 text-lg font-bold">{title} · {grade}. Sınıf</h2>
-      <p className="mb-4 text-sm">Adı Soyadı: .............................................. Sınıf/No: ........................</p>
-      <p className="mb-4 text-sm">Yönerge: Dinlediğiniz metne göre aşağıdaki soruları cevaplayınız. Toplam: 100 puan.</p>
-      {items.map((item,i)=><div key={item.id} className="mb-5 break-inside-avoid">
-        <div className="mb-1 flex items-center justify-between gap-2 print:hidden"><span className="text-xs font-semibold">{item.type}</span><button type="button" className="text-sm text-red-700" onClick={()=>setItems(current=>current.filter(q=>q.id!==item.id))}>Soruyu kaldır</button></div>
-        <label className="block text-sm font-semibold">{i+1}. <textarea rows={2} aria-label={`${i+1}. soru`} className="w-full resize-y rounded border p-2 print:hidden" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/><span className="hidden print:inline">{item.question} ({Math.floor(100/items.length) + (i < 100%items.length ? 1 : 0)} puan)</span></label>
-        <div className="mt-3 hidden h-12 border-b border-dotted print:block"/>
-        <p className="mb-2 rounded bg-slate-50 p-2 text-xs text-slate-700 print:hidden"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p><label className="mt-2 block text-sm text-slate-600 print:hidden">Önerilen cevap / öğretmen notu<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>
+    {items.length > 0 && <section className="rounded-xl border bg-white p-5 print:hidden">
+      <h2 className="mb-2 text-lg font-bold">Sorular · {grade}. sınıf</h2>
+      <p className="mb-4 text-sm text-slate-600">Burada yalnızca soruları düzenleyin. Sınav kâğıdı mevcut Sınav Merkezi üzerinden hazırlanır.</p>
+      {items.map((item,i)=><div key={item.id} className="mb-5 rounded-lg border p-3">
+        <div className="mb-2 flex justify-between gap-2"><strong>{i+1}. {item.type}</strong><button type="button" className="text-sm text-red-700" onClick={()=>setItems(current=>current.filter(q=>q.id!==item.id))}>Soruyu kaldır</button></div>
+        <label className="block text-sm">Soru<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>
+        <p className="my-2 rounded bg-slate-50 p-2 text-xs"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p>
+        <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>
       </div>)}
-      {printAnswerKey && <div className="hidden break-before-page print:block"><h2 className="mb-3 text-xl font-bold">Cevap Anahtarı — {title}</h2>{items.map((item,i)=><p className="mb-3" key={item.id}><strong>{i+1}.</strong> {item.answer}</p>)}</div>}
-      <div className="flex flex-wrap gap-2 print:hidden"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={printAnswerKey} onChange={e=>setPrintAnswerKey(e.target.checked)}/> Cevap anahtarını da yazdır</label><button type="button" className={btn} onClick={()=>setItems(current=>[...current,{id:makeId(),type:"Kısa cevaplı",question:"",answer:"",evidence:""}])}>+ Soru ekle</button><button type="button" className={btn} disabled={!questionsReadyForPrint(items)} onClick={()=>window.print()}>Yazdır / PDF kaydet</button><button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button></div>
-      <p className="mt-3 text-xs text-slate-500 print:hidden">Bunlar yapay zekâ soruları değildir. Soru metinlerini ve cevaplarını öğretmen tamamlayıp onaylamadan yazdırma açılmaz. Metindeki dayanak cümleleri denetleyin.</p>
-    </section>}
-  </main>;
-}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className={btn} onClick={()=>setItems(current=>[...current,{id:makeId(),type:"Kısa cevaplı",question:"",answer:"",evidence:""}])}>+ Soru ekle</button>
+        <button type="button" className={btn} disabled={!questionsReadyForPrint(items)} onClick={transferToExamCenter}>Mevcut Sınav Merkezi'ne aktar →</button>
+        <button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
+      </div>
+      <p className="mt-3 text-xs text-slate-600">Sorular onaysız taslak olarak aktarılır. Öğretmen soru havuzunda inceleyip onayladıktan sonra mevcut sınav hazırlama ve yazdırma akışını kullanır.</p>
+    </section>
