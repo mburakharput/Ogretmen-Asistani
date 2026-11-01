@@ -22,7 +22,7 @@ export function candidateSentences(text: string): string[] {
 
 export function draftListeningQuestions(text: string): ListeningQuestion[] {
   const sentences = candidateSentences(text);
-  const short = sentences.slice(0, 4).map((sentence, index) => ({
+  const short = sentences.slice(0, 3).map((sentence, index) => ({
     id: `short-${index + 1}`,
     type: "Kısa cevaplı" as const,
     // Do not pretend to know what the sentence is about. The teacher supplies the final question.
