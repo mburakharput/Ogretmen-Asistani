@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "../components/OriginLink";
 import {parseListeningDraft} from "./listening-draft";
+import {LISTENING_REOPEN_KEY} from "./listening-reopen";
 import {proposeEvidenceQuestions} from "./evidence-questions";
 import {pickVoice,voiceGenderFromName,type VoiceGender} from "./voice-choice";
 
@@ -23,6 +24,17 @@ export default function ListeningExamPage() {
   const [questionsBusy,setQuestionsBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
+  useEffect(()=>{
+    const saved=sessionStorage.getItem(LISTENING_REOPEN_KEY);
+    if(!saved)return;
+    try{
+      const draft=parseListeningDraft(saved);
+      setTitle(draft.title);setGrade(draft.grade);setText(draft.text);setSpeed(draft.speed);
+      setGender(draft.gender||"female");setVoiceURI("");setItems(draft.questions);
+      setNotice("Arşivdeki sınavın ayrı bir düzenleme kopyası açıldı. Orijinal sınav değişmeyecek.");
+      sessionStorage.removeItem(LISTENING_REOPEN_KEY);
+    }catch{setNotice("Arşivden gelen dinleme taslağı açılamadı.");}
+  },[]);
   const seconds = useMemo(() => estimateListeningSeconds(text, speed), [text, speed]);
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
