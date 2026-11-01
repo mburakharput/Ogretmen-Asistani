@@ -21,5 +21,16 @@ Copy-Item "desktop\Launch-TeacherAssistant.ps1" "$dist\Launch-TeacherAssistant.p
 Get-ChildItem $dist -Recurse -File | Where-Object { $_.Name -match '^(\.env.*|credentials\.json|token\.json|release\.key)$' } | ForEach-Object { throw "Sensitive file in bundle: $($_.FullName)" }
 $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw "Inno Setup 6 is not installed." }
-& $iscc "/DAppVersion=$version" "desktop\setup.iss"
+$setupScript = Join-Path $root 'desktop\setup.iss'
+if ($env:PM_INNO_SETUP_SCRIPT) {
+  $candidate = [System.IO.Path]::GetFullPath((Join-Path $root $env:PM_INNO_SETUP_SCRIPT))
+  $desktopDir = [System.IO.Path]::GetFullPath((Join-Path $root 'desktop'))
+  if ([System.IO.Path]::GetExtension($candidate) -ine '.iss' -or
+      [System.IO.Path]::GetDirectoryName($candidate) -ine $desktopDir -or
+      -not (Test-Path -LiteralPath $candidate -PathType Leaf)) {
+    throw 'Invalid PM_INNO_SETUP_SCRIPT: expected existing .iss inside desktop directory.'
+  }
+  $setupScript = $candidate
+}
+& $iscc "/DAppVersion=$version" $setupScript
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
