@@ -1,12 +1,14 @@
 import type {Exam} from "../sinavlar/model";
 import {examErrors} from "../sinavlar/model";
 import {listeningTransferQuestions} from "./listening-transfer";
+import {parseListeningDraft} from "./listening-draft";
 
 export function createListeningExam(raw:string,meta:{classId:string;classGrade:number;classBranch:string;year:string;date:string;term:string;number:string}):Exam {
  const payload=JSON.parse(raw) as {title?:string;grade?:number};
  const day=new Date(`${meta.date}T12:00:00Z`);
  const validDate=Number.isFinite(day.getTime()) && day.toISOString().slice(0,10)===meta.date;
  const questions=listeningTransferQuestions(raw);
+ const draft=parseListeningDraft(JSON.stringify({...payload,speed:1,voiceURI:"",questions:(payload as {questions?:unknown}).questions}));
  if(!meta.classId || !/^\d{4}-\d{2}-\d{2}$/.test(meta.date) || !validDate || !["1","2"].includes(meta.term) ||
     !/^[1-9]\d*$/.test(meta.number) || meta.classBranch.trim().toLocaleLowerCase("tr-TR")!=="türkçe" ||
     meta.classGrade!==payload.grade || !/^\d{4}[-–]\d{4}$/.test(meta.year)) throw new Error("Türkçe dersine ait uygun sınıfı ve sınav tarihini seçin.");
@@ -18,5 +20,6 @@ export function createListeningExam(raw:string,meta:{classId:string;classGrade:n
  if(errors.length)throw new Error(errors.join(" "));
  return {id:crypto.randomUUID(),title:payload.title?.trim()||"Dinleme Sınavı",classId:meta.classId,
   date:meta.date,year:meta.year,term:meta.term,number:meta.number,duration:40,scenario,questions:approved,
+  listening:{text:draft.text,speed:draft.speed,gender:draft.gender||"female"},
   createdAt:new Date().toISOString()};
 }
