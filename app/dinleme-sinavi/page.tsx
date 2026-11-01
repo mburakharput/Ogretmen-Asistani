@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "../components/OriginLink";
 import {parseListeningDraft} from "./listening-draft";
+import {pickVoice,voiceGenderFromName,type VoiceGender} from "./voice-choice";
 
 import {draftListeningQuestions,estimateListeningSeconds,questionsReadyForPrint,type ListeningQuestion} from "./listening-questions";
 
@@ -13,6 +14,7 @@ export default function ListeningExamPage() {
   const [text, setText] = useState("");
   const [speed, setSpeed] = useState(1);
   const [voiceURI, setVoiceURI] = useState("");
+  const [gender,setGender] = useState<VoiceGender>("female");
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [items, setItems] = useState<ListeningQuestion[]>([]);
   const [playing, setPlaying] = useState(false);
@@ -24,7 +26,7 @@ export default function ListeningExamPage() {
     const update = () => {
       const turkish = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("tr"));
       setVoices(turkish);
-      setVoiceURI(current => current || turkish.find(v => /female|kadın|selin|emel/i.test(v.name))?.voiceURI || turkish[0]?.voiceURI || "");
+      setVoiceURI(current => current && turkish.some(v => v.voiceURI === current) ? current : pickVoice(turkish,"female")?.voiceURI || "");
     };
     update();
     window.speechSynthesis.addEventListener("voiceschanged", update);
@@ -33,8 +35,8 @@ export default function ListeningExamPage() {
   function speak() {
     if (!text.trim()) return setNotice("Önce dinleme metni ekleyin.");
     if (!("speechSynthesis" in window)) return setNotice("Bu tarayıcı seslendirmeyi desteklemiyor.");
-    const selectedVoice = voices.find(v => v.voiceURI === voiceURI);
-    if (!selectedVoice) return setNotice("Türkçe ses bulunamadı. Cihazınıza Türkçe konuşma sesi yüklemeniz gerekiyor.");
+    const selectedVoice = voices.find(v => v.voiceURI === voiceURI && voiceGenderFromName(v.name) === gender);
+    if (!selectedVoice) return setNotice("Seçilen cinsiyette doğrulanabilir Türkçe ses bulunamadı. Cihazınıza uygun Türkçe konuşma sesi yükleyin.");
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "tr-TR";
@@ -61,7 +63,7 @@ export default function ListeningExamPage() {
       window.speechSynthesis?.cancel();
       setPlaying(false);
       setTitle(draft.title);setGrade(draft.grade);setText(draft.text);
-      setSpeed(draft.speed);setVoiceURI(draft.voiceURI);setItems(draft.questions);
+      setSpeed(draft.speed);setGender(draft.gender || "female");setVoiceURI(draft.voiceURI);setItems(draft.questions);
       setNotice("Taslak açıldı. Ses seçimini ve soruları kontrol edin.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Taslak açılamadı.");
@@ -97,13 +99,13 @@ export default function ListeningExamPage() {
         <label className="block text-sm">Kaydedilmiş taslağı aç (JSON)<input type="file" accept=".json,application/json" className="mt-1 block" onChange={e=>void restoreDraft(e.target.files?.[0])}/></label>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <label className="text-sm">Türkçe ses <select value={voiceURI} className="mt-1 w-full rounded border p-2" onChange={e=>setVoiceURI(e.target.value)}>{voices.length ? voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>):<option value="">Türkçe ses bulunamadı</option>}</select></label>
+        <label className="text-sm">Ses seçimi <select className="mt-1 mb-2 w-full rounded border p-2" value={gender} onChange={e=>{const next=e.target.value as VoiceGender;setGender(next);setVoiceURI(pickVoice(voices,next)?.voiceURI||"");}}><option value="female">Kadın</option><option value="male">Erkek</option></select>Türkçe ses <select value={voiceURI} className="mt-1 w-full rounded border p-2" onChange={e=>setVoiceURI(e.target.value)}>{voices.filter(v=>voiceGenderFromName(v.name)===gender).length ? voices.filter(v=>voiceGenderFromName(v.name)===gender).map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>):<option value="">Uygun Türkçe ses bulunamadı</option>}</select></label>
         <label className="text-sm">Okuma hızı: {speed.toFixed(2)}x<input type="range" min=".75" max="1.25" step=".05" className="mt-3 w-full" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></label>
       </div>
       <p className="mt-2 text-sm">Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· ⚠ Hedef aralığın dışında" : ""}</p>
       {!voices.length && <p role="alert" className="mt-2 text-sm text-amber-800">Bu cihazda kullanılabilir Türkçe ses yok. Sesli önizleme için işletim sisteminin Türkçe konuşma sesini yükleyin.</p>}
-      <p className="mt-1 text-xs text-slate-600">Ses seçimi cihazda yüklü Türkçe seslere bağlıdır; kadın sesi varsa seçimden tercih edin. Tahmini süre gerçek seslendirmeden farklı olabilir.</p>
-      <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!voices.length} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{setItems(draftListeningQuestions(text));setNotice("Metinden kanıt cümleleri seçildi. Kısa cevaplı soruları yazın, sözcük anlamlarını ve cevapları doğrulayın.");}}>Soru taslakları oluştur</button></div>
+      <p className="mt-1 text-xs text-slate-600">Kadın ve erkek sesi seçilebilir. Tarayıcı cinsiyeti bildirmediğinden yalnızca adıyla belirlenebilen sesler gösterilir; tanınmayan sesler yanlış etiketlenmez. Tahmini süre gerçek seslendirmeden farklı olabilir.</p>
+      <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{setItems(draftListeningQuestions(text));setNotice("Metinden kanıt cümleleri seçildi. Kısa cevaplı soruları yazın, sözcük anlamlarını ve cevapları doğrulayın.");}}>Soru taslakları oluştur</button></div>
     </section>
     {notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
     {items.length > 0 && <section className="rounded-xl border bg-white p-5 print:hidden">
@@ -119,7 +121,7 @@ export default function ListeningExamPage() {
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btn} onClick={()=>setItems(current=>[...current,{id:makeId(),type:"Kısa cevaplı",question:"",answer:"",evidence:""}])}>+ Soru ekle</button>
         <button type="button" className={btn} disabled={!questionsReadyForPrint(items)} onClick={transferToExamCenter}>Mevcut Sınav Merkezi'ne aktar →</button>
-        <button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
+        <button type="button" className={btn} onClick={()=>{const blob=new Blob([JSON.stringify({title,grade,text,speed,gender,voiceURI,questions:items},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
       </div>
       <p className="mt-3 text-xs text-slate-600">Bulmaca biçimini seçtiğiniz birden çok sözcük uygun harflerde kesişiyorsa tek bulmaca olarak düzenlenir. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
     </section>
