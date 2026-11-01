@@ -50,6 +50,7 @@ type Props = {
   controls?: boolean;
   onReady?: (ready: boolean) => void;
   smartLayout?: boolean;
+  singleSide?: boolean;
   onSmartLayoutFailure?: (message: string) => void;
 };
 
@@ -532,9 +533,11 @@ blocks.forEach((block, index) => {
     }));
 
   useEffect(() => {
-    onReady?.(!invalid && (!smartLayout || measuredSmartLayout === true));
+    onReady?.(!invalid && (!props.singleSide || pages.length === 1) && (!smartLayout || measuredSmartLayout === true));
   }, [
     invalid,
+    pages.length,
+    props.singleSide,
     onReady,
     groups,
     smartLayout,
