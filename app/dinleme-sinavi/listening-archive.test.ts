@@ -20,3 +20,8 @@ test("wrong grade, branch and missing date are rejected",()=>{
  assert.throws(()=>createListeningExam(data,{...meta,classBranch:"Matematik"}));
  assert.throws(()=>createListeningExam(data,{...meta,date:""}));
 });
+
+test("rejects impossible calendar dates and invalid academic year",()=>{
+ assert.throws(()=>createListeningExam(data,{...meta,date:"2026-02-30"}));
+ assert.throws(()=>createListeningExam(data,{...meta,year:"2026"}));
+});
