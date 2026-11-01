@@ -118,7 +118,7 @@ export default function ListeningExamPage() {
     }
     if (!window.confirm("Sorular mevcut Sınav Merkezi soru havuzuna onaysız taslak olarak aktarılacak. Devam edilsin mi?")) return;
     try {
-      sessionStorage.setItem("ogretmen-asistani:listening-transfer:v1", JSON.stringify({title,grade,text,questions:items}));
+      sessionStorage.setItem("ogretmen-asistani:listening-transfer:v1", JSON.stringify({title,grade,text,speed,gender,voiceURI,questions:items}));
       window.location.assign("/sinavlar/pool?listeningImport=1");
     } catch {
       setNotice("Aktarım hazırlanamadı. Tarayıcı oturum depolamasını kontrol edin.");
