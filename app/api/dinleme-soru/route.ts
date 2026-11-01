@@ -46,7 +46,7 @@ export async function POST(request:Request) {
    [q.question,q.answer,q.evidence].every(s=>typeof s==="string"&&s.trim().length>0&&s.length<1500) &&
    text.includes(q.evidence)
   ).map((q,i)=>({id:`ai-${i+1}`,type:q.type,question:q.question,answer:q.answer,evidence:q.evidence,clue:q.clue||""}));
-  if(!questions.length)return Response.json({error:"Metne dayalı doğrulanabilir soru üretilemedi."},{status:422});
+  if(questions.length!==5 || questions.filter(q=>q.type==="Kısa cevaplı").length!==3 || questions.filter(q=>q.type==="Sözcük anlamı").length!==2) return Response.json({error:"İstenen 3 kısa cevaplı ve 2 sözcük anlamı sorusu metne dayalı biçimde doğrulanamadı. Metni gözden geçirip yeniden deneyin veya çevrimdışı taslağı düzenleyin."},{status:422});
   return Response.json({questions,notice:"Yapay zekâ sorularının doğruluğunu öğretmen kontrol etmelidir."},{headers:{"Cache-Control":"no-store, private"}});
  }catch{return Response.json({error:"Soru oluşturulamadı. Bağlantıyı veya servis yapılandırmasını kontrol edin."},{status:502});}
 }
