@@ -24,3 +24,22 @@ test("missing clue is rejected",()=>{
   const questions=[{id:"w1",type:"Sözcük anlamı",question:"Sözcüğü bulunuz.",answer:"orman",evidence:base.text,format:"definition"}];
   assert.throws(()=>listeningTransferQuestions(JSON.stringify({...base,questions})),/ipucu/);
 });
+
+test("two intersecting word clues share one native crossword and retain point total",()=>{
+  const questions=[
+    {id:"w1",type:"Sözcük anlamı",question:"Birinci sözcük",answer:"orman",evidence:base.text,format:"crossword",clue:"Ağaçlarla kaplı alan."},
+    {id:"w2",type:"Sözcük anlamı",question:"İkinci sözcük",answer:"masa",evidence:base.text,format:"crossword",clue:"Üzerinde yazı yazılan eşya."}
+  ];
+  const result=listeningTransferQuestions(JSON.stringify({...base,questions}));
+  assert.equal(result.length,1);
+  assert.equal(result[0].layout?.kind,"puzzle-crossword");
+  assert.equal(result[0].layout?.puzzle?.length,2);
+  assert.equal(result.reduce((sum,q)=>sum+q.points,0),100);
+});
+test("non-intersecting word clues cannot become a crossword",()=>{
+  const questions=[
+    {id:"w1",type:"Sözcük anlamı",question:"Birinci sözcük",answer:"orman",evidence:base.text,format:"crossword",clue:"Ağaçlarla kaplı alan."},
+    {id:"w2",type:"Sözcük anlamı",question:"İkinci sözcük",answer:"kütük",evidence:base.text,format:"crossword",clue:"Kesilmiş ağaç parçası."}
+  ];
+  assert.throws(()=>listeningTransferQuestions(JSON.stringify({...base,questions})),/kesişen/);
+});
