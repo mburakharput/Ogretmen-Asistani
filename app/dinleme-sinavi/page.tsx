@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "../components/OriginLink";
 import {parseListeningDraft} from "./listening-draft";
+import {proposeEvidenceQuestions} from "./evidence-questions";
 import {pickVoice,voiceGenderFromName,type VoiceGender} from "./voice-choice";
 
 import {draftListeningQuestions,estimateListeningSeconds,questionsReadyForPrint,type ListeningQuestion} from "./listening-questions";
@@ -105,7 +106,7 @@ export default function ListeningExamPage() {
       <p className="mt-2 text-sm">Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· ⚠ Hedef aralığın dışında" : ""}</p>
       {!voices.length && <p role="alert" className="mt-2 text-sm text-amber-800">Bu cihazda kullanılabilir Türkçe ses yok. Sesli önizleme için işletim sisteminin Türkçe konuşma sesini yükleyin.</p>}
       <p className="mt-1 text-xs text-slate-600">Kadın ve erkek sesi seçilebilir. Tarayıcı cinsiyeti bildirmediğinden yalnızca adıyla belirlenebilen sesler gösterilir; tanınmayan sesler yanlış etiketlenmez. Tahmini süre gerçek seslendirmeden farklı olabilir.</p>
-      <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{setItems(draftListeningQuestions(text));setNotice("Metinden kanıt cümleleri seçildi. Kısa cevaplı soruları yazın, sözcük anlamlarını ve cevapları doğrulayın.");}}>Soru taslakları oluştur</button></div>
+      <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btn} disabled={!playing} onClick={()=>{window.speechSynthesis.cancel();setPlaying(false);}}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text);const draft=draftListeningQuestions(text);setItems([...pattern,...draft.filter(q=>q.type==="Sözcük anlamı"),...draft.filter(q=>q.type==="Kısa cevaplı").slice(0,Math.max(0,3-pattern.length))].map(q=>({...q,id:makeId()})));setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Soru taslakları oluştur</button></div>
     </section>
     {notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
     {items.length > 0 && <section className="rounded-xl border bg-white p-5 print:hidden">
