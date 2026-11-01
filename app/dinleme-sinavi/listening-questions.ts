@@ -6,6 +6,7 @@ export type ListeningQuestion = {
   evidence: string;
   format?: "meaning" | "definition" | "crossword";
   clue?: string;
+  words?: {meaning:string;word:string}[];
 };
 
 export function estimateListeningSeconds(text: string, speed = 1): number {
@@ -46,13 +47,13 @@ export function draftListeningQuestions(text: string): ListeningQuestion[] {
       answer: "",
       evidence: sentence
     });
-    if (wordItems.length === 2) break;
+    if (wordItems.length === 5) break;
   }
-  return [...short, ...wordItems];
+  return [...short, {id:"words",type:"Sözcük anlamı",question:"Anlamları verilen sözcükleri metinden bularak yazınız.",answer:"",evidence:"",format:"definition",words:wordItems.map(q=>({meaning:"",word:q.question.split("“")[1]?.split("”")[0] || ""}))}];
 }
 
 export function questionsReadyForPrint(questions: ListeningQuestion[]): boolean {
   return questions.length > 0 && questions.every(question =>
-    question.question.trim().length > 0 && question.answer.trim().length > 0
+    question.question.trim().length > 0 && (question.type==="Sözcük anlamı" ? !!question.words && [4,5].includes(question.words.length) && question.words.every(w=>w.meaning.trim()&&w.word.trim()) : question.answer.trim().length>0)
   );
 }
