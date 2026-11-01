@@ -67,7 +67,7 @@ export default function ListeningExamPage() {
       setNotice(error instanceof Error ? error.message : "Taslak açılamadı.");
     }
   }
-  const update = (id: string, key: "question" | "answer", value: string) =>
+  const update = (id: string, key: "question" | "answer" | "clue", value: string) =>
     setItems(current => current.map(q => q.id === id ? {...q, [key]: value} : q));
   function transferToExamCenter() {
     if (!questionsReadyForPrint(items) || !text.trim()) {
@@ -111,6 +111,7 @@ export default function ListeningExamPage() {
       <p className="mb-4 text-sm text-slate-600">Burada yalnızca soruları düzenleyin. Sınav kâğıdı mevcut Sınav Merkezi üzerinden hazırlanır.</p>
       {items.map((item,i)=><div key={item.id} className="mb-5 rounded-lg border p-3">
         <div className="mb-2 flex justify-between gap-2"><strong>{i+1}. {item.type}</strong><button type="button" className="text-sm text-red-700" onClick={()=>setItems(current=>current.filter(q=>q.id!==item.id))}>Soruyu kaldır</button></div>
+        {item.type === "Sözcük anlamı" && <div className="mb-2 grid gap-2 sm:grid-cols-2"><label className="text-sm">Sözcük sorusu biçimi<select className="mt-1 w-full rounded border p-2" value={item.format || "meaning"} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,format:e.target.value as "meaning"|"definition"|"crossword"}:q))}><option value="meaning">Sözcüğün anlamını yaz</option><option value="definition">Anlamı ver, sözcüğü bul</option><option value="crossword">Bulmaca (harf kutuları)</option></select></label>{item.format && item.format !== "meaning" && <label className="text-sm">Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={item.clue||""} onChange={e=>update(item.id,"clue",e.target.value)} placeholder="Sözcüğün anlamını yazın"/></label>}</div>}
         <label className="block text-sm">Soru<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>
         <p className="my-2 rounded bg-slate-50 p-2 text-xs"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p>
         <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>
