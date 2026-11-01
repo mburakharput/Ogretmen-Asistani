@@ -1,6 +1,7 @@
 import type { Question } from "../sinavlar/model";
 import { questionErrors } from "../sinavlar/model";
 import { parseListeningDraft } from "./listening-draft";
+import {crossword,puzzleError} from "../sinavlar/question-puzzle";
 
 export const LISTENING_TRANSFER_KEY = "ogretmen-asistani:listening-transfer:v1";
 
@@ -16,7 +17,12 @@ export function listeningTransferQuestions(raw: string): Question[] {
     throw new Error("Dinleme metni, sorular veya cevaplar eksik.");
   }
   const passageId = crypto.randomUUID();
-  return parsed.questions.map((q, index) => {
+  const crosswordQuestions = parsed.questions.filter(q => q.type === "Sözcük anlamı" && q.format === "crossword");
+  const crosswordEntries = crosswordQuestions.map(q => ({clue:q.clue?.trim() || "",answer:q.answer.trim(),revealed:[]}));
+  if (crosswordQuestions.length > 1 && (puzzleError(crosswordEntries) || !crossword(crosswordEntries))) {
+    throw new Error("Sözcükler kesişen bulmaca oluşturmuyor. İpuçlarını veya sözcükleri değiştirin ya da harf kutuları düzenini seçin.");
+  }
+  const all = parsed.questions.map((q, index) => {
     const result: Question = {
       id: crypto.randomUUID(),
       subject: "Türkçe",
@@ -55,4 +61,16 @@ export function listeningTransferQuestions(raw: string): Question[] {
     if (errors.length) throw new Error(errors.join(" "));
     return result;
   });
+  if (crosswordQuestions.length <= 1) return all;
+  const first = parsed.questions.findIndex(q => q.type === "Sözcük anlamı" && q.format === "crossword");
+  const combined: Question = {
+    ...all[first],
+    text:"Aşağıdaki ipuçlarına göre kesişen bulmacayı çözünüz.",
+    answer:crosswordQuestions.map(q => q.answer.trim()).join(", "),
+    points:all.filter((_,i) => parsed.questions[i].format === "crossword" && parsed.questions[i].type === "Sözcük anlamı").reduce((sum,q)=>sum+q.points,0),
+    layout:{kind:"puzzle-crossword",prompt:"İpuçlarını kullanarak kesişen sözcükleri bulunuz.",entries:crosswordEntries.map(entry=>entry.clue),imageLayout:"auto",puzzle:crosswordEntries}
+  };
+  const errors = questionErrors(combined);
+  if (errors.length) throw new Error(errors.join(" "));
+  return all.filter((_,i)=>!(parsed.questions[i].format === "crossword" && parsed.questions[i].type === "Sözcük anlamı") || i===first).map(q=>q.id===all[first].id?combined:q);
 }
