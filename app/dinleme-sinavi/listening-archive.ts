@@ -8,14 +8,15 @@ export function createListeningExam(raw:string,meta:{classId:string;classGrade:n
  const day=new Date(`${meta.date}T12:00:00Z`);
  const validDate=Number.isFinite(day.getTime()) && day.toISOString().slice(0,10)===meta.date;
  const questions=listeningTransferQuestions(raw);
+ const program=meta.year.replace(/-/g,"–");
  const draft=parseListeningDraft(JSON.stringify({...payload,speed:(payload as {speed?:number}).speed??1,voiceURI:(payload as {voiceURI?:string}).voiceURI??"",questions:(payload as {questions?:unknown}).questions}));
  if(!meta.classId || !/^\d{4}-\d{2}-\d{2}$/.test(meta.date) || !validDate || !["1","2"].includes(meta.term) ||
     !/^[1-9]\d*$/.test(meta.number) || meta.classBranch.trim().toLocaleLowerCase("tr-TR")!=="türkçe" ||
     meta.classGrade!==payload.grade || !/^\d{4}[-–]\d{4}$/.test(meta.year)) throw new Error("Türkçe dersine ait uygun sınıfı ve sınav tarihini seçin.");
  // Approval is explicit in the confirmation dialog of the import flow.
- const approved=questions.map(q=>({...q,approved:true}));
+ const approved=questions.map(q=>({...q,program,approved:true}));
  const scenario={id:crypto.randomUUID(),title:"Dinleme Sınavı",source:"Öğretmen tarafından onaylanan dinleme soruları",
-    subject:"Türkçe",grade:meta.classGrade,program:"2026–2027",requirements:[{outcome:"Dinleme/izleme",count:approved.length}]};
+    subject:"Türkçe",grade:meta.classGrade,program,requirements:[{outcome:"Dinleme/izleme",count:approved.length}]};
  const errors=examErrors(approved,scenario,"archive");
  if(errors.length)throw new Error(errors.join(" "));
  return {id:crypto.randomUUID(),title:payload.title?.trim()||"Dinleme Sınavı",classId:meta.classId,
