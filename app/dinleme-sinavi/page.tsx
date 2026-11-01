@@ -56,7 +56,7 @@ export default function ListeningExamPage() {
       let extracted: string;
       if (/\\.txt$/i.test(file.name)) extracted = await file.text();
       else if (/\\.docx$/i.test(file.name)) {
-        const mammoth = await import("mammoth/mammoth.browser");
+        const mammoth = await import("mammoth");
         const result = await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
         extracted = result.value;
       } else return setNotice("TXT veya DOCX seçin. PDF içeriğini metin alanına yapıştırabilirsiniz.");
