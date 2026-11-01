@@ -9,6 +9,7 @@ test("listening transfer produces unapproved existing question model",()=>{
   assert.equal(items[0].approved,false);
   assert.equal(items[0].points,100);
   assert.equal(items[0].sharedPassage,undefined);
+  assert.equal(items[0].readingTextId,undefined);
 });
 test("definition question uses existing definition layout",()=>{
   const questions=[{id:"w1",type:"Sözcük anlamı",question:"Anlamı verilen sözcüğü yazınız.",answer:"ağaçlandırma",evidence:base.text,format:"definition",clue:"Bir yeri ağaçlarla kaplama işi."}];
