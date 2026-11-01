@@ -156,7 +156,7 @@ export default function ExamCenter({
 
   const [message, setMessage] = useState("");
   const [pendingListeningImport,setPendingListeningImport] = useState(false);
-  useEffect(()=>{try{setPendingListeningImport(!!sessionStorage.getItem(LISTENING_TRANSFER_KEY));}catch{setPendingListeningImport(false);}},[pathname]);
+  useEffect(()=>{try{setPendingListeningImport(!!sessionStorage.getItem(LISTENING_TRANSFER_KEY));}catch{setPendingListeningImport(false);}},[]);
   const pathname=usePathname(),router=useRouter();
   const section=pathname.split("/")[2]||"home";
   const tab=section==="scenarios"?"meb-senaryolari":section;
