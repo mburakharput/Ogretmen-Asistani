@@ -52,7 +52,7 @@ export type Question = {
   layout?: QuestionLayout;
 };export type Requirement = { outcome: string; count: number };
 export type Scenario = { id: string; title: string; source: string; subject: string; grade: number; program: string; requirements: Requirement[] };
-export type Exam = { planAssessment?: PlanAssessment; grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
+export type Exam = { listening?: { text: string; textTitle?: string; speed: number; gender: "female" | "male" }; planAssessment?: PlanAssessment; grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
 export type Store = { removedQuestions?: {question: Question; reason: string; removedAt: string}[]; passages?:ReadingText[]; version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
 export type Student = { id: string; first_name: string; last_name: string; student_no: string; class_id: string };
 export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [], passages:[] });
