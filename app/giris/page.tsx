@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "../../utils/supabase/client";
 
 export default function GirisPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -20,21 +18,29 @@ export default function GirisPage() {
 
     try {
       const supabase = createClient();
-      const { error: loginError } =
-        await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
+      const login = supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      const { error: loginError } = await Promise.race([
+        login,
+        new Promise<never>((_, reject) => setTimeout(
+          () => reject(new Error("LOGIN_TIMEOUT")), 15000
+        )),
+      ]);
 
       if (loginError) {
         setError("Giriş yapılamadı. E-posta ve şifreni kontrol et.");
         return;
       }
 
-      router.replace("/siniflarim");
-      router.refresh();
-    } catch {
-      setError("Bağlantı kurulamadı. Lütfen tekrar dene.");
+      // Full navigation lets the server read the freshly written auth cookies
+      // before protected routes (including Sınav Merkezi) are rendered.
+      window.location.replace("/siniflarim");
+    } catch (error) {
+      setError(error instanceof Error && error.message === "LOGIN_TIMEOUT"
+        ? "Giriş sunucusundan 15 saniye içinde yanıt alınamadı. İnternet bağlantısını ve okul ağı erişimini kontrol et."
+        : "Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.");
     } finally {
       setLoading(false);
     }

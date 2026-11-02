@@ -1,0 +1,326 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "../components/OriginLink";
+import {parseListeningDraft} from "./listening-draft";
+import {LOCAL_LISTENING_DRAFTS_KEY,readListeningDrafts,upsertListeningDraft,type SavedListeningDraft} from "./local-drafts";
+import {applyPronunciationRules,parsePronunciationRules,speechChunks} from "./speech-playback";
+import {LISTENING_REOPEN_KEY} from "./listening-reopen";
+import {proposeEvidenceQuestions} from "./evidence-questions";
+import {pickVoice,voiceGenderFromName,type VoiceGender} from "./voice-choice";
+
+import {draftListeningQuestions,estimateListeningSeconds,questionsReadyForPrint,type ListeningQuestion} from "./listening-questions";
+
+const makeId = () => crypto.randomUUID();
+export default function ListeningExamPage() {
+  const [title, setTitle] = useState("Dinleme Sınavı");
+  const [textTitle, setTextTitle] = useState("");
+  const [grade, setGrade] = useState(5);
+  const [text, setText] = useState("");
+  const [speed, setSpeed] = useState(1);
+  const [voiceURI, setVoiceURI] = useState("");
+  const [gender,setGender] = useState<VoiceGender>("female");
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [items, setItems] = useState<ListeningQuestion[]>([]);
+  const [step,setStep] = useState<1|2>(1);
+  useEffect(()=>{window.scrollTo({top:0,behavior:"instant"});},[step]);
+  const [playing, setPlaying] = useState(false);
+  const [mp3Busy,setMp3Busy] = useState(false);
+  const [questionsBusy,setQuestionsBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [savedDrafts,setSavedDrafts]=useState<SavedListeningDraft[]>([]);
+  const [draftId,setDraftId]=useState("");
+  const [draftName,setDraftName]=useState("");
+  const [draftSaveStatus,setDraftSaveStatus]=useState<{ok:boolean;message:string}|null>(null);
+  const [selectedDraftId,setSelectedDraftId]=useState("");
+  useEffect(()=>{try{setSavedDrafts(readListeningDrafts(localStorage.getItem(LOCAL_LISTENING_DRAFTS_KEY)));}catch{setNotice("Yerel taslak listesi okunamadı.");}},[]);
+  const [pronunciationRules,setPronunciationRules] = useState("");
+  const playback = useRef({generation:0,chunks:[] as string[],index:0,voice:null as SpeechSynthesisVoice|null});
+  const [speechProgress,setSpeechProgress] = useState("");
+
+  useEffect(()=>{
+    const saved=sessionStorage.getItem(LISTENING_REOPEN_KEY);
+    if(!saved)return;
+    try{
+      const draft=parseListeningDraft(saved);
+      setTitle(draft.title);setTextTitle(draft.textTitle || "");setDraftId("");setDraftName("");setGrade(draft.grade);setText(draft.text);setSpeed(draft.speed);
+      setGender(draft.gender||"female");setVoiceURI("");setItems(draft.questions);setStep(2);
+      setNotice("Arşivdeki sınavın ayrı bir düzenleme kopyası açıldı. Orijinal sınav değişmeyecek.");
+      sessionStorage.removeItem(LISTENING_REOPEN_KEY);
+    }catch{setNotice("Arşivden gelen dinleme taslağı açılamadı.");}
+  },[]);
+  const seconds = useMemo(() => estimateListeningSeconds(text, speed), [text, speed]);
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const update = () => {
+      const turkish = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("tr"));
+      setVoices(turkish);
+      setVoiceURI(current => current && turkish.some(v => v.voiceURI === current) ? current : pickVoice(turkish,gender)?.voiceURI || "");
+    };
+    update();
+    window.speechSynthesis.addEventListener("voiceschanged", update);
+    return () => {window.speechSynthesis.removeEventListener("voiceschanged", update);window.speechSynthesis.cancel();};
+  }, [gender]);
+  function stopSpeaking() {
+    playback.current.generation++;
+    window.speechSynthesis?.cancel();
+    setPlaying(false);
+    setSpeechProgress("");
+  }
+  function speakChunk(index:number,rate:number) {
+    const state=playback.current;
+    if(index>=state.chunks.length){setPlaying(false);setSpeechProgress("");return;}
+    state.index=index;
+    const generation=++state.generation;
+    const utterance=new SpeechSynthesisUtterance(state.chunks[index]);
+    utterance.lang="tr-TR";
+    utterance.rate=rate;
+    utterance.voice=state.voice;
+    utterance.onend=()=>{
+      if(playback.current.generation===generation)speakChunk(index+1,rate);
+    };
+    utterance.onerror=event=>{
+      if(playback.current.generation!==generation || event.error==="canceled" || event.error==="interrupted")return;
+      setPlaying(false);
+      setNotice("Seslendirme tamamlanamadı. Türkçe ses paketini ve bağlantıyı kontrol edin.");
+    };
+    setSpeechProgress(`${index+1} / ${state.chunks.length} bölüm`);
+    window.speechSynthesis.speak(utterance);
+  }
+  function changeSpeed(next:number) {
+    setSpeed(next);
+    if(!playing || !playback.current.chunks.length)return;
+    const index=playback.current.index;
+    playback.current.generation++;
+    window.speechSynthesis.cancel();
+    // Restart just the current sentence, not the whole listening text.
+    speakChunk(index,next);
+    setNotice("Yeni hız uygulandı. Geçerli cümle başından yeniden okunuyor.");
+  }
+  function speak() {
+    if(!text.trim())return setNotice("Önce dinleme metni ekleyin.");
+    if(!("speechSynthesis" in window))return setNotice("Bu tarayıcı seslendirmeyi desteklemiyor.");
+    const voice=voices.find(v=>v.voiceURI===voiceURI && voiceGenderFromName(v.name)===gender);
+    if(!voice)return setNotice("Seçilen cinsiyette uygun Türkçe ses bulunamadı.");
+    try {
+      const chunks=speechChunks(applyPronunciationRules(text,parsePronunciationRules(pronunciationRules)));
+      if(!chunks.length)return setNotice("Okunacak metin bulunamadı.");
+      stopSpeaking();
+      playback.current.chunks=chunks;
+      playback.current.voice=voice;
+      setNotice("");
+      setPlaying(true);
+      speakChunk(0,speed);
+    }catch(error){setNotice(error instanceof Error?error.message:"Okunuş düzeltmeleri geçersiz.");}
+  }
+  function newManualQuestions(includeVocabulary = true) {
+    if (items.length && !window.confirm("Mevcut soruların yerine boş, düzenlenebilir beş soru açılsın mı?")) return;
+    setItems([
+      ...Array.from({length:includeVocabulary?4:5},()=>({id:makeId(),type:"Kısa cevaplı" as const,question:"",answer:"",evidence:""})),
+      ...(includeVocabulary?[{id:makeId(),type:"Sözcük anlamı" as const,question:"Anlamları verilen sözcükleri dinlediğiniz metinden bularak yazınız.",answer:"",evidence:"",format:"definition" as const,words:Array.from({length:4},()=>({meaning:"",word:""}))}]:[])
+    ]);
+    setStep(2);
+    setNotice(includeVocabulary?"Dört kısa cevaplı ve bir sözcük sorusunu düzenleyin. Soru sırasını değiştirebilirsiniz.":"Beş kısa cevaplı soru düzenlemeye hazır.");
+  }
+  async function generateAiQuestions() {
+    if(!text.trim()) return setNotice("Önce metni girin.");
+    if(items.length && !window.confirm("Mevcut soru taslaklarının yerine yapay zekâ önerileri yüklensin mi?")) return;
+    setQuestionsBusy(true);setNotice("");
+    try{
+      const response=await fetch("/api/dinleme-soru",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,grade})});
+      const data=await response.json().catch(()=>({error:"Soru servisi yanıtı okunamadı."}));
+      if(!response.ok)throw new Error(data.error||"Soru önerileri oluşturulamadı.");
+      if(!Array.isArray(data.questions) || data.questions.length!==5)throw new Error("Servis beş soru döndürmedi. Çevrimdışı taslak veya elle soru hazırlama seçeneğini kullanın.");
+      setItems(data.questions.map((q:ListeningQuestion)=>({...q,id:makeId()})));
+      setStep(2);
+      setNotice("Metindeki dayanaklara göre öneriler oluşturuldu. Soruları ve cevapları öğretmen olarak kontrol edin.");
+    }catch(error){setNotice(`${error instanceof Error?error.message:"Sorular oluşturulamadı."} Elle soru hazırlayabilir veya çevrimdışı taslak oluşturabilirsiniz.`);}
+    finally{setQuestionsBusy(false);}
+  }
+  async function downloadMp3() {
+    if(!text.trim()) return setNotice("Önce metin girin.");
+    setMp3Busy(true);setNotice("");
+    try {
+      const response=await fetch("/api/dinleme-ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,gender,speed})});
+      if(!response.ok){const result=await response.json();throw new Error(result.error || "MP3 oluşturulamadı.");}
+      const url=URL.createObjectURL(await response.blob());
+      const link=document.createElement("a");link.href=url;link.download="dinleme-sinavi.mp3";link.click();
+      window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+      setNotice("MP3 dosyası oluşturuldu. İndirilenler klasörünü kontrol edin.");
+    } catch(error) {setNotice(error instanceof Error?error.message:"MP3 oluşturulamadı.");}
+    finally {setMp3Busy(false);}
+  }
+  async function loadFile(file?: File) {
+    if (!file) return;
+    if (file.size > 1024 * 1024) return setNotice("Metin dosyası 1 MB'dan küçük olmalı.");
+    try {
+      let extracted: string;
+      if (/\\.txt$/i.test(file.name)) extracted = await file.text();
+      else if (/\\.docx$/i.test(file.name)) {
+        const mammoth = await import("mammoth");
+        const result = await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+        extracted = result.value;
+      } else return setNotice("TXT veya DOCX seçin. PDF içeriğini metin alanına yapıştırabilirsiniz.");
+      if (!extracted.trim()) return setNotice("Seçilen dosyada okunabilir metin bulunamadı.");
+      setText(extracted);setItems([]);setNotice("Metin yüklendi.");
+    } catch {
+      setNotice("Belge okunamadı. Dosyanın geçerli DOCX veya TXT olduğundan emin olun.");
+    }
+  }
+  function currentDraft(){return {title,textTitle,grade,text,speed,gender,voiceURI,questions:items};}
+  function saveLocalDraft(){
+    setDraftSaveStatus(null);
+    try {
+      const draft=parseListeningDraft(JSON.stringify(currentDraft()));
+      const name=(draftName.trim()||textTitle.trim()||title.trim()).slice(0,200);
+      if(!name){setDraftSaveStatus({ok:false,message:"Taslağa bir ad verin."});return;}
+      const id=draftId||crypto.randomUUID();
+      const next=upsertListeningDraft(readListeningDrafts(localStorage.getItem(LOCAL_LISTENING_DRAFTS_KEY)),{id,name,updatedAt:new Date().toISOString(),draft});
+      localStorage.setItem(LOCAL_LISTENING_DRAFTS_KEY,JSON.stringify(next));
+      // Do not report success unless the browser actually retained the record.
+      const verified=readListeningDrafts(localStorage.getItem(LOCAL_LISTENING_DRAFTS_KEY));
+      if(!verified.some(item=>item.id===id))throw new Error("Taslak kaydedildiği doğrulanamadı. Tarayıcı depolama ayarlarını kontrol edin.");
+      const wasUpdate=Boolean(draftId);
+      setSavedDrafts(verified);setDraftId(id);setSelectedDraftId(id);setDraftName(name);
+      const savedTime=new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+      setDraftSaveStatus({ok:true,message:`✓ “${name}” ${wasUpdate?"güncellendi":"kaydedildi"} · ${savedTime}. Taslaklarım bölümünden yeniden açabilirsiniz.`});
+      setNotice("");
+    }catch(error){setDraftSaveStatus({ok:false,message:`Kaydedilemedi: ${error instanceof Error?error.message:"Tarayıcı depolama alanını kontrol edin."}`});}
+  }
+  function openLocalDraft(){
+    const selected=savedDrafts.find(d=>d.id===selectedDraftId);
+    if(!selected)return setNotice("Açmak için bir taslak seçin.");
+    if((text.trim()||items.length)&&!window.confirm("Mevcut çalışmanın yerine seçili taslak açılsın mı? Kaydedilmemiş değişiklikler kaybolur."))return;
+    try {
+      const draft=parseListeningDraft(JSON.stringify(selected.draft));
+      stopSpeaking();setTitle(draft.title);setTextTitle(draft.textTitle||"");setGrade(draft.grade);
+      setText(draft.text);setSpeed(draft.speed);setGender(draft.gender||"female");setVoiceURI(draft.voiceURI);setItems(draft.questions);
+      setDraftId(selected.id);setDraftName(selected.name);setStep(2);
+      setNotice("Taslak açıldı. Kaldığınız yerden düzenlemeye devam edebilirsiniz.");
+    }catch(error){setNotice(error instanceof Error?error.message:"Taslak açılamadı.");}
+  }
+  function deleteLocalDraft(){
+    const selected=savedDrafts.find(d=>d.id===selectedDraftId);
+    if(!selected||!window.confirm(`“${selected.name}” taslağı bu cihazdan silinsin mi?`))return;
+    try {
+      const next=savedDrafts.filter(item=>item.id!==selected.id);
+      localStorage.setItem(LOCAL_LISTENING_DRAFTS_KEY,JSON.stringify(next));
+      setSavedDrafts(next);setSelectedDraftId("");if(draftId===selected.id)setDraftId("");
+      setNotice("Taslak bu cihazdan silindi.");
+    }catch{setNotice("Taslak silinemedi.");}
+  }
+  async function restoreDraft(file?: File) {
+    if (!file) return;
+    if (file.size > 1024 * 1024) return setNotice("Taslak dosyası 1 MB sınırını aşıyor.");
+    try {
+      const draft = parseListeningDraft(await file.text());
+      if ((text.trim() || items.length) && !window.confirm("Mevcut çalışmanın yerine yüklenen taslak açılsın mı?")) return;
+      window.speechSynthesis?.cancel();
+      setPlaying(false);
+      setTitle(draft.title);setTextTitle(draft.textTitle || "");setDraftId("");setDraftName("");setGrade(draft.grade);setText(draft.text);
+      setSpeed(draft.speed);setGender(draft.gender || "female");setVoiceURI(draft.voiceURI);setItems(draft.questions);setStep(2);
+      setNotice("Taslak açıldı. Ses seçimini ve soruları kontrol edin.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Taslak açılamadı.");
+    }
+  }
+  const update = (id: string, key: "question" | "answer" | "clue", value: string) =>
+    setItems(current => current.map(q => q.id === id ? {...q, [key]: value} : q));
+  function transferToExamCenter() {
+    if (!questionsReadyForPrint(items) || !text.trim()) {
+      setNotice("Aktarmadan önce metni, soruları ve cevapları tamamlayın.");
+      return;
+    }
+    if (!window.confirm("Beş soru kaydedilmeden Sınav Merkezi kâğıt ön izlemesinde açılacak. Devam edilsin mi?")) return;
+    try {
+      sessionStorage.setItem("ogretmen-asistani:listening-transfer:v1", JSON.stringify({title,textTitle,grade,text,speed,gender,voiceURI,questions:items}));
+      window.location.assign("/dinleme-sinavi/kagit");
+    } catch {
+      setNotice("Aktarım hazırlanamadı. Tarayıcı oturum depolamasını kontrol edin.");
+    }
+  }
+  const btnBase = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold leading-5 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none";
+  const btn = `${btnBase} border-indigo-700 bg-indigo-700 text-white hover:bg-indigo-800 disabled:hover:bg-indigo-700`;
+  const btnSecondary = `${btnBase} border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:hover:bg-white`;
+  const btnDanger = `${btnBase} border-red-200 bg-white text-red-700 hover:bg-red-50`;
+  return <main className="mx-auto max-w-5xl space-y-5 p-5 text-slate-900">
+    <div className="print:hidden"><Link href="/sinavlar" className="text-indigo-700 underline">← Sınav Merkezi</Link></div>
+    <header><h1 className="text-2xl font-bold">🎧 Dinleme Sınavı Oluştur</h1><p className="text-sm text-slate-600 print:hidden">Metni ekleyin, Türkçe seslendirmeyi dinleyin ve soruları mevcut Sınav Merkezi kâğıdına aktarın.</p></header>
+    <nav aria-label="Dinleme sınavı hazırlama adımları" className="grid grid-cols-3 gap-2 rounded-xl bg-white p-3 text-center text-sm font-semibold"><span aria-current={step===1?"step":undefined} className={step===1?"rounded-lg bg-indigo-100 p-2 text-indigo-900":"p-2 text-slate-500"}>1. Metin ve ses</span><span aria-current={step===2?"step":undefined} className={step===2?"rounded-lg bg-indigo-100 p-2 text-indigo-900":"p-2 text-slate-500"}>2. Sorular</span><span className="p-2 text-slate-500">3. Kâğıt düzeni</span></nav>
+    {step===1 && <section className="rounded-xl border bg-white p-4 print:hidden">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="text-sm">Sınav başlığı<input className="mt-1 w-full rounded border p-2" value={title} onChange={e=>setTitle(e.target.value)}/></label>
+        <label className="text-sm">Dinleme metninin başlığı<input className="mt-1 w-full rounded border p-2" value={textTitle} onChange={e=>setTextTitle(e.target.value)} placeholder="Örneğin: Sorumluluk Bilinci"/></label>
+        <label className="text-sm">Sınıf<select className="mt-1 w-full rounded border p-2" value={grade} onChange={e=>setGrade(Number(e.target.value))}>{[5,6,7,8].map(n=><option key={n}>{n}</option>)}</select></label>
+      </div>
+      <label className="mt-3 block text-sm">Dinleme metni<textarea className="mt-1 w-full rounded border p-3" rows={10} value={text} onChange={e=>{setText(e.target.value);setItems([]);}} placeholder="Dinleme metnini buraya yazın veya yapıştırın."/></label>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <label className="block text-sm">Metin dosyası yükle (TXT / DOCX)<input type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="mt-1 block" onChange={e=>void loadFile(e.target.files?.[0])}/></label>
+        <label className="block text-sm">Kaydedilmiş taslağı aç (JSON)<input type="file" accept=".json,application/json" className="mt-1 block" onChange={e=>void restoreDraft(e.target.files?.[0])}/></label>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <label className="text-sm">Ses seçimi <select className="mt-1 mb-2 w-full rounded border p-2" value={gender} onChange={e=>{const next=e.target.value as VoiceGender;setGender(next);setVoiceURI(pickVoice(voices,next)?.voiceURI||"");}}><option value="female">Kadın</option><option value="male">Erkek</option></select>Türkçe ses <select value={voiceURI} className="mt-1 w-full rounded border p-2" onChange={e=>setVoiceURI(e.target.value)}>{voices.filter(v=>voiceGenderFromName(v.name)===gender).length ? voices.filter(v=>voiceGenderFromName(v.name)===gender).map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>):<option value="">Uygun Türkçe ses bulunamadı</option>}</select></label>
+        <label className="text-sm">Okuma hızı: {speed.toFixed(2)}x<input type="range" min=".75" max="1.25" step=".05" className="mt-3 w-full" value={speed} onChange={e=>changeSpeed(Number(e.target.value))}/></label>
+      </div>
+      <p className="mt-2 text-sm">Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· ⚠ Hedef aralığın dışında" : ""}</p>
+      {!voices.length && <p role="alert" className="mt-2 text-sm text-amber-800">Bu cihazda kullanılabilir Türkçe ses yok. Sesli önizleme için işletim sisteminin Türkçe konuşma sesini yükleyin.</p>}
+      <p className="mt-1 text-xs text-slate-600">Kadın ve erkek sesi seçilebilir. Tarayıcı cinsiyeti bildirmediğinden yalnızca adıyla belirlenebilen sesler gösterilir; tanınmayan sesler yanlış etiketlenmez. Tahmini süre gerçek seslendirmeden farklı olabilir. MP3 oluşturma, sunucuda ayrıca yapılandırılmış bir ses servisi gerektirir; metin bu servise gönderilir.</p>
+      <details className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Yanlış okunan sözcüklerin telaffuzunu düzelt (isteğe bağlı)</summary>
+        <p className="mt-2 text-xs text-slate-600">Her satıra yazılış = okunuş yazın. Örnek: Ziyâ = Ziya. Sadece seslendirmede uygulanır; yazılı metin ve sınav soruları değişmez. Türkçe sesin doğal telaffuzu cihazınıza bağlıdır.</p>
+        <textarea rows={3} className="mt-2 w-full rounded border p-2" aria-label="Okunuş düzeltmeleri" placeholder="Ziyâ = Ziya" value={pronunciationRules} onChange={e=>setPronunciationRules(e.target.value)}/>
+      </details>
+      {playing && <p role="status" className="mt-2 text-xs text-slate-600">Seslendirme: {speechProgress}. Hız değişince geçerli cümle yeniden başlayacak.</p>}
+      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btnSecondary} disabled={!playing} onClick={stopSpeaking}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()||mp3Busy} onClick={()=>void downloadMp3()}>{mp3Busy?"MP3 hazırlanıyor…":"MP3 indir (doğal ses)"}</button><button type="button" className={btnSecondary} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text).slice(0,4);const draft=draftListeningQuestions(text);setItems([...pattern,...Array.from({length:Math.max(0,4-pattern.length)},(_,i)=>draft.filter(q=>q.type==="Kısa cevaplı")[i]||{id:`empty-${i}`,type:"Kısa cevaplı" as const,question:"",answer:"",evidence:""}),...draft.filter(q=>q.type==="Sözcük anlamı")].map(q=>({...q,id:makeId()})));setStep(2);setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Çevrimdışı soru taslağı oluştur</button><button type="button" className={btnSecondary} onClick={()=>newManualQuestions(true)}>Elle soru hazırla</button><button type="button" className={btn} disabled={!text.trim()||questionsBusy} onClick={()=>void generateAiQuestions()}>{questionsBusy?"Sorular hazırlanıyor…":"Yapay zekâ ile soru öner"}</button></div>
+    </section>}
+    <details className="rounded-xl border bg-white p-4 print:hidden">
+      <summary className="cursor-pointer font-semibold">📁 Taslaklarım · {savedDrafts.length} kayıt</summary>
+      <p className="mt-2 text-xs text-slate-600">Bu kayıtlar yalnızca bu tarayıcıda tutulur; başka cihazda görünmez. Başka bilgisayara taşımak için JSON indirme/yükleme seçeneğini kullanın.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <select aria-label="Kaydedilmiş dinleme sınavı taslağı" className="min-w-64 flex-1 rounded border p-2" value={selectedDraftId} onChange={e=>setSelectedDraftId(e.target.value)}><option value="">Taslak seçiniz</option>{savedDrafts.map(item=><option key={item.id} value={item.id}>{item.name} · {new Date(item.updatedAt).toLocaleString("tr-TR")}</option>)}</select>
+        <button type="button" className={btnSecondary} disabled={!selectedDraftId} onClick={openLocalDraft}>Seçili taslağı aç</button>
+        <button type="button" className={btnDanger} disabled={!selectedDraftId} onClick={deleteLocalDraft}>Taslağı sil</button>
+      </div>
+    </details>
+    {notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
+    {step===2 && <section className="rounded-xl border bg-white p-5 print:hidden" id="dinleme-sorular">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><button type="button" className={btnSecondary} onClick={()=>setStep(1)}>← Metne ve ses ayarlarına dön</button><span className="text-sm text-slate-500">Metin, ses ve mevcut sorular korunur.</span></div>
+      <h2 className="mb-2 text-lg font-bold">2. Soruları oluştur ve düzenle · {grade}. sınıf</h2>
+      <p className="mb-3 text-sm text-slate-600">Dört kısa cevaplı ve bir adet dört-beş sözcüklü anlam/bulmaca sorusu hazırlayın. İster öneri üretin, ister tamamen elle yazın.</p>
+      {!items.length && <button type="button" className={btn} onClick={newManualQuestions}>+ Beş soruyu elle hazırla</button>}
+      <p className="mb-4 text-sm text-slate-600">Burada yalnızca soruları düzenleyin. Sınav kâğıdı mevcut Sınav Merkezi üzerinden hazırlanır.</p>
+      {items.map((item,i)=><div key={item.id} className="mb-5 rounded-lg border p-3">
+        <div className="mb-2 flex justify-between gap-2"><strong>{i+1}. {item.type}</strong><div className="flex flex-wrap gap-2"><button type="button" aria-label={`${i+1}. soruyu yukarı taşı`} disabled={i===0} className={btnSecondary} onClick={()=>setItems(current=>{const next=[...current];[next[i-1],next[i]]=[next[i],next[i-1]];return next;})}>↑ Yukarı</button><button type="button" aria-label={`${i+1}. soruyu aşağı taşı`} disabled={i===items.length-1} className={btnSecondary} onClick={()=>setItems(current=>{const next=[...current];[next[i],next[i+1]]=[next[i+1],next[i]];return next;})}>↓ Aşağı</button><button type="button" className={btnDanger} onClick={()=>setItems(current=>current.filter(q=>q.id!==item.id))}>Soruyu kaldır</button></div></div>
+        {item.type === "Sözcük anlamı" && <div className="mb-3 space-y-3">
+          <label className="block text-sm">Sözcük sorusu biçimi<select className="mt-1 w-full rounded border p-2" value={item.format==="crossword"?"crossword":"definition"} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,format:e.target.value as "definition"|"crossword"}:q))}><option value="definition">Anlamları ver, sözcükleri yazdır</option><option value="crossword">Kesişen kare bulmaca</option></select></label>
+          <p className="text-sm text-slate-600">Bu bölüm tek sorudur. 4 veya 5 sözcüğün anlamını verin; öğrenciler sözcükleri yazsın veya bulmacaya yerleştirsin.</p>
+          {(item.words||[]).map((entry,j)=><div key={j} className="grid gap-2 rounded border p-2 sm:grid-cols-2">
+            <label className="text-sm">{j+1}. Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={entry.meaning} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,meaning:e.target.value}:w)}:q))}/></label>
+            <label className="text-sm">{j+1}. Doğru sözcük<input className="mt-1 w-full rounded border p-2" value={entry.word} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,word:e.target.value}:w)}:q))}/></label>
+          </div>)}
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={btnSecondary} disabled={(item.words?.length||0)>=5} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:[...(q.words||[]),{meaning:"",word:""}]}:q))}>+ Beşinci sözcük</button>
+            <button type="button" className={btnSecondary} disabled={(item.words?.length||0)<=4} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).slice(0,4)}:q))}>5'ten 4'e indir</button>
+          </div>
+        </div>}
+        <label className="block text-sm">Soru<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>
+        <p className="my-2 rounded bg-slate-50 p-2 text-xs"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p>
+        {item.type !== "Sözcük anlamı" && <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>}
+      </div>)}
+      <div className="mb-4 flex flex-wrap items-end gap-2 rounded-xl border border-indigo-100 bg-indigo-50 p-3">
+        <label className="min-w-48 flex-1 text-sm">Taslak adı<input className="mt-1 w-full rounded border p-2" value={draftName} onChange={e=>setDraftName(e.target.value)} placeholder="Örneğin: 5/A Ziyâ Paşa dinleme"/></label>
+        <button type="button" className={btn} onClick={saveLocalDraft}>💾 Taslağı kaydet</button>
+        {draftSaveStatus && <p role="status" aria-live="polite" className={`w-full rounded-lg border px-3 py-2 text-sm font-semibold ${draftSaveStatus.ok?"border-emerald-300 bg-emerald-50 text-emerald-900":"border-red-300 bg-red-50 text-red-900"}`}>{draftSaveStatus.message}</p>}
+        <span className="w-full text-xs text-slate-600">Sorular ve cevaplar henüz tamamlanmamış olsa da kaydedebilirsiniz. Aynı taslağı tekrar kaydederseniz güncellenir.</span>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className={btnSecondary} disabled={items.length>=5} onClick={()=>setItems(current=>[...current,{id:makeId(),type:"Kısa cevaplı",question:"",answer:"",evidence:""}])}>+ Kısa cevaplı soru ekle</button>
+        <button type="button" className={btnSecondary} onClick={()=>newManualQuestions(true)}>4 kısa cevap + 1 sözcük şablonu</button>
+        <button type="button" className={btnSecondary} onClick={()=>newManualQuestions(false)}>5 kısa cevaplı şablon</button>
+        <button type="button" className={btn} disabled={!questionsReadyForPrint(items)} onClick={transferToExamCenter}>3. Kâğıt düzenine geç →</button>
+        <button type="button" className={btnSecondary} onClick={()=>{const blob=new Blob([JSON.stringify(currentDraft(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
+      </div>
+      <p className="mt-3 text-xs text-slate-600">Dört veya beş sözcük, tek bir anlam sorusu veya kesişen bulmaca olarak aktarılır. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
+    </section>}
+  </main>;
+}
