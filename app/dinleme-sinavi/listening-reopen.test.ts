@@ -40,7 +40,7 @@ test("merged crossword reopens with all separate clues and exact answers",()=>{
   puzzle:[{clue:"Ağaçlarla kaplı alan",answer:"orman",revealed:[]},{clue:"Bir mobilya",answer:"masa",revealed:[]},{clue:"Bir eser",answer:"kitap",revealed:[]},{clue:"Okulda öğrenen kişi",answer:"öğrenci",revealed:[]}]
  };
  const draft=listeningDraftFromExam(exam);
- assert.equal(draft.questions.length,4);
+ assert.equal(draft.questions.length,5);
  assert.deepEqual(draft.questions[4].words?.map(w=>w.word),["orman","masa","kitap","öğrenci"]);
  assert.deepEqual(draft.questions[4].words?.map(w=>w.meaning),["Ağaçlarla kaplı alan","Bir mobilya","Bir eser","Okulda öğrenen kişi"]);
  assert.equal(draft.questions[4].format,"crossword");
