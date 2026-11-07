@@ -112,7 +112,17 @@ jobs:
             upgrade_from_1_0_0_verified = $false
           }
           $provenance | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 'release/build-provenance.json'
+      # PR checks compile, smoke-test and checksum the installer, but don't
+      # consume scarce artifact storage on every review commit. A push to
+      # master or a manually dispatched run can still publish a candidate.
+      - name: Report PR installer verification
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          "### Windows candidate verification" >> $env:GITHUB_STEP_SUMMARY
+          "Installer built, smoke-tested and SHA-256 verified. Artifact upload skipped for pull requests to conserve storage; this is not a release or upgrade approval." >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: OgretmenAsistani-1.0.1-windows-candidate
           path: |
