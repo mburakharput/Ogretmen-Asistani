@@ -29,6 +29,22 @@
 - **Sorular doğrulanmadı**: Daha uzun ve açık bilgi içeren dinleme metni kullanın; modelin uydurduğu bilgi otomatik kabul edilmez.
 - **Web sürümünde yerel model görünmüyor**: Bu beklenen davranıştır. Supabase/Vercel sunucusu bilgisayarınızdaki loopback servisini kullanamaz.
 
+## Gerçek Windows kabul testi (kurulum yapmadan)
+
+Bu testi yalnızca PR #16 kaynak kodundan **ayrı klasörde derlenmiş** `dist/OgretmenAsistani` adayıyla çalıştırın. Yüklü 1.0.0 dosyalarını, kayıtlarını veya yedeklerini kullanmayın.
+
+PowerShell'i kaynak dizininde açın:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\\desktop\\Test-LocalQwen3.ps1 -StatusOnly
+```
+
+Bu komut geçici olarak ayrı adayın Node sunucusunu `127.0.0.1:38117` portunda açıp Qwen3 bağlantısını doğrular. Sonrasında yalnız kendi açtığı işlemi durdurur, geçici logları temizler. Port doluysa var olan uygulamayı **durdurmaz**.
+
+Gerçekten beş soru oluşturma testi için `-StatusOnly` bayrağını kaldırın. Bu işlem test metnini yalnız yerel Ollama modeline gönderir. Üretilen soru ve cevapları öğretmen ayrıca kontrol etmelidir.
+
+Bu test, eski sürümden yükseltme veya gerçek kullanıcı verilerinin korunması yerine **geçmez**.
+
 ## Yayın öncesi
 
 PR #15, #14, #13 bağımlılıkları kontrol edilmeli, derleme ve CI geçmeli; ayrıca gerçek Windows kurulumunda Ollama açık/kapalı, model eksik, uzun Türkçe metin ve 1.0.0→1.0.1 veri koruma testleri tamamlanmalıdır. Mevcut kurulu sürüm değiştirilmez.
