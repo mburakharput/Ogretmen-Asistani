@@ -13,11 +13,11 @@ const escapeXml=(value:string)=>value.replace(/&/gu,"&amp;").replace(/</gu,"&lt;
 /** The written source remains unchanged. All substitutions occur only in the spoken copy. */
 export function neuralSpeechSsml(options:NeuralSpeechOptions):string {
  const {text,gender,speed,pauseMs,pitch,pronunciationRules=""}=options;
- if(!text.trim()||text.length>8000 || !["female","male"].includes(gender) ||
+ if(typeof text!=="string"||!text.trim()||text.length>8000 || (gender!=="female"&&gender!=="male") ||
     !Number.isFinite(speed)||speed<.75||speed>1.25 ||
     !Number.isInteger(pauseMs)||pauseMs<0||pauseMs>1000 ||
     !Number.isInteger(pitch)||pitch< -10||pitch>10 ||
-    pronunciationRules.length>3000) throw new Error("Seslendirme ayarları geçersiz.");
+    typeof pronunciationRules!=="string"||pronunciationRules.length>3000) throw new Error("Seslendirme ayarları geçersiz.");
  const spoken=applyPronunciationRules(text,parsePronunciationRules(pronunciationRules));
  if(spoken.length>12000)throw new Error("Okunuş düzeltmeleri ses metnini fazla uzattı.");
  const chunks=speechChunks(spoken);
