@@ -36,6 +36,18 @@ const rules: Rule[] = [
   {pattern: /(?<![\p{L}\p{N}_])belirtmek\s+gerekir\s+ki(?![\p{L}\p{N}_])/giu,label:"Gereksiz giriş",reason:"Asıl bilgiyi doğrudan veren daha kısa bir cümle düşünülebilir.",category:"uslup"},
 ];
 
+function matchCasing(original: string, suggestion?: string): string | undefined {
+  if (!suggestion) return undefined;
+  const letters=original.replace(/[^\\p{L}]/gu,"");
+  if (!letters) return suggestion;
+  if (letters===letters.toLocaleUpperCase("tr-TR")) return suggestion.toLocaleUpperCase("tr-TR");
+  const first=original[0];
+  if (first===first.toLocaleUpperCase("tr-TR") && first!==first.toLocaleLowerCase("tr-TR")) {
+    return suggestion[0].toLocaleUpperCase("tr-TR")+suggestion.slice(1);
+  }
+  return suggestion;
+}
+
 export function auditTurkish(text: string): TurkishAuditFinding[] {
   if (!text.trim() || text.length > 30000) return [];
   const hits: TurkishAuditFinding[] = [];
@@ -48,7 +60,7 @@ export function auditTurkish(text: string): TurkishAuditFinding[] {
       hits.push({
         id: `${ruleIndex}:${start}:${original}`,
         start,end:start+original.length,original,
-        suggestion:rule.replacement,
+        suggestion:matchCasing(original,rule.replacement),
         label:rule.label,reason:rule.reason,category:rule.category
       });
     }
