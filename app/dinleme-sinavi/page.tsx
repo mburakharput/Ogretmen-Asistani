@@ -298,6 +298,7 @@ export default function ListeningExamPage() {
           <p className="text-sm text-slate-600">Bu bölüm tek sorudur. 4 veya 5 sözcüğün anlamını verin; öğrenciler sözcükleri yazsın veya bulmacaya yerleştirsin.</p>
           {(item.words||[]).map((entry,j)=><div key={j} className="grid gap-2 rounded border p-2 sm:grid-cols-2">
             <label className="text-sm">{j+1}. Anlam / bulmaca ipucu<input className="mt-1 w-full rounded border p-2" value={entry.meaning} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,meaning:e.target.value}:w)}:q))}/></label>
+            <TurkishLanguageAudit value={entry.meaning} label={`${j+1}. sözcüğün anlamı`} onApply={updated=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,meaning:updated}:w)}:q))}/>
             <label className="text-sm">{j+1}. Doğru sözcük<input className="mt-1 w-full rounded border p-2" value={entry.word} onChange={e=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).map((w,k)=>k===j?{...w,word:e.target.value}:w)}:q))}/></label>
           </div>)}
           <div className="flex flex-wrap gap-2">
