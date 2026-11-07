@@ -27,6 +27,22 @@ export default function ListeningExamPage() {
   useEffect(()=>{window.scrollTo({top:0,behavior:"instant"});},[step]);
   const [playing, setPlaying] = useState(false);
   const [mp3Busy,setMp3Busy] = useState(false);
+  const [pauseMs,setPauseMs] = useState(350);
+  const [pitch,setPitch] = useState(0);
+  const [neuralPreview,setNeuralPreview] = useState("");
+  const [previewSignature,setPreviewSignature] = useState("");
+  const previewObjectUrl=useRef<string | null>(null);
+  const [services,setServices] = useState<{aiQuestions:boolean;neuralAudio:boolean}|null>(null);
+  const [serviceNotice,setServiceNotice] = useState("");
+  useEffect(()=>{
+    let active=true;
+    void fetch("/api/dinleme-servis-durumu",{cache:"no-store"}).then(async response=>{
+      if(!response.ok)throw new Error(response.status===401?"Yapay zekâ ve nöral ses hizmetleri için giriş yapın.":"Servis durumu okunamadı.");
+      return response.json() as Promise<{aiQuestions:boolean;neuralAudio:boolean}>;
+    }).then(result=>{if(active)setServices(result);}).catch(error=>{if(active)setServiceNotice(error instanceof Error?error.message:"Servis durumu alınamadı.");});
+    return ()=>{active=false;};
+  },[]);
+  useEffect(()=>()=>{if(previewObjectUrl.current)URL.revokeObjectURL(previewObjectUrl.current);},[]);
   const [questionsBusy,setQuestionsBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [savedDrafts,setSavedDrafts]=useState<SavedListeningDraft[]>([]);
@@ -36,6 +52,8 @@ export default function ListeningExamPage() {
   const [selectedDraftId,setSelectedDraftId]=useState("");
   useEffect(()=>{try{setSavedDrafts(readListeningDrafts(localStorage.getItem(LOCAL_LISTENING_DRAFTS_KEY)));}catch{setNotice("Yerel taslak listesi okunamadı.");}},[]);
   const [pronunciationRules,setPronunciationRules] = useState("");
+  const audioSignature=JSON.stringify({text,gender,speed,pauseMs,pitch,pronunciationRules});
+  const currentAudioPreview=previewSignature===audioSignature?neuralPreview:"";
   const playback = useRef({generation:0,chunks:[] as string[],index:0,voice:null as SpeechSynthesisVoice|null});
   const [speechProgress,setSpeechProgress] = useState("");
 
@@ -138,18 +156,31 @@ export default function ListeningExamPage() {
     }catch(error){setNotice(`${error instanceof Error?error.message:"Sorular oluşturulamadı."} Elle soru hazırlayabilir veya çevrimdışı taslak oluşturabilirsiniz.`);}
     finally{setQuestionsBusy(false);}
   }
-  async function downloadMp3() {
-    if(!text.trim()) return setNotice("Önce metin girin.");
+  async function prepareNeuralAudio(download=false) {
+    if(!text.trim())return setNotice("Önce metin girin.");
     setMp3Busy(true);setNotice("");
     try {
-      const response=await fetch("/api/dinleme-ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,gender,speed})});
-      if(!response.ok){const result=await response.json();throw new Error(result.error || "MP3 oluşturulamadı.");}
-      const url=URL.createObjectURL(await response.blob());
-      const link=document.createElement("a");link.href=url;link.download="dinleme-sinavi.mp3";link.click();
-      window.setTimeout(()=>URL.revokeObjectURL(url),30000);
-      setNotice("MP3 dosyası oluşturuldu. İndirilenler klasörünü kontrol edin.");
-    } catch(error) {setNotice(error instanceof Error?error.message:"MP3 oluşturulamadı.");}
-    finally {setMp3Busy(false);}
+      let url=currentAudioPreview;
+      if(!url){
+        const response=await fetch("/api/dinleme-ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,gender,speed,pauseMs,pitch,pronunciationRules})});
+        if(!response.ok){
+          const result=await response.json().catch(()=>({error:"Ses servisi yanıtı alınamadı."}));
+          throw new Error(result.error||"Doğal ses oluşturulamadı.");
+        }
+        const blob=await response.blob();
+        if(!blob.size)throw new Error("Ses servisi boş dosya döndürdü.");
+        if(previewObjectUrl.current)URL.revokeObjectURL(previewObjectUrl.current);
+        url=URL.createObjectURL(blob);
+        previewObjectUrl.current=url;
+        setNeuralPreview(url);
+        setPreviewSignature(audioSignature);
+      }
+      if(download){
+        const link=document.createElement("a");link.href=url;link.download="dinleme-sinavi.mp3";link.click();
+        setNotice("Doğal ses MP3 dosyası indirmeye hazırlandı.");
+      } else setNotice("Doğal ses hazır. Dinleyip ardından indirebilirsiniz.");
+    }catch(error){setNotice(error instanceof Error?error.message:"MP3 oluşturulamadı.");}
+    finally{setMp3Busy(false);}
   }
   async function loadFile(file?: File) {
     if (!file) return;
@@ -272,8 +303,20 @@ export default function ListeningExamPage() {
         <p className="mt-2 text-xs text-slate-600">Her satıra yazılış = okunuş yazın. Örnek: Ziyâ = Ziya. Sadece seslendirmede uygulanır; yazılı metin ve sınav soruları değişmez. Türkçe sesin doğal telaffuzu cihazınıza bağlıdır.</p>
         <textarea rows={3} className="mt-2 w-full rounded border p-2" aria-label="Okunuş düzeltmeleri" placeholder="Ziyâ = Ziya" value={pronunciationRules} onChange={e=>setPronunciationRules(e.target.value)}/>
       </details>
+      <div className="mt-3 grid gap-3 rounded-lg border border-indigo-100 bg-indigo-50 p-3 sm:grid-cols-2">
+        <label className="text-sm">Cümleler arası duraklama: {pauseMs} ms
+          <input type="range" min="0" max="1000" step="50" value={pauseMs} onChange={e=>setPauseMs(Number(e.target.value))} className="mt-2 w-full"/>
+        </label>
+        <label className="text-sm">Nöral ses perdesi: {pitch>0?"+":""}{pitch}%
+          <input type="range" min="-10" max="10" step="1" value={pitch} onChange={e=>setPitch(Number(e.target.value))} className="mt-2 w-full"/>
+        </label>
+        <p className="sm:col-span-2 text-xs text-slate-600">Bu ayarlar nöral MP3 için geçerlidir. Metin yalnız ses hazırlanırken sunucu üzerinden ses servisine iletilir. Sözcük vurgusu ve duygusal tonlama her seste aynı düzeyde desteklenmez.</p>
+      </div>
+      {serviceNotice&&<p role="status" className="mt-2 text-xs text-amber-700">{serviceNotice}</p>}
+      {services&&<p role="status" className="mt-2 text-xs text-slate-600">Servis durumu: Yapay zekâ soru önerisi {services.aiQuestions?"yapılandırılmış":"henüz yapılandırılmamış"} · Nöral ses {services.neuralAudio?"yapılandırılmış":"henüz yapılandırılmamış"}. Yapılandırma, gerçek API erişiminin ve kotanın doğrulandığı anlamına gelmez.</p>}
+      {currentAudioPreview&&<div className="mt-3 rounded-lg border bg-white p-3"><p className="mb-2 text-sm font-semibold">Nöral ses önizlemesi</p><audio controls preload="metadata" className="w-full" src={currentAudioPreview}>Tarayıcınız ses önizlemesini desteklemiyor.</audio></div>}
       {playing && <p role="status" className="mt-2 text-xs text-slate-600">Seslendirme: {speechProgress}. Hız değişince geçerli cümle yeniden başlayacak.</p>}
-      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btnSecondary} disabled={!playing} onClick={stopSpeaking}>■ Durdur</button><button type="button" className={btn} disabled={!text.trim()||mp3Busy} onClick={()=>void downloadMp3()}>{mp3Busy?"MP3 hazırlanıyor…":"MP3 indir (doğal ses)"}</button><button type="button" className={btnSecondary} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text).slice(0,4);const draft=draftListeningQuestions(text);setItems([...pattern,...Array.from({length:Math.max(0,4-pattern.length)},(_,i)=>draft.filter(q=>q.type==="Kısa cevaplı")[i]||{id:`empty-${i}`,type:"Kısa cevaplı" as const,question:"",answer:"",evidence:""}),...draft.filter(q=>q.type==="Sözcük anlamı")].map(q=>({...q,id:makeId()})));setStep(2);setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Çevrimdışı soru taslağı oluştur</button><button type="button" className={btnSecondary} onClick={()=>newManualQuestions(true)}>Elle soru hazırla</button><button type="button" className={btn} disabled={!text.trim()||questionsBusy} onClick={()=>void generateAiQuestions()}>{questionsBusy?"Sorular hazırlanıyor…":"Yapay zekâ ile soru öner"}</button></div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btnSecondary} disabled={!playing} onClick={stopSpeaking}>■ Durdur</button><button type="button" className={btnSecondary} disabled={!text.trim()||mp3Busy} onClick={()=>void prepareNeuralAudio(false)}>{mp3Busy?"Hazırlanıyor…":"🎧 Doğal sesi hazırla ve dinle"}</button><button type="button" className={btn} disabled={!text.trim()||mp3Busy} onClick={()=>void prepareNeuralAudio(true)}>{mp3Busy?"MP3 hazırlanıyor…":"MP3 indir (doğal ses)"}</button><button type="button" className={btnSecondary} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text).slice(0,4);const draft=draftListeningQuestions(text);setItems([...pattern,...Array.from({length:Math.max(0,4-pattern.length)},(_,i)=>draft.filter(q=>q.type==="Kısa cevaplı")[i]||{id:`empty-${i}`,type:"Kısa cevaplı" as const,question:"",answer:"",evidence:""}),...draft.filter(q=>q.type==="Sözcük anlamı")].map(q=>({...q,id:makeId()})));setStep(2);setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Çevrimdışı soru taslağı oluştur</button><button type="button" className={btnSecondary} onClick={()=>newManualQuestions(true)}>Elle soru hazırla</button><button type="button" className={btn} disabled={!text.trim()||questionsBusy||services?.aiQuestions===false} onClick={()=>void generateAiQuestions()}>{questionsBusy?"Sorular hazırlanıyor…":"Yapay zekâ ile soru öner"}</button></div>
     </section>}
     <details className="rounded-xl border bg-white p-4 print:hidden">
       <summary className="cursor-pointer font-semibold">📁 Taslaklarım · {savedDrafts.length} kayıt</summary>
