@@ -40,3 +40,27 @@ test("farklı öneriler kendi metin aralığını değiştirir",()=>{
   assert.equal(updated,"birkaç öğrenci yada öğretmen.");
   assert.ok(auditTurkish(updated).some(f=>f.suggestion==="ya da"));
 });
+
+test("Türkçe harflerle biten yanlış yazımları ve büyük harfli örnekleri bulur",()=>{
+  const samples=[
+    ["Bir kaç kişi geldi.","birkaç"],
+    ["HERŞEY hazır.","her şey"],
+    ["Hiçbirşey unutulmadı.","hiçbir şey"],
+    ["Yanısıra birkaç kişi vardı.","yanı sıra"],
+  ];
+  for(const [source,expected] of samples){
+    assert.ok(auditTurkish(source).some(item=>item.suggestion===expected),source);
+  }
+});
+
+test("daha uzun bir sözcüğün içindeki kalıbı yanlışlıkla işaretlemez",()=>{
+  assert.deepEqual(auditTurkish("yalnızadayız ve konuştuk"),[]);
+  assert.deepEqual(auditTurkish("Yadaköy"),[]);
+});
+
+test("öneri cümlenin diğer bölümünü veya cevabı değiştirmez",()=>{
+  const original="Bir kaç kişi 1878 yılında Adana'ya gitti.";
+  const hit=auditTurkish(original).find(item=>item.suggestion==="birkaç");
+  assert.ok(hit);
+  assert.equal(applyTurkishSuggestion(original,hit),"birkaç kişi 1878 yılında Adana'ya gitti.");
+});
