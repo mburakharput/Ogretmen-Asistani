@@ -34,8 +34,6 @@ export default function ListeningExamPage() {
   const previewObjectUrl=useRef<string | null>(null);
   const [services,setServices] = useState<{aiQuestions:boolean;neuralAudio:boolean}|null>(null);
   const [serviceNotice,setServiceNotice] = useState("");
-  const audioSignature=JSON.stringify({text,gender,speed,pauseMs,pitch,pronunciationRules});
-  const currentAudioPreview=previewSignature===audioSignature?neuralPreview:"";
   useEffect(()=>{
     let active=true;
     void fetch("/api/dinleme-servis-durumu",{cache:"no-store"}).then(async response=>{
@@ -54,6 +52,8 @@ export default function ListeningExamPage() {
   const [selectedDraftId,setSelectedDraftId]=useState("");
   useEffect(()=>{try{setSavedDrafts(readListeningDrafts(localStorage.getItem(LOCAL_LISTENING_DRAFTS_KEY)));}catch{setNotice("Yerel taslak listesi okunamadı.");}},[]);
   const [pronunciationRules,setPronunciationRules] = useState("");
+  const audioSignature=JSON.stringify({text,gender,speed,pauseMs,pitch,pronunciationRules});
+  const currentAudioPreview=previewSignature===audioSignature?neuralPreview:"";
   const playback = useRef({generation:0,chunks:[] as string[],index:0,voice:null as SpeechSynthesisVoice|null});
   const [speechProgress,setSpeechProgress] = useState("");
 
