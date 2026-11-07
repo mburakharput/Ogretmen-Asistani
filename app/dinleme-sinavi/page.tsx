@@ -7,6 +7,7 @@ import {LOCAL_LISTENING_DRAFTS_KEY,readListeningDrafts,upsertListeningDraft,type
 import {applyPronunciationRules,parsePronunciationRules,speechChunks} from "./speech-playback";
 import {LISTENING_REOPEN_KEY} from "./listening-reopen";
 import {proposeEvidenceQuestions} from "./evidence-questions";
+import TurkishLanguageAudit from "./TurkishLanguageAudit";
 import {pickVoice,voiceGenderFromName,type VoiceGender} from "./voice-choice";
 
 import {draftListeningQuestions,estimateListeningSeconds,questionsReadyForPrint,type ListeningQuestion} from "./listening-questions";
@@ -254,6 +255,7 @@ export default function ListeningExamPage() {
         <label className="text-sm">Sınıf<select className="mt-1 w-full rounded border p-2" value={grade} onChange={e=>setGrade(Number(e.target.value))}>{[5,6,7,8].map(n=><option key={n}>{n}</option>)}</select></label>
       </div>
       <label className="mt-3 block text-sm">Dinleme metni<textarea className="mt-1 w-full rounded border p-3" rows={10} value={text} onChange={e=>{setText(e.target.value);setItems([]);}} placeholder="Dinleme metnini buraya yazın veya yapıştırın."/></label>
+      <TurkishLanguageAudit value={text} label="Dinleme metni" onApply={updated=>{setText(updated);setItems([]);}}/>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <label className="block text-sm">Metin dosyası yükle (TXT / DOCX)<input type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="mt-1 block" onChange={e=>void loadFile(e.target.files?.[0])}/></label>
         <label className="block text-sm">Kaydedilmiş taslağı aç (JSON)<input type="file" accept=".json,application/json" className="mt-1 block" onChange={e=>void restoreDraft(e.target.files?.[0])}/></label>
@@ -304,6 +306,7 @@ export default function ListeningExamPage() {
           </div>
         </div>}
         <label className="block text-sm">Soru<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>
+        <TurkishLanguageAudit value={item.question} label="Soru kökü" onApply={updated=>update(item.id,"question",updated)}/>
         <p className="my-2 rounded bg-slate-50 p-2 text-xs"><strong>Metindeki dayanak:</strong> {item.evidence || "Öğretmen tarafından eklendi"}</p>
         {item.type !== "Sözcük anlamı" && <label className="block text-sm">Cevap<textarea rows={2} className="mt-1 w-full rounded border p-2" value={item.answer} onChange={e=>update(item.id,"answer",e.target.value)}/></label>}
       </div>)}
