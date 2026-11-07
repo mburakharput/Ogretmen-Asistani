@@ -23,17 +23,17 @@ type Rule = {
 };
 
 const rules: Rule[] = [
-  {pattern: /\bbir\s+çok\b/giu,replacement:"birçok",label:"Birleşik yazım",reason:"“Birçok” bitişik yazılır.",category:"yazim"},
-  {pattern: /\bbir\s+kaç\b/giu,replacement:"birkaç",label:"Birleşik yazım",reason:"“Birkaç” bitişik yazılır.",category:"yazim"},
-  {pattern: /\bherşey\b/giu,replacement:"her şey",label:"Ayrı yazım",reason:"“Her şey” ayrı yazılır.",category:"yazim"},
-  {pattern: /\bhiçbirşey\b/giu,replacement:"hiçbir şey",label:"Ayrı yazım",reason:"“Hiçbir şey” ayrı yazılır.",category:"yazim"},
-  {pattern: /\byada\b/giu,replacement:"ya da",label:"Ayrı yazım",reason:"“Ya da” ayrı yazılır.",category:"yazim"},
-  {pattern: /\byanısıra\b/giu,replacement:"yanı sıra",label:"Ayrı yazım",reason:"“Yanı sıra” ayrı yazılır.",category:"yazim"},
-  {pattern: /\bard\s+arda\b/giu,replacement:"art arda",label:"Yazım önerisi",reason:"Doğru yazım “art arda”dır.",category:"yazim"},
-  {pattern: /\bbu\s+bağlamda\b/giu,label:"Ağır geçiş ifadesi",reason:"Öğrencinin ilk okumada anlaması için daha doğrudan bir cümle kurulabilir. Bağlamı kontrol edin.",category:"uslup"},
-  {pattern: /\bsöz\s+konusu\b/giu,label:"Soyut ifade",reason:"Hangi olaydan ya da nesneden söz edildiğini açıkça yazmayı değerlendirin.",category:"uslup"},
-  {pattern: /\bgünümüzün\s+hızla\s+değişen\b/giu,label:"Kalıplaşmış giriş",reason:"Sınav metnine doğrudan konuyla başlamak daha anlaşılır olabilir.",category:"uslup"},
-  {pattern: /\bbelirtmek\s+gerekir\s+ki\b/giu,label:"Gereksiz giriş",reason:"Asıl bilgiyi doğrudan veren daha kısa bir cümle düşünülebilir.",category:"uslup"},
+  {pattern: /(?<![\p{L}\p{N}_])bir\s+çok(?![\p{L}\p{N}_])/giu,replacement:"birçok",label:"Birleşik yazım",reason:"“Birçok” bitişik yazılır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])bir\s+kaç(?![\p{L}\p{N}_])/giu,replacement:"birkaç",label:"Birleşik yazım",reason:"“Birkaç” bitişik yazılır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])herşey(?![\p{L}\p{N}_])/giu,replacement:"her şey",label:"Ayrı yazım",reason:"“Her şey” ayrı yazılır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])hiçbirşey(?![\p{L}\p{N}_])/giu,replacement:"hiçbir şey",label:"Ayrı yazım",reason:"“Hiçbir şey” ayrı yazılır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])yada(?![\p{L}\p{N}_])/giu,replacement:"ya da",label:"Ayrı yazım",reason:"“Ya da” ayrı yazılır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])yanısıra(?![\p{L}\p{N}_])/giu,replacement:"yanı sıra",label:"Ayrı yazım",reason:"“Yanı sıra” ayrı yazılır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])ard\s+arda(?![\p{L}\p{N}_])/giu,replacement:"art arda",label:"Yazım önerisi",reason:"Doğru yazım “art arda”dır.",category:"yazim"},
+  {pattern: /(?<![\p{L}\p{N}_])bu\s+bağlamda(?![\p{L}\p{N}_])/giu,label:"Ağır geçiş ifadesi",reason:"Öğrencinin ilk okumada anlaması için daha doğrudan bir cümle kurulabilir. Bağlamı kontrol edin.",category:"uslup"},
+  {pattern: /(?<![\p{L}\p{N}_])söz\s+konusu(?![\p{L}\p{N}_])/giu,label:"Soyut ifade",reason:"Hangi olaydan ya da nesneden söz edildiğini açıkça yazmayı değerlendirin.",category:"uslup"},
+  {pattern: /(?<![\p{L}\p{N}_])günümüzün\s+hızla\s+değişen(?![\p{L}\p{N}_])/giu,label:"Kalıplaşmış giriş",reason:"Sınav metnine doğrudan konuyla başlamak daha anlaşılır olabilir.",category:"uslup"},
+  {pattern: /(?<![\p{L}\p{N}_])belirtmek\s+gerekir\s+ki(?![\p{L}\p{N}_])/giu,label:"Gereksiz giriş",reason:"Asıl bilgiyi doğrudan veren daha kısa bir cümle düşünülebilir.",category:"uslup"},
 ];
 
 export function auditTurkish(text: string): TurkishAuditFinding[] {
