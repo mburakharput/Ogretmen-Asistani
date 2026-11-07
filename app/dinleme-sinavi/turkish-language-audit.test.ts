@@ -6,11 +6,11 @@ test("yazım önerisi metni öğretmen onayı olmadan değiştirmez",()=>{
   const source="Bir çok öğrenci herşey hakkında konuştu.";
   const results=auditTurkish(source);
   assert.equal(source,"Bir çok öğrenci herşey hakkında konuştu.");
-  assert.ok(results.some(r=>r.suggestion==="birçok"));
+  assert.ok(results.some(r=>r.suggestion==="Birçok"));
   assert.ok(results.some(r=>r.suggestion==="her şey"));
-  const first=results.find(r=>r.suggestion==="birçok");
+  const first=results.find(r=>r.suggestion==="Birçok");
   assert.ok(first);
-  assert.equal(applyTurkishSuggestion(source,first),"birçok öğrenci herşey hakkında konuştu.");
+  assert.equal(applyTurkishSuggestion(source,first),"Birçok öğrenci herşey hakkında konuştu.");
 });
 
 test("aynı konumdaki eski öneri sonradan değişmiş metne uygulanmaz",()=>{
@@ -34,19 +34,19 @@ test("kısa ve boş sorular özel puan üretmez",()=>{
 
 test("farklı öneriler kendi metin aralığını değiştirir",()=>{
   const text="Bir kaç öğrenci yada öğretmen.";
-  const first=auditTurkish(text).find(f=>f.suggestion==="birkaç");
+  const first=auditTurkish(text).find(f=>f.suggestion==="Birkaç");
   assert.ok(first);
   const updated=applyTurkishSuggestion(text,first);
-  assert.equal(updated,"birkaç öğrenci yada öğretmen.");
+  assert.equal(updated,"Birkaç öğrenci yada öğretmen.");
   assert.ok(auditTurkish(updated).some(f=>f.suggestion==="ya da"));
 });
 
 test("Türkçe harflerle biten yanlış yazımları ve büyük harfli örnekleri bulur",()=>{
   const samples=[
-    ["Bir kaç kişi geldi.","birkaç"],
-    ["HERŞEY hazır.","her şey"],
-    ["Hiçbirşey unutulmadı.","hiçbir şey"],
-    ["Yanısıra birkaç kişi vardı.","yanı sıra"],
+    ["Bir kaç kişi geldi.","Birkaç"],
+    ["HERŞEY hazır.","HER ŞEY"],
+    ["Hiçbirşey unutulmadı.","Hiçbir şey"],
+    ["Yanısıra birkaç kişi vardı.","Yanı sıra"],
   ];
   for(const [source,expected] of samples){
     assert.ok(auditTurkish(source).some(item=>item.suggestion===expected),source);
@@ -60,7 +60,7 @@ test("daha uzun bir sözcüğün içindeki kalıbı yanlışlıkla işaretlemez"
 
 test("öneri cümlenin diğer bölümünü veya cevabı değiştirmez",()=>{
   const original="Bir kaç kişi 1878 yılında Adana'ya gitti.";
-  const hit=auditTurkish(original).find(item=>item.suggestion==="birkaç");
+  const hit=auditTurkish(original).find(item=>item.suggestion==="Birkaç");
   assert.ok(hit);
-  assert.equal(applyTurkishSuggestion(original,hit),"birkaç kişi 1878 yılında Adana'ya gitti.");
+  assert.equal(applyTurkishSuggestion(original,hit),"Birkaç kişi 1878 yılında Adana'ya gitti.");
 });
