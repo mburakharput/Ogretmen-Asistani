@@ -1,7 +1,7 @@
 import { createClient } from "../../../utils/supabase/server";
+import {neuralSpeechSsml} from "../../dinleme-sinavi/neural-speech-ssml";
 
 export const runtime = "nodejs";
-const escapeXml = (value:string) => value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 
 export async function POST(request:Request) {
   const key=process.env.AZURE_SPEECH_KEY;
@@ -15,13 +15,16 @@ export async function POST(request:Request) {
   let input:unknown;
   try {input=await request.json();} catch {return Response.json({error:"Geçersiz istek."},{status:400});}
   if(!input || typeof input!=="object") return Response.json({error:"Geçersiz istek."},{status:400});
-  const {text,gender,speed}=input as Record<string,unknown>;
-  if(typeof text!=="string" || !text.trim() || text.length>8000 || (gender!=="female"&&gender!=="male") || typeof speed!=="number" || !Number.isFinite(speed) || speed<.75 || speed>1.25) {
-    return Response.json({error:"Metin, ses veya hız geçersiz (en fazla 8000 karakter)."},{status:400});
-  }
-  const voice=gender==="male"?"tr-TR-AhmetNeural":"tr-TR-EmelNeural";
-  const rate=Math.round((speed-1)*100);
-  const ssml=`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="tr-TR"><voice name="${voice}"><prosody rate="${rate>=0?"+":""}${rate}%">${escapeXml(text)}</prosody></voice></speak>`;
+  const {text,gender,speed,pauseMs,pitch,pronunciationRules}=input as Record<string,unknown>;
+  let ssml:string;
+  try {
+    ssml=neuralSpeechSsml({
+      text:text as string,gender:gender as "female"|"male",speed:speed as number,
+      pauseMs:pauseMs===undefined?350:pauseMs as number,
+      pitch:pitch===undefined?0:pitch as number,
+      pronunciationRules:pronunciationRules===undefined?"":pronunciationRules as string
+    });
+  }catch(error){return Response.json({error:error instanceof Error?error.message:"Ses ayarlarını kontrol edin."},{status:400});}
   try {
     const response=await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`,{
       method:"POST",
