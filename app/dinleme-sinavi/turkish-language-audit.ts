@@ -38,7 +38,7 @@ const rules: Rule[] = [
 
 function matchCasing(original: string, suggestion?: string): string | undefined {
   if (!suggestion) return undefined;
-  const letters=original.replace(/[^\\p{L}]/gu,"");
+  const letters=original.replace(/[^\p{L}]/gu,"");
   if (!letters) return suggestion;
   if (letters===letters.toLocaleUpperCase("tr-TR")) return suggestion.toLocaleUpperCase("tr-TR");
   const first=original[0];
