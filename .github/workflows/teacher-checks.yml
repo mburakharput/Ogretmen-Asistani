@@ -24,6 +24,8 @@ jobs:
       - name: ESLint
         run: npx eslint app/api/sinav-hesap-kayit/origin-guard.ts app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.tsx app/ayarlar/update-version.ts
       - name: Turkish audit lint
-        run: npx eslint app/dinleme-sinavi/turkish-language-audit.ts app/dinleme-sinavi/TurkishLanguageAudit.tsx app/dinleme-sinavi/turkish-language-audit.test.ts
+        run: npx eslint app/dinleme-sinavi/turkish-language-audit.ts app/dinleme-sinavi/TurkishLanguageAudit.tsx app/dinleme-sinavi/turkish-language-audit.test.ts app/dinleme-sinavi/neural-speech-ssml.test.ts
+      - name: Neural speech and listening API lint
+        run: npx eslint app/dinleme-sinavi/neural-speech-ssml.ts app/dinleme-sinavi/neural-speech-ssml.test.ts app/api/dinleme-ses/route.ts app/api/dinleme-servis-durumu/route.ts
       - name: Origin and update regression tests
         run: npx --yes tsx --test app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.test.ts app/dinleme-sinavi/listening-questions.test.ts app/dinleme-sinavi/listening-draft.test.ts app/dinleme-sinavi/listening-transfer.test.ts app/dinleme-sinavi/listening-archive.test.ts app/dinleme-sinavi/listening-reopen.test.ts app/dinleme-sinavi/turkish-language-audit.test.ts
