@@ -2,6 +2,7 @@
 import {preparationStages,preparationQuery} from "./preparation-navigation";
 import OriginLink from "../components/OriginLink";
 import {wordingIssue} from "./short-question-wording";
+import TurkishLanguageAudit from "../dinleme-sinavi/TurkishLanguageAudit";
 import QuestionCoverage from "./QuestionCoverage";
 import QuestionPoolReview from "./QuestionPoolReview";
 import {AppDisclosure,DisclosureTitle} from "../components/AppDisclosure";
@@ -999,6 +1000,15 @@ function deleteAllQuestions() {
                         }
                       />
                     </Field>
+                    <TurkishLanguageAudit
+                      value={question.text}
+                      label="Sınav Merkezi soru metni"
+                      onApply={(updated) => setQuestion((current) => ({
+                        ...current,
+                        text: updated,
+                        approved: false,
+                      }))}
+                    />
 
                     <Field title="Cevap anahtarı">
                       <textarea
