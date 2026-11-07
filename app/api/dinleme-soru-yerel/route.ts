@@ -7,14 +7,14 @@ const fail=(error:string,status:number)=>Response.json({error},{status,headers:n
 const isDesktop=(request:Request)=>localOllamaEnabled(request.headers.get("host"),process.env.TEACHER_DESKTOP_LOCAL_AI);
 
 export async function GET(request:Request) {
- if(!isDesktop(request))return Response.json({available:false,reason:"Yerel yapay zekâ yalnızca Öğretmen Asistanı Windows uygulamasında kullanılır."},{headers:noStore});
+ if(!isDesktop(request))return Response.json({desktop:false,available:false,reason:"Yerel yapay zekâ yalnızca Öğretmen Asistanı Windows uygulamasında kullanılır."},{headers:noStore});
  try{
   const response=await fetch(`${OLLAMA_BASE}/api/tags`,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(2500)});
-  if(!response.ok)return Response.json({available:false,reason:"Ollama yanıt vermiyor."},{headers:noStore});
+  if(!response.ok)return Response.json({desktop:true,available:false,reason:"Ollama yanıt vermiyor."},{headers:noStore});
   const data=await response.json() as {models?:{name?:string;model?:string}[]};
   const installed=Array.isArray(data.models)&&data.models.some(m=>[m.name,m.model].includes(OLLAMA_MODEL));
-  return Response.json({available:installed,reason:installed?"Qwen3 4B hazır.":"qwen3:4b modeli yüklü değil. PowerShell'de ollama pull qwen3:4b çalıştırın."},{headers:noStore});
- }catch{return Response.json({available:false,reason:"Ollama çalışmıyor. Ollama uygulamasını açın veya ollama serve komutunu çalıştırın."},{headers:noStore});}
+  return Response.json({desktop:true,available:installed,reason:installed?"Qwen3 4B hazır.":"qwen3:4b modeli yüklü değil. PowerShell'de ollama pull qwen3:4b çalıştırın."},{headers:noStore});
+ }catch{return Response.json({desktop:true,available:false,reason:"Ollama çalışmıyor. Ollama uygulamasını açın veya ollama serve komutunu çalıştırın."},{headers:noStore});}
 }
 
 export async function POST(request:Request) {
