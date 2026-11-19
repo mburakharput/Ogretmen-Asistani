@@ -1,6 +1,6 @@
 {
   "name": "ogretmen-asistani-desktop",
-  "version": "1.0.1",
+  "version": "1.0.19",
   "private": true,
   "description": "Öğretmen Asistanı Windows masaüstü uygulaması",
   "main": "main.cjs",

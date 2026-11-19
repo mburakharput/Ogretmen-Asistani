@@ -1,12 +1,6 @@
 name: Teacher Assistant Electron migration candidate
 on:
   workflow_dispatch:
-  push:
-    branches: [master]
-    paths:
-      - 'desktop/electron/**'
-      - 'desktop/electron-builder.yml'
-      - '.github/workflows/windows-electron-candidate.yml'
 permissions:
   contents: read
 concurrency:
@@ -37,6 +31,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_APP_VERSION: '1.0.19'
         run: |
           npm run build
           if ($LASTEXITCODE -ne 0) { throw 'Next build failed' }
@@ -67,12 +62,12 @@ jobs:
       - name: Verify candidate and write provenance
         shell: pwsh
         run: |
-          $file = Get-Item 'release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe'
+          $file = Get-Item 'release-electron/OgretmenAsistani-1.0.19-Setup-x64.exe'
           $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
           [ordered]@{
             app = 'OgretmenAsistani'
-            version = '1.0.1'
+            version = '1.0.19'
             installer = $file.Name
             sha256 = $hash
             source_commit = $env:GITHUB_SHA
@@ -82,10 +77,10 @@ jobs:
           } | ConvertTo-Json | Set-Content -Encoding utf8 'release-electron/build-provenance.json'
       - uses: actions/upload-artifact@v4
         with:
-          name: OgretmenAsistani-1.0.1-electron-migration-UNVERIFIED
+          name: OgretmenAsistani-1.0.19-electron-migration-UNVERIFIED
           path: |
-            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe
-            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe.sha256
+            release-electron/OgretmenAsistani-1.0.19-Setup-x64.exe
+            release-electron/OgretmenAsistani-1.0.19-Setup-x64.exe.sha256
             release-electron/build-provenance.json
           if-no-files-found: error
           retention-days: 14

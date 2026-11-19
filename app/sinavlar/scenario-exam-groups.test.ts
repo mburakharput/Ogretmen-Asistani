@@ -14,7 +14,8 @@ test("exam grouping separates years and terms, normalizes year spelling and pres
  assert.equal(groups[0].exams[1].records[0],records[0]);
 });
 test("screen shows period and exam buttons and only selected exam cards",()=>{
- const html=renderToStaticMarkup(createElement(ScenarioExamGroups,{records,children:record=>createElement("li",{key:record.id},record.id)}));
+ const props={records,children:(record:{id:string})=>createElement("li",{key:record.id},record.id)};
+ const html=renderToStaticMarkup(createElement(ScenarioExamGroups,props));
  assert.ok(html.includes("1. Sınav"));assert.ok(html.includes("2. Sınav"));assert.ok(html.includes("2. Dönem"));assert.ok(html.includes('aria-pressed="true"'));
  for(const id of ["b","e"])assert.equal(html.split(`<li>${id}</li>`).length-1,1);
  for(const id of ["a","c","d"])assert.ok(!html.includes(`<li>${id}</li>`));

@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "1.0.1"
+  #define AppVersion "1.0.19"
 #endif
 #define AppName "Öğretmen Asistanı"
 #define AppExe "OgretmenAsistani"
@@ -17,12 +17,14 @@ SolidCompression=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64
 WizardStyle=modern
-UninstallDisplayIcon={app}\node.exe
+SetupIconFile=assets\app.ico
+UninstallDisplayIcon={app}\app.ico
 [Files]
+Source: "assets\app.ico"; DestDir: "{app}"; DestName: "app.ico"; Flags: ignoreversion
 Source: "..\dist\OgretmenAsistani\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Launch-TeacherAssistant.ps1"""; WorkingDir: "{app}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Launch-TeacherAssistant.ps1"""; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Launch-TeacherAssistant.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\app.ico"
+Name: "{autodesktop}\{#AppName}"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\Launch-TeacherAssistant.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\app.ico"; Tasks: desktopicon
 [Tasks]
 Name: "desktopicon"; Description: "Masaüstü kısayolu oluştur"; GroupDescription: "Ek kısayollar:"
 [Run]
@@ -45,7 +47,7 @@ begin
   Result := True;
   if OldInstallationPresent() then
   begin
-    MsgBox('Öğretmen Asistanı 1.0.0 kurulumu tespit edildi. Bu 1.0.1 paketi henüz mevcut kurulumun üzerine güvenli yükseltme için doğrulanmadı. Verilerinizi korumak için kurulum durduruldu. Eski sürümü kaldırmayın.', mbCriticalError, MB_OK);
+    MsgBox('Öğretmen Asistanı 1.0.0 kurulumu tespit edildi. Bu yeni paket henüz mevcut kurulumun üzerine güvenli yükseltme için doğrulanmadı. Verilerinizi korumak için kurulum durduruldu. Eski sürümü kaldırmayın.', mbCriticalError, MB_OK);
     Result := False;
   end;
 end;

@@ -68,7 +68,7 @@ test("official process components are complete, unique, and owned by their outco
     }
   }
   assert.deepEqual(officialProcessComponentsFor("T.O.5.2"), []);
-  assert.equal(officialGradeFiveOutcome("T.O.5.2")?.gradeSpecificExplanation?.trim().length! > 0, true);
+  assert.equal((officialGradeFiveOutcome("T.O.5.2")?.gradeSpecificExplanation?.trim().length ?? 0) > 0, true);
   assert.match(officialGradeFiveOutcome("T.D.5.13")?.gradeSpecificExplanation ?? "", /^Anahtar kelimeler,/u);
   assert.match(officialGradeFiveOutcome("T.O.5.21")?.gradeSpecificExplanation ?? "", /^Özetleme sürecinde/u);
   assert.equal(officialGradeFiveOutcome("T.K.5.1")?.processComponents[1]?.text, "Söz sırası alır ve/veya verir.");

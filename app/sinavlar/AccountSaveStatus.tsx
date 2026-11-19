@@ -1,5 +1,5 @@
 "use client";
-type Props={ready:boolean;locked:boolean;pending:boolean;saving:boolean;online:boolean;legacy:unknown;fault:string;lastSavedAt:string|null;message:string;importLegacy:()=>void;download:()=>void;retry:()=>void;reload:()=>Promise<void>};
+type Props={ready:boolean;locked:boolean;pending:boolean;saving:boolean;online:boolean;legacy:unknown;fault:string;lastSavedAt:string|null;message:string;importLegacy:()=>void;download:()=>void;retry:()=>void;reload:()=>Promise<void>;mergeConflict:()=>Promise<void>;backupBothAndSaveLocal:()=>Promise<void>};
 export default function AccountSaveStatus(account:Props){
  const warning=account.pending||account.locked||!account.online||account.fault!=="none";
  const title=account.fault==="local"?"Son değişiklik kaydedilemedi":account.legacy?"Eski kayıtlar aktarılmayı bekliyor":account.fault==="conflict"?"Başka cihazda değişiklik var":account.fault==="auth"?"Hesabına yeniden giriş yap":!account.online?account.pending?"İnternet yok · buluta aktarılmayı bekliyor":"İnternet bağlantısı yok":account.saving?"Yerelde kaydedildi · buluta aktarılıyor…":account.pending?"Yerelde kaydedildi · buluta aktarılmayı bekliyor":account.fault!=="none"?"Hesap bağlantısı tamamlanamadı":!account.ready?"Hesap kayıtları açılıyor…":"Hesap kayıtları güncel";
@@ -14,6 +14,8 @@ export default function AccountSaveStatus(account:Props){
    {!!account.legacy&&<button type="button" className={button} disabled={!account.online||account.saving} onClick={account.importLegacy}>Mevcut kayıtlarımı hesabıma aktar</button>}
    <button type="button" className={button} onClick={account.download} disabled={!account.ready}>Koruma kopyasını indir</button>
    <button type="button" className={button} onClick={account.retry} disabled={account.saving||(!account.legacy&&account.fault==="conflict")}>Bağlantıyı yeniden dene</button>
+   {account.fault==="conflict"&&account.pending&&<button type="button" className={button} onClick={()=>void account.mergeConflict()} disabled={!account.online||account.saving}>Kayıtları güvenle birleştir</button>}
+   {account.fault==="conflict"&&account.pending&&<button type="button" className={button} onClick={()=>void account.backupBothAndSaveLocal()} disabled={!account.online||account.saving}>İki tarafı yedekle ve yerel kayıtları buluta aktar</button>}
    {account.locked&&!account.legacy&&account.ready&&account.fault!=="auth"&&<button type="button" className={button} onClick={()=>void account.reload()} disabled={!account.online||account.saving}>Güncel hesap kayıtlarını aç</button>}
    {account.fault==="auth"&&<a className={button} href="/giris">Giriş sayfasını aç</a>}
   </div>

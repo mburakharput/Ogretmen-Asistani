@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {preparationStages,preparationQuery} from "./preparation-navigation";
 import OriginLink from "../components/OriginLink";
 import {wordingIssue} from "./short-question-wording";
@@ -24,7 +25,7 @@ import {
   officialReferenceFor,
 } from "./outcome-skill-catalog";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { SchoolClass } from "../data/school";
 import {
   candidates,
@@ -63,8 +64,27 @@ import ExamScorePhotoImport from "./ExamScorePhotoImport";
 import ExamGradeEntry from "./ExamGradeEntry";
 import SaveExamPreview from "./SaveExamPreview";
 import ExamPrintFlow from "./ExamPrintFlow";
+import {LISTENING_TRANSFER_KEY,listeningTransferQuestions} from "../dinleme-sinavi/listening-transfer";
+import {createListeningExam,listeningArchiveConflict} from "../dinleme-sinavi/listening-archive";
+import {LISTENING_REOPEN_KEY,listeningDraftFromExam} from "../dinleme-sinavi/listening-reopen";
 
 const KEY = "ogretmen-asistani:sinav-merkezi:v1";
+const LISTENING_TRANSFER_CHANGED_EVENT = "ogretmen-asistani:listening-transfer-changed";
+
+function subscribeListeningTransfer(onChange: () => void): () => void {
+  window.addEventListener(LISTENING_TRANSFER_CHANGED_EVENT, onChange);
+  return () => window.removeEventListener(LISTENING_TRANSFER_CHANGED_EVENT, onChange);
+}
+
+function getPendingListeningTransfer(): boolean {
+  try { return !!sessionStorage.getItem(LISTENING_TRANSFER_KEY); }
+  catch { return false; }
+}
+
+function notifyListeningTransferChanged(): void {
+  window.dispatchEvent(new Event(LISTENING_TRANSFER_CHANGED_EVENT));
+}
+
 
 const QuestionInfrastructureReview = dynamic(() => import("./QuestionInfrastructureReview"), { loading: () => <p>Altyapı kayıtları yükleniyor…</p> });
 const TeachingOutcomes = dynamic(() => import("./TeachingOutcomes"));
@@ -152,6 +172,12 @@ export default function ExamCenter({
 
 
   const [message, setMessage] = useState("");
+  // This is session state, not React state; hydrate from the browser snapshot.
+  const pendingListeningImport = useSyncExternalStore(
+    subscribeListeningTransfer,
+    getPendingListeningTransfer,
+    () => false,
+  );
   const pathname=usePathname(),router=useRouter();
   const section=pathname.split("/")[2]||"home";
   const tab=section==="scenarios"?"meb-senaryolari":section;
@@ -177,6 +203,27 @@ export default function ExamCenter({
   const [gradingId, setGradingId] = useState<string | null>(null);
   const [gradesDirty, setGradesDirty] = useState(false);
   const [preview, setPreview] = useState<Exam | null>(null);
+  const [listeningPreviewRaw,setListeningPreviewRaw]=useState<string|null>(null);
+  // The listening studio hands off a temporary draft; nothing is written to the archive here.
+  useEffect(()=>{
+    if(!loaded || locked || tab!=="exams" || new URLSearchParams(window.location.search).get("listeningPreview")!=="1") return;
+    let raw:string|null=null;
+    try{raw=sessionStorage.getItem(LISTENING_TRANSFER_KEY);}catch{setMessage("Tarayıcı oturumu okunamadı.");return;}
+    if(!raw){setMessage("Dinleme sınavı ön izleme verisi bulunamadı.");return;}
+    try{
+      const payload=JSON.parse(raw) as {grade?:number};
+      const preferred=classes.find(c=>c.id===classId&&c.grade===payload.grade&&c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe");
+      const target=preferred || classes.find(c=>c.grade===payload.grade&&c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe");
+      if(!target){setMessage("Ön izleme için uygun sınıf bulunamadı. Önce Okul/Sınıf Bilgileri bölümünden Türkçe sınıfını tanımlayın.");return;}
+      const exam=createListeningExam(raw,{classId:target.id,classGrade:target.grade,classBranch:target.branch,year,
+        date:new Date().toLocaleDateString("en-CA"),term,number});
+      setClassId(target.id);setPreview(exam);setListeningPreviewRaw(raw);
+      setMessage("Dinleme sınavı kâğıt ön izlemesi hazır. Bu bir taslaktır; arşive kaydedilmedi.");
+      sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
+      notifyListeningTransferChanged();
+      window.history.replaceState(null,"",window.location.pathname);
+    }catch(error){setMessage(error instanceof Error?error.message:"Dinleme sınavı ön izlemesi açılamadı.");}
+  },[loaded,locked,tab,classes,classId,year,term,number]);
   const [printAnswers, setPrintAnswers] = useState(false);
   const [personal, setPersonal] = useState(true);
   const [passagePosition, setPassagePosition] =
@@ -369,6 +416,42 @@ function deleteAllQuestions() {
       pedagogicalReview: undefined,
       approved: false,
     }));
+  }
+
+  function acceptListeningTransfer() {
+    if (!loaded || locked) return;
+    const raw = sessionStorage.getItem(LISTENING_TRANSFER_KEY);
+    if (!raw) return setMessage("Aktarılacak dinleme sınavı taslağı bulunamadı.");
+    try {
+      const incoming = listeningTransferQuestions(raw);
+      if (!window.confirm(`${incoming.length} dinleme sorusu mevcut soru havuzuna ONAYSIZ taslak olarak eklensin mi? Sınav kâğıdı için mevcut sınav hazırlama akışını kullanacaksınız.`)) return;
+      if (persist({...store,questions:[...store.questions,...incoming]})) {
+        sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
+        notifyListeningTransferChanged();
+        setMessage(`${incoming.length} dinleme sorusu soru havuzuna aktarıldı. Soruları inceleyip onayladıktan sonra mevcut Sınav hazırla bölümünü kullanın.`);
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Dinleme soruları aktarılamadı.");
+    }
+  }
+
+  function archiveListeningTransfer() {
+    if (!loaded || locked) return;
+    const raw=sessionStorage.getItem(LISTENING_TRANSFER_KEY);
+    if(!raw) return setMessage("Aktarılacak dinleme sınavı bulunamadı.");
+    const current=classes.find(item=>item.id===classId);
+    if(!current) return setMessage("Sınıf seçiniz.");
+    try {
+      const exam=createListeningExam(raw,{classId,classGrade:current.grade,classBranch:current.branch,year,date,term,number});
+      if(listeningArchiveConflict(store.exams,exam)) {setMessage("Bu sınıf, öğretim yılı, dönem, sınav numarası ve tarih için zaten bir sınav kayıtlı. Tekrar kayıt oluşturmamak için sınav bilgilerini kontrol edin.");return;}
+      if(!window.confirm(`${exam.questions.length} dinleme sorusunu okuyup doğruladığınızı, cevap anahtarlarını onayladığınızı ve sınavın ${current.name} için arşive kaydedilmesini onaylıyor musunuz?`))return;
+      if(persist({...store,exams:[...store.exams,exam]})){
+        sessionStorage.removeItem(LISTENING_TRANSFER_KEY);
+        notifyListeningTransferChanged();
+        setPreview(exam);setTab("exams");
+        setMessage("Dinleme sınavı mevcut Sınavlarım arşivine kaydedildi. Kâğıt düzenini Sınavlarım üzerinden ayarlayın.");
+      }
+    }catch(error){setMessage(error instanceof Error?error.message:"Dinleme sınavı kaydedilemedi.");}
   }
 
   function saveQuestion() {
@@ -567,7 +650,7 @@ function deleteAllQuestions() {
       <div className="exam-ui mx-auto max-w-6xl space-y-6">
         <PageHeader title={tab === "home" ? "Sınav Merkezi" : (tabs.find(([id])=>id===tab)?.[1] || "Sınav Merkezi")} icon="exam" meta={year + " · Öğretmen çalışma alanı"}
  description="Sorularını biriktir, senaryo dağılımını belirle, sınıfına özel sınavını hazırla."
- actions={<button type="button" className="ui-button ui-button-primary" onClick={() => { navigateTab("islenen-ciktilar"); setStep(0); }}>Yeni sınav hazırla</button>}/>
+ actions={<div className="flex flex-wrap items-center gap-2"><button type="button" className="ui-button ui-button-primary" onClick={() => { navigateTab("islenen-ciktilar"); setStep(0); }}>Yeni sınav hazırla</button><OriginLink href="/dinleme-sinavi" className="ui-button ui-button-primary">🎧 Dinleme sınavı hazırla</OriginLink></div>}/>
 
 
         <AccountSaveStatus {...account} />
@@ -587,7 +670,9 @@ function deleteAllQuestions() {
           {tab !== "home" ? <button type="button" className="ui-button ui-button-secondary" onClick={()=>navigateTab("home")}>← Geri</button> : <ReturnLink fallbackHref={tab === "home" ? "/" : "/sinavlar"} className="ui-button ui-button-secondary" onClick={event=>{if(!requestEditExit(tab))event.preventDefault();}}>← Geri</ReturnLink>}
           {nextTab && <button type="button" className="ui-button ui-button-primary max-w-full whitespace-normal" onClick={()=>navigateTab(nextTab)}>İleri → {tabs.find(([id])=>id===nextTab)?.[1]}</button>}
         </div>
-        {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><a className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</a><a className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</a></div>}
+        {tab === "pool" && pendingListeningImport && <div className="ui-panel print:hidden"><h3 className="mb-2 font-semibold">Dinleme sınavını arşive kaydet</h3><div className="grid gap-2 sm:grid-cols-4"><label className="text-sm">Sınıf<select value={classId} onChange={e=>setClassId(e.target.value)} className={input}>{classes.filter(c=>c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe").map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label className="text-sm">Sınav tarihi<input type="date" value={date} onChange={e=>setDate(e.target.value)} className={input}/></label><label className="text-sm">Dönem<select value={term} onChange={e=>setTerm(e.target.value)} className={input}><option value="1">1</option><option value="2">2</option></select></label><label className="text-sm">Sınav numarası<input type="number" min={1} value={number} onChange={e=>setNumber(e.target.value)} className={input}/></label></div><button type="button" className="ui-button ui-button-primary mt-3" disabled={!loaded||locked} onClick={archiveListeningTransfer}>Soruları onayla ve mevcut Sınavlarım&apos;a kaydet</button><p className="mt-2 text-sm text-slate-600">Kaydetmeden önce soruları ve yanıtları dinleme ekranında gözden geçirin. Bu işlem ayrı bir sınav kâğıdı oluşturmaz.</p></div>}
+        {tab === "pool" && pendingListeningImport && <div className="ui-panel print:hidden"><button type="button" className="ui-button ui-button-primary" disabled={!loaded || locked} onClick={acceptListeningTransfer}>🎧 Dinleme sınavı sorularını aktar</button><p className="mt-2 text-sm text-slate-600">Dinleme sınavından hazırladığınız soruları mevcut havuza onaysız taslak olarak ekler. Ardından bu merkezin kendi sınav kâğıdı kullanılır.</p></div>}
+        {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><Link className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</Link><Link className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</Link><Link className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</Link></div>}
         {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
  groups={[
   {title: "Dosya ve yedekler", ids: ["backups", "files"]},
@@ -1100,7 +1185,8 @@ function deleteAllQuestions() {
                       </p>
                     </div>
 
-                    {tab==="grades"&&<>
+                    {tab==="exams" && exam.listening && <button type="button" className={secondary} onClick={()=>{try{sessionStorage.setItem(LISTENING_REOPEN_KEY,JSON.stringify(listeningDraftFromExam(exam)));window.location.assign("/dinleme-sinavi?from=archive");}catch(error){setMessage(error instanceof Error?error.message:"Dinleme metni açılamadı.");}}}>🎧 Dinleme metnini yeniden aç</button>}
+                                        {tab==="grades"&&<>
                     <button type="button" className={secondary} onClick={()=>{if(!requestEditExit("exams"))return;setGradesDirty(false);setGradingId(null);setPreview(null);setPhotoExamId(null);setAnalysisId(analysisId===exam.id?null:exam.id);}}>Kazanım analizi</button>
                     <button type="button" className={button} disabled={!loaded || locked} onClick={()=>{if(gradingId===exam.id)return;if(!requestEditExit("exams"))return;setGradesDirty(false);setAnalysisId(null);setPhotoExamId(null);setGradingId(exam.id);setPreview(null);}}>Puanları gir</button>
                     </>}
@@ -1174,6 +1260,22 @@ function deleteAllQuestions() {
       {["wizard","exams"].includes(tab) && preview && !gradingId && !photoExamId && !analysisId && (
   <section id="exam-paper-preview" className="w-full scroll-mt-5">
 
+    {listeningPreviewRaw && <div className="mb-3 rounded-xl border bg-white p-3 print:hidden">
+      <label className="block text-sm font-semibold">Öğrenci bilgileri için sınıf seçin
+        <select className={input} value={preview.classId} onChange={event=>{
+          const selectedClass=classes.find(c=>c.id===event.target.value);
+          if(!selectedClass)return;
+          try{
+            const changed=createListeningExam(listeningPreviewRaw,{classId:selectedClass.id,classGrade:selectedClass.grade,
+              classBranch:selectedClass.branch,year,date:preview.date,term:preview.term,number:preview.number});
+            setPreview(changed);setClassId(selectedClass.id);
+          }catch(error){setMessage(error instanceof Error?error.message:"Sınıf değiştirilemedi.");}
+        }}>
+          {classes.filter(c=>c.grade===preview.scenario.grade&&c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe").map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+        </select>
+      </label>
+      <p className="mt-1 text-xs text-slate-600">Ön izleme henüz kaydedilmedi. Boş kâğıt veya öğrenciye özel çıktı seçeneklerini aşağıdan belirleyin.</p>
+    </div>}
     <div className="mb-3 flex items-center justify-between gap-3 print:hidden"><h2 className="font-bold">Çıktı önizle · {preview.title}</h2><button type="button" className={secondary} onClick={()=>setPreview(null)}>Önizlemeyi kapat</button></div>
   <ExamPrintFlow
     key={`${preview.id}:${preview.createdAt}`}

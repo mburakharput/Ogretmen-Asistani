@@ -5,8 +5,13 @@ directories:
   output: release-electron
 files:
   - main.cjs
+  - update-preload.cjs
+  - update-security.cjs
+  - update-trust.cjs
   - package.json
 extraResources:
+  - from: desktop/assets/app.ico
+    to: app.ico
   - from: desktop/electron/node.exe
     to: node.exe
   - from: .next/standalone
@@ -21,11 +26,14 @@ extraResources:
   - from: desktop/electron/server-runtime.json
     to: server-runtime.json
 win:
+  icon: desktop/assets/app.ico
   target:
     - target: nsis
       arch: [x64]
 nsis:
+  installerIcon: desktop/assets/app.ico
+  uninstallerIcon: desktop/assets/app.ico
   oneClick: true
   perMachine: true
   allowElevation: true
-artifactName: OgretmenAsistani-1.0.1-Setup-x64.exe
+artifactName: OgretmenAsistani-1.0.19-Setup-x64.exe
