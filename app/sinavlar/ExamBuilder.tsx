@@ -158,9 +158,11 @@ useEffect(() => {
   const [includePending, setIncludePending] = useState(true);
   const [questionOverrides, setQuestionOverrides] = useState<Record<string, Partial<Question>>>({});
   const [ids, setIds] = useState<string[]>([]);
-  useEffect(() => {
-  setReviewApproved(false);
-}, [ids]);
+  // Invalidate approval at the same time as selection changes, not in a cascading effect.
+  const updateIds = (next: React.SetStateAction<string[]>) => {
+    setReviewApproved(false);
+    setIds(next);
+  };
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(40);
   const [message, setMessage] = useState("");
@@ -172,7 +174,7 @@ useEffect(() => {
     const stringFields=["classId","program","term","number","title","date","scenarioId"];if(stringFields.some(key=>typeof data[key]!=="string"))throw Error("Taslak geçersiz");
     if(!classes.some(item=>item.id===data.classId))throw Error("Taslağın sınıfı artık bulunamıyor");
     setMode(data.mode==="custom"?"custom":"scenario");setClassId(data.classId as string);setProgram(data.program as string);setTerm(data.term as string);setNumber(data.number as string);setTitle(data.title as string);setDate(data.date as string);setDuration(typeof data.duration==="number"&&data.duration>=1&&data.duration<=240?data.duration:40);setScenarioId(classes.some(c=>c.id===data.classId&&c.grade===5&&c.branch==="Türkçe")?data.scenarioId as string:scenarios.some(item=>item.id===data.scenarioId)?data.scenarioId as string:"");setIncludePending(data.includePending!==false);
-    const available=new Set(pool.map(q=>q.id));setIds((data.ids as string[]).filter(id=>available.has(id)));setQuestionOverrides(Object.fromEntries(Object.entries(data.questionOverrides as Record<string,Partial<Question>>).filter(([id])=>available.has(id))));setReview(data.review===true);setReviewApproved(false);
+    const available=new Set(pool.map(q=>q.id));updateIds((data.ids as string[]).filter(id=>available.has(id)));setQuestionOverrides(Object.fromEntries(Object.entries(data.questionOverrides as Record<string,Partial<Question>>).filter(([id])=>available.has(id))));setReview(data.review===true);setReviewApproved(false);
   },!disabled);
 
   const currentClass = classes.find(
@@ -184,7 +186,7 @@ useEffect(() => {
     const selectedClass = classes.find(c => c.id === query.get("classId") && c.grade === 5 && c.branch === "Türkçe");
     if (!selectedClass) return;
     setClassId(selectedClass.id); setProgram(query.get("year") || year); setTerm(query.get("term") || "1"); setNumber(query.get("examNumber") || "1"); setDate(query.get("examDate") || ""); setScenarioId(query.get("scenarioId") || ""); setMode("scenario");
-    setIds([]); setQuestionOverrides({}); setReview(false); setReviewApproved(false);
+    updateIds([]); setQuestionOverrides({}); setReview(false); setReviewApproved(false);
   }, [classes, year, preparationQuery,isActive]);
 
   const gradeFiveTurkish = currentClass?.grade === 5 && currentClass.branch.trim() === "Türkçe";
@@ -299,7 +301,7 @@ selected.length <= 20 &&
   function resetContext() {
     setReview(false);
 setReviewApproved(false);
-    setIds([]);
+    updateIds([]);
     setScenarioId("");
     setSearch("");
     setLimit(40);
@@ -307,7 +309,7 @@ setReviewApproved(false);
   }
 
   function toggle(id: string) {
-    setIds((current) =>
+    updateIds((current) =>
       current.includes(id)
         ? current.filter((value) => value !== id)
         : [...current, id]
@@ -315,7 +317,7 @@ setReviewApproved(false);
   }
 
   function move(index: number, direction: number) {
-    setIds((current) => {
+    updateIds((current) => {
       const next = current.filter((id) =>
         classPool.some((q) => q.id === id)
       );
@@ -538,7 +540,7 @@ setReviewApproved(false);
 
       {mode === "scenario" ? (
         <div className="space-y-3">
-          <div hidden={gradeFiveTurkish}><ScenarioRecommendations classId={classId} grade={currentClass?.grade||0} year={program} date={date} scenarios={suitable} selectedId={scenarioId} disabled={disabled} onAssessment={receiveAssessment} onSelect={id=>{setScenarioId(id);setIds([]);}}/>
+          <div hidden={gradeFiveTurkish}><ScenarioRecommendations classId={classId} grade={currentClass?.grade||0} year={program} date={date} scenarios={suitable} selectedId={scenarioId} disabled={disabled} onAssessment={receiveAssessment} onSelect={id=>{setScenarioId(id);updateIds([]);}}/>
           <label className="block">
             Senaryo
             <select
@@ -546,7 +548,7 @@ setReviewApproved(false);
               value={scenarioId}
               onChange={(e) => {
                 setScenarioId(e.target.value);
-                setIds([]);
+                updateIds([]);
               }}
             >
               <option value="">Senaryo seç…</option>
@@ -601,7 +603,7 @@ setReviewApproved(false);
               disabled={disabled || !active || !preparationReady}
               onClick={() => {
                 if (active && preparationReady) {
-                  setIds(
+                  updateIds(
                     draftQuestions(
                       eligible,
                       active,
@@ -621,7 +623,7 @@ setReviewApproved(false);
               disabled={disabled || !active || !preparationReady}
               onClick={() => {
                 if (active && preparationReady) {
-                  setIds(
+                  updateIds(
                     draftQuestions(
                       eligible,
                       active,

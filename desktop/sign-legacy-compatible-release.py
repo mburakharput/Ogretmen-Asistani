@@ -16,7 +16,7 @@ APP = "OgretmenAsistani"
 
 
 def main() -> None:
-    version = os.environ.get("OGRETMEN_VERSION", "1.0.1")
+    version = os.environ.get("OGRETMEN_VERSION", "1.0.17")
     if not __import__("re").fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise SystemExit("Invalid version.")
     installer = Path(f"{APP}-{version}-Setup-x64.exe")

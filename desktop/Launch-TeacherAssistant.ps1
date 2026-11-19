@@ -16,6 +16,8 @@ try {
 $env:HOSTNAME = '127.0.0.1'
 $env:PORT = [string]$port
 $env:NODE_ENV = 'production'
+# Local Qwen3 access is exclusively enabled by the packaged Windows launcher.
+$env:TEACHER_DESKTOP_LOCAL_AI = '1'
 $server = Start-Process -FilePath $node -ArgumentList 'server.js' -WorkingDirectory $app -PassThru -WindowStyle Hidden
 $ready = $false
 for ($i = 0; $i -lt 80; $i++) {

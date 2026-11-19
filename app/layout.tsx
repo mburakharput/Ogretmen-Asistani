@@ -6,6 +6,7 @@ import Sidebar from "./components/Sidebar";
 export const metadata: Metadata = {
   title: "Öğretmen Asistanı",
   description: "Öğretmenler için akıllı çalışma ve yönetim sistemi",
+  icons: {icon: "/ogretmen-asistani-icon.png", apple: "/ogretmen-asistani-icon.png"},
 };
 
 export default function RootLayout({

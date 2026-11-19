@@ -183,3 +183,20 @@
 .app-shell main .reading-subtype-tab:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .app-shell main .reading-subtype-tab:disabled { opacity:.5; }
 
+
+/* Desktop shell safety net: route navigation must never expand bare SVG icons to viewport size. */
+.app-shell svg { flex-shrink: 0; }
+.app-sidebar .brand-mark > svg,
+.mobile-navigation .brand-mark > svg { width: 24px; height: 24px; max-width: 24px; max-height: 24px; }
+.app-sidebar .nav-icon > svg,
+.mobile-navigation .nav-icon > svg { width: 18px; height: 18px; max-width: 18px; max-height: 18px; }
+@media screen and (min-width: 1024px) {
+  .app-shell > div { display: flex; flex-direction: row; min-height: 100vh; }
+  .app-shell .desktop-sidebar { display: flex; }
+  .app-shell .mobile-sidebar { display: none; }
+  .app-shell > div > div:last-child { min-width: 0; flex: 1 1 0%; }
+}
+@media screen and (max-width: 1023px) {
+  .app-shell .desktop-sidebar { display: none; }
+  .app-shell .mobile-sidebar { display: block; }
+}

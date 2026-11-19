@@ -23,5 +23,31 @@ jobs:
         run: npx tsc --noEmit
       - name: ESLint
         run: npx eslint app/api/sinav-hesap-kayit/origin-guard.ts app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.tsx app/ayarlar/update-version.ts
+      - name: Turkish audit lint
+        run: npx eslint app/dinleme-sinavi/turkish-language-audit.ts app/dinleme-sinavi/question-stem-audit.ts app/dinleme-sinavi/TurkishLanguageAudit.tsx app/dinleme-sinavi/turkish-language-audit.test.ts app/dinleme-sinavi/neural-speech-ssml.test.ts app/dinleme-sinavi/ai-question-validation.test.ts app/dinleme-sinavi/local-ollama.test.ts app/dinleme-sinavi/local-ollama-route.test.ts
+      - name: Neural speech and listening API lint
+        run: npx eslint app/dinleme-sinavi/neural-speech-ssml.ts app/dinleme-sinavi/neural-speech-ssml.test.ts app/api/dinleme-ses/route.ts app/api/dinleme-servis-durumu/route.ts app/dinleme-sinavi/ai-question-validation.ts app/dinleme-sinavi/ai-question-validation.test.ts app/api/dinleme-soru/route.ts
+      - name: Local Ollama API and question lint
+        run: npx eslint app/dinleme-sinavi/local-ollama.ts app/dinleme-sinavi/local-ollama.test.ts app/dinleme-sinavi/local-ollama-route.test.ts app/api/dinleme-soru-yerel/route.ts
+      - name: Turkish question stem clarity regression tests
+        run: node --experimental-strip-types --test app/dinleme-sinavi/question-stem-audit.test.cjs
+      - name: Qwen3 question stem proposal validation tests
+        run: node --experimental-strip-types --test app/dinleme-sinavi/question-stem-rewrite.test.cjs app/dinleme-sinavi/question-stem-rewrite-source.test.cjs app/dinleme-sinavi/question-stem-review.test.cjs
+      - name: Grade 5–8 question quality regression tests
+        run: node --experimental-strip-types --test app/dinleme-sinavi/question-quality-grade5to8.test.cjs
+      - name: Qwen3 question stem route lint
+        run: npx eslint app/api/dinleme-soru-sadelestir/route.ts app/dinleme-sinavi/question-stem-rewrite.ts app/dinleme-sinavi/QuestionStemAssistant.tsx
+      - name: Listening wizard navigation and session recovery tests
+        run: node --test desktop/tests/listening-wizard-navigation-contract.test.cjs
+      - name: Listening multi-class selection and PDF ZIP export regression tests
+        run: node --test app/dinleme-sinavi/kagit/onizleme/multi-class-export.test.cjs
+      - name: Listening paper selection logic tests
+        run: npx tsx --test app/dinleme-sinavi/kagit/paper-workspace.test.ts
+      - name: Listening multi-class editor lint
+        run: npx eslint app/dinleme-sinavi/kagit/ListeningPaperStudio.tsx app/dinleme-sinavi/kagit/onizleme/ListeningFinalPreview.tsx app/dinleme-sinavi/kagit/onizleme/ListeningClassExports.tsx app/dinleme-sinavi/kagit/paper-workspace.ts
+      - name: Electron local AI launcher contract tests
+        run: node --test desktop/tests/electron-ollama-contract.test.cjs
+      - name: Inno Setup and Qwen Windows acceptance contracts
+        run: node --test desktop/tests/windows-inno-acceptance-contract.test.cjs
       - name: Origin and update regression tests
-        run: npx --yes tsx --test app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.test.ts
+        run: npx --yes tsx --test app/api/sinav-hesap-kayit/origin-guard.test.ts app/ayarlar/UpdateCheck.test.ts app/dinleme-sinavi/listening-questions.test.ts app/dinleme-sinavi/listening-draft.test.ts app/dinleme-sinavi/listening-transfer.test.ts app/dinleme-sinavi/listening-archive.test.ts app/dinleme-sinavi/listening-reopen.test.ts app/dinleme-sinavi/turkish-language-audit.test.ts app/dinleme-sinavi/neural-speech-ssml.test.ts app/dinleme-sinavi/ai-question-validation.test.ts app/dinleme-sinavi/local-ollama.test.ts app/dinleme-sinavi/local-ollama-route.test.ts

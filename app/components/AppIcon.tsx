@@ -44,5 +44,14 @@ export function iconTone(name: string) {
  return { color, background };
 }
 export default function AppIcon({ name, className = "h-5 w-5" }: { name: string; className?: string }) {
- return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}><path d={paths[name] ?? paths.documents}/></svg>;
+ // Explicit SVG dimensions survive a missing/delayed Tailwind stylesheet in a packaged Electron window.
+ const tokens=className.split(/\s+/);
+ const dimensions=(axis: "h"|"w")=>{
+  const css=tokens.find(token=>token.startsWith(`${axis}-`));
+  const fixed=css?.match(/^[hw]-\[(\d+)px\]$/);
+  if(fixed)return Math.min(96,Math.max(12,Number(fixed[1])));
+  const scale=css?.match(/^[hw]-(\d+)$/);
+  return scale?Math.min(96,Math.max(12,Number(scale[1])*4)):20;
+ };
+ return <svg aria-hidden="true" width={dimensions("w")} height={dimensions("h")} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}><path d={paths[name] ?? paths.documents}/></svg>;
 }

@@ -2,7 +2,7 @@ name: Teacher Assistant 1.0.0 to 1.0.1 upgrade verification
 on:
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [master, release/ogretmen-asistani-listening-20261102]
     paths:
       - '.github/workflows/windows-upgrade-verification.yml'
       - 'desktop/electron/**'
@@ -47,6 +47,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_APP_VERSION: '1.0.1'
         run: |
           if (-not $env:NEXT_PUBLIC_SUPABASE_URL.StartsWith('https://') -or $env:NEXT_PUBLIC_SUPABASE_URL.Contains('/rest/')) { throw 'Invalid URL' }
           if (-not $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.StartsWith('sb_publishable_')) { throw 'Invalid public key' }
@@ -106,9 +107,11 @@ jobs:
         run: |
           $exe = 'C:\Program Files\OgretmenAsistani\OgretmenAsistani.exe'
           if (-not (Test-Path $exe)) { throw 'Upgraded Electron executable missing' }
-          $check = Join-Path $env:TEMP 'ogretmen-asistani-startup-check.json'
-          Remove-Item $check -Force -ErrorAction SilentlyContinue
-          $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru
+          $check = Join-Path $env:TEMP ('teacher-startup-' + [guid]::NewGuid().ToString('N') + '.json')
+          $oldReport = [Environment]::GetEnvironmentVariable('TEACHER_ACCEPTANCE_REPORT', 'Process')
+          [Environment]::SetEnvironmentVariable('TEACHER_ACCEPTANCE_REPORT', $check, 'Process')
+          try { $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru }
+          finally { [Environment]::SetEnvironmentVariable('TEACHER_ACCEPTANCE_REPORT', $oldReport, 'Process') }
           try {
             $deadline = [DateTime]::UtcNow.AddSeconds(90)
             while (-not (Test-Path $check) -and -not $p.HasExited -and [DateTime]::UtcNow -lt $deadline) {
@@ -123,6 +126,7 @@ jobs:
             Write-Host 'Installed Electron window, local server, and login page passed smoke test.'
           } finally {
             if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+            Remove-Item -LiteralPath $check -Force -ErrorAction SilentlyContinue
           }
       - name: Prepare verified installer artifact
         shell: pwsh

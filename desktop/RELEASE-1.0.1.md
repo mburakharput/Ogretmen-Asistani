@@ -1,22 +1,26 @@
-# Öğretmen Asistanı 1.0.1 – yayın kontrolü
+# Öğretmen Asistanı 1.0.1 — yayın öncesi kontrol
 
-## Derleme
-- Kaynak dal: `master`; sürüm: `1.0.1`.
-- GitHub Actions: `Teacher Assistant Windows candidate`.
-- Derleme çıktısı: `OgretmenAsistani-1.0.1-windows-candidate` adlı Actions artifact ZIP.
-- Paket içinde `OgretmenAsistani-1.0.1-Setup-x64.exe` ve `.sha256` bulunmalıdır.
-- Artifact, GitHub Release değildir; kendi başına otomatik güncelleme başlatmaz.
-- Gizli `sb_secret_` anahtarını CI, uygulama veya bu dosyalara ASLA eklemeyin.
+**8 Kasım 2026 itibarıyla durum: YAYINA HAZIR DEĞİL.**
 
-## Yayın engelleri (hepsi çözülmeden genel dağıtım yapmayın)
-1. 1.0.0 kurulumunun Inno Setup `AppId`, kurulum kapsamı, yükleme konumu ve veri dizini eski kurulum kaynakları veya izole test makinesindeki kaldırıcı kayıtları üzerinden doğrulansın.
-2. 1.0.0 üzerine 1.0.1 test kurulumu yapılarak eski uygulama/veri/kısayol ve giriş davranışı kontrol edilsin; kurulum eski uygulamayı ikinci ayrı program olarak bırakmamalı.
-3. Sınav Merkezi hesap kaydetme ve bulut yedekleme işlemleri Windows dağıtımında test edilsin. Öğrenci verileri canlı sistemde değiştirilmesin.
-4. İndirilen EXE için `.sha256` doğrulaması yapılsın.
-5. `OgretmenAsistani-v1.0.1` etiketiyle dağıtım deposunda taslak Release açılsın; uygun kökten **çevrimdışı imzalanmış** 1.0.1 manifest ve `.sig` doğrulanıp yüklensin. Özel Ed25519 anahtar GitHub'a yüklenmesin. İmza formatı/kök anahtar 1.0.0 uygulamasıyla uyumlu olmadan dağıtım yapılmasın.
-6. Ancak bunlardan sonra taslak Release yayımlansın ve mevcut 1.0.0 kullanıcıları için güncelleme kontrolü test edilsin.
+- Temel kod: PR #16 (`feature/listening-local-ollama-qwen3-20261107`), commit `f980c6b2eb86dea38972bef9412607ae27b61e85`; bağımlı PR'lar #13–#15.
+- Bu kaynak ZIP'i GitHub commitine ek olarak **15 yerel düzeltme** içerir, GitHub'a commit/push yapılmamıştır.
+- PR #16 için TypeScript/ESLint/regresyon ve Windows aday derlemesi/smoke/SHA-256 kontrolleri GitHub CI üzerinde başarılıdır; **birleştirilmiş ZIP için bu testler yeniden çalıştırılmadı**.
+- PR'larda depolama tüketimini azaltmak için Windows workflow artifact yüklemesi `skipped`; bu hata veya ZIP'in içinde EXE bulunduğu anlamına gelmez.
 
-### Güvenlik notu
-2026-10-26 tarihinde önceki Windows CI kaydına yanlışlıkla bir `sb_secret_` değeri eklenmişti. Kullanıcı anahtarı Supabase'de iptal ettiğini bildirdi. Bunun yanında eski CI çalışmasının günlüklerinin depoda hâlâ erişilebilir olup olmadığı denetlenmeli.
+## Yayın engelleri
 
-Bu dosyanın varlığı, yükseltme veya imza doğrulaması yapılmış olduğu anlamına **gelmez**.
+- [ ] Birleştirilmiş kaynakta TypeScript, ESLint, regresyon testleri ve Windows gerçek derlemesi.
+- [ ] Kurulum adayı EXE ve `.sha256` doğrulaması, gerekirse imza/bütünlük kanıtı.
+- [ ] Ollama `qwen3:4b` ile gerçek Windows testi: bağlantı, model yok, uzun ve Türkçe karakterli metin, beş soru, hata/timeout.
+- [ ] 1.0.0 installer'ın kurulum kimliği/kapsamı ve veri dizini kontrollü olarak doğrulansın.
+- [ ] Sahte kayıtlarla kurulu **izole Windows test ortamında** yükseltme/geri dönüş ve kayıt korunumu doğrulansın; eski sürümü canlı bilgisayarda kaldırmayın.
+- [ ] Giriş, Sınav Merkezi, PDF/A4 çıktı ve bulut yedek/eşitleme akışı, kişisel veri içermeyen test hesabıyla doğrulansın.
+- [ ] PR #13 → #14 → #15 → #16 bağımlılıkları, diğer açık PR'lar ve birleşim çatışmaları yeniden incelensin.
+- [ ] Yayına geçilecekse, `mburakharput/uygulama-guncellemeleri` içinde Öğretmen Asistanı'na özel taslak sürüm, eski 1.0.0 ile uyumlu manifest ve **çevrimdışı imza** kontrolü yapılsın; özel anahtar GitHub'a eklenmesin.
+- [ ] Ancak bu kanıtlardan sonra yayın ve otomatik güncelleme davranışı onaylansın.
+
+## Güvenlik
+
+Geçmiş CI günlüğünde gizli anahtarın yanlışlıkla kullanılmış olabileceği tarihsel bir uyarı bulunuyor. İptal edildiği bilgisi daha önce bildirilmiş olsa da günlük erişimi ve anahtar iptali gerektiğinde güvenli kanaldan tekrar doğrulanmalıdır; anahtar değerlerini raporlara taşımayın.
+
+**Bu belge bir sürüm yayınlandığını, Windows EXE oluşturulduğunu veya mevcut uygulamanın yükseltildiğini iddia etmez.**

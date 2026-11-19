@@ -50,6 +50,11 @@ type Props = {
   controls?: boolean;
   onReady?: (ready: boolean) => void;
   smartLayout?: boolean;
+  singleSide?: boolean;
+  showQr?: boolean;
+  showLetterhead?: boolean;
+  showEmblem?: boolean;
+  schoolEmblem?: string;
   onSmartLayoutFailure?: (message: string) => void;
 };
 
@@ -248,6 +253,8 @@ export default function ExamPaper(props: Props) {
   const [actualOverflow, setActualOverflow] = useState(false);
   const [measuredSmartLayout, setMeasuredSmartLayout] = useState<boolean | null>(null);
   const [measurementRevision, setMeasurementRevision] = useState(0);
+  // One-sided listening exams adapt the puzzle grid before splitting into another page.
+  const [puzzleCellMm, setPuzzleCellMm] = useState(7);
   const smartFailureReported = useRef(false);
   const autoBalancedExam = useRef("");
   const autoBalanceRevision = useRef(-1);
@@ -277,6 +284,7 @@ export default function ExamPaper(props: Props) {
   const areaFor = (item: Item): AnswerArea => {
     const saved = areas[`${exam.id}:${item.question.id}`];
     if (saved) return saved;
+    if (exam.listening && props.singleSide) return { lines: 3, blank: false };
     return {
       lines: smartLayout
         ? placementByQuestionId.get(item.question.id)?.answerArea.lines || suggestedLines(item.text, maximum)
@@ -366,6 +374,15 @@ const blocks = Array.from(
   )
 );
 
+// Grid-only resizing: preserve other question blocks and their answer lines.
+const puzzleBlocks = Array.from(probe.current.querySelectorAll<HTMLElement>(".draft-puzzle-grid"));
+if (exam.listening && props.singleSide && puzzleBlocks.length) {
+  const needed = blocks.reduce((total, block) => total + block.getBoundingClientRect().height, 0);
+  if (needed > frontLimit && puzzleCellMm > 5) {
+    setPuzzleCellMm((current) => Math.max(5, Math.round((current - 0.25) * 100) / 100));
+    return;
+  }
+}
 setMeasurementRevision((revision) => revision + 1);
 setMeasuredSmartLayout(smartLayout);
 
@@ -455,6 +472,9 @@ blocks.forEach((block, index) => {
     printAnswers,
     passagePosition,
     columnCount,
+    puzzleCellMm,
+    exam.listening,
+    props.singleSide,
   ]);
 
   useLayoutEffect(() => {
@@ -518,6 +538,7 @@ blocks.forEach((block, index) => {
 
   const invalid =
     !pages.length ||
+    (props.singleSide === true && pages.length !== 1) ||
     tooTall ||
     actualOverflow ||
     (!printAnswers && pages.length > 2) ||
@@ -532,9 +553,11 @@ blocks.forEach((block, index) => {
     }));
 
   useEffect(() => {
-    onReady?.(!invalid && (!smartLayout || measuredSmartLayout === true));
+    onReady?.(!invalid && (!props.singleSide || pages.length === 1) && (!smartLayout || measuredSmartLayout === true));
   }, [
     invalid,
+    pages.length,
+    props.singleSide,
     onReady,
     groups,
     smartLayout,
@@ -550,12 +573,12 @@ blocks.forEach((block, index) => {
   ]);
 
   // Çift taraflı toplu baskıda sonraki öğrencinin ön yüzü öncekinin arkasına geçmez.
-  const pageList = personal && !printAnswers && pages.length === 1 ? [...pages, []] : pages;
+  const pageList = personal && !printAnswers && !props.singleSide && pages.length === 1 ? [...pages, []] : pages;
 
   function renderQuestion(item: Item, readingPosition?:PassagePosition, placement?: QuestionPlacement) {
     const area = areaFor(item);
     const plannedImage = placement?.images[0];
-    return <QuestionBody key={item.question.id} question={item.question} text={item.text}
+    return <QuestionBody key={item.question.id} question={item.question} text={item.text} listening={!!exam.listening}
       readingPosition={readingPosition} number={placement?.questionNumber || item.number} lines={area.lines} blank={area.blank} printAnswers={printAnswers}
       imagePlacement={smartLayout && plannedImage ? {side:plannedImage.side,imageColumnRatio:plannedImage.imageColumnRatio,questionColumnRatio:plannedImage.questionColumnRatio} : undefined} />;
   }
@@ -672,7 +695,7 @@ blocks.forEach((block, index) => {
     );
   }
 
-  const qrLayout=personal&&!printAnswers;
+  const qrLayout=props.showQr===true && personal&&!printAnswers && !exam.listening;
   function header(
     student: Student | null,
     page: number
@@ -680,10 +703,26 @@ blocks.forEach((block, index) => {
     const qr=student?paperQrValue(exam,student,props.variant||"A",page+1):"";
 
     return (
-      <header className="draft-header">
+      <header className={`draft-header ${props.showLetterhead===false?'draft-header-compact':''} ${!qrLayout?'draft-header-no-qr':''}`}>
+        {exam.listening && props.showEmblem!==false && props.schoolEmblem && <div className="draft-listening-emblem-slot"><img className="draft-school-emblem" alt="Okul amblemi" src={props.schoolEmblem}/></div>}
         <div className="draft-class-label">
-          <span>SINIF</span>
+          {!exam.listening && props.showEmblem!==false && props.schoolEmblem && <img className="draft-school-emblem" alt="Okul amblemi" src={props.schoolEmblem}/>}
+          {!exam.listening && <span>SINIF</span>}
           <strong>{className}</strong>
+          {exam.listening && props.showQr === true && !printAnswers && (
+            <span className="draft-listening-class-qr" aria-label="Sınav QR kodu">
+              <QRCodeSVG
+                value={student
+                  ? paperQrValue(exam, student, props.variant || "A", page + 1)
+                  : `exam:${exam.id}|class:${className}|page:${page + 1}`}
+                size={100}
+                level="M"
+                marginSize={1}
+                title="Sınav kâğıdı QR kodu"
+              />
+            </span>
+          )}
+          {exam.listening && <span className="draft-class-date">{exam.date.split("-").reverse().join(".")}</span>}
 
           {props.variant && (
             <b>{props.variant} GRUBU</b>
@@ -691,12 +730,11 @@ blocks.forEach((block, index) => {
         </div>
 
         <div className="draft-centered-heading">
-          <p className="draft-year">
-            {exam.year} EĞİTİM ÖĞRETİM YILI
-          </p>
-
-          <p className="draft-school">{school}</p>
-          <h2>{exam.title}</h2>
+          {props.showLetterhead!==false && <>
+            <p className="draft-year">{exam.year} EĞİTİM ÖĞRETİM YILI</p>
+            <p className="draft-school">{school}</p>
+          </>}
+          <h2>{exam.listening ? "Türkçe Dersi Dinleme Sınavı" : exam.title}</h2>
 
           <p>
             {exam.term}. dönem · {exam.number}. yazılı
@@ -705,54 +743,45 @@ blocks.forEach((block, index) => {
           </p>
         </div>
 
-        <div className="draft-small-qr">
-          {student && !printAnswers ? (
-            <QRCodeSVG
-              value={qr}
-              size={100}
-              level="H"
-              marginSize={4}
-              title="Öğrenci sınav grup ve sayfa kodu"
-            />
-          ) : (
-            <span>
-              {printAnswers
-                ? "CEVAP ANAHTARI"
-                : "QR öğrenci çıktısında"}
-            </span>
-          )}
-        </div>
+        {qrLayout && student && <div className="draft-small-qr"><QRCodeSVG
+          value={qr} size={100} level="H" marginSize={4} title="Öğrenci sınav grup ve sayfa kodu"/>
+        </div>}
 
         <div className="draft-identification-row">
           <div className="draft-student-name">
             <strong>Adı Soyadı: </strong>
             {student
               ? `${student.first_name} ${student.last_name}`
-              : "________________________"}
+              : ""}
           </div>
 
           <div>
-            <strong>No: </strong>
-            {student?.student_no || "______"}
+            <strong>{exam.listening ? "Okul No: " : "No: "}</strong>
+            {student?.student_no || ""}
           </div>
 
-          <div>
+          {!exam.listening && <div>
             <strong>Tarih: </strong>
             {exam.date.split("-").reverse().join(".")}
-          </div>
+          </div>}
 
           <div>
             <strong>Not: </strong>
-            ____ / {total}
+            {!exam.listening && "____"}
           </div>
         </div>
+        {exam.listening && !printAnswers && <div className="draft-listening-info">
+          <p><strong>🎧 Dinleme Metni:</strong> <span>“{exam.listening.textTitle?.trim() || exam.title.trim() || "Dinleme Metni"}”</span></p>
+          <p><strong>Yönerge:</strong> Dinlediğiniz metne göre aşağıdaki soruları cevaplayınız.</p>
+        </div>}
       </header>
     );
   }
 
   return (
     <div
-      className={`exam-print draft-print ${personal&&!printAnswers?"draft-qr-layout":""} ${
+      style={{ "--listening-puzzle-cell": `${puzzleCellMm}mm` } as import("react").CSSProperties}
+      className={`exam-print draft-print ${exam.listening && props.singleSide ? "draft-listening-single" : ""} ${qrLayout?"draft-qr-layout":""} ${
         invalid ? "draft-invalid" : "draft-ready"
       } ${
         smartLayout ? "draft-smart-plan-layout" : columnCount === 2 ? "draft-two-columns draft-mixed-layout" : ""
@@ -945,9 +974,9 @@ blocks.forEach((block, index) => {
                   ))}
                 </div>
 
-                <footer className="draft-footer draft-signed-footer">{student&&!printAnswers&&<div className="draft-backup-qr"><QRCodeSVG value={paperQrValue(exam,student,props.variant||"A",page+1)} size={100} level="H" marginSize={4} title="Yedek kâğıt kimliği"/></div>}<span className="draft-footer-reference">
+                <footer className="draft-footer draft-signed-footer">{qrLayout&&student&&<div className="draft-backup-qr"><QRCodeSVG value={paperQrValue(exam,student,props.variant||"A",page+1)} size={100} level="H" marginSize={4} title="Yedek kâğıt kimliği"/></div>}<span className="draft-footer-reference">
                   {className}
-                  {student&&!printAnswers&&<><br/>Kâğıt: {displayPaperCode(studentPaperCode(exam,student,props.variant||"A"))}<br/>QR alanlarını boş bırakınız.</>}
+                  {qrLayout&&student&&<><br/>Kâğıt: {displayPaperCode(studentPaperCode(exam,student,props.variant||"A"))}<br/>QR alanlarını boş bırakınız.</>}
                   {" · "}
                   {student &&
                     `Öğrenci no: ${student.student_no} · `}

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Test harness intentionally mocks CommonJS require() to isolate route modules. */
 import assert from "node:assert/strict";
 import test, { mock } from "node:test";
 import { classes } from "../data/school";

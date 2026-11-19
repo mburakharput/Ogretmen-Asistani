@@ -15,7 +15,18 @@ export default function ExamCloudBackup({disabled,onRestore}:{disabled:boolean;o
  async function refresh(){const data=await request(api);setUser(data.userId);setBackups(data.backups);setAuto(localStorage.getItem(KEY+":auto:"+data.userId)==="true");return data.userId as string;}
  async function upload(store:Store,name:string){const result=await request(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({store,label:name})});setBackups(old=>[result.backup,...old].slice(0,100));setUser(result.userId);last.current=stableBackupJSON(store);lastTime.current=Date.now();return result.userId as string;}
  async function action(work:()=>Promise<void>){if(running.current||disabled)return;running.current=true;setBusy(true);setMessage("");try{await work();}catch(e){setMessage(e instanceof Error?e.message:"İşlem tamamlanamadı; bilgisayarındaki kayıtlar korunuyor.");}finally{running.current=false;setBusy(false);}}
- useEffect(()=>{if(disabled)return;void refresh().catch(()=>{});},[disabled]);
+ useEffect(()=>{
+  if(disabled)return;
+  let cancelled=false;
+  // Set state when the external network request completes, not synchronously in the effect.
+  void request(api).then(data=>{
+    if(cancelled)return;
+    setUser(data.userId);
+    setBackups(data.backups);
+    setAuto(localStorage.getItem(KEY+":auto:"+data.userId)==="true");
+  }).catch(()=>{});
+  return ()=>{cancelled=true;};
+ },[disabled]);
  useEffect(()=>{if(!auto||!user||disabled)return;const timer=setInterval(()=>{if(running.current||Date.now()-lastTime.current<15*60*1000)return;void action(async()=>{if(localStorage.getItem(KEY+":owner")!==user){setAuto(false);return;}const store=current();if(stableBackupJSON(store)===last.current)return;if(backups.length>=100){setMessage("100 bulut yedeği var. Otomatik yedek için eski kopyalardan bazılarını sil.");return;}const account=await refresh();if(account!==user){setAuto(false);return;}await upload(store,"Otomatik yedek");setMessage("Kaydedilmiş kayıtların otomatik bulut yedeği alındı.");});},60000);return()=>clearInterval(timer);},[auto,user,disabled,backups.length]);
  return <AppDisclosure className="my-4 rounded-2xl border bg-white p-4 print:hidden"><DisclosureTitle className="cursor-pointer font-bold">☁ Bulut yedekleri</DisclosureTitle><div className="mt-4 space-y-3 text-sm">
  <p>Sorular, metinler, sınavlar ve kaydedilmiş öğrenci puanları hesabına bağlı ayrı kopyalar halinde saklanır. Düzenleme ekranındaki kaydedilmemiş değişiklikler bu yedeğe girmez.</p>

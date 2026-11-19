@@ -6,8 +6,9 @@ const editors=new Map<object,Entry>();
 export function EditScope({scope,children}:{scope:string;children:ReactNode}){return <Scope.Provider value={scope}>{children}</Scope.Provider>;}
 export function useEditExitGuard(dirty:boolean,discard:()=>void,explicitScope?:string) {
  const context=useContext(Scope),scope=explicitScope??context;
- const current=useRef({dirty,discard});current.current={dirty,discard};
+ const current=useRef({dirty,discard});
  const token=useRef({});
+ useEffect(()=>{current.current={dirty,discard};},[dirty,discard]);
  useEffect(()=>{const key=token.current;editors.set(key,{scope,dirty:()=>current.current.dirty,discard:()=>current.current.discard()});return()=>{editors.delete(key);};},[scope]);
 }
 export function hasUnsavedEdits(scope?:string){return [...editors.values()].some(e=>(scope===undefined||e.scope===scope)&&e.dirty());}

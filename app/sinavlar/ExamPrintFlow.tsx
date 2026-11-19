@@ -10,6 +10,10 @@ import ExamPaper, {
 } from "./ExamPaper";
 import type { Exam, Question, Student } from "./model";
 import { writingLast } from "./question-order";
+import {useAccountProfile} from "../components/AccountProfile";
+import {classes} from "../data/school";
+import useAbsentStudents from "../data/useAbsentStudents";
+import {splitStudentRoster, sortStudentRoster} from "../data/student-roster";
 
 type Props = {
   exam: Exam;
@@ -17,6 +21,7 @@ type Props = {
   className: string;
   students: Student[];
   studentNotice?: ReactNode;
+  listeningOptions?: {template:"plain"|"letterhead";personal:boolean;qr:boolean;oneSide:boolean};
 };
 
 type GroupName = "A" | "B";
@@ -72,27 +77,41 @@ export default function ExamPrintFlow({
   className,
   students,
   studentNotice,
+  listeningOptions,
 }: Props) {
   const [stage, setStage] = useState<
     "blank" | "students" | "personal"
-  >("blank");
+  >(listeningOptions?.personal ? "personal" : "blank");
 
   const [ab, setAb] = useState(false);
   const [variant, setVariant] = useState<GroupName>("A");
   const [answers, setAnswers] = useState(false);
+  const schoolProfile=useAccountProfile();
+  const [showQr, setShowQr] = useState(listeningOptions?.qr ?? false);
+  const [showLetterhead, setShowLetterhead] = useState(listeningOptions?.template !== "plain");
+  const [showEmblem, setShowEmblem] = useState(listeningOptions?.template !== "plain");
+  const schoolEmblem = schoolProfile.schoolEmblem || "";
+  const listening = !!exam.listening?.text.trim() || (exam.questions.length > 0 && exam.questions.every(q => q.source.startsWith("Dinleme sınavı:")));
+  const [singleSide, setSingleSide] = useState(listeningOptions?.oneSide ?? listening);
   const [smartLayout, setSmartLayout] = useState(true);
   const [smartFallbackMessage, setSmartFallbackMessage] = useState("");
 
   const [position, setPosition] =
     useState<PassagePosition>("above");
 
-  const [lines, setLines] = useState(6);
+  const [lines, setLines] = useState(listening ? 3 : 6);
 
   const [layout, setLayout] = useState<PaperLayout>({
     columns: 1,
     areas: {},
   });
 
+  const classId = classes.find(item => item.name === className)?.id ||
+    students.find(student => student.class_id)?.class_id || "";
+  const absence = useAbsentStudents(classId);
+  const absentNumbers = classId && absence.ready ? absence.numbers : [];
+  const ordered = useMemo(() => splitStudentRoster(students, absentNumbers), [students, absentNumbers]);
+  const absentIds = ordered.permanentlyAbsent.map(student => student.id);
   const [excluded, setExcluded] = useState<string[]>([]);
 
   const [assignments, setAssignments] = useState<
@@ -122,18 +141,17 @@ export default function ExamPrintFlow({
   useEffect(()=>{if(!preferences.ready)return;const saved=preferences.value;
    const excluded=Array.isArray(saved?.excluded)?saved.excluded.filter(id=>typeof id==="string"):[];
    const assignments=saved?.assignments&&typeof saved.assignments==="object"?Object.fromEntries(Object.entries(saved.assignments).filter(([,g])=>g==="A"||g==="B")) as Record<string,GroupName>:{};
-   const ab=saved?.ab===true;const position:PassagePosition=["above","below","side"].includes(saved?.position||"")?saved!.position:"above";const lines=Number.isInteger(saved?.lines)&&saved!.lines>=2&&saved!.lines<=16?saved!.lines:6;
+   const ab=saved?.ab===true;const position:PassagePosition=["above","below","side"].includes(saved?.position||"")?saved!.position:"above";const lines=Number.isInteger(saved?.lines)&&saved!.lines>=2&&saved!.lines<=16?saved!.lines:(listening ? 3 : 6);
    const layout:PaperLayout=saved?.layout&&[1,2].includes(saved.layout.columns)&&saved.layout.areas&&typeof saved.layout.areas==="object"?saved.layout:{columns:1,areas:{}};
-   setExcluded(excluded);setAssignments(assignments);setAb(ab);setPosition(position);setLines(lines);setLayout(layout);setBaseline(JSON.stringify({excluded,assignments,ab,position,lines,layout}));setLoaded(true);
-  },[preferences.ready]);
+   // Sürekli devamsızlar varsayılan olarak seçilmez. Elle seçim bu oturumda değiştirilebilir.
+   setExcluded([...new Set([...excluded, ...absentIds])]);setAssignments(assignments);setAb(ab);setPosition(position);setLines(lines);setLayout(layout);setBaseline(JSON.stringify({excluded,assignments,ab,position,lines,layout}));setLoaded(true);
+  },[preferences.ready, absence.ready, absentNumbers.join("|"), students.length]);
   async function savePreferences(){if(await preferences.save(selections)){setBaseline(JSON.stringify(selections));setStorageNote("Çıktı seçimleri hesabına kaydedildi.");}}
 
 
   const groupOf = (student: Student): GroupName => printedGroup(student.id,students,{ab,assignments});
 
-  const selected = students.filter(
-    (student) => !excluded.includes(student.id)
-  );
+  const selected = sortStudentRoster(students.filter(student => !excluded.includes(student.id)));
 
   const aStudents = ab
     ? selected.filter(
@@ -146,6 +164,104 @@ export default function ExamPrintFlow({
         (student) => groupOf(student) === "B"
       )
     : [];
+
+  const [exporting, setExporting] = useState(false);
+  const [exportStatus, setExportStatus] = useState("");
+  const safePart = (value: string) => value.normalize("NFC").replace(/[\\/:*?"<>|\x00-\x1f]/g, "-").replace(/\s+/g, " ").trim().replace(/\.+$/g, "").slice(0, 90) || "Bilinmeyen";
+
+  async function exportStudentsZip() {
+    if (!ready || !selected.length || exporting) return;
+    setExporting(true);
+    setExportStatus("Öğrenci PDF dosyaları hazırlanıyor...");
+    try {
+      const [{ toPng }, { jsPDF }, { zipSync, strToU8 }] = await Promise.all([
+        import("html-to-image"), import("jspdf"), import("fflate"),
+      ]);
+      const pagesByStudent = new Map<string, HTMLElement[]>();
+      let printIndex = 0;
+      for (const groupStudents of [aStudents, bStudents]) {
+        if (!groupStudents.length) continue;
+        const papers = document.querySelectorAll<HTMLElement>(".exam-flow > .draft-print");
+        const printRoot = papers[printIndex++];
+        if (!printRoot) throw new Error("Yazdırılacak sayfalar bulunamadı.");
+        const copies = Array.from(printRoot.querySelectorAll<HTMLElement>(".draft-copy"));
+        if (copies.length !== groupStudents.length) throw new Error("Öğrenci sayfaları henüz tamamlanmadı. Biraz sonra tekrar deneyin.");
+        groupStudents.forEach((student, index) => {
+          pagesByStudent.set(student.id, Array.from(copies[index].querySelectorAll<HTMLElement>(".draft-paper")));
+        });
+      }
+      const files: Record<string, Uint8Array> = {};
+      const usedNames = new Set<string>();
+      for (let index = 0; index < selected.length; index++) {
+        const student = selected[index];
+        const pages = pagesByStudent.get(student.id);
+        if (!pages?.length) throw new Error(`${student.student_no} numaralı öğrencinin sayfaları eksik.`);
+        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+        for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
+          if (pageIndex) pdf.addPage();
+          // Do not capture the on-screen preview: its scroll/clip container can
+          // crop the right side of the A4 sheet in ZIP-exported PDFs.
+          // Render a separate full-size copy with the same paper CSS classes.
+          const originalPaper = pages[pageIndex];
+          const printRoot = originalPaper.closest<HTMLElement>(".draft-print");
+          const staging = document.createElement("div");
+          staging.className = printRoot?.className || "draft-print";
+          staging.style.cssText = "position:absolute;left:-10000px;top:0;width:210mm;max-width:none;margin:0;overflow:visible;pointer-events:none;z-index:-1";
+          const paper = originalPaper.cloneNode(true) as HTMLElement;
+          paper.style.cssText = "width:210mm;height:297mm;min-width:210mm;max-width:210mm;margin:0;box-shadow:none;overflow:hidden";
+          staging.appendChild(paper);
+          document.body.appendChild(staging);
+          try {
+            await document.fonts.ready;
+            await Promise.all(Array.from(paper.querySelectorAll("img")).map((img) =>
+              img.complete ? Promise.resolve() : new Promise<void>((resolve) => {
+                img.addEventListener("load", () => resolve(), { once: true });
+                img.addEventListener("error", () => resolve(), { once: true });
+              })
+            ));
+            // A4 at CSS 96 dpi; the generated image is placed on an exact
+            // 210 x 297 mm PDF page below.
+            const width = Math.round(210 / 25.4 * 96);
+            const height = Math.round(297 / 25.4 * 96);
+            const png = await toPng(paper, {
+              pixelRatio: 300 / 96,
+              width,
+              height,
+              backgroundColor: "#ffffff",
+              cacheBust: false,
+              style: { width: `${width}px`, height: `${height}px`, margin: "0", boxShadow: "none" },
+            });
+            pdf.addImage(png, "PNG", 0, 0, 210, 297);
+          } finally {
+            staging.remove();
+          }
+        }
+        const baseName = safePart(`${student.student_no}-${student.first_name} ${student.last_name}`);
+        let filename = `${baseName}.pdf`;
+        let duplicate = 2;
+        while (usedNames.has(filename.toLocaleLowerCase("tr-TR"))) filename = `${baseName}-${duplicate++}.pdf`;
+        usedNames.add(filename.toLocaleLowerCase("tr-TR"));
+        files[filename] = new Uint8Array(pdf.output("arraybuffer"));
+        setExportStatus(`${index + 1}/${selected.length} öğrenci PDF dosyası hazırlandı.`);
+      }
+      files["SIRALAMA.txt"] = strToU8(selected.map(s => `${s.student_no} - ${s.first_name} ${s.last_name}`).join("\n"));
+      const zipBytes = zipSync(files, { level: 1 });
+      const blob = new Blob([Uint8Array.from(zipBytes)], { type: "application/zip" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${safePart(className)}.zip`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setExportStatus(`${selected.length} öğrenci PDF'si ${className}.zip dosyasına aktarıldı.`);
+    } catch (error) {
+      setExportStatus(error instanceof Error ? `ZIP aktarılamadı: ${error.message}` : "ZIP aktarılamadı.");
+    } finally {
+      setExporting(false);
+    }
+  }
 
   const personal = stage === "personal";
 
@@ -174,6 +290,8 @@ export default function ExamPrintFlow({
     layout,
     onLayoutChange: setLayout,
     smartLayout,
+    singleSide,
+    showQr, showLetterhead, showEmblem, schoolEmblem,
     onSmartLayoutFailure: fallbackSmartLayout,
   };
 
@@ -194,6 +312,12 @@ export default function ExamPrintFlow({
               : "1. Boş sınav şablonu"}
         </h2>
 
+        <div className="my-3 flex flex-wrap items-center gap-4 rounded-xl border p-3 text-sm print:hidden" aria-label="Sınav kâğıdı üst bilgi seçenekleri">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={showLetterhead} onChange={e=>setShowLetterhead(e.target.checked)}/> Okul anteti</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={showEmblem} onChange={e=>setShowEmblem(e.target.checked)}/> Okul amblemi</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={showQr} onChange={e=>setShowQr(e.target.checked)}/> QR kodu (isteğe bağlı)</label>
+          {schoolEmblem && <span className="text-xs text-slate-500">Amblem Ayarlar&apos;daki okul profilinden alınır.</span>}
+        </div>
         {!personal && <label className="my-3 flex items-center gap-2">
           <input
             type="checkbox"
@@ -208,6 +332,10 @@ export default function ExamPrintFlow({
           Akıllı A4 yerleşimi
         </label>}
 
+        {listening && stage === "blank" && <div className="my-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={singleSide} onChange={e=>{setSingleSide(e.target.checked);setReadyA(false);setReadyB(false);}}/> Dinleme sınavını tek A4 yüzüne sığdır</label>
+          <p className="mt-1 text-slate-700">Varsayılan olarak açıktır. Beş sorunun cevap alanları akıllı yerleşimle düzenlenir. Kâğıt önizlemesindeki her soru için satır sayısını ayrıca değiştirebilirsin. Tek yüze sığmayan çıktı yazdırmaya hazır kabul edilmez.</p>
+        </div>}
         {smartFallbackMessage && <p role="alert" className="my-3 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{smartFallbackMessage}</p>}
 
         {stage === "blank" && (
@@ -218,7 +346,7 @@ export default function ExamPrintFlow({
               boş kalır.
             </p>
 
-            <label className="mr-5">
+            {!listening && <label className="mr-5">
               <input
                 type="checkbox"
                 checked={ab}
@@ -230,7 +358,7 @@ export default function ExamPrintFlow({
                 }}
               />{" "}
               A/B grupları oluştur
-            </label>
+            </label>}
 
             <label>
               <input
@@ -313,7 +441,7 @@ export default function ExamPrintFlow({
               onClick={() => setStage("students")}
               className="rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white disabled:opacity-40"
             >
-              Öğrencilere çıktı hazırla →
+              Öğrenci bilgilerini doldur →
             </button>
 
             {ab && (
@@ -329,9 +457,8 @@ export default function ExamPrintFlow({
         {stage === "students" && (
           <>
             <p className="my-3">
-              {selected.length} / {students.length} öğrenci
-              seçili. Sınava katılmayacak öğrencilerin
-              işaretini kaldır.
+              {selected.length} / {students.length} öğrenci seçili.
+              Sürekli devamsız öğrenciler başlangıçta seçili değildir; gerekirse aşağıdan ekleyebilirsin.
             </p>
 
             {!students.length && (
@@ -344,7 +471,7 @@ export default function ExamPrintFlow({
             <div className="mb-3 flex gap-3">
               <button
                 type="button"
-                onClick={() => setExcluded([])}
+                onClick={() => setExcluded(absentIds)}
               >
                 Tümünü seç
               </button>
@@ -362,7 +489,7 @@ export default function ExamPrintFlow({
             </div>
 
             <div className="max-h-96 overflow-y-auto rounded-xl border">
-              {students.map((student) => (
+              {ordered.regular.map((student) => (
                 <div
                   key={student.id}
                   className="flex items-center justify-between gap-3 border-b p-3"
@@ -415,6 +542,67 @@ export default function ExamPrintFlow({
               ))}
             </div>
 
+            {ordered.permanentlyAbsent.length > 0 && (
+              <details className="mt-3 rounded-xl border border-amber-200 bg-amber-50/30">
+                <summary className="cursor-pointer p-3 font-semibold">
+                  Sürekli devamsızlar · {ordered.permanentlyAbsent.length} öğrenci (isteğe bağlı)
+                </summary>
+                <div className="max-h-72 overflow-y-auto border-t">
+              {ordered.permanentlyAbsent.map((student) => (
+                <div
+                  key={student.id}
+                  className="flex items-center justify-between gap-3 border-b p-3 bg-amber-50/30"
+                >
+                  <label className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={
+                        !excluded.includes(student.id)
+                      }
+                      onChange={(event) =>
+                        setExcluded((current) =>
+                          event.target.checked
+                            ? current.filter(
+                                (id) => id !== student.id
+                              )
+                            : [
+                                ...new Set([
+                                  ...current,
+                                  student.id,
+                                ]),
+                              ]
+                        )
+                      }
+                    />
+
+                    {student.student_no}
+                    {" · "}
+                    {student.first_name} {student.last_name}
+                  </label>
+
+                  {ab && (
+                    <select
+                      aria-label={`${student.student_no} numaralı öğrencinin grubu`}
+                      value={groupOf(student)}
+                      onChange={(event) =>
+                        setAssignments((current) => ({
+                          ...current,
+                          [student.id]:
+                            event.target.value as GroupName,
+                        }))
+                      }
+                      className="rounded border p-2"
+                    >
+                      <option value="A">A grubu</option>
+                      <option value="B">B grubu</option>
+                    </select>
+                  )}
+                </div>
+              ))}
+                </div>
+              </details>
+            )}
+
             <div className="mt-4 flex gap-3">
               <button
                 type="button"
@@ -446,7 +634,7 @@ export default function ExamPrintFlow({
             <p className="my-3">
               {selected.length} öğrenci
               {" · "}
-              {selected.length * 2} sayfa
+              {singleSide ? selected.length : selected.length * 2} {singleSide ? "A4 sayfa (tek yüz hedefi)" : "sayfa (ön/arka)"}
               {ab &&
                 ` · A: ${aStudents.length}, B: ${bStudents.length}`}
               . Her öğrencinin ön ve arka yüzü art arda gelir.
@@ -467,9 +655,19 @@ export default function ExamPrintFlow({
                 onClick={() => window.print()}
                 className="rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white disabled:opacity-40"
               >
-                Seçilen öğrenciler için yazdır / PDF kaydet
+                <span aria-hidden="true">📄 </span>Tüm öğrencileri tek PDF olarak yazdır
+              </button>
+              <button
+                type="button"
+                disabled={!ready || exporting}
+                onClick={() => void exportStudentsZip()}
+                className="rounded-xl border border-blue-700 px-5 py-3 font-bold text-blue-800 disabled:opacity-40"
+              >
+                {exporting ? "PDF dosyaları hazırlanıyor..." : "Öğrenci PDF’lerini ZIP olarak aktar"}
               </button>
             </div>
+
+            {exportStatus && <p role="status" className="mt-3 text-sm">{exportStatus}</p>}
 
             {!ready && (
               <p
@@ -483,9 +681,10 @@ export default function ExamPrintFlow({
             )}
 
             <p className="mt-3 text-sm">
-              Yazdırırken A4, %100 ölçek ve uzun kenardan
-              çift taraflı baskı seç. Tarayıcı üstbilgi ve
-              altbilgisini kapat.
+              Tek PDF için açılan yazdırma penceresinde <strong>Hedef: PDF olarak kaydet</strong> seç.
+              Böylece öğrencilerin kâğıtları okul numarası sırasıyla tek dosyada, her öğrenci yeni A4 sayfasında yer alır.
+              Yazıcıdan çıktı alacaksan A4 ve %100 ölçek kullan; çift yüzlü sınavlarda uzun kenardan çift taraflı baskıyı seç.
+              Tarayıcı üstbilgi ve altbilgisini kapat.
             </p>
           </>
         )}

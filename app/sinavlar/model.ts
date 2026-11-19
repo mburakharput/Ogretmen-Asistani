@@ -35,6 +35,8 @@ export type Question = {
 
   // Yalnızca sorunun yönergesi ve soruya ait içerik.
   text: string;
+  /** Only the question sentence, not the points or answer, is bold. */
+  questionBold?: boolean;
 
   answer: string;
   rubric: string;
@@ -52,12 +54,13 @@ export type Question = {
   layout?: QuestionLayout;
 };export type Requirement = { outcome: string; count: number };
 export type Scenario = { id: string; title: string; source: string; subject: string; grade: number; program: string; requirements: Requirement[] };
-export type Exam = { planAssessment?: PlanAssessment; grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
+export type Exam = { listening?: { text: string; textTitle?: string; speed: number; gender: "female" | "male" }; planAssessment?: PlanAssessment; grades?: ExamGrades; id: string; title: string; classId: string; date: string; year: string; term: string; number: string; duration: number; scenario: Scenario; questions: Question[]; createdAt: string };
 export type Store = { removedQuestions?: {question: Question; reason: string; removedAt: string}[]; passages?:ReadingText[]; version: 1; questions: Question[]; scenarios: Scenario[]; exams: Exam[] };
 export type Student = { id: string; first_name: string; last_name: string; student_no: string; class_id: string };
 export const emptyStore = (): Store => ({ version: 1, questions: [], scenarios: [], exams: [], passages:[] });
 export function questionErrors(q: Question): string[] {
   const errors: string[] = [];
+  if (q.questionBold !== undefined && typeof q.questionBold !== "boolean") errors.push("Soru kalınlığı seçimi geçersiz.");
   if (q.taskTemplateIds !== undefined && (!Array.isArray(q.taskTemplateIds) || !q.taskTemplateIds.length || q.taskTemplateIds.some(id=>typeof id!=="string") || new Set(q.taskTemplateIds).size!==q.taskTemplateIds.length || taskBindings(q).some(item=>!item) || taskBindings(q).some(item=>!q.skillIds?.includes(item!.layer==="pilot"?item!.template.pilotSkillId:item!.template.skillId)))) errors.push("Kurgu ve alt beceri eşleşmesini kontrol et.");
   if (![q.id,q.subject,q.program,q.outcome,q.text,q.answer,q.rubric,q.source].every(v => typeof v === 'string' && v.trim())) errors.push('Soru, cevap, ölçüt, kaynak ve kazanım alanlarını doldur.');
   if (!Number.isInteger(q.grade) || q.grade < 5 || q.grade > 8) errors.push('Sınıf seviyesi 5–8 olmalı.');

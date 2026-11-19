@@ -1,7 +1,6 @@
 "use client";
 import { useRef } from "react";
 import { useAccountProfile } from "./AccountProfile";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AppIcon, { iconTone } from "./AppIcon";
 import SignOutButton from "./SignOutButton";
@@ -15,12 +14,12 @@ export default function Sidebar() {
  const close = () => { if (mobileMenu.current) mobileMenu.current.open = false; };
  const entry = (item: NavItem, child = false) => {
   const on = active(item.href) && !(item.children ?? []).some(c => active(c.href));
-  return <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined} onClick={close}
+  return <a key={item.href} href={item.href} aria-current={on ? "page" : undefined} onClick={close}
    className={`nav-item ${on ? "is-active" : ""} ${child ? "nav-child" : ""}`}>
    <span className="nav-icon" style={iconTone(item.icon)}><AppIcon name={item.icon} className="h-[18px] w-[18px]"/></span>
    <span className="min-w-0 flex-1">{item.label}</span>
    {on && <span className="nav-active-dot"/>}
-  </Link>;
+  </a>;
  };
  const links = (mobile = false) => navGroups.map(group => <div key={group.title} className="mb-5" role="group" aria-label={group.title}>
   <p className="nav-group-title">{group.title}</p>
@@ -29,12 +28,12 @@ export default function Sidebar() {
    {group.title === "Hesabım" && pathname !== "/giris" && <SignOutButton/>}
   </div>
  </div>);
- const brand = <Link href="/" className="flex items-center gap-3">
+ const brand = <a href="/" className="app-brand flex items-center gap-3">
   <span className="brand-mark"><AppIcon name="book" className="h-6 w-6"/></span>
   <span><span className="block text-base font-bold tracking-tight">Öğretmen Asistanı</span><span className="block text-xs text-slate-500">{profile.academicYear} · Birlikte daha kolay</span></span>
- </Link>;
+ </a>;
  return <>
-  <header className="mobile-navigation lg:hidden">
+  <header className="mobile-navigation mobile-sidebar lg:hidden">
    <div className="flex items-center justify-between gap-3">{brand}
     <details ref={mobileMenu} className="mobile-menu">
      <summary aria-label="Ana menüyü aç" className="mobile-menu-trigger"><AppIcon name="menu"/><span>Menü</span></summary>
@@ -42,7 +41,7 @@ export default function Sidebar() {
     </details>
    </div>
   </header>
-  <aside className="app-sidebar hidden lg:flex">
+  <aside className="app-sidebar desktop-sidebar hidden lg:flex">
    <div className="px-6 pb-7 pt-8">{brand}</div>
    <nav aria-label="Ana menü" className="min-h-0 flex-1 overflow-y-auto px-4">{links()}</nav>
    <div className="profile-card">

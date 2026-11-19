@@ -1,0 +1,13 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const modulePromise=import(pathToFileURL(path.resolve(__dirname,'question-stem-rewrite.ts')).href);
+const source='Ziya Paşa Adana sokaklarına ağaçlar diktirdi. Halk ağaçları korudu. Sıtma vakaları azaldı.';
+const original='Ziya Paşa hangi çalışmaları yaptı?';
+const base={original,current:original,draft:'Ziya Paşa ne yaptı?',reason:'Daha kısa.',answer:'Ağaçlar diktirdi',evidence:'Ziya Paşa Adana sokaklarına ağaçlar diktirdi.',source};
+test('teacher approval required after structural checks',async()=>{const {checkEditedStemReview}=await modulePromise;assert.equal(checkEditedStemReview({...base,confirmed:false}).allowed,false);assert.equal(checkEditedStemReview({...base,confirmed:true}).allowed,true);});
+test('rejects stale original question',async()=>{const {checkEditedStemReview}=await modulePromise;assert.equal(checkEditedStemReview({...base,current:'Öğretmen soruyu değiştirdi?',confirmed:true}).allowed,false);});
+test('rejects answer leaking in edited draft',async()=>{const {checkEditedStemReview}=await modulePromise;assert.equal(checkEditedStemReview({...base,draft:'Ziya Paşa ağaçlar diktirdi mi?',confirmed:true}).allowed,false);});
+test('rejects edited changed intent and numbers',async()=>{const {checkEditedStemReview}=await modulePromise;assert.equal(checkEditedStemReview({...base,draft:'Ziya Paşa neden çalıştı?',confirmed:true}).allowed,false);assert.equal(checkEditedStemReview({...base,draft:'Ziya Paşa 1878 yılında ne yaptı?',confirmed:true}).allowed,false);});
+test('rejects missing source evidence and invalid edits',async()=>{const {checkEditedStemReview}=await modulePromise;assert.equal(checkEditedStemReview({...base,evidence:'Metinde bulunmuyor.',confirmed:true}).allowed,false);assert.equal(checkEditedStemReview({...base,draft:'Ziya Paşa ne yaptı.',confirmed:true}).allowed,false);});

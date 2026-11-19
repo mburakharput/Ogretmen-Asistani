@@ -1,10 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- Dynamic Supabase and Node module loader mocks in this isolated test; production code remains strictly typed. */
+/* eslint-disable @typescript-eslint/no-require-imports -- Test harness intentionally mocks CommonJS require() to isolate route modules. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import Module from "node:module";
 type Student={id:string;class_id:string;student_no:number;first_name:string;last_name:string};
 let students:Student[]=[];
 function db(){return {auth:{getUser:async()=>({data:{user:{id:"test-owner"}},error:null})},from(table:string){
- let action="select",payload:any,filters:Array<[string,unknown]>=[];
+ let action="select",payload:any;const filters:Array<[string,unknown]>=[];
  const query:any={select(){return query;},order(){return query;},abortSignal(){return query;},eq(key:string,value:unknown){filters.push([key,value]);return query;},insert(value:unknown){action="insert";payload=value;return query;},update(value:unknown){action="update";payload=value;return query;},delete(){action="delete";return query;},maybeSingle:async()=>({data:{payload:{academicYear:"2026-2027"}},error:null}),then(resolve:any,reject:any){return Promise.resolve().then(()=>{
  if(table!=="students")throw Error("Unexpected table");
  const matches=students.filter(row=>filters.every(([key,value])=>row[key as keyof Student]===value));

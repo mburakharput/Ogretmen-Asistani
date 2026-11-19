@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Öğretmen Asistanı — geliştirme kaynak paketi (1.0.19)
 
-## Getting Started
+Bu ZIP **geliştirme kaynağıdır**, imzalı veya yayınlanmış bir Windows kurulumu değildir. Temel: `mburakharput/Ogretmen-Asistani` özel GitHub deposu; yerel geliştirmeler `master` dalına aktarılmamıştır. Kullanıcıların kurulu uygulama ve verileri bu pakette değiştirilmez.
 
-First, run the development server:
+## Uygulama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Next.js + React/TypeScript arayüzü ve Electron masaüstü kabuğu. Dinleme sınavı, sınıf bazında sınav çıktıları, yerel Ollama/Qwen3 soru önerisi ve isteğe bağlı **VoxCPM2 yerel seslendirme pilotu** içerir. Mevcut seslendirme de korunur. VoxCPM2 model/motoru ayrı kurulur; Windows gerçek ses testi henüz tamamlanmamıştır.
+
+## Geliştirme ve doğrulama
+
+```powershell
+npm ci
+npx tsc --noEmit
+npm run lint
+npm run build
+node --test desktop/tests/*.test.cjs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node.js 24 ve Next.js derleme için gereken **kamuya açık** `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` ayarları gerekebilir; gizli anahtarları kaynak deposuna koymayın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Windows uygulama klasörü
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+.\build-windows.ps1 -Version 1.0.19
+```
 
-## Learn More
+Betik `dist/` klasörüne kurucusuz Electron uygulama dosyalarını hazırlar. **Inno Setup / Setup EXE çalıştırmaz veya üretmez**. Ayrıntı: [WINDOWS-DERLEME.md](WINDOWS-DERLEME.md). Paketleme ve yayın, ayrı onayla yürütülür. Eski kurulumlara yükseltme, veri saklama ve geri alma davranışları gerçek Windows ortamında ayrıca doğrulanmalıdır.
 
-To learn more about Next.js, take a look at the following resources:
+## Güncelleme güvenliği
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Güncelleyici yalnızca Ed25519 ile doğrulanmış yayın manifestindeki `name` alanından tek ve güvenli Setup EXE adını kabul eder; sürüm, kimlik, GitHub etiketi, boyut ve SHA-256 kontrolü yapar. **Kaynakta mevcut güvenilir Ed25519 açık anahtarı bulunamadı**: `desktop/electron/update-trust.cjs` içindeki güven kökü doğru anahtarla tamamlanmadan güncelleme güvenli biçimde engellenir. İmza özel anahtarı kaynaklara eklenmemelidir.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Belgeler
 
-## Deploy on Vercel
+- [Aktif rehberler ve geçmiş kayıt dizini](docs/README.md)
+- [Masaüstü / kurulum ve güvenlik](desktop/README.md)
+- [Dinleme sınavı](app/dinleme-sinavi/README.md)
+- [VoxCPM2 ve Ed25519 geliştirme geçmişi](docs/SURUM-GELISTIRME-ARSIVI.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Not:** Bu ZIP için tam Windows/Next.js derlemesi, kurulum, gerçek Ollama/VoxCPM2 üretimi ve imzalı yayın uçtan uca doğrulaması yapılmış sayılmaz.
