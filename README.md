@@ -1,6 +1,6 @@
 # Öğretmen Asistanı — geliştirme kaynak paketi (1.0.19)
 
-Bu ZIP **geliştirme kaynağıdır**, imzalı veya yayınlanmış bir Windows kurulumu değildir. Temel: `mburakharput/Ogretmen-Asistani` özel GitHub deposu; yerel geliştirmeler `master` dalına aktarılmamıştır. Kullanıcıların kurulu uygulama ve verileri bu pakette değiştirilmez.
+Bu ZIP **geliştirme kaynağıdır**, imzalı veya yayınlanmış bir Windows kurulumu değildir. Temel: `mburakharput/Ogretmen-Asistani` açık GitHub deposu; yerel geliştirmeler `master` dalına aktarılmamıştır. Kullanıcıların kurulu uygulama ve verileri bu pakette değiştirilmez.
 
 ## Uygulama
 
