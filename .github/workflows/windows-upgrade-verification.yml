@@ -144,14 +144,6 @@ jobs:
             legacy_upgrade_test_passed = $true
             ui_and_session_test_passed = $false
           } | ConvertTo-Json | Set-Content -Encoding utf8 'release-electron/build-provenance.json'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: OgretmenAsistani-1.0.1-electron-UPGRADE-TESTED
-          path: |
-            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe
-            release-electron/OgretmenAsistani-1.0.1-Setup-x64.exe.sha256
-            release-electron/build-provenance.json
-          if-no-files-found: error
       - name: Capture sanitized verification result
         if: always()
         shell: pwsh
@@ -163,9 +155,11 @@ jobs:
             finished_utc = [DateTime]::UtcNow.ToString('o')
             result = if ('${{ job.status }}' -eq 'success') {'passed'} else {'failed'}
           } | ConvertTo-Json | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\upgrade-result.json"
-      - uses: actions/upload-artifact@v4
+      - name: Record historical upgrade verification outcome
         if: always()
-        with:
-          name: legacy-upgrade-verification-result
-          path: ${{ runner.temp }}/upgrade-result.json
-          if-no-files-found: error
+        shell: pwsh
+        run: |
+          '### Historical 1.0.0 → 1.0.1 upgrade verification' >> $env:GITHUB_STEP_SUMMARY
+          "Actual job status: ${{ job.status }}" >> $env:GITHUB_STEP_SUMMARY
+          'This is a legacy NSIS compatibility check, not an authorization to upgrade the currently deployed Inno Setup application.' >> $env:GITHUB_STEP_SUMMARY
+          'No artifact upload: GitHub Actions artifact quota is exhausted.' >> $env:GITHUB_STEP_SUMMARY

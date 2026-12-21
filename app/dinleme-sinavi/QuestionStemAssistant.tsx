@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {validateStemProposalAgainstSource,checkEditedStemReview,type SourceCheckedStemProposal} from "./question-stem-rewrite";
+import {questionStemSessionKey} from "./question-stem-session";
 
 type Props={question:string;answer:string;evidence:string;text:string;grade:number;enabled:boolean;onApply:(next:string)=>void};
 type Proposal=SourceCheckedStemProposal&{original:string};
@@ -9,7 +10,7 @@ type Proposal=SourceCheckedStemProposal&{original:string};
 // resetting several state variables synchronously inside an effect.
 export default function QuestionStemAssistant(props:Props){
  const {question,answer,evidence,text,grade}=props;
- const sessionKey=JSON.stringify([question,answer,evidence,text,grade]);
+ const sessionKey=questionStemSessionKey({question,answer,evidence,text,grade});
  return <QuestionStemAssistantSession key={sessionKey} {...props}/>;
 }
 

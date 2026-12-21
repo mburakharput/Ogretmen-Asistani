@@ -33,7 +33,7 @@ Bu değişiklik yerel Qwen3 4B'nin her metinden beş nitelikli soru üretmesini 
 - Hata: `react-hooks/set-state-in-effect` — `useEffect` içinde eşzamanlı çoklu React state güncellemesi.
 - Çözüm: Soru, cevap, kanıt, kaynak metin veya sınıf değişince React `key` ile yeni inceleme oturumu oluşturulur. Bileşen değişirken eski Qwen3 yanıtını engelleyen request token cleanup ile geçersizleşir.
 - Öğretmen onayı, cevap ve kaynak denetimleri korunmuştur.
-- Test: `node --test app/dinleme-sinavi/question-stem-eslint-regression.test.cjs`.
+- Tarihsel test dosyası sadeleştirmede kaldırıldı; ilgili davranış artık mevcut ESLint ve `question-quality-grade5to8.test.cjs` kontrolleriyle izleniyor.
 - Bu düzeltme **PackagePilotage'ın Python dosyalarını değiştirmez**. Kurulu uygulamayı etkilemez.
 - Kullanıcının makinesinde tüm 10 testin ve gerçek Windows derlemesinin geçmesi ayrıca doğrulanmalıdır.
 

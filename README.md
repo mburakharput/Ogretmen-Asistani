@@ -1,40 +1,82 @@
-# Öğretmen Asistanı — geliştirme kaynak paketi (1.0.19)
+<p align="center">
+  <img src="public/ogretmen-asistani-icon.png" alt="Öğretmen Asistanı Logo" width="96" height="96" />
+</p>
 
-Bu ZIP **geliştirme kaynağıdır**, imzalı veya yayınlanmış bir Windows kurulumu değildir. Temel: `mburakharput/Ogretmen-Asistani` açık GitHub deposu; yerel geliştirmeler `master` dalına aktarılmamıştır. Kullanıcıların kurulu uygulama ve verileri bu pakette değiştirilmez.
+<h1 align="center">Öğretmen Asistanı</h1>
 
-## Uygulama
+<p align="center">
+  <strong>Sınav hazırlama, dinleme sınavı oluşturma, sınıf bazında çıktılar ve öğretmen iş akışları için modern Windows masaüstü uygulaması.</strong>
+</p>
 
-Next.js + React/TypeScript arayüzü ve Electron masaüstü kabuğu. Dinleme sınavı, sınıf bazında sınav çıktıları, yerel Ollama/Qwen3 soru önerisi ve isteğe bağlı **VoxCPM2 yerel seslendirme pilotu** içerir. Mevcut seslendirme de korunur. VoxCPM2 model/motoru ayrı kurulur; Windows gerçek ses testi henüz tamamlanmamıştır.
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Electron-Desktop-47848F?logo=electron&logoColor=white" alt="Electron" />
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/License-MIT-indigo" alt="MIT License" />
+</p>
 
-## Geliştirme ve doğrulama
+---
+
+## Öne Çıkan Özellikler
+
+- **Sınav & Materyal Hazırlama:** Sınıf bazında sınav kâğıtları, PDF/Word (`.docx`) ve Excel (`.xlsx`) içe/dışa aktarma, QR kodlu çıktılar.
+- **Dinleme Sınavı & Yerel Seslendirme:** Dinleme sınavı oluşturma ve isteğe bağlı **VoxCPM2** yerel seslendirme desteği.
+- **Yerel Yapay Zekâ Soru Önerisi:** Yerel **Ollama / Qwen3** entegrasyonu ile internet bağımlılığı olmadan soru önerisi üretme.
+- **e-Okul Eklenti Köprüsü:** Ayrı depoda geliştirilen [e-Okul Yardımcısı Eklentisi](https://github.com/mburakharput/e-Okul-Yardimcisi-Eklentisi) ile güvenli öğrenci listesi ve sınıf eşitleme.
+- **İmzalı Güncelleme Güvenliği:** Ed25519 imza doğrulaması ve SHA-256 bütünlük kontrolü ile güvenli uygulama içi güncelleme mimarisi.
+
+---
+
+## Kurulum & Geliştirme
+
+> **Gereksinimler:** Node.js 24+, Windows 10/11 (Electron masaüstü derlemesi için)
 
 ```powershell
+git clone https://github.com/mburakharput/Ogretmen-Asistani.git
+cd Ogretmen-Asistani
 npm ci
+```
+
+### Geliştirme & Doğrulama Komutları
+```powershell
 npx tsc --noEmit
 npm run lint
 npm run build
 node --test desktop/tests/*.test.cjs
 ```
 
-Node.js 24 ve Next.js derleme için gereken **kamuya açık** `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` ayarları gerekebilir; gizli anahtarları kaynak deposuna koymayın.
-
-## Windows uygulama klasörü
-
+### Windows Uygulama Derlemesi
 ```powershell
 .\build-windows.ps1 -Version 1.0.19
 ```
+*(Ayrıntılı derleme ve paketleme yönergeleri için [WINDOWS-DERLEME.md](WINDOWS-DERLEME.md) dosyasına bakın.)*
 
-Betik `dist/` klasörüne kurucusuz Electron uygulama dosyalarını hazırlar. **Inno Setup / Setup EXE çalıştırmaz veya üretmez**. Ayrıntı: [WINDOWS-DERLEME.md](WINDOWS-DERLEME.md). Paketleme ve yayın, ayrı onayla yürütülür. Eski kurulumlara yükseltme, veri saklama ve geri alma davranışları gerçek Windows ortamında ayrıca doğrulanmalıdır.
+---
 
-## Güncelleme güvenliği
+## Proje Yapısı
 
-Güncelleyici yalnızca Ed25519 ile doğrulanmış yayın manifestindeki `name` alanından tek ve güvenli Setup EXE adını kabul eder; sürüm, kimlik, GitHub etiketi, boyut ve SHA-256 kontrolü yapar. **Kaynakta mevcut güvenilir Ed25519 açık anahtarı bulunamadı**: `desktop/electron/update-trust.cjs` içindeki güven kökü doğru anahtarla tamamlanmadan güncelleme güvenli biçimde engellenir. İmza özel anahtarı kaynaklara eklenmemelidir.
+```text
+Ogretmen-Asistani/
+├── app/                # Next.js App Router sayfaları ve API rotaları
+├── desktop/            # Electron masaüstü kabuğu, güncelleme doğrulaması ve testler
+├── lib/                # İş mantığı ve yardımcı servisler
+├── utils/              # Belge işleme, dışa aktarma ve ortak araçlar
+├── supabase/           # Veritabanı şemaları ve migrasyonlar
+├── docs/               # Teknik dokümantasyon
+├── baslat.bat          # Hızlı başlatıcı
+└── build-windows.ps1   # Windows derleme betiği
+```
 
-## Belgeler
+---
 
-- [Aktif rehberler ve geçmiş kayıt dizini](docs/README.md)
-- [Masaüstü / kurulum ve güvenlik](desktop/README.md)
-- [Dinleme sınavı](app/dinleme-sinavi/README.md)
-- [VoxCPM2 ve Ed25519 geliştirme geçmişi](docs/SURUM-GELISTIRME-ARSIVI.md)
+## İndirme & Dağıtım
 
-**Not:** Bu ZIP için tam Windows/Next.js derlemesi, kurulum, gerçek Ollama/VoxCPM2 üretimi ve imzalı yayın uçtan uca doğrulaması yapılmış sayılmaz.
+Yayınlanmış son kullanıcı Windows kurulum paketleri merkezî [Software Releases](https://github.com/mburakharput/Software-Releases) deposunda sunulmaktadır.
+
+---
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.

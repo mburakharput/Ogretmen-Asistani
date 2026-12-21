@@ -13,7 +13,7 @@ export function readingQuestionOptions(passage:ReadingText){
   const outcome=officialGradeFiveOutcomes.find(o=>o.code===skill.outcomeCode);
   const components=ids.length?ids:outcome&&!outcome.processComponents.length?[outcome.code]:[];
   const reviewed=task.template.id.startsWith('reviewed-reading:');
-  if(!components.length||(!reviewed&&!components.every(id=>candidates.has(id)))||!(reviewed?task.template.material.kind==='reviewed-single-text':singlePassageMaterials.has(task.template.material.kind))||unavailableReason(skill.id,passage,task.template.id))return [];
+  if(!components.length||!components.every(id=>candidates.has(id))||!(reviewed?task.template.material.kind==='reviewed-single-text':singlePassageMaterials.has(task.template.material.kind))||unavailableReason(skill.id,passage,task.template.id))return [];
   if(task.template.material.kind.startsWith("bilinmeyen-sözcüklü")&&!passage.preparationNotes?.vocabulary.length)return [];
   const formats=generationTypes(skill.id,task.template.id).filter(format=>format.id!=="visual-annotation");
   return formats.length?[{skill,task,components,formats}]:[];

@@ -502,6 +502,7 @@ function clearEstimatedBooks() {
   const [refreshStatus, setRefreshStatus] = useState(0);
   const watchKey = `ogretmen-asistani:eokul-watch:${classId}:${extensionId.trim()}`;
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- invalidate old E-Okul watch session; localized legacy state synchronization.
     setWatch(null); setTransferStatus(null); setTrackingError(""); setLastReceived(null);
     try {
       const saved = JSON.parse(localStorage.getItem(watchKey) || "null");
@@ -535,10 +536,12 @@ function clearEstimatedBooks() {
   }, [watch, extensionId, classId, refreshStatus]);
   const targetKey = (target: BridgeTarget) => `${target.tabId}:${target.frameId}`;
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore user extension identifier from local storage; localized legacy state synchronization.
     try { setExtensionId(localStorage.getItem("ogretmen-asistani:eokul-extension-id") || ""); } catch {}
   }, []);
   useEffect(() => {
     bridgeGeneration.current++;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clear stale transfer context on class/book selection change; localized legacy state synchronization.
     setPreview(null); setTargets([]); setTargetId(""); setDeliveryConfirmed(false); setBridgeStatus("");
   }, [classId, selectedBookIds, extensionId, transferType]);
   async function checkBridge(withPreview = false) {

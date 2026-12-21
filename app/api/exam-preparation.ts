@@ -4,9 +4,15 @@ import { scenarioCatalogKey } from "../sinavlar/meb-scenario-catalog-model";
 import { teachingKey } from "../sinavlar/teaching-outcomes-model";
 
 // Never accept verification or teaching status supplied by the browser.
-export async function requireExamPreparation(context: unknown, outcomes: string[] = []) {
+// The optional factory lets regression tests supply an isolated account store.
+// HTTP routes do not pass it; production always uses the real Supabase client.
+export async function requireExamPreparation(
+  context: unknown,
+  outcomes: string[] = [],
+  createClientForTest: typeof createClient = createClient,
+) {
   if (!validPreparationContext(context)) throw Error("Önce sınav hazırlık bilgilerini ve MEB senaryosunu seçin.");
-  const db = await createClient();
+  const db = await createClientForTest();
   const auth = await db.auth.getUser();
   if (auth.error || !auth.data.user) throw Error("Hesabına giriş yap.");
   const { data, error } = await db.from("account_preferences").select("key,payload,revision")

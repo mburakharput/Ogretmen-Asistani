@@ -73,7 +73,15 @@ function pilotSkillsForIds(ids: string[]) {
 }
 
 export function resolveSkillsForOutcome(outcomeCode: string): SkillResolution {
-  if (outcomeCode.startsWith('T.O.5.')) return {outcomeCode,layer:'pilot',selectedSkills:reviewedReadingSkills.filter(s=>s.outcomeCode===outcomeCode),relatedPilotSkillIds:[],suppressedBaseSkillIds:[],reason:'pilot-preferred'};
+  // The reviewed written-reading catalog replaces earlier reading templates only where it actually has components.
+  // T.O.5.2 is reading fluency assessed by observation; keep its performance/process pilot tasks.
+  const reviewed = reviewedReadingSkills.filter(skill => skill.outcomeCode === outcomeCode);
+  if (reviewed.length) return {
+    outcomeCode, layer: 'pilot', selectedSkills: reviewed,
+    relatedPilotSkillIds: reviewed.map(skill => skill.id),
+    suppressedBaseSkillIds: teacherDesignedGradeFiveSkills.filter(skill => skill.outcomeCode === outcomeCode).map(skill => skill.id),
+    reason: 'pilot-preferred',
+  };
   const pilot = gradeFivePilotSkills.filter((skill) => skill.outcomeCode === outcomeCode);
   const base = teacherDesignedGradeFiveSkills.filter((skill) => skill.outcomeCode === outcomeCode);
   if (pilot.length) {
@@ -200,7 +208,8 @@ export function resolveSkillId(skillId: string): SkillResolution {
 }
 
 export function resolveTaskTemplatesForOutcome(outcomeCode: string): ResolvedTaskTemplate[] {
-  if(outcomeCode.startsWith('T.O.5.')) return reviewedReadingTasks.filter(t=>t.outcomeCode===outcomeCode).map(template=>({layer:'pilot' as const,template}));
+  const reviewed = reviewedReadingTasks.filter(task => task.outcomeCode === outcomeCode);
+  if (reviewed.length) return reviewed.map(template => ({ layer: 'pilot' as const, template }));
   const pilotSkills = gradeFivePilotSkills.filter((skill) => skill.outcomeCode === outcomeCode);
   if (pilotSkills.length) {
     const skillIds = new Set(pilotSkills.map((skill) => skill.id));

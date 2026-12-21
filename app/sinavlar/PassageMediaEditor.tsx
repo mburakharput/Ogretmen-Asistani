@@ -38,6 +38,7 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
   useEffect(()=>()=>controller.current?.abort(),[]);
   useEffect(()=>{
     if (!open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset local draft when modal closes; localized legacy state synchronization.
       setText(sourceText(question));setImage(question.sharedPassage?.image);
       setPosition(question.sharedPassage?.imagePosition || "side");
       setWidth(question.sharedPassage?.imageWidth || 65);
@@ -122,4 +123,5 @@ export default function PassageMediaEditor({question,disabled,onApply}: {questio
   </div>;
 }
 
-
+
+

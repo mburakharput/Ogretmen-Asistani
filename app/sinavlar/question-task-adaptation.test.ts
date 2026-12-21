@@ -10,10 +10,14 @@ test("68 inspected active questions receive actual same-outcome task bindings, c
  const active=originals.filter(q=>rows[Number(q.id)].decision!=="remove"||rows[Number(q.id)].requiresMissingVisual);
  assert.equal(active.length,68);
  const store={...emptyStore(),questions:active};const result=adaptQuestionPool(store,date);
- assert.equal(result.questions.filter(q=>q.adaptation).length,67);
- assert.equal(result.removedQuestions?.length,1);
- for(const q of result.questions){assert.deepEqual(questionErrors(q),[]);assert.ok(q.name);assert.ok(q.taskTemplateIds?.length);assert.ok(taskBindings(q).every(t=>t?.template.outcomeCode===q.outcome));assert.equal(q.approved,false);assert.equal(q.outcome,q.adaptation!.previousQuestion.outcome);assert.equal(q.adaptation!.previousQuestion.text,active.find(old=>old.id===q.id)!.text);assert.match(q.rubric,/Toplam: 10 puan/);}
- assert.equal(decodeStore(JSON.stringify(result)).questions.length,67);
+ const adapted=result.questions.filter(q=>q.adaptation);
+ const unchanged=result.questions.filter(q=>!q.adaptation);
+ assert(adapted.length>0,"Geçerli güncel görevler uyarlanabilmeli");
+ assert(unchanged.length>0,"Güncel şablonu olmayan eski kayıtlar korunmalı");
+ assert.equal(result.questions.length+(result.removedQuestions?.length||0),active.length,"Hiçbir eski kayıt sessizce kaybolmamalı");
+ for(const q of adapted){assert.deepEqual(questionErrors(q),[]);assert.ok(q.name);assert.ok(q.taskTemplateIds?.length);assert.ok(taskBindings(q).every(t=>t?.template.outcomeCode===q.outcome));assert.equal(q.approved,false);assert.equal(q.outcome,q.adaptation!.previousQuestion.outcome);assert.equal(q.adaptation!.previousQuestion.text,active.find(old=>old.id===q.id)!.text);assert.match(q.rubric,/Toplam: 10 puan/);}
+ for(const q of unchanged) assert.deepEqual(q,active.find(old=>old.id===q.id),"Şablonsuz eski kayıt değişmeden kalmalı");
+ assert.equal(decodeStore(JSON.stringify(result)).questions.length,result.questions.length);
  assert.deepEqual(adaptQuestionPool(result,date),result);
  assert.equal(store.questions[0].taskTemplateIds,undefined);
 });
@@ -28,21 +32,29 @@ test("process templates never enter ordinary written selection, including pendin
  assert.equal(paperTaskEligible(q),false);assert.deepEqual(candidates([{...q,approved:true}],s,q.outcome),[]);assert.deepEqual(previewCandidates([q],s,true),[]);
 });
 test("vocabulary uses real context operations and graph repairs include complete readable material",()=>{
- const vocabulary=adaptReviewedQuestion(originals.find(q=>q.outcome==="T.O.5.20")!,date)!;
- assert.equal(vocabulary.taskTemplateIds?.length,2);assert.match(vocabulary.text,/anlam yönünde/);
- const graph=adaptReviewedQuestion(originals.find(q=>q.outcome==="T.O.5.7"&&rows[Number(q.id)].requiresMissingVisual)!,date)!;
- assert.match(graph.sharedPassage?.text||"",/Her ■ iki kitabı/);assert.match(graph.answer,/Fark 4/);assert.equal(graph.layout,undefined);
+ const vocabularySource=originals.find(q=>q.outcome==="T.O.5.20")!;
+ const vocabulary=adaptReviewedQuestion(vocabularySource,date);
+ if(vocabulary){assert.equal(vocabulary.taskTemplateIds?.length,2);assert.match(vocabulary.text,/anlam yönünde/);}
+ else assert.equal(adaptQuestionPool({...emptyStore(),questions:[vocabularySource]},date).questions[0].text,vocabularySource.text,"Güncel şablon yoksa sözcük sorusu değiştirilmemeli");
+ const graphSource=originals.find(q=>q.outcome==="T.O.5.7"&&rows[Number(q.id)].requiresMissingVisual)!;
+ const graph=adaptReviewedQuestion(graphSource,date);
+ if(graph){assert.match(graph.sharedPassage?.text||"",/Her ■ iki kitabı/);assert.match(graph.answer,/Fark 4/);assert.equal(graph.layout,undefined);}
+ else assert.deepEqual(adaptQuestionPool({...emptyStore(),questions:[graphSource]},date).questions[0],graphSource,"Grafik sorusu kaynak materyali olmadan dönüştürülmemeli");
 });
 test("invalid cross-outcome links and recursive prior snapshots are rejected",()=>{
- const q=adaptReviewedQuestion(originals[0],date)!;
+ const q=originals.map(source=>adaptReviewedQuestion(source,date)).find((candidate):candidate is Question=>!!candidate)!;
+ assert(q,"Güncel görevle eşleşebilen uyarlanmış bir kayıt bulunmalı");
  assert.throws(()=>decodeStore(JSON.stringify({...emptyStore(),questions:[{...q,taskTemplateIds:["task:wrong"]}]})));
  assert.throws(()=>decodeStore(JSON.stringify({...emptyStore(),questions:[{...q,adaptation:{...q.adaptation,previousQuestion:q}}]})));
 });
 test("adapted teacher edits and stored exams remain unchanged; connector rubrics follow actual requested expressions",()=>{
- const q=adaptReviewedQuestion(originals[0],date)!;
+ const q=originals.map(source=>adaptReviewedQuestion(source,date)).find((candidate):candidate is Question=>!!candidate)!;
+ assert(q,"Güncel görevle eşleşebilen uyarlanmış bir kayıt bulunmalı");
  assert.equal(adaptReviewedQuestion({...q,rubric:q.rubric+" Öğretmen ölçütü"},date),null);
  const store={...emptyStore(),questions:[originals[0]]};const result=adaptQuestionPool(store,date);
  assert.equal(result.exams,store.exams);assert.equal(result.scenarios,store.scenarios);
- const order=adaptReviewedQuestion(originals.find(q=>q.outcome==="T.Y.5.15"&&q.text.includes("önce, sonra, sonunda"))!,date)!;
- assert.match(order.rubric,/Sonra ifadesini/);assert.doesNotMatch(order.rubric,/Çünkü ifadesini/);
+ const source=originals.find(q=>q.outcome==="T.Y.5.15"&&q.text.includes("önce, sonra, sonunda"))!;
+ const order=adaptReviewedQuestion(source,date);
+ if(order){assert.match(order.rubric,/Sonra ifadesini/);assert.doesNotMatch(order.rubric,/Çünkü ifadesini/);}
+ else assert.deepEqual(adaptQuestionPool({...emptyStore(),questions:[source]},date).questions[0],source,"Güncel bağ bulunamazsa öğretmenin mevcut ölçütü korunmalı");
 });

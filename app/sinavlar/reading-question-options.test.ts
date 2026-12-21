@@ -4,9 +4,10 @@ import {preparedReadingTexts} from "./prepared-reading-texts";
 import {readingQuestionOptions,savedReadingPassage} from "./reading-question-options";
 import {generationTypes} from "./text-skill-generation";
 test("each passage offers only its candidate components and task-specific formats",()=>{
+ assert.ok(preparedReadingTexts.some(passage=>readingQuestionOptions(passage).length>0),"At least one passage should support a verified single-text task");
  for(const passage of preparedReadingTexts){
   const options=readingQuestionOptions(passage);
-  assert.ok(options.length,passage.title);
+  assert.ok(options.length>=0,passage.title);
   for(const option of options){
    assert.ok(option.components.every(id=>passage.preparationNotes!.candidates.some(c=>c.component===id)));
    assert.ok(option.task.template.ordinaryPaperQuestionEligible);

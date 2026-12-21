@@ -144,6 +144,7 @@ export default function ExamPrintFlow({
    const ab=saved?.ab===true;const position:PassagePosition=["above","below","side"].includes(saved?.position||"")?saved!.position:"above";const lines=Number.isInteger(saved?.lines)&&saved!.lines>=2&&saved!.lines<=16?saved!.lines:(listening ? 3 : 6);
    const layout:PaperLayout=saved?.layout&&[1,2].includes(saved.layout.columns)&&saved.layout.areas&&typeof saved.layout.areas==="object"?saved.layout:{columns:1,areas:{}};
    // Sürekli devamsızlar varsayılan olarak seçilmez. Elle seçim bu oturumda değiştirilebilir.
+   // eslint-disable-next-line react-hooks/set-state-in-effect -- restore per-account print selections and exclusions; localized legacy state synchronization.
    setExcluded([...new Set([...excluded, ...absentIds])]);setAssignments(assignments);setAb(ab);setPosition(position);setLines(lines);setLayout(layout);setBaseline(JSON.stringify({excluded,assignments,ab,position,lines,layout}));setLoaded(true);
   },[preferences.ready, absence.ready, absentNumbers.join("|"), students.length]);
   async function savePreferences(){if(await preferences.save(selections)){setBaseline(JSON.stringify(selections));setStorageNote("Çıktı seçimleri hesabına kaydedildi.");}}

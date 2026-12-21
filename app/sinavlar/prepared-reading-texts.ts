@@ -4,8 +4,9 @@ import previousRegionalLegends from "./regional-legend-previous-texts.json";
 import mythology from "./turkish-myth-texts.json";
 import previousMythology from "./turkish-myth-previous-texts.json";
 import type {ReadingText} from "./reading-bank";
+import {applyReadingReview} from "./reading-review";
 const baseIds=new Set(prepared.map(text=>text.id));
-export const preparedReadingTexts = [...prepared.map(text=>mythology.find(revised=>revised.id===text.id)||text),...regionalLegends,...mythology.filter(text=>!baseIds.has(text.id))] as ReadingText[];
+export const preparedReadingTexts = applyReadingReview([...prepared.map(text=>mythology.find(revised=>revised.id===text.id)||text),...regionalLegends,...mythology.filter(text=>!baseIds.has(text.id))] as ReadingText[]);
 export function missingMythologyTexts(existing:ReadingText[]){
  const ids=new Set(existing.map(text=>text.id)),contents=new Set(existing.map(text=>text.text.trim()));
  return (mythology as ReadingText[]).filter(text=>!ids.has(text.id)&&!contents.has(text.text.trim()));

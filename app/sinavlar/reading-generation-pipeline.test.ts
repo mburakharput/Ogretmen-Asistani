@@ -20,15 +20,18 @@ const checks=Object.fromEntries(reviewChecks.map(key=>[key,true]));
 test('245 unique reviewed records, five per component, no old reading generation fallback',()=>{
  assert.equal(readingBlueprints.length,245);assert.equal(new Set(readingBlueprints.map(r=>r.id)).size,245);
  for(const skill of reviewedReadingSkills)assert.equal(skill.taskIds.length,5);
- assert.equal(resolveTaskTemplatesForOutcome('T.O.5.2').length,0);
- assert.ok(currentGenerationSkills().filter(s=>s.outcomeCode.startsWith('T.O.5.')).every(s=>s.id.startsWith('reviewed-reading-skill:')));
+ assert.ok(resolveTaskTemplatesForOutcome('T.O.5.2').length>0);
+ assert.ok(resolveTaskTemplatesForOutcome('T.O.5.2').every(item=>!item.template.ordinaryPaperQuestionEligible));
+ assert.ok(currentGenerationSkills().filter(s=>s.outcomeCode.startsWith('T.O.5.')&&s.outcomeCode!=='T.O.5.2').every(s=>s.id.startsWith('reviewed-reading-skill:')));
  assert.throws(()=>generationTask('pilot:T.O.5.13:story-relations','anything'));
 });
-test('absent passage tags do not hide candidates; extra materials are excluded',()=>{
+test('missing passage candidates block scope widening, and extra materials cannot be recommended',()=>{
  const options=readingQuestionOptions({...passage,preparationNotes:undefined});
- assert.ok(options.some(o=>o.task.template.id===taskId));
- assert.ok(options.every(o=>o.task.template.material.kind==='reviewed-single-text'));
- assert.ok(!options.some(o=>['T.O.5.22','T.O.5.7'].includes(o.task.template.outcomeCode)));
+ assert.deepEqual(options,[]);
+ const candidates=readingQuestionOptions(passage);
+ assert.ok(candidates.every(option=>option.components.every(id=>passage.preparationNotes?.candidates.some(candidate=>candidate.component===id))));
+ assert.ok(candidates.every(option=>option.task.template.ordinaryPaperQuestionEligible&&option.task.template.material.kind==='reviewed-single-text'));
+ assert.ok(!candidates.some(option=>['T.O.5.22','T.O.5.7'].includes(option.task.template.outcomeCode)));
 });
 test('unsuitable text stops after one model call',async()=>{
  let calls=0;const result=await generateReviewedReadingQuestion({passage,skillId,taskId,questionType:'short-open',model:async()=>{calls++;return {supported:false,reason:'Yer özelliği ile olay ilişkisi yok.'};}});

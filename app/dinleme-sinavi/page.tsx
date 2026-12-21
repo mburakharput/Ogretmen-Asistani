@@ -38,9 +38,9 @@ export default function ListeningExamPage() {
   const voxAbort=useRef<AbortController|null>(null);
   const [voxAudio,setVoxAudio]=useState("");
   const [voxAudioSignature,setVoxAudioSignature]=useState("");
+  const [pauseMs,setPauseMs] = useState(350);
   const voxSignature=JSON.stringify({text,voxVoice,pauseMs});
   const voxUrl=useRef<string|null>(null);
-  const [pauseMs,setPauseMs] = useState(350);
   const [pitch,setPitch] = useState(0);
   const [neuralPreview,setNeuralPreview] = useState("");
   const [previewSignature,setPreviewSignature] = useState("");
@@ -58,6 +58,7 @@ export default function ListeningExamPage() {
     }catch{setLocalAi({desktop:false,available:false,reason:"Yerel yapay zekâ durumu okunamadı."});}
     finally{setLocalAiLoading(false);}
   }
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- load runtime status from local desktop API; localized legacy state synchronization.
   useEffect(()=>{void refreshLocalAi();},[]);
   useEffect(()=>{
     let active=true;
@@ -85,6 +86,7 @@ export default function ListeningExamPage() {
   const [draftName,setDraftName]=useState("");
   const [draftSaveStatus,setDraftSaveStatus]=useState<{ok:boolean;message:string}|null>(null);
   const [selectedDraftId,setSelectedDraftId]=useState("");
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read saved browser-only listening drafts; localized legacy state synchronization.
   useEffect(()=>{try{setSavedDrafts(readListeningDrafts(localStorage.getItem(LOCAL_LISTENING_DRAFTS_KEY)));}catch{setNotice("Yerel taslak listesi okunamadı.");}},[]);
   const [pronunciationRules,setPronunciationRules] = useState("");
   const audioSignature=JSON.stringify({text,gender,speed,pauseMs,pitch,pronunciationRules});
@@ -426,7 +428,7 @@ export default function ListeningExamPage() {
           <button type="button" className={btnSecondary} onClick={()=>textFileInput.current?.click()}>📄 Dosyadan metin ekle</button>
         </div>
         <textarea id="listening-text" className="w-full rounded-lg border border-slate-300 bg-white p-3 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" rows={10} value={text} onChange={e=>{setText(e.target.value);if(items.length)setNotice("Metin değişti. Mevcut sorular ve cevaplar korundu; kaynak dayanaklarını yeniden kontrol edin.");}} placeholder="Metni buraya yazın, yapıştırın veya bir dosyayı bu alana sürükleyin."/>
-        <p className="mt-2 text-xs text-slate-600">📎 TXT, Word (DOCX), PDF ve Markdown (MD) dosyalarını buraya sürükleyip bırakabilirsiniz. PDF'nin seçilebilir metin içermesi gerekir.</p>
+        <p className="mt-2 text-xs text-slate-600">📎 TXT, Word (DOCX), PDF ve Markdown (MD) dosyalarını buraya sürükleyip bırakabilirsiniz. PDF&apos;nin seçilebilir metin içermesi gerekir.</p>
         <input ref={textFileInput} aria-label="Dinleme metni dosyası seç" type="file" accept=".txt,.docx,.pdf,.md,.markdown,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={e=>{void loadFile(e.target.files?.[0]);e.target.value="";}}/>
       </div>
       <TurkishLanguageAudit value={text} label="Dinleme metni" onApply={updated=>{setText(updated);if(items.length)setNotice("Metin düzeltildi. Sorular ve cevaplar korundu; dayanakları kontrol edin.");}}/>
@@ -506,7 +508,7 @@ export default function ListeningExamPage() {
           </div>)}
           <div className="flex flex-wrap gap-2">
             <button type="button" className={btnSecondary} disabled={(item.words?.length||0)>=5} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:[...(q.words||[]),{meaning:"",word:""}]}:q))}>+ Beşinci sözcük</button>
-            <button type="button" className={btnSecondary} disabled={(item.words?.length||0)<=4} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).slice(0,4)}:q))}>5'ten 4'e indir</button>
+            <button type="button" className={btnSecondary} disabled={(item.words?.length||0)<=4} onClick={()=>setItems(current=>current.map(q=>q.id===item.id?{...q,words:(q.words||[]).slice(0,4)}:q))}>5&apos;ten 4&apos;e indir</button>
           </div>
         </div>}
         <label className="block text-sm">Soru<textarea rows={2} className={`mt-1 w-full rounded border p-2 ${item.questionBold ? "font-bold" : ""}`} value={item.question} onChange={e=>update(item.id,"question",e.target.value)}/></label>

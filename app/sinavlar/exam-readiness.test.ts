@@ -153,7 +153,7 @@ test("scope check reports each state and never substitutes outcomes", () => {
   const records = withTeaching("5-a", [["T.O.5.8", "done", "2026-11-01"], ["T.O.5.20", "in-progress", "2026-12-01"]]);
   const check = checkScenarioScope({ scenario: catalog.records[0], examDate: "2027-01-15", records, plan: null });
   const byCode = Object.fromEntries(check.rows.map((row) => [row.outcome, row.state]));
-  assert.deepEqual(byCode, { "T.O.5.8": "compatible", "T.O.5.20": "in-progress", "T.O.5.1": "not-taught", "T.O.5.2": "not-paper" });
+  assert.deepEqual(byCode, { "T.O.5.8": "compatible", "T.O.5.20": "in-progress", "T.O.5.1": "not-paper", "T.O.5.2": "not-paper" });
   assert.deepEqual(check.rows.map((row) => row.outcome), scenario.requirements.map((row) => row.outcome));
   assert.equal(check.totalQuestions, 10);
   assert.equal(check.verdict, "has-issues");

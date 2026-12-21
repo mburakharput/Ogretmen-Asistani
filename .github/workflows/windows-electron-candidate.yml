@@ -75,12 +75,11 @@ jobs:
             legacy_nsis_upgrade_verified = $false
             release_authorized = $false
           } | ConvertTo-Json | Set-Content -Encoding utf8 'release-electron/build-provenance.json'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: OgretmenAsistani-1.0.19-electron-migration-UNVERIFIED
-          path: |
-            release-electron/OgretmenAsistani-1.0.19-Setup-x64.exe
-            release-electron/OgretmenAsistani-1.0.19-Setup-x64.exe.sha256
-            release-electron/build-provenance.json
-          if-no-files-found: error
-          retention-days: 14
+      - name: Report manual historical NSIS candidate
+        if: always()
+        shell: pwsh
+        run: |
+          '### Historical NSIS migration candidate (manual only)' >> $env:GITHUB_STEP_SUMMARY
+          "Job status: ${{ job.status }}" >> $env:GITHUB_STEP_SUMMARY
+          'This is not the current Inno Setup packaging pipeline and does not authorize release.' >> $env:GITHUB_STEP_SUMMARY
+          'No artifact upload while GitHub Actions artifact quota is exhausted.' >> $env:GITHUB_STEP_SUMMARY

@@ -208,6 +208,7 @@ export default function ExamCenter({
   useEffect(()=>{
     if(!loaded || locked || tab!=="exams" || new URLSearchParams(window.location.search).get("listeningPreview")!=="1") return;
     let raw:string|null=null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- show a session storage access failure; localized legacy state synchronization.
     try{raw=sessionStorage.getItem(LISTENING_TRANSFER_KEY);}catch{setMessage("Tarayıcı oturumu okunamadı.");return;}
     if(!raw){setMessage("Dinleme sınavı ön izleme verisi bulunamadı.");return;}
     try{

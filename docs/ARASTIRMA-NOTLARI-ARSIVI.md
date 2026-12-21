@@ -704,7 +704,7 @@ Bu paket **kaynak geliştirme adayıdır**. Gerçek Windows kurulum, 1.0.2/1.0.3
 ## Windows kabul adımları (kurulu uygulamaya dokunmadan)
 
 1. Temiz bir geçici klasörde `npm ci`, `npx tsc --noEmit` ve `npm run build` çalıştırın. Ayrı Electron adayını kullanıyorsanız yalnız *unpacked* EXE ile test edin; `Setup.exe` çalıştırmayın.
-2. `node --experimental-strip-types --test app/dinleme-sinavi/question-stem-audit.test.cjs app/dinleme-sinavi/question-stem-rewrite.test.cjs app/dinleme-sinavi/question-stem-rewrite-source.test.cjs app/dinleme-sinavi/question-stem-review.test.cjs app/dinleme-sinavi/question-quality-grade5to8.test.cjs` çalıştırın.
+2. `node --experimental-strip-types --test app/dinleme-sinavi/question-stem-audit.test.cjs app/dinleme-sinavi/question-stem-rewrite.test.cjs app/dinleme-sinavi/question-stem-rewrite-source.test.cjs app/dinleme-sinavi/question-quality-grade5to8.test.cjs` çalıştırın.
 3. `node --test desktop/tests/electron-ollama-contract.test.cjs desktop/tests/windows-inno-acceptance-contract.test.cjs` çalıştırın.
 4. **Yalnız isteğe bağlı gerçek model testinde:** Ollama çalışıyor ve `qwen3:4b` mevcutsa `powershell -ExecutionPolicy Bypass -File desktop/Test-ElectronQwen3.ps1 -CandidateExe <GEÇİCİ_KLASÖRDEKİ_UNPACKED_EXE>` komutunu çalıştırın. Test ayrı bir Electron kullanıcı profili açar; sentetik metinle 4+1 soru ve bir soru sadeleştirme çağrısını dener. Rapor geçici klasördedir ve test sonunda silinir. Çıkış başarısızsa gerçek üretim doğrulanmış sayılmaz.
 5. Model çıktısının Türkçe doğallık, yaş düzeyi, doğru cevap ve metin dayanağı açısından öğretmen tarafından kontrolü ayrıca gerekir. Otomatik geçme, anlamsal eşdeğerliği kanıtlamaz.

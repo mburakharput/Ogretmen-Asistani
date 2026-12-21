@@ -38,6 +38,7 @@ export default function ReadingTextBank({store,year,disabled,onPersist}:{store:S
   const query=new URLSearchParams(window.location.search);
   const classId=query.get("classId")||"",scenarioId=query.get("scenarioId")||"";
   if(!scenarioId||!classes.some(c=>c.id===classId&&c.grade===5&&c.branch==="Türkçe"))return;
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate initial query-driven preparation context; localized legacy state synchronization.
   setPreparationContext({classId,year,term:Number(query.get("term")),examNumber:Number(query.get("examNumber")),examDate:query.get("examDate")||"",scenarioId});
  },[year]);
  const [sourceLink,setSourceLink]=useState("");

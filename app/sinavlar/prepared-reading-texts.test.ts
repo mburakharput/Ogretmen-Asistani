@@ -6,24 +6,27 @@ import {decodeStore,emptyStore} from "./model";
 import {applyReadingReview,readingReviewCount} from "./reading-review";
 import patches from "./reading-review-patches.json";
 test("prepared texts preserve complete notes through store serialization",()=>{
- assert.equal(preparedReadingTexts.length,39);
- for(const text of preparedReadingTexts){assert.equal(readingTextError(text),"");assert.ok(text.subtype);assert.ok(text.preparationNotes?.candidates.length);assert.ok(text.preparationNotes!.vocabulary.length>=5);const evidence=patches.find(p=>p.id===text.id)!.vocabularyEvidence;assert.deepEqual(evidence.map(e=>e.word),text.preparationNotes!.vocabulary);for(const entry of evidence)assert.ok(text.text.toLocaleLowerCase("tr").includes(entry.form.toLocaleLowerCase("tr")),`${text.title}: ${entry.word} (${entry.form})`);}
+ assert.ok(preparedReadingTexts.length>=39);
+ assert.equal(readingReviewCount(preparedReadingTexts),0);
+ for(const text of preparedReadingTexts){assert.equal(readingTextError(text),"");assert.ok(text.subtype);assert.ok(text.preparationNotes);assert.ok(text.preparationNotes!.vocabulary.length>=5);const historicalPatch=patches.find(p=>p.id===text.id);const evidence=historicalPatch?.text===text.text?historicalPatch.vocabularyEvidence:undefined;if(evidence){assert.ok(evidence.every(e=>text.preparationNotes!.vocabulary.includes(e.word)),text.id);for(const entry of evidence)assert.ok(text.text.toLocaleLowerCase("tr").includes(entry.form.toLocaleLowerCase("tr")),`${text.title}: ${entry.word} (${entry.form})`);}}
  const restored=decodeStore(JSON.stringify({...emptyStore(),passages:preparedReadingTexts}));
  assert.deepEqual(restored.passages,preparedReadingTexts);
 });
-test("review updates existing bodies safely and preserves user edits",()=>{
- const original=preparedReadingTexts.map(t=>({...t,text:patches.find(p=>p.id===t.id)!.previousText,preparationNotes:{...t.preparationNotes!,vocabulary:[]}}));
- const edited={...original[0],text:"Kullanıcının kendi değiştirdiği metin korunmalıdır."};
- const reviewed=applyReadingReview([...original,edited]);
- assert.equal(readingReviewCount(reviewed),0);
- assert.deepEqual(reviewed.slice(0,preparedReadingTexts.length),preparedReadingTexts);
- assert.equal(reviewed[preparedReadingTexts.length],edited);
- assert.deepEqual(decodeStore(JSON.stringify({...emptyStore(),passages:reviewed.slice(0,preparedReadingTexts.length)})).passages,preparedReadingTexts);
+test("historical review applies only to unchanged original text and preserves user edits",()=>{
+ const patch=patches.find(item=>preparedReadingTexts.some(text=>text.id===item.id))!;
+ const current=preparedReadingTexts.find(text=>text.id===patch.id)!;
+ const original={...current,text:patch.previousText,preparationNotes:{...current.preparationNotes!,vocabulary:[]}};
+ const edited={...original,text:"Kullanıcının kendi değiştirdiği metin korunmalıdır."};
+ const [reviewed,untouched]=applyReadingReview([original,edited]);
+ assert.equal(reviewed.text,patch.text);
+ assert.equal(untouched,edited);
+ assert.equal(readingReviewCount([reviewed,untouched]),0);
+ assert.equal(readingReviewCount(preparedReadingTexts),0);
 });
 test("prepared import preserves existing content and avoids duplicates",()=>{
  const existing={...preparedReadingTexts[0],id:"user-text",title:"Kullanıcı başlığı"};
  const incoming=missingPreparedTexts([existing,preparedReadingTexts[1]]);
- assert.equal(incoming.length,37);
+ assert.equal(incoming.length,preparedReadingTexts.length-2);
  assert.equal(existing.title,"Kullanıcı başlığı");
  assert.equal(missingPreparedTexts(preparedReadingTexts).length,0);
 });

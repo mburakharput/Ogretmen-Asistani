@@ -45,6 +45,7 @@ export default function TextSkillQuestionGenerator({passage,year,store,disabled,
  const variations=availableQuestionVariations(variationScope);
  const [selectedVariation,setSelectedVariation]=useState(questionScope?.questionVariationId||"standard");
  const variationId=selectedTask==="all"?"standard":variations.find(v=>v.id===selectedVariation)?.id||"standard";
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- clear invalid selection upon scope change; localized legacy state synchronization.
  useEffect(()=>{setSelectedVariation(questionScope?.questionVariationId||"standard");setSelectedType(questionScope?.questionType||"");setIssues([]);},[questionScope?.questionVariationId,questionScope?.questionType]);
  const controller=useRef<AbortController|null>(null);
  const characterEffectActive=selectedTask!=="all"&&activeTask?.template.id===characterEffectTaskId;

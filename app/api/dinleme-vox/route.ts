@@ -19,13 +19,13 @@ function config(){
  const dir=process.env.TEACHER_VOX_PROJECT_DIR||"";
  const python=process.env.TEACHER_VOX_PYTHON||"";
  const ffmpeg=process.env.TEACHER_VOX_FFMPEG||"";
- const ready=path.isAbsolute(dir)&&path.isAbsolute(python)&&existsSync(path.join(dir,"ses_tasarim","oku.py"))&&existsSync(python);
+ const ready=path.isAbsolute(dir)&&path.isAbsolute(python)&&existsSync(/* turbopackIgnore: true */ path.join(dir,"ses_tasarim","oku.py"))&&existsSync(/* turbopackIgnore: true */ python);
  return {dir,python,ffmpeg,ready};
 }
 export async function GET(request:Request){
  if(!localOllamaEnabled(request.headers.get("host"),process.env.TEACHER_DESKTOP_LOCAL_AI,desktopHost()))return Response.json({desktop:false,available:false,reason:"Yalnızca kurulu Windows uygulamasında kullanılabilir."},{headers});
  const c=config();
- return Response.json({desktop:true,available:c.ready,mp3:c.ready&&path.isAbsolute(c.ffmpeg)&&existsSync(c.ffmpeg),reason:c.ready?"VoxCPM2 yerel motor yolu hazır (model ve ekran kartı henüz doğrulanmadı).":"VoxCPM2 kurulumu bulunamadı. TEACHER_VOX_PROJECT_DIR ve TEACHER_VOX_PYTHON ayarlanmalı."},{headers});
+ return Response.json({desktop:true,available:c.ready,mp3:c.ready&&path.isAbsolute(c.ffmpeg)&&existsSync(/* turbopackIgnore: true */ c.ffmpeg),reason:c.ready?"VoxCPM2 yerel motor yolu hazır (model ve ekran kartı henüz doğrulanmadı).":"VoxCPM2 kurulumu bulunamadı. TEACHER_VOX_PROJECT_DIR ve TEACHER_VOX_PYTHON ayarlanmalı."},{headers});
 }
 function run(executable:string,args:string[],cwd:string,signal:AbortSignal,timeoutMs:number){
  return new Promise<void>((resolve,reject)=>{
@@ -47,7 +47,7 @@ export async function POST(request:Request){
  let raw:string;try{raw=await request.text();if(raw.length>18000)return fail("Metin çok uzun.",413);}catch{return fail("İstek okunamadı.",400);}
  let input:ReturnType<typeof validateVoxInput>;
  try{input=validateVoxInput(JSON.parse(raw));}catch(error){return fail(error instanceof Error?error.message:"Geçersiz istek.",400);}
- const haveFfmpeg=path.isAbsolute(c.ffmpeg)&&existsSync(c.ffmpeg);
+ const haveFfmpeg=path.isAbsolute(c.ffmpeg)&&existsSync(/* turbopackIgnore: true */ c.ffmpeg);
  if(input.format==="mp3"&&!haveFfmpeg)return fail("MP3 için TEACHER_VOX_FFMPEG ayarı gerekli. WAV indirilebilir.",503);
  let dir="";
  try{

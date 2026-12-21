@@ -1,7 +1,6 @@
 'use strict';
-// This must be the SAME already-trusted Ed25519 public key used to verify the
-// original signed OgretmenAsistani manifest. The supplied source ZIP contains
-// no such pinned key. NEVER populate from a release, remote URL, or new key.
-// Paste only its PUBLIC PEM bytes after verifying its provenance independently.
-// Until then the updater FAILS CLOSED (no download or installer execution).
-module.exports = { trustedPublicKeyPem: '' };
+// Public Ed25519 key for the new Öğretmen Asistanı release trust chain.
+// Private signing material must NEVER be included in the application.
+// This key was derived from the owner's supplied signing key; historic releases
+// are intentionally not treated as proof of trust continuity.
+module.exports = { trustedPublicKeyPem: "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAAn9SutMeB+Labtu3P5hGcn02GywD+zPvKx6PXznOzy0=\n-----END PUBLIC KEY-----\n" };

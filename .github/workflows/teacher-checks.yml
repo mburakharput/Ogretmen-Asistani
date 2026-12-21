@@ -32,11 +32,13 @@ jobs:
       - name: Turkish question stem clarity regression tests
         run: node --experimental-strip-types --test app/dinleme-sinavi/question-stem-audit.test.cjs
       - name: Qwen3 question stem proposal validation tests
-        run: node --experimental-strip-types --test app/dinleme-sinavi/question-stem-rewrite.test.cjs app/dinleme-sinavi/question-stem-rewrite-source.test.cjs app/dinleme-sinavi/question-stem-review.test.cjs
+        run: node --experimental-strip-types --test app/dinleme-sinavi/question-stem-rewrite.test.cjs app/dinleme-sinavi/question-stem-rewrite-source.test.cjs
       - name: Grade 5–8 question quality regression tests
         run: node --experimental-strip-types --test app/dinleme-sinavi/question-quality-grade5to8.test.cjs
+      - name: Qwen3 review session invalidation regression
+        run: node --experimental-strip-types --test app/dinleme-sinavi/question-stem-session.test.cjs
       - name: Qwen3 question stem route lint
-        run: npx eslint app/api/dinleme-soru-sadelestir/route.ts app/dinleme-sinavi/question-stem-rewrite.ts app/dinleme-sinavi/QuestionStemAssistant.tsx
+        run: npx eslint app/api/dinleme-soru-sadelestir/route.ts app/dinleme-sinavi/question-stem-rewrite.ts app/dinleme-sinavi/question-stem-session.ts app/dinleme-sinavi/QuestionStemAssistant.tsx
       - name: Listening wizard navigation and session recovery tests
         run: node --test desktop/tests/listening-wizard-navigation-contract.test.cjs
       - name: Listening multi-class selection and PDF ZIP export regression tests

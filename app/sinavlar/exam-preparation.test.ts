@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Test harness intentionally mocks CommonJS require() to isolate route modules. */
 import assert from "node:assert/strict";
 import test, { mock } from "node:test";
 import { classes } from "../data/school";
@@ -69,7 +68,6 @@ test("server payload validation rejects corrupt preparation data but preserves u
   assert.equal(preparationPayloadAllowed("annual-turkish-plans-v1", { arbitrary: true }), true);
 });
 test("server preparation guard reads owner-filtered account state and fails closed without authentication or database access", async () => {
-  const server = require("../../utils/supabase/server") as { createClient: () => Promise<unknown> };
   const filters: unknown[][] = [];
   let authError = false, queryError = false;
   let catalog = verified;
@@ -80,33 +78,37 @@ test("server preparation guard reads owner-filtered account state and fails clos
     abortSignal: async () => ({ error: queryError ? { message: "offline" } : null, data: [{ key: "meb-scenario-catalog-v1", payload: catalog, revision: 4 }, { key: `teaching-outcomes-v1:${classId}`, payload: done, revision: 7 }] }),
   };
   const client = { auth: { getUser: async () => ({ error: authError, data: { user: authError ? null : { id: "owner" } } }) }, from: (table: string) => { filters.push(["from", table]); return query; } };
-  const mocked = mock.method(server, "createClient", async () => client);
-  try {
-    const checked = await requireExamPreparation(context, ["T.O.5.8"]);
-    assert.equal(checked.teachingRevision, 7);
-    assert.ok(filters.some(f => f[0] === "eq" && f[1] === "user_id" && f[2] === "owner"));
-    catalog = unverified;
-    await assert.rejects(requireExamPreparation(context), /doğrulanmadı/);
-    queryError = true;
-    await assert.rejects(requireExamPreparation(context), /başlatılmadı/);
-    authError = true;
-    await assert.rejects(requireExamPreparation(context), /giriş yap/);
-  } finally { mocked.mock.restore(); }
+  // Tests explicitly supply a fake client; production routes still use the real one.
+  const testClientFactory = (async () => client) as unknown as NonNullable<Parameters<typeof requireExamPreparation>[2]>;
+  const checked = await requireExamPreparation(context, ["T.O.5.8"], testClientFactory);
+
+  assert.equal(checked.teachingRevision, 7);
+  assert.ok(filters.some(f => f[0] === "eq" && f[1] === "user_id" && f[2] === "owner"));
+  catalog = unverified;
+  await assert.rejects(requireExamPreparation(context, [], testClientFactory), /doğrulanmadı/);
+  queryError = true;
+  await assert.rejects(requireExamPreparation(context, [], testClientFactory), /başlatılmadı/);
+  authError = true;
+  await assert.rejects(requireExamPreparation(context, [], testClientFactory), /giriş yap/);
 });
-test("both real generation endpoints reject missing preparation and unauthenticated requests before calling the model", async () => {
-  const server = require("../../utils/supabase/server") as { createClient: () => Promise<unknown> };
-  const auth = mock.method(server, "createClient", async () => ({ auth: { getUser: async () => ({ error: true, data: { user: null } }) } }));
+test("active generation endpoint rejects missing preparation before model access; retired endpoint remains disabled", async () => {
   const model = mock.method(globalThis, "fetch", async () => { throw Error("Model must not be called"); });
   const passage = { id: "p", title: "Başlık", text: "Çocuklar okul kütüphanesinde kitapları düzenledi. Her biri sevdiği kitabı arkadaşına anlattı. Birlikte okumanın yeni fikirler getirdiğini fark ettiler.", source: "Kendi metnim", author: "", grade: 5, genre: "story", tags: "", createdAt: now };
   const skillId = textSkills(5).find(s => s.outcomeCode === "T.O.5.8")!.id;
+  const requestFor = (preparation: unknown) => new Request("http://localhost:3000/api/generation", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "http://localhost:3000" },
+    body: JSON.stringify({ passage, kinds: ["title"], skillId, preparation, verified: true, done: true }),
+  });
   try {
-    for (const handler of [generateBasic, generateSkill]) {
-      for (const preparation of [undefined, context]) {
-        const response = await handler(new Request("http://localhost:3000/api/generation", { method: "POST", headers: { "Content-Type": "application/json", Origin: "http://localhost:3000" }, body: JSON.stringify({ passage, kinds: ["title"], skillId, preparation, verified: true, done: true }) }));
-        assert.equal(response.status, 400);
-        assert.match((await response.json()).error, /hazırlık|giriş yap/);
-      }
+    const activeResponse = await generateSkill(requestFor(undefined));
+    assert.equal(activeResponse.status, 400);
+    assert.match((await activeResponse.json()).error, /hazırlık/);
+    for (const preparation of [undefined, context]) {
+      const retiredResponse = await generateBasic(requestFor(preparation));
+      assert.equal(retiredResponse.status, 410);
+      assert.match((await retiredResponse.json()).error, /kaldırıldı/);
     }
     assert.equal(model.mock.callCount(), 0);
-  } finally { auth.mock.restore(); model.mock.restore(); }
+  } finally { model.mock.restore(); }
 });

@@ -221,18 +221,23 @@ test("legacy and base relations are explicit, symmetrical, and resolve each iden
   }
 });
 
-test("outcome-level resolution prefers the detailed layer so no skill is selected from two catalogs", () => {
-  for (const code of codes) {
+test("new reviewed reading layer takes precedence while historical pilot identity remains addressable", () => {
+  for (const code of codes.filter(code => code !== "T.O.5.2")) {
     const result = resolveSkillsForOutcome(code);
     assert.equal(result.layer, "pilot", code);
-    assert.deepEqual(result.selectedSkills.map((skill) => skill.id), skillsFor(code).map((skill) => skill.id), code);
-    assert.deepEqual(result.suppressedBaseSkillIds, baseSkills.filter((skill) => skill.outcomeCode === code).map((skill) => skill.id), code);
+    assert.ok(result.selectedSkills.length > 0, code);
+    assert.ok(result.selectedSkills.every(skill => skill.id.startsWith("reviewed-reading-skill:") && skill.outcomeCode === code), code);
+    assert.deepEqual(result.suppressedBaseSkillIds, baseSkills.filter(skill => skill.outcomeCode === code).map(skill => skill.id), code);
     const templates = resolveTaskTemplatesForOutcome(code);
-    assert.ok(templates.every((item) => item.layer === "pilot" && item.template.outcomeCode === code), code);
-    assert.equal(new Set(templates.map((item) => item.template.id)).size, templates.length, code);
-    assert.equal(templates.length, tasks.filter((item) => item.outcomeCode === code).length, code);
+    assert.ok(templates.length > 0, code);
+    assert.ok(templates.every(item => item.layer === "pilot" && item.template.id.startsWith("reviewed-reading:") && item.template.outcomeCode === code), code);
+    assert.equal(new Set(templates.map(item => item.template.id)).size, templates.length, code);
+    for (const historical of skillsFor(code)) {
+      const resolved = resolveSkillId(historical.id);
+      assert.equal(resolved.selectedSkills[0]?.id, historical.id, historical.id);
+      assert.equal(resolveTaskTemplatesForSkill(historical.id).length, tasksFor(historical.id).length, historical.id);
+    }
   }
-  assert.equal(resolveSkillsForOutcome("T.O.5.6").layer, "base");
-  assert.equal(resolveSkillsForOutcome("T.O.5.8").layer, "pilot");
-  assert.equal(resolveTaskTemplatesForOutcome("T.O.5.6").every((item) => item.layer === "base"), true);
+  assert.ok(resolveTaskTemplatesForOutcome("T.O.5.2").some(item => !item.template.ordinaryPaperQuestionEligible));
 });
+

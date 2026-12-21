@@ -10,7 +10,8 @@ import {
   gradeFivePilotTaskDrafts,
   pilotLegacySkillRelations as pilotBatchRelations,
 } from "./grade5-question-variety-pilot";
-import { readingProcessLegacySkillRelations } from "./grade5-question-variety-reading-process";
+import { readingProcessLegacySkillRelations, gradeFiveReadingProcessSkills, gradeFiveReadingProcessTaskDrafts } from "./grade5-question-variety-reading-process";
+import { reviewedReadingSkills, reviewedReadingTasks } from "./reviewed-reading-catalog";
 import {
   resolveSkillId,
   resolveSkillsForOutcome,
@@ -20,29 +21,37 @@ import {
 
 const pilotLegacySkillRelations = [...pilotBatchRelations, ...readingProcessLegacySkillRelations];
 
-test("detailed pilot skills take precedence per outcome without returning base duplicates", () => {
-  for (const code of ["T.O.5.8", "T.O.5.20", "T.Y.5.13", "T.K.5.8"]) {
+test("reviewed reading blueprints replace legacy outcome selection without duplicates", () => {
+  for (const code of ["T.O.5.1", "T.O.5.6", "T.O.5.8", "T.O.5.20"]) {
     const result = resolveSkillsForOutcome(code);
     assert.equal(result.layer, "pilot", code);
-    assert.equal(result.reason, "pilot-preferred", code);
-    assert.deepEqual(result.selectedSkills.map((skill) => skill.id), gradeFivePilotSkills.filter((skill) => skill.outcomeCode === code).map((skill) => skill.id));
-    assert.ok(result.suppressedBaseSkillIds.length > 0, code);
-    assert.ok(result.selectedSkills.every((skill) => !baseSkills.some((base) => base.id === skill.id)), code);
+    assert.deepEqual(result.selectedSkills.map(skill => skill.id), reviewedReadingSkills.filter(skill => skill.outcomeCode === code).map(skill => skill.id), code);
+    assert.deepEqual(result.suppressedBaseSkillIds, baseSkills.filter(skill => skill.outcomeCode === code).map(skill => skill.id), code);
     const templates = resolveTaskTemplatesForOutcome(code);
-    assert.ok(templates.length > 0, code);
-    assert.ok(templates.every((item) => item.layer === "pilot" && item.template.outcomeCode === code), code);
-    assert.equal(new Set(templates.map((item) => item.template.id)).size, templates.length, code);
+    assert.deepEqual(templates.map(item => item.template.id), reviewedReadingTasks.filter(task => task.outcomeCode === code).map(task => task.id), code);
+    assert.equal(new Set(templates.map(item => item.template.id)).size, templates.length, code);
   }
 });
 
-test("outputs without detailed pilot records continue using base skills and templates", () => {
-  const result = resolveSkillsForOutcome("T.O.5.9");
+test("non-reading pilot skills and performance-only reading retain their original templates", () => {
+  for (const code of ["T.O.5.2", "T.Y.5.13", "T.K.5.8"]) {
+    const resolved = resolveSkillsForOutcome(code);
+    const pilots = [...gradeFivePilotSkills, ...gradeFiveReadingProcessSkills].filter(skill => skill.outcomeCode === code);
+    assert.equal(resolved.layer, "pilot", code);
+    assert.deepEqual(resolved.selectedSkills.map(skill => skill.id), pilots.map(skill => skill.id), code);
+    assert.equal(resolveTaskTemplatesForOutcome(code).length, [...gradeFivePilotTaskDrafts, ...gradeFiveReadingProcessTaskDrafts].filter(task => task.outcomeCode === code).length, code);
+  }
+});
+
+test("outcomes without a detailed layer fall back to base skills and tasks", () => {
+  const code = "T.D.5.1";
+  const result = resolveSkillsForOutcome(code);
   assert.equal(result.layer, "base");
   assert.equal(result.reason, "base-fallback");
-  assert.equal(result.selectedSkills.length, baseSkills.filter((skill) => skill.outcomeCode === "T.O.5.9").length);
-  const templates = resolveTaskTemplatesForOutcome("T.O.5.9");
-  assert.equal(templates.length, baseTasks.filter((task) => task.outcomeCode === "T.O.5.9").length);
-  assert.ok(templates.every((item) => item.layer === "base"));
+  assert.equal(result.selectedSkills.length, baseSkills.filter(skill => skill.outcomeCode === code).length);
+  const templates = resolveTaskTemplatesForOutcome(code);
+  assert.equal(templates.length, baseTasks.filter(task => task.outcomeCode === code).length);
+  assert.ok(templates.every(item => item.layer === "base"));
 });
 
 test("equivalent and refined base/legacy IDs resolve to pilot leaves exactly once", () => {

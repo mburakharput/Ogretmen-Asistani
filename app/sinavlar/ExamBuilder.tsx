@@ -185,6 +185,7 @@ useEffect(() => {
     if (!isActive || !query.get("scenarioId")) return;
     const selectedClass = classes.find(c => c.id === query.get("classId") && c.grade === 5 && c.branch === "Türkçe");
     if (!selectedClass) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate scenario selection from incoming preparation URL; localized legacy state synchronization.
     setClassId(selectedClass.id); setProgram(query.get("year") || year); setTerm(query.get("term") || "1"); setNumber(query.get("examNumber") || "1"); setDate(query.get("examDate") || ""); setScenarioId(query.get("scenarioId") || ""); setMode("scenario");
     updateIds([]); setQuestionOverrides({}); setReview(false); setReviewApproved(false);
   }, [classes, year, preparationQuery,isActive]);
@@ -196,6 +197,7 @@ useEffect(() => {
   const queryScope=readQuestionScope(new URLSearchParams(preparationQuery).get("questionScope"),preparation.checked?.scenario.requirements.map(r=>r.outcome)||[]);
   const queryScopeValid=queryScope.length>0;
   const preparationReady = !gradeFiveTurkish || (mode === "scenario" && !!preparation.checked && !!queryScopeValid);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- enforce fifth-grade Turkish scenario mode; localized legacy state synchronization.
   useEffect(() => { if (gradeFiveTurkish) setMode("scenario"); }, [gradeFiveTurkish]);
   const suitable = gradeFiveTurkish ? preparation.scenarios.map(scenarioForBuilder) : scenarios.filter((scenario) => {
     const metadata = scenario as Scenario & {

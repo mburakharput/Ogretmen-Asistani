@@ -51,6 +51,7 @@ export default function BookPagesPage() {
   const researchController = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- abort and clear stale research after class switch; localized legacy state synchronization.
     setOnlineResults([]);
     setResearchProgress("");
     setResearching(false);
@@ -172,6 +173,7 @@ export default function BookPagesPage() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load books for the selected class; localized legacy state synchronization.
     void loadBooks();
   }, [classId, supabase]);
 

@@ -338,6 +338,7 @@ useEffect(() => {
     return;
   }
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- refresh books after account/roster synchronization; localized legacy state synchronization.
   void addReadBooks(true);
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [

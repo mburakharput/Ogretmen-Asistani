@@ -32,6 +32,7 @@ export default function ExamScopeCheck({ classes, year }: { classes: SchoolClass
   const [examNumber, setExamNumber] = useState(1);
   const [scenarioId, setScenarioId] = useState("");
   const [questionScope,setQuestionScope]=useState<QuestionScopeRow[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read incoming exam scope from URL; localized legacy state synchronization.
   useEffect(()=>{const q=new URLSearchParams(incomingQuery);if(classes.some(c=>c.id===q.get("classId")&&c.grade===5))setClassId(q.get("classId")!);if(q.get("examDate"))setExamDate(q.get("examDate")!);if(q.get("scenarioId"))setScenarioId(q.get("scenarioId")!);if(q.get("term"))setTerm(Number(q.get("term")));if(q.get("examNumber"))setExamNumber(Number(q.get("examNumber")));try{const rows=JSON.parse(q.get("questionScope")||"[]");if(Array.isArray(rows)&&rows.every(r=>r&&["outcome","componentId","skillId","taskId","questionType","answerType"].every(k=>typeof r[k]==="string")))setQuestionScope(rows);}catch{}},[incomingQuery,classes]);
 
   const catalogStore = useAccountPreference<ScenarioCatalog>(scenarioCatalogKey);

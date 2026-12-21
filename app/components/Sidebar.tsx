@@ -28,6 +28,7 @@ export default function Sidebar() {
    {group.title === "Hesabım" && pathname !== "/giris" && <SignOutButton/>}
   </div>
  </div>);
+ // eslint-disable-next-line @next/next/no-html-link-for-pages -- full navigation reload is intentional; verified by desktop navigation regression.
  const brand = <a href="/" className="app-brand flex items-center gap-3">
   <span className="brand-mark"><AppIcon name="book" className="h-6 w-6"/></span>
   <span><span className="block text-base font-bold tracking-tight">Öğretmen Asistanı</span><span className="block text-xs text-slate-500">{profile.academicYear} · Birlikte daha kolay</span></span>
