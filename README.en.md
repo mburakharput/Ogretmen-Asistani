@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">Türkçe</a> · <a href="README.en.md">English</a>
+  <a href="README.md"><img src="docs/readme-assets/tr.svg" width="24" height="16" alt="" />&nbsp; Türkçe</a> · <a href="README.en.md"><img src="docs/readme-assets/gb.svg" width="24" height="16" alt="" />&nbsp; English</a>
 </p>
 
 <p align="center">
