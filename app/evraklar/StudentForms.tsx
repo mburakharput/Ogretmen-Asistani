@@ -7,7 +7,7 @@ import {renderFormBody,optionalKeys} from "./form-layout";
 import extraForms from "./extra-formlar.json";
 import {useDocumentPeople} from "./araclar/DocumentPeople";
 import {useEditExitGuard} from "../sinavlar/edit-exit-guard";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import PageHeader from "../components/PageHeader";
 import ReturnLink from "../components/ReturnLink";
 import {useAccountProfile} from "../components/AccountProfile";
@@ -15,18 +15,18 @@ import {downloadWord,downloadExcel} from "../components/FormExports";
 import useClassData from "../siniflarim/[classId]/useClassData";
 import useAccountPreference from "../sinavlar/useAccountPreference";
 import {classes,teacher as accountTeacher,getClassById} from "../data/school";
+import {escHtml as esc,formatTrDate,todayIso} from "../utils/format";
 export const formTitles:Record<string,string>={...Object.fromEntries(Object.entries(extraForms).map(([k,v])=>[k,v.title])),kulup:"Sosyal Kulüp Öğrenci Dağılımı",mazeret:"Mazeret Sınavı Başvuru Dilekçesi",uniforma:"Okul Kıyafeti Tespit Tutanağı",kirtasiye:"Kırtasiye Yardımı Listesi",giyecek:"Giyecek Yardımı Listesi"};
 export type StudentFormKind="kulup"|"mazeret"|"uniforma"|"kirtasiye"|"giyecek"|keyof typeof extraForms;
 type Row={id:string;no:string;name:string;className:string;club:string;advisor:string;identity:string;gender:string;age:string;size:string;shoe:string;extras?:Record<string,string>};
 type Draft={version:1;rows:Row[];fields:Record<string,string>;view:string};
 function validDraft(v:unknown):v is Draft{if(!v||typeof v!=="object")return false;const d=v as Draft;return d.version===1&&Array.isArray(d.rows)&&d.rows.length<=200&&d.rows.every(r=>r&&['id','no','name','className','club','advisor','identity','gender','age','size','shoe'].every(k=>typeof r[k as keyof Row]==='string'&&String(r[k as keyof Row]).length<=300))&&d.rows.every(r=>!r.extras||(typeof r.extras==='object'&&Object.keys(r.extras).length<=30&&Object.values(r.extras).every(v=>typeof v==='string'&&v.length<=300)))&&typeof d.view==='string'&&!!d.fields&&typeof d.fields==='object'&&Object.entries(d.fields).length<=30&&Object.values(d.fields).every(x=>typeof x==='string'&&x.length<=5000);}
-const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 export default function StudentForms({kind}:{kind:StudentFormKind}){
  const directory=useDocumentPeople();
  const extra=kind in extraForms?extraForms[kind as keyof typeof extraForms]:null;
  const profile=useAccountProfile(),[classId,setClassId]=useState(accountTeacher.guidanceClassId),[rows,setRows]=useState<Row[]>([]),[view,setView]=useState('liste');
  const {students,loading,error}=useClassData(classId),account=useAccountPreference<Draft>('student-form:'+kind+':v1');
- const [manualFields,setFields]=useState<Record<string,string>>({school:profile.schoolName,year:profile.academicYear,teacher:profile.teacherName,district:'Akdeniz',date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),parent:'',examDate:'',exam:'Türkçe dersi',reason:'',observation:'',receiver:'',unit:'',clubNames:'',className:getClassById(accountTeacher.guidanceClassId)?.name||'',branch:profile.branch,deskRows:'5',deskColumns:'3',rules:'1. Konuşmak istediğimizde söz alırız.\n2. Birbirimizi saygıyla dinleriz.\n3. Sınıfımızı temiz tutar, ortak eşyalara özen gösteririz.\n4. Arkadaşlarımızı incitmeden iletişim kurarız.\n5. Derslere zamanında ve hazırlıklı geliriz.'});
+ const [manualFields,setFields]=useState<Record<string,string>>({school:profile.schoolName,year:profile.academicYear,teacher:profile.teacherName,principal:profile.principalName||'',district:profile.district||'',date:todayIso(),parent:'',examDate:'',exam:profile.branch,reason:'',observation:'',receiver:'',unit:'',clubNames:'',className:getClassById(accountTeacher.guidanceClassId)?.name||'',branch:profile.branch,deskRows:'5',deskColumns:'3',rules:'1. Konuşmak istediğimizde söz alırız.\n2. Birbirimizi saygıyla dinleriz.\n3. Sınıfımızı temiz tutar, ortak eşyalara özen gösteririz.\n4. Arkadaşlarımızı incitmeden iletişim kurarız.\n5. Derslere zamanında ve hazırlıklı geliriz.'});
  const examStore=useAccountExamStore();
  const rowClass=rows[0]?classes.find(c=>c.name===rows[0].className)?.id:classId;
  const parents=useAccountPreference<Parents>('student-parents:'+classId+':v1'),selectedParents=useAccountPreference<Parents>('student-parents:'+(rowClass||classId)+':v1');
@@ -42,10 +42,14 @@ export default function StudentForms({kind}:{kind:StudentFormKind}){
  const [message,setMessage]=useState('');const isClub=kind==='kulup',isAid=kind==='kirtasiye'||kind==='giyecek',single=extra?extra.student&&!extra.multiple:kind==='mazeret'||kind==='uniforma';
  const requiresStudent=extra?extra.student:true;
  const [dirty,setDirty]=useState(false);useEditExitGuard(dirty,()=>setDirty(false),'student-forms');
+ useEffect(()=>{
+  if(dirty)return;
+  setFields(f=>({...f,school:profile.schoolName,year:profile.academicYear,teacher:profile.teacherName,branch:profile.branch,...(profile.principalName?{principal:profile.principalName}:{}),...(profile.district?{district:profile.district}:{})}));
+ },[profile.schoolName,profile.academicYear,profile.teacherName,profile.branch,profile.principalName,profile.district,dirty]);
  const change=(k:string,v:string)=>{setDirty(true);setFields(f=>({...f,[k]:v}));};
  const add=(ids:string[])=>{setDirty(true);const chosen=students.filter(s=>ids.includes(s.id));if(single&&chosen.length){setExamChoice('');setFields(f=>({...f,parent:'',parentPhone:'',parentAddress:'',parentJob:'',parentId:'',examDate:'',exam:profile.branch+' dersi'}));}setRows(old=>{const fresh=chosen.filter(s=>!old.some(r=>r.id===s.id)).map(s=>({id:s.id,no:s.student_no,name:s.first_name+' '+s.last_name,className:getClassById(classId)?.name||classId,club:'',advisor:'',identity:'',gender:'',age:'',size:'',shoe:'',extras:parents.ready&&validParents(parents.value)?{...parents.value.rows[s.id],contact:parents.value.rows[s.id]?.parentPhone||''}:{}}));return single?(fresh[0]?[fresh[0]]:old):[...old,...fresh].slice(0,200);});};
  const update=(index:number,key:keyof Row,value:string)=>{setDirty(true);setRows(old=>old.map((r,i)=>i===index?{...r,[key]:value}:r));};
- const date=fields.date?fields.date.split('-').reverse().join('.'):'';
+ const date=formatTrDate(fields.date);
  const sig=(name:string,role:string)=>`<div class="signature"><div>${esc(name)}</div><div>${esc(role)}</div><div class="signspace"></div></div>`;
  const table=(heads:string[],data:string[][])=>`<table><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${data.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  let body='';
@@ -60,7 +64,7 @@ export default function StudentForms({kind}:{kind:StudentFormKind}){
   else {const clubs=Array.from(new Set([...fields.clubNames.split('\n').map(s=>s.trim()).filter(Boolean),...rows.map(r=>r.club).filter(Boolean)]));const groups=Array.from({length:Math.max(1,Math.ceil(clubs.length/4))},(_,i)=>clubs.slice(i*4,i*4+4));body=groups.map(group=>table(['Sıra','Sınıf','Okul No','Öğrenci Adı Soyadı',...group],rows.map((r,i)=>[String(i+1),r.className,r.no,r.name,...group.map(c=>r.club===c?'X':'')]))).join('<p class="pagebreak"></p>');}
   body+=`<div class="signatures"><div><p>${date}</p>${sig(fields.teacher,'Sınıf Rehber Öğretmeni')}</div><div><p>${date}</p>${sig(fields.receiver,'Müdür Yardımcısı')}</div></div>`;
  }else if(kind==='mazeret'){
-  const r=rows[0];body=`<p>${esc(fields.examDate?fields.examDate.split('-').reverse().join('.'):'……')} tarihinde yapılan ${esc(fields.exam)} sınavına velisi olduğum okulunuz ${esc(r?.className||'……')} sınıfı, ${esc(r?.no||'……')} numaralı ${esc(r?.name||'……')} ${esc(fields.reason||'……')} nedeniyle katılamamıştır.</p><p>Öğrencimin yapılacak mazeret sınavına kabul edilmesi için gereğini arz ederim.</p><div class="right"><p>${date}</p>${sig(fields.parent,'Öğrenci Velisi')}</div>`;
+  const r=rows[0];const examText=/dersi|sınavı/i.test(fields.exam.trim())?fields.exam.trim():`${fields.exam.trim()||profile.branch} dersi`;body=`<p>${esc(fields.examDate?fields.examDate.split('-').reverse().join('.'):'……')} tarihinde yapılan ${esc(examText)} sınavına velisi olduğum okulunuz ${esc(r?.className||'……')} sınıfı, ${esc(r?.no||'……')} numaralı ${esc(r?.name||'……')} ${esc(fields.reason||'……')} nedeniyle katılamamıştır.</p><p>Öğrencimin yapılacak mazeret sınavına kabul edilmesi için gereğini arz ederim.</p><div class="right"><p>${date}</p>${sig(fields.parent,'Öğrenci Velisi')}</div>`;
  }else if(kind==='uniforma'){
   const r=rows[0];body=`<p>Okulumuz ${esc(r?.className||'……')} sınıfı, ${esc(r?.no||'……')} numaralı ${esc(r?.name||'……')} hakkında aşağıdaki gözlem kayıt altına alınmıştır.</p><p>${esc(fields.observation||'Gözlenen durum, yer ve saat bilgileri hazırlanırken doldurulacaktır.').replace(/\n/g,'<br>')}</p><p>İşbu tutanak, belirtilen gözlemin kayıt altına alınması amacıyla düzenlenerek imza altına alınmıştır.</p><div class="right"><p>${date}</p>${sig(fields.teacher,'Sınıf Rehber Öğretmeni')}</div>`;
  }else{

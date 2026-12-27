@@ -1,5 +1,7 @@
 "use client";
 
+import { downloadWord } from "../components/FormExports";
+
 import { personRole } from "./konusmaci-adi";
 import { useRef, useState } from "react";
 import type { Discussion } from "./GorusmeKararlar";
@@ -204,7 +206,7 @@ export default function TutanakOnizleme({
 </head>
 <body>
 <p class="heading">${escapeHtml(schoolName)}</p>
-<p class="heading">${escapeHtml(academicYear)} EĞİTİM-ÖĞRETİM YILI</p>
+<p class="heading">${escapeHtml(academicYear)} EĞİTİM ÖĞRETİM YILI</p>
 <h1>${escapeHtml(title)}</h1>
 <p><strong>Dönem:</strong> ${escapeHtml(term)}</p>
 <p><strong>Toplantı tarihi:</strong> ${escapeHtml(date)}</p>
@@ -300,10 +302,19 @@ ${discussions
         <button
           type="button"
           disabled={incomplete || uncovered.length > 0}
+          onClick={() => downloadWord(html, `${documentType}-${meetingDate}-tutanak`, false)}
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-white disabled:opacity-40"
+        >
+          Word (.docx) indir
+        </button>
+
+        <button
+          type="button"
+          disabled={incomplete || uncovered.length > 0}
           onClick={download}
           className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-40"
         >
-          Tutanağı indir
+          HTML indir
         </button>
 
         <button

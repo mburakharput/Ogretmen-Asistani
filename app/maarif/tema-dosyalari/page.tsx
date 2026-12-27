@@ -36,6 +36,28 @@ const GROUP_LABELS: Record<ThemeFileEntry["group"], string> = {
   example: "Örnek Doldurulmuş Evraklar",
 };
 
+function centerTopHeaderLines(html: string): string {
+  // Mammoth drops Word paragraph centering; center the standard document header lines at the top.
+  let seen = 0;
+  return html.replace(/<p(\s[^>]*)?>([\s\S]*?)<\/p>/gi, (full, attrs = "", inner: string) => {
+    if (seen >= 5) return full;
+    const text = inner.replace(/<[^>]+>/g, "").replace(/&nbsp;/gi, " ").trim();
+    if (!text) return full;
+    const isHeaderLine =
+      /EĞİTİM ÖĞRETİM YILI/i.test(text) ||
+      /ORTAOKULU|İLKOKULU|LİSESİ|OKULU/i.test(text) ||
+      /Sınıf\s+Türkçe/i.test(text) ||
+      (seen > 0 && seen <= 4 && text.length <= 90 && !/[.!?]$/.test(text) && !/Adı\s+soyadı|Yönerge|Amaç|Süre|Soru\s+\d/i.test(text));
+    if (!isHeaderLine) {
+      seen = 99;
+      return full;
+    }
+    seen++;
+    if (/text-align/i.test(attrs)) return full;
+    return `<p${attrs} style="text-align:center">${inner}</p>`;
+  });
+}
+
 function applyProfileToHtml(
   rawHtml: string,
   schoolName: string,
@@ -54,21 +76,22 @@ function applyProfileToHtml(
     out = out.replace(/Şube\s*_+/gi, `Şube: ${student.className}`);
     out = out.replace(/Numara\s*_+/gi, `Numara: ${student.no}`);
   }
-  return out;
+  return centerTopHeaderLines(out);
 }
 
 function buildPrintableDocument(title: string, bodyHtml: string, landscape = false) {
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${title}</title><style>
 @page{size:A4 ${landscape ? "landscape" : "portrait"};margin:14mm}
 body{font-family:'Times New Roman',Arial,sans-serif;font-size:11pt;color:#0f172a;line-height:1.45;padding:18px;background:#fff}
-h1,h2,h3{color:#0f172a;margin:10px 0 6px}
+h1,h2{color:#0f172a;margin:8px 0 4px;text-align:center}
+h3{color:#0f172a;margin:10px 0 6px}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:9.5pt}
-td,th{border:1px solid #475569;padding:5px 7px;vertical-align:top;text-align:left}
-th{background:#f1f5f9;font-weight:700}
+td,th{border:1px solid #475569;padding:5px 7px;vertical-align:top;text-align:justify}
+th{background:#f1f5f9;font-weight:700;text-align:center}
 img{max-width:100%;height:auto;border-radius:6px;margin:8px 0}
-p{margin:5px 0}
+p,li{margin:5px 0;text-align:justify}
 @media print{body{padding:0}}
-</style></head><body>${bodyHtml}</body></html>`;
+</style></head><body class="formal-document">${bodyHtml}</body></html>`;
 }
 
 export default function MaarifTemaDosyalariPage() {
@@ -526,7 +549,7 @@ export default function MaarifTemaDosyalariPage() {
             ref={editorRef}
             contentEditable
             suppressContentEditableWarning
-            className="mx-auto max-w-4xl overflow-x-auto rounded-xl border border-slate-300 bg-white p-8 font-serif text-sm leading-relaxed text-slate-900 shadow-sm outline-none focus:border-indigo-400 [&_h1]:mb-2 [&_h1]:text-xl [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:font-bold [&_img]:my-3 [&_img]:max-w-full [&_p]:my-1.5 [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-400 [&_td]:p-2 [&_th]:border [&_th]:border-slate-400 [&_th]:bg-slate-100 [&_th]:p-2 [&_th]:text-left"
+            className="mx-auto max-w-4xl overflow-x-auto rounded-xl border border-slate-300 bg-white p-8 font-serif text-sm leading-relaxed text-slate-900 shadow-sm outline-none focus:border-indigo-400 [&_h1]:mb-2 [&_h1]:text-center [&_h1]:text-xl [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:text-center [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:font-bold [&_img]:mx-auto [&_img]:my-3 [&_img]:max-w-full [&_li]:my-1 [&_li]:text-justify [&_p]:my-1.5 [&_p]:text-justify [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-400 [&_td]:p-2 [&_td]:text-justify [&_th]:border [&_th]:border-slate-400 [&_th]:bg-slate-100 [&_th]:p-2 [&_th]:text-center"
             dangerouslySetInnerHTML={{ __html: opened.html }}
           />
         </section>

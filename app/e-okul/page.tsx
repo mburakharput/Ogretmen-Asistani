@@ -17,7 +17,7 @@ const groups: {title: string; items: MenuItem[]}[] = [
   {title: "Not İşlemleri", items: [
     {title: "Sınav Tarihleri", description: "Sınav ve proje tarihlerini e-Okul ile iki yönde aktar.", path: "sync"},
     {title: "Davranış Notları", description: "Öğrencilerin dönemlik davranış değerlendirmeleri."},
-    {title: "Hızlı Ders Notu Girişi", description: "Sınav Merkezi’ndeki yazılı puanları ile dinleme ve konuşma puanlarını hazırlama.", path: "sync"},
+    {title: "Hızlı Ders Notu Girişi", description: "Sınav Merkezi’ndeki yazılı puanları ile dinleme ve konuşma puanlarını hazırlama.", path: "exam-grades"},
     {title: "Ders Etkinliklerine Katılım", description: "Değerlendirme ölçeği, üç katılım puanı ve e-Okul aktarımı.", path: "activity-grades"},
     {title: "Karne Bilgileri Öğretmen Görüşü", description: "Güncel puan ve öğretmen gözlemlerine göre dönemlik görüş önerileri.", path: "report-remarks"},
     {title: "Gelişim Düzeyleri Girişi", description: "Tema ve çıktı analizinden öneri al veya kendin değerlendir; e-Okul’a elle işle.", path: "development"},

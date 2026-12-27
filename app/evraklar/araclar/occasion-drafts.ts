@@ -34,8 +34,13 @@ export function occasionDraft(d:ToolDocument,name:string,details:OccasionDetails
  const purpose=`${name}: ${profile.focus}. Çalışma, öğrencilerin konuya ilişkin düşüncelerini özgün ürünlerle paylaşmasını amaçlar.`;
  const fields={...d.fields,purpose,poem:profile.poem};
  if(d.kind==="pano")return {...d,title:name+" · Pano",fields:{...fields,poem:profile.poem,slogans:profile.slogans.join("\n"),activity:profile.activity,sources:profile.reference},rows:[["Bugün neyi düşünüyoruz?",profile.focus+"."],["Günün anlamı",profile.meaning[0]],["Neden önemli?",profile.meaning[1]],["Ben ne yapabilirim?",profile.slogans[0]],["Söz sende",profile.activity]]};
- const p1=details.presenter1?.trim()||"1. sunucu",p2=details.presenter2?.trim()||"2. sunucu",speaker=details.speaker?.trim()||"Konuşmacı",reader=details.poemReader?.trim()||"Şiir okuyan öğrenci",coordinator=details.coordinator?.trim()||"Görevli öğretmen",place=details.place?.trim(),start=details.time||"";
- const opening=`${p1}: Değerli öğretmenlerimiz ve sevgili arkadaşlarımız, ${d.school} ${d.year} eğitim öğretim yılı ${name} programına hoş geldiniz. ${longDate(d.date)} tarihinde${place?` ${place} alanında`:""} bir aradayız.\n${p2}: Bugün ${focusLower} üzerine birlikte düşüneceğiz.`;
+ const hasSpeaker=Boolean(details.speaker?.trim()),hasReader=Boolean(details.poemReader?.trim());
+ const p1=details.presenter1?.trim()||"1. sunucu",p2=details.presenter2?.trim()||"2. sunucu",speaker=details.speaker?.trim()||"Konuşmacı",reader=details.poemReader?.trim()||"Şiir okuyan öğrenci",coordinator=details.coordinator?.trim()||"Görevli öğretmen",place=details.place?.trim()||"",start=details.time||"";
+ const placeClause=place?(/\b(da|de|ta|te)$/i.test(place)?` ${place}`:` ${place} alanında`):"";
+ const speakerInvite=hasSpeaker?`${speaker} adlı konuşmacımızı`:"görevli konuşmacımızı";
+ const readerInvite=hasReader?`${reader} adlı arkadaşımızı`:"şiirimizi okuyacak arkadaşımızı";
+ const tone=profile.ceremony==="anma"||profile.ceremony==="saygi";
+ const opening=`${p1}: Değerli öğretmenlerimiz ve sevgili arkadaşlarımız, okulumuzda düzenlenen ${name} programına hoş geldiniz. Bu anlamlı günde${placeClause} ${tone?"bir aradayız.":"bir arada olmaktan mutluluk duyuyoruz."}\n${p2}: Bugün ${focusLower} üzerine birlikte düşüneceğiz.`;
  const speech=`Değerli öğretmenlerimiz, sevgili arkadaşlarımız,
 
 ${profile.meaning.join("\n\n")}
@@ -46,12 +51,11 @@ ${profile.slogans[0]} Hepinize teşekkür ederim.`;
  const ceremony=profile.ceremony,stages:string[][]=[];let offset=0;
  const add=(minutes:number,item:string,role:string,text:string,label?:string)=>{const t=label||(start?clock(start,offset):"");stages.push([`${t?t+" · ":""}${minutes} dk`,item,role,text]);if(label&&start){const fixed=Number(label.slice(0,2))*60+Number(label.slice(3)),begin=Number(start.slice(0,2))*60+Number(start.slice(3));offset=Math.max(offset,fixed-begin);}offset+=minutes;};
 
- const tone=profile.ceremony==="anma"||profile.ceremony==="saygi";
  add(2,"Açılış ve karşılama",`${p1} ve ${p2}`,`${opening}\n${p1}: Programımızda günün anlamını anlatan konuşmayı, şiiri ve arkadaşlarımızın hazırladığı paylaşımı dinleyeceğiz.\n${p2}: ${tone?"Anma programımızı saygı ve dikkatle takip etmenizi rica ediyoruz.":"Bu özel günü birlikte paylaşırken görev alan arkadaşlarımıza desteğiniz için teşekkür ediyoruz."}`);
  if(ceremony)add(3,"Saygı duruşu ve İstiklal Marşı",coordinator,`${p1}: ${id===19?"Saat 09.05. Cumhuriyetimizin kurucusu Gazi Mustafa Kemal Atatürk'ü saygıyla anıyoruz.":"Gazi Mustafa Kemal Atatürk ve aziz şehitlerimizin anısına saygı duruşuna, ardından İstiklal Marşı'mızı söylemeye davet ediyoruz."}\n${p2}: Saygı duruşu ve İstiklal Marşı için ayağa kalkmanızı rica ediyoruz.\n${p1}: Teşekkür ederiz, yerlerinize oturabilirsiniz.`,id===19?"09.05":undefined);
- add(5,"Günün anlam ve önemi konuşması",speaker,`${p2}: ${name} dolayısıyla hazırlanan konuşmayı sunmak üzere ${speaker} konuşmacımızı davet ediyoruz.\n\n${speech}\n\n${p1}: Bu anlamlı konuşma için teşekkür ederiz.`);
+ add(5,"Günün anlam ve önemi konuşması",speaker,`${p2}: ${name} dolayısıyla hazırlanan konuşmayı sunmak üzere ${speakerInvite} davet ediyoruz.\n\n${speech}\n\n${p1}: Bu anlamlı konuşma için teşekkür ederiz.`);
  add(3,"Günün hikâyesi",`${p1} ve ${p2}`,`${p1}: ${profile.meaning[0]}\n${p2}: ${profile.meaning[1]||profile.focus+"."}\n${p1}: Bugünün bize hatırlattığı sorumluluğu düşünürken, yalnızca geçmişi veya büyük olayları değil, kendi davranışlarımızı da gözden geçirebiliriz.\n${p2}: ${profile.slogans[0]} Şimdi bu düşünceyi şiirin diliyle dinleyeceğiz.`);
- add(3,"Şiir dinletisi",reader,`${p1}: Günün duygusunu anlatan şiiri okumak üzere ${reader} arkadaşımızı davet ediyoruz.\n\n${profile.poem}\n\n${p2}: Şiiri içtenlikle okuyan arkadaşımıza teşekkür ederiz.`);
+ add(3,"Şiir dinletisi",reader,`${p1}: Günün duygusunu anlatan şiiri okumak üzere ${readerInvite} davet ediyoruz.\n\n${profile.poem}\n\n${p2}: Şiiri içtenlikle okuyan arkadaşımıza teşekkür ederiz.`);
  add(6,"Öğrenci paylaşımı: "+profile.focus.split(",")[0],speaker,`${p1}: Şimdi arkadaşlarımızın ${name} için hazırladığı çalışmayı paylaşacağız.\n${p2}: ${profile.activity}\n${p1}: Paylaşım sırasında her arkadaşımızdan kendi düşüncesini, seçtiği örneği ve bu örneğin günün anlamıyla ilişkisini anlatmasını bekliyoruz.\n${speaker}: ${profile.meaning[1]||profile.meaning[0]} Bu düşünceden hareketle kendi çevremizde yapabileceğimiz bir katkıyı seçebiliriz.\n${p2}: Çalışmalarını paylaşan arkadaşlarımıza teşekkür ederiz.`);
  const scenes:Record<OccasionCategory,[string,string,string]>={
  milli:["Bir sorumluluk, bir söz","Tarihimizi bilmek, bize bırakılan sorumluluğu anlamanın başlangıcıdır.","Ben de öğrendiğim bir bilgiyi doğru anlatacak, ortak değerlerimize özen göstereceğim."],
@@ -64,7 +68,7 @@ ${profile.slogans[0]} Hepinize teşekkür ederim.`;
  };
  const scene=scenes[profile.category];
  add(4,scene[0],`${speaker} ve ${reader}`,`${p1}: ${name} dolayısıyla iki arkadaşımızın kısa paylaşımını dinliyoruz.\n${speaker}: ${scene[1]}\n${reader}: ${scene[2]}\n${speaker}: ${profile.slogans[0]}\n${reader}: ${profile.slogans[1]||profile.slogans[0]}\n${p2}: Bu düşünceleri bizimle paylaşan arkadaşlarımıza teşekkür ederiz.`);
- add(3,"Birlikte düşünelim",`${p1} ve ${p2}`,`${p1}: Bugünkü paylaşımın sonunda şu soruyu düşünelim: ${profile.focus} konusunda okulda veya evde nasıl bir adım atabiliriz?\n${p2}: Yanımızdaki kişiyi dinlemek, bir bilgiyi sorgulamak veya başladığımız işi özenle tamamlamak küçük ama değerli bir başlangıçtır.\n${p1}: ${profile.slogans[0]}\n${p2}: ${profile.slogans[1]||profile.slogans[0]}`);
+ add(3,"Birlikte düşünelim",`${p1} ve ${p2}`,`${p1}: Bugünkü paylaşımın sonunda şu soruyu düşünelim: ${focusLower} konusunda okulda veya evde nasıl bir adım atabiliriz?\n${p2}: Yanımızdaki kişiyi dinlemek, bir bilgiyi sorgulamak veya başladığımız işi özenle tamamlamak küçük ama değerli bir başlangıçtır.\n${p1}: ${profile.slogans[0]}\n${p2}: ${profile.slogans[1]||profile.slogans[0]}`);
  add(2,"Kapanış ve teşekkür",`${p1} ve ${p2}`,`${p1}: ${name} programımızın sonuna geldik. Konuşmayı ve şiiri hazırlayan, çalışmasını paylaşan arkadaşlarımıza, bize rehberlik eden öğretmenlerimize ve programı takip eden herkese teşekkür ederiz.\n${p2}: ${tone?"Saygıyla anıyor, bize bırakılan sorumluluğu çalışarak yaşatıyoruz.":profile.slogans[1]||profile.slogans[0]}\n${p1}: Hepinize iyi günler diliyoruz.`);
 
  const materials=`Ses sistemi ve alan kontrolü; ${ceremony?"bayrak ve İstiklal Marşı düzeni; ":""}öğrenci ürünleri; şiir ve konuşma metinlerinin kaynaklarının gözden geçirilmesi.\nHazırlık ve prova: görev dağılımı, bir ön okuma ve bir tam prova; toplam süre yaklaşık ${offset} dakika.`;
@@ -73,5 +77,5 @@ ${profile.slogans[0]} Hepinize teşekkür ederim.`;
  for(const key of ["presenter1","presenter2","speaker","poemReader","coordinator"] as const)if(details[key]!==undefined)detailFields[key]=details[key]||"";
  if(details.time!==undefined)detailFields.time=details.time;
  if(details.place!==undefined)detailFields.place=details.place;
- return {...d,title:name+" · Program",fields:{...fields,speech,materials,evaluation:"",...detailFields},rows:stages};
+ return {...d,title:`${name} ${tone?"Anma Töreni":"Kutlama Töreni"}`,fields:{...fields,speech,materials,evaluation:"",...detailFields},rows:stages};
 }

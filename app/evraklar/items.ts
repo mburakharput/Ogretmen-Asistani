@@ -6,6 +6,7 @@ export const evrakItems: MenuHubItem[] = [
   { group: "Yeni Evrak Oluştur", title: "Öğrenci Formları", description: "Öğrenci seçerek dilekçe, tutanak ve takip formu.", href: "/evraklar/tutanak-dilekce", icon: "documents" },
   { group: "Yeni Evrak Oluştur", title: "Zümre ve ŞÖK Toplantıları", description: "Toplantı türünü ve katılımcıları seç.", href: "/evraklar/toplantilar", icon: "list" },
   { group: "Yeni Evrak Oluştur", title: "Tüm Evrak Araçları", description: "Gezi, ölçek ve diğer hazır taslakların tam listesi.", href: "/evraklar/araclar", icon: "toolbox" },
+  { group: "Dönem ve Kulüp", title: "Müfettiş Denetim & Öğretmen Dosyası Paketi", description: "Maarif denetim, öğretmen ve rehberlik dosyalarını tek tıkla Word/ZIP olarak oluştur.", href: "/maarif/denetim-dosyasi", icon: "shield" },
   { group: "Dönem ve Kulüp", title: "Teslim Dosyası", description: "Dönem sonu ve sene sonu istenen belgeleri birleştir.", href: "/evraklar/teslim", icon: "folder" },
   { group: "Dönem ve Kulüp", title: "Öğretmen Dosyası Kontrolü", description: "Eksik belgeleri ve dosya durumlarını takip et.", href: "/evraklar/araclar/ogretmen-dosyasi", icon: "shield" },
   { group: "Dönem ve Kulüp", title: "Kulüp Dosyaları", description: "Sosyal kulüp plan, faaliyet ve toplantı evrakları.", href: "/evraklar/kulup-dosyalari", icon: "star" },

@@ -40,7 +40,7 @@ export default function EvraklarPage() {
   const [documentId, setDocumentId] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [authorId, setAuthorId] = useState("");
-  const [principal, setPrincipal] = useState("");
+  const [principal, setPrincipal] = useState(profile.principalName || "");
   const [showAdd, setShowAdd] = useState(false);
   const [name, setName] = useState("");
   const [branch, setBranch] = useState("Türkçe");
@@ -49,7 +49,7 @@ const [role, setRole] = useState<Teacher["role"]>("teacher");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [step, setStep] = useState(1);
-const [academicYear, setAcademicYear] = useState("2026–2027");
+const [academicYear, setAcademicYear] = useState(profile.academicYear);
 const [term, setTerm] = useState("1. dönem");
 const [meetingDate, setMeetingDate] = useState(() =>
   new Intl.DateTimeFormat("sv-SE", {
@@ -72,6 +72,11 @@ const unassignedTeachers = allTeachers.filter(
   (person) => person.document_type === null
 );
   const document = documentTypes.find((item) => item.id === documentId);
+
+  useEffect(() => {
+    if (profile.principalName) setPrincipal((prev) => prev || profile.principalName || "");
+    if (profile.academicYear) setAcademicYear(profile.academicYear);
+  }, [profile.principalName, profile.academicYear]);
 
   useEffect(() => {
     let active = true;
@@ -114,7 +119,7 @@ setMeetingRoom("");
   setAgendaText((gundemler[id] ?? []).join("\n"));
   setSelectedIds([]);
   setAuthorId("");
-  setPrincipal("");
+  setPrincipal(profile.principalName || "");
   setShowAdd(false);
   setMessage("");
   setName("");

@@ -15,6 +15,7 @@ export default async function Home() {
     { title: "Dinleme sınavı", href: "/dinleme-sinavi", icon: "guidance" },
     { title: "Tören & Pano", href: "/torenler", icon: "flag" },
     { title: "Planlama", href: "/planlama", icon: "plan" },
+    { title: "Denetim Dosyası", href: "/maarif/denetim-dosyasi", icon: "documents" },
   ];
 
   return (

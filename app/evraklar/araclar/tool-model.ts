@@ -36,14 +36,18 @@ export function starterRows(kind:string):string[][]{
  if(kind==="gezi")return [["","Hareket ve öğrenci sayımı","",""],["","Eğitsel gözlem ve etkinlik","",""],["","Dönüş ve son öğrenci sayımı","",""]];
  return teacherTools[kind]?.columns.length?[Array(teacherTools[kind].columns.length).fill("")]:[];
 }
-export function newToolDocument(kind:string,profile:{schoolName:string;teacherName:string;academicYear:string;principalName?:string},context="",title?:string):ToolDocument {
+export function newToolDocument(kind:string,profile:{schoolName:string;teacherName:string;academicYear:string;principalName?:string;branch?:string},context="",title?:string):ToolDocument {
  const fields=Object.fromEntries(teacherTools[kind].fields.map(f=>[f.key,""]));
- if(profile.principalName?.trim()&&["gunluk","maarif-aylik"].includes(kind))fields.principalName=profile.principalName.trim();
+ const roleLabel=/öğretmen/i.test(profile.branch||"")?(profile.branch||"Türkçe"):`${(profile.branch||"Türkçe").trim()} Öğretmeni`;
+ if(profile.principalName?.trim()){
+  if(teacherTools[kind].fields.some(f=>f.key==="principalName")||["gunluk","maarif-aylik"].includes(kind))fields.principalName=profile.principalName.trim();
+  if(teacherTools[kind].fields.some(f=>f.key==="principal"))fields.principal=profile.principalName.trim();
+ }
  if(kind==="gunluk")fields.duration="40";
  if(kind==="maarif-aylik"){fields.grade="5";fields.month=new Intl.DateTimeFormat("tr-TR",{month:"long",timeZone:"Europe/Istanbul"}).format(new Date());}
  if(kind==="veli-toplantisi")fields.agenda="1. Açılış ve tanışma\n2. Sınıfın öğrenme ve katılım durumu\n3. Okuma ve çalışma alışkanlıkları\n4. Devam, güvenlik ve iletişim\n5. Aile iş birliği ve destekler\n6. Kararlar ve izleme";
  if(teacherTools[kind].rubric)fields.levelGuide="Her ölçüt için: 0 = henüz kanıt yok; azami puanın yaklaşık dörtte biri = yoğun destekle; yarısı = kısmen; dörtte üçü = çoğunlukla; tamamı = bağımsız ve tutarlı. Göreve uygun somut düzey açıklamalarını öğretmen düzenler.";
- if(kind==="dilekce"){fields.recipient=profile.schoolName+" Müdürlüğüne";fields.role="Türkçe Öğretmeni";}
- if(kind==="tutanak")fields.signers=profile.teacherName+" — Türkçe Öğretmeni";
+ if(kind==="dilekce"){fields.recipient=profile.schoolName+" Müdürlüğüne";fields.role=roleLabel;}
+ if(kind==="tutanak")fields.signers=profile.teacherName+" — "+roleLabel;
  return {version:1,id:crypto.randomUUID(),kind,context,title:title||teacherTools[kind].title,school:profile.schoolName,teacher:profile.teacherName,year:profile.academicYear,date:new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Istanbul"}).format(new Date()),classId:classes[0].id,studentId:"",fields,rows:starterRows(kind),students:[],updatedAt:""};
 }

@@ -16,11 +16,16 @@ const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store, private" } });
 
 function classifyEntry(name: string): "student" | "teacher" | "example" | "excel" {
-  if (/\.xlsx$/i.test(name)) {
+  const parts = name.split("/");
+  const folder = parts.length > 1 ? parts[0] : "";
+  const base = parts[parts.length - 1] || name;
+
+  if (/\.xlsx$/i.test(base)) {
     return /örnek/i.test(name) ? "example" : "excel";
   }
   if (/örnek/i.test(name)) return "example";
-  if (/öğretmen/i.test(name) || name.includes("02-")) return "teacher";
+  if (/^02-/i.test(folder) || /öğretmen/i.test(folder) || /\(öğretmen\)/i.test(base)) return "teacher";
+  if (/^01-/i.test(folder) || /\(öğrenci\)/i.test(base)) return "student";
   return "student";
 }
 

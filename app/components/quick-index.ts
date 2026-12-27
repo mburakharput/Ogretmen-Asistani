@@ -23,6 +23,7 @@ export const quickIndex: QuickIndexItem[] = [
   { title: "Haftalık Planlar", description: "Haftanın dersleri, çıktıları ve etkinlikleri.", href: "/planlama/haftalik", icon: "calendar", category: "Plan", keywords: "haftalık plan ders" },
   { title: "Günlük Ders Planı", description: "Yıllık plandan çıktı alıp günlük plan oluştur.", href: "/planlama/gunluk", icon: "list", category: "Plan", keywords: "günlük plan ders işleniş" },
   { title: "5. Sınıf Türkçe Tema Paketleri (87 dosya)", description: "Oyun Dünyası, Atatürk'ü Tanımak ve Duygularımı Tanıyorum hazır paketleri.", href: "/maarif/tema-dosyalari", icon: "folder", category: "Plan", keywords: "tema oyun dünyası atatürk duygularımı tanıyorum maarif çalışma kâğıdı öğretmen formu yansıtma" },
+  { title: "Tek Tıkla Denetim / Öğretmen / Rehberlik Dosyası", description: "41 ayrı belge ve arşiv dosyasıyla tek tıkla tam paket ZIP veya Word çıktısı.", href: "/maarif/denetim-dosyasi", icon: "documents", category: "Plan", keywords: "müfettiş denetim öğretmen rehberlik dosyası tek tık zip kapak içindekiler maarif" },
   { title: "Aylık Maarif Raporu", description: "Sınıf ve ay seçerek aylık Maarif raporu hazırla.", href: "/maarif/rapor-hazirla", icon: "maarif", category: "Plan", keywords: "maarif aylık rapor" },
   { title: "BEP Planı", description: "Bireyselleştirilmiş eğitim planı oluştur.", href: "/evraklar/araclar/bep", icon: "guidance", category: "Plan", keywords: "bep özel eğitim plan" },
   { title: "Egzersiz / Ders Dışı Çalışma Planı", description: "Tarih ve katılımcı listeli çalışma planı.", href: "/evraklar/araclar/egzersiz", icon: "clock", category: "Plan", keywords: "egzersiz ders dışı plan" },
@@ -46,7 +47,14 @@ export const quickIndex: QuickIndexItem[] = [
   { title: "Gezi Planı ve Veli İzin Dosyası", description: "Gezi planı, liste ve öğrenci izin formları.", href: "/evraklar/araclar/gezi", icon: "map", category: "Tören", keywords: "gezi plan veli izin" },
 
   // Sınıf & Rehberlik
-  { title: "Sınıflarım ve Öğrenciler", description: "5–8. sınıf öğrenci listeleri, kitaplık ve sınavlar.", href: "/siniflarim", icon: "classes", category: "Sınıf", keywords: "sınıf öğrenci liste ekle aktar" },
+  { title: "Sınıflarım ve Öğrenciler", description: "Sınıf öğrenci listeleri, kitaplık ve sınavlar.", href: "/siniflarim", icon: "classes", category: "Sınıf", keywords: "sınıf öğrenci liste ekle aktar" },
+  { title: "Asistanım", description: "Bugünkü dersler, program, nöbet, görevler ve hatırlatıcılar.", href: "/asistanim", icon: "calendar", category: "Genel", keywords: "asistanım ders programı nöbet görev hatırlatıcı" },
+  { title: "Çalışma Takvimi", description: "Yıllık MEB çalışma takvimi, sınav ve önemli günler.", href: "/takvim", icon: "calendar", category: "Genel", keywords: "takvim meb tatil ara tatil sınav" },
+  { title: "e-Okul Merkezi", description: "Not girişi, katılım ölçeği, karne görüşleri ve gelişim düzeyleri.", href: "/e-okul", icon: "transfer", category: "Genel", keywords: "e-okul not katılım karne görüş gelişim düzeyi" },
+  { title: "Hızlı Ders Notu Girişi", description: "Yazılı, dinleme ve konuşma puanlarını hazırla.", href: "/e-okul/not-girisi", icon: "exam", category: "Sınav", keywords: "not girişi dinleme konuşma yazılı" },
+  { title: "Ders Etkinliklerine Katılım", description: "Ölçekle değerlendir, üç katılım puanını hazırla.", href: "/e-okul/ders-ici-etkinlik", icon: "list", category: "Ölçek", keywords: "etkinlik katılım ölçek puan e-okul" },
+  { title: "Karne Öğretmen Görüşleri", description: "Puan ve gözleme göre dönemlik karne görüşü önerileri.", href: "/e-okul/karne-gorusleri", icon: "documents", category: "Genel", keywords: "karne görüş öğretmen yorum" },
+  { title: "Gelişim Düzeyleri Girişi", description: "Tema ve çıktı analizinden gelişim düzeyi önerileri.", href: "/e-okul/gelisim-duzeyleri", icon: "chart", category: "Ölçek", keywords: "gelişim düzeyi tema çıktı maarif" },
   { title: "Oturma Planı", description: "Hazır 5'li/6'lı ve silüetli oturma planı taslakları.", href: "/rehberlik/sinif-yonetimi/oturma-plani", icon: "classes", category: "Sınıf", keywords: "oturma planı sıra düzen" },
   { title: "Nöbet Çizelgesi", description: "Boş ve ikili Excel nöbet çizelgesi taslakları.", href: "/rehberlik/sinif-yonetimi/nobet-cizelgesi", icon: "clock", category: "Sınıf", keywords: "nöbet çizelge excel" },
   { title: "Veli Bilgileri ve Çizelgesi", description: "Hazır veli iletişim ve toplantı listeleri.", href: "/rehberlik/sinif-yonetimi/veli-bilgileri", icon: "users", category: "Sınıf", keywords: "veli bilgi liste iletişim toplantı" },

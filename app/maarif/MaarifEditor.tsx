@@ -34,7 +34,7 @@ export default function MaarifEditor(){
   for(const topic of expandedTopics.maarif){
    if(titles.has(topic.title.toLocaleLowerCase("tr-TR")))continue;
    const section=article.ownerDocument.createElement("div"),heading=article.ownerDocument.createElement("h3"),text=article.ownerDocument.createElement("p");
-   heading.textContent=topic.title;text.textContent=topic.prompt+"\nGerçekleşen çalışma / kanıt: […]";text.contentEditable="true";
+   heading.textContent=topic.title;text.textContent=topic.prompt+"\nGerçekleşen çalışma / kanıt: ";text.contentEditable="true";
    section.append(heading,text);article.append(section);count++;
   }
   setDirty(article.innerHTML!==baseline.current);setNotice(count?"Eski metinler korunarak ayrıntılı başlıklar eklendi. Alanları tamamlayıp hesabına kaydet.":"Ayrıntılı başlıklar zaten mevcut.");
