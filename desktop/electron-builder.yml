@@ -5,11 +5,18 @@ directories:
   output: release-electron
 files:
   - main.cjs
+  - local-ipc.cjs
+  - local-preload.cjs
   - update-preload.cjs
   - update-security.cjs
   - update-trust.cjs
   - package.json
 extraResources:
+  - from: desktop/local-data
+    to: local-data
+    filter:
+      - '**/*'
+      - '!**/*.ts'
   - from: desktop/assets/app.ico
     to: app.ico
   - from: desktop/electron/node.exe

@@ -15,23 +15,12 @@ jobs:
     timeout-minutes: 75
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-      - name: Validate public runtime configuration
-        shell: pwsh
-        run: |
-          if (-not $env:NEXT_PUBLIC_SUPABASE_URL -or $env:NEXT_PUBLIC_SUPABASE_URL -notmatch '^https://[^/]+/?$') {
-            throw 'NEXT_PUBLIC_SUPABASE_URL must be an HTTPS host URL.'
-          }
-          if (-not $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY -or $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY -notmatch '^sb_publishable_[A-Za-z0-9_-]+$') {
-            throw 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY must be a publishable key.'
-          }
       - name: Build unpacked Electron application (no Setup)
         shell: pwsh
         run: ./build-windows.ps1 -Version 1.0.19

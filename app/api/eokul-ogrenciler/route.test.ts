@@ -18,7 +18,7 @@ function db(){return {auth:{getUser:async()=>({data:{user:{id:"test-owner"}},err
  }};}
 const originalLoad=(Module as any)._load;
 (Module as any)._load=function(request:string,...args:any[]){
- if(request==="../../../utils/supabase/server")return {createClient:async()=>db()};
+ if(request==="../../../utils/local-db/server")return {createClient:async()=>db()};
  if(request==="next/server")return {NextResponse:{json:Response.json}};
  return originalLoad.call(this,request,...args);
 };

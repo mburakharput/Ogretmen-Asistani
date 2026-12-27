@@ -2,7 +2,7 @@
 import BransSecimi, { isOfficialBranch } from "./BransSecimi";
 
 import { useState } from "react";
-import { createClient } from "../../utils/supabase/client";
+import { createClient } from "../../utils/local-db/client";
 
 type Person = {
   id: string;
@@ -58,7 +58,7 @@ const [role, setRole] = useState(person.role);
 
       onSaved(data);
       setEditing(false);
-      setMessage("Bilgiler bulutta güncellendi.");
+      setMessage("Bilgiler yerel veritabanında güncellendi.");
     } catch {
       setMessage("Güncelleme yapılamadı. Tekrar deneyin.");
     } finally {

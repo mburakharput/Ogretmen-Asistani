@@ -22,14 +22,9 @@ if errorlevel 1 (
   echo HATA: npm bulunamadi. Node.js kurulumunu kontrol edin.
   goto :error
 )
-if not exist ".env.local" (
-  echo.
-  echo UYARI: .env.local bulunamadi.
-  echo Supabase ayarlari olmadan oturum acma calismayabilir.
-  echo.
-  choice /C ED /N /M "Yine de devam et? [E]vet / [D]ur: "
-  if errorlevel 2 goto :end
-)
+echo.
+echo Yerel veritabani modu aktif (%APPDATA%\OgretmenAsistani\).
+echo Bulut hesabi veya .env.local gerekmez.
 if not exist "node_modules\next\package.json" (
   echo.
   echo Paketler kuruluyor. Ilk calistirmada internet gereklidir...
@@ -39,12 +34,22 @@ if not exist "node_modules\next\package.json" (
     goto :error
   )
 )
+if not exist ".next\BUILD_ID" (
+  echo.
+  echo Ilk calistirma icin hizli surum derleniyor...
+  call npm run build
+  if errorlevel 1 (
+    echo HATA: Derleme basarisiz oldu.
+    goto :error
+  )
+)
 echo.
-echo Yerel uygulama baslatiliyor.
-echo Sunucu hazir olunca http://localhost:3000 adresini acin.
+echo Yerel uygulama hizli modda baslatiliyor...
+echo Tarayici otomatik acilacak: http://localhost:3000
 echo Kapatmak icin bu pencerede Ctrl+C tuslarina basin.
 echo.
-call npm run dev
+start "" "http://localhost:3000"
+call npm run start
 if errorlevel 1 (
   echo HATA: Sunucu kapandi veya baslatilamadi.
   goto :error

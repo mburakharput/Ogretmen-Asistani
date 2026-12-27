@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "../../utils/supabase/server";
+import { createClient } from "../../utils/local-db/server";
 import { classes } from "./school";
 
 export async function getStudentCounts() {

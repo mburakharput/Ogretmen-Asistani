@@ -7,7 +7,7 @@ import { ChangeEvent, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import mammoth from "mammoth";
-import { createClient } from "../../../../../../utils/supabase/client";
+import { createClient } from "../../../../../../utils/local-db/client";
 
 type ImportedBook = {
   id: string;

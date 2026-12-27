@@ -107,12 +107,12 @@ export default function MebScenarioImport({
     setMessage("Excel dosyası okunuyor…");
 
     try {
-      if (!file.name.toLowerCase().endsWith(".xlsx")) {
-        throw new Error("MEB'in .xlsx dosyasını seç.");
+      if (!/\.(xlsx|xls|ods|csv)$/i.test(file.name)) {
+        throw new Error("MEB'in Excel (.xlsx/.xls/.ods) veya .csv dosyasını seç.");
       }
 
-      if (file.size > 5 * 1024 * 1024) {
-        throw new Error("Dosya en fazla 5 MB olabilir.");
+      if (file.size > 25 * 1024 * 1024) {
+        throw new Error("Dosya en fazla 25 MB olabilir.");
       }
 
       const XLSX = await import("xlsx");
@@ -368,7 +368,7 @@ export default function MebScenarioImport({
             type="file"
             className="sr-only"
             aria-label="MEB senaryo Excel dosyası"
-            accept=".xlsx"
+            accept=".xlsx,.xls,.ods,.csv"
             disabled={busy || disabled}
             onChange={(event) => {
               void upload(event.target.files?.[0]);

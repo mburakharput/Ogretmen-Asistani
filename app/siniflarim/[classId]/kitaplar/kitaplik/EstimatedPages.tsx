@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { createClient } from "../../../../../utils/supabase/client";
+import { createClient } from "../../../../../utils/local-db/client";
 
 type Book = { id: number; title: string; author: string | null; page_count: number | null };
 

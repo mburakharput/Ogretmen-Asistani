@@ -1,5 +1,5 @@
 import {classes,school,teacher} from "../../data/school";
-import {createClient} from "../../../utils/supabase/server";
+import {createClient} from "../../../utils/local-db/server";
 import type {Student} from "../../sinavlar/model";
 import ListeningPaperStudio from "./ListeningPaperStudio";
 

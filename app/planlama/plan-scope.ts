@@ -1,4 +1,4 @@
-export type PlanReference = {fileId:string; title:string; year:string; grade:number; subject:string};
+export type PlanReference = {fileId:string; fileName?:string; title:string; year:string; grade:number; subject:string};
 export type PlanTheme = {id:string; title:string; outcomes:string[]; verified:boolean; warning:string};
 export type PlanWeek = {id:string; number:number; start:string; end:string; themeIds:string[]; text:string; hours:string; outcomes:string[]; explicit:boolean};
 export type PlanScope = {version:1; fileId:string; year:string; grade:number; revision:string; themes:PlanTheme[]; weeks:PlanWeek[]; warnings:string[]};

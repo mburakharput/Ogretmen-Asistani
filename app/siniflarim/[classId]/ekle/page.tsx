@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getClassById } from "../../../data/school";
-import { createClient } from "../../../../utils/supabase/client";
+import { createClient } from "../../../../utils/local-db/client";
 
 export default function OgrenciEklePage() {
   const { classId } = useParams<{ classId: string }>();

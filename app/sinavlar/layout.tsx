@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { classes, school, teacher } from "../data/school";
-import { createClient } from "../../utils/supabase/server";
+import { createClient } from "../../utils/local-db/server";
 import ExamCenter from "./ExamCenter";
 import type { Student } from "./model";
 

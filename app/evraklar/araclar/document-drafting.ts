@@ -22,9 +22,12 @@ export function selectDocumentTemplate(doc: ToolDocument, template: ReadyText): 
   // Details are local to a type. Do not carry an old incident or request into another type.
   for (const key of Object.keys(fields)) if (/^detail\d+$/.test(key)) delete fields[key];
   for (const key of ["body", "generatedBody", "facts", "statements", "actions", "attachments", "involved", "time", "place"]) if (key in fields || !["time","place"].includes(key)) fields[key] = "";
-  if (doc.kind === "tutanak") fields.signers = `${doc.teacher} — Türkçe Öğretmeni`;
-  if(doc.kind === "dilekce" && template.id === "nobet"){
-    if(!fields.recipient?.trim()) fields.recipient=doc.school.toLocaleUpperCase("tr-TR")+" MÜDÜRLÜĞÜNE";
+  if (doc.kind === "tutanak" && doc.teacher?.trim()) {
+    const roleLabel = doc.fields.role?.trim() || "Türkçe Öğretmeni";
+    fields.signers = `${doc.teacher.trim()} — ${roleLabel}`;
+  }
+  if (doc.kind === "dilekce" && doc.school?.trim() && !fields.recipient?.trim()) {
+    fields.recipient = `${doc.school.trim().toLocaleUpperCase("tr-TR")} MÜDÜRLÜĞÜNE`;
   }
   fields.templateId = template.id;
   fields.subject = template.title;

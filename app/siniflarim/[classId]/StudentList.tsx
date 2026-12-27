@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "../../../utils/supabase/client";
+import { createClient } from "../../../utils/local-db/client";
 import { classes } from "../../data/school";
 import { splitStudentRoster } from "../../data/student-roster";
 import useAbsentStudents from "../../data/useAbsentStudents";

@@ -99,26 +99,84 @@
  .app-shell main h2 { color: #24324b; font-size: 18px; line-height: 1.4; font-weight: 650; }
  .app-shell main h3 { color: #24324b; font-size: 15px; line-height: 1.5; font-weight: 650; }
  .ui-section-menu { display: grid; gap: 18px; min-width: 0; }
- .ui-menu-groups { display: grid; gap: 18px; min-width: 0; }
- .ui-menu-search { min-width: 0; }
- .ui-menu-group { min-width: 0; break-inside: avoid; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: white; }
- .app-shell .ui-menu-group-title { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #edf0f6; font-size: 15px; font-weight: 650; }
- .ui-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
- .app-shell .ui-menu-option {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 86px;
-  padding: 16px !important; border: 1px solid #e3e8f2; border-radius: 14px !important;
-  background: #fff; color: #24324b; text-align: left; box-shadow: none;
-  transition: background-color .16s ease, border-color .16s ease;
+ .ui-menu-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: white;
  }
- .app-shell .ui-menu-option:hover:not(:disabled):not(.is-unavailable) { background: #f5f7ff; border-color: #b2c3ed; }
- .app-shell .ui-menu-option.is-active { background: #edf2ff; border-color: #9bb2ef; color: #3453be; }
+ .ui-menu-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+ .app-shell main button.ui-menu-tab {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;
+  border: 1px solid #e3e8f2; border-radius: 999px; background: #f8fafe;
+  color: #4a5a75; font-size: 13px; font-weight: 550; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+ }
+ .app-shell main button.ui-menu-tab:hover { background: #edf2ff; border-color: #c5d4f5; color: #3453be; }
+ .app-shell main button.ui-menu-tab.is-active { background: #4667dc; border-color: #4667dc; color: #ffffff; }
+ .ui-menu-tab-count {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 999px; background: rgba(36, 50, 75, 0.08); font-size: 11px; font-weight: 650;
+ }
+ .ui-menu-tab.is-active .ui-menu-tab-count { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+ .ui-menu-search {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  flex: 1 1 240px; max-width: 340px; min-width: 200px;
+  padding: 0 12px; height: 40px; border: 1px solid #dce3ef; border-radius: 12px; background: #f8fafe;
+  transition: border-color .15s ease, background-color .15s ease;
+ }
+ .ui-menu-search:focus-within { border-color: #6b88e5; background: #ffffff; }
+ .ui-menu-search-icon { color: #71809b; display: inline-flex; flex-shrink: 0; }
+ .ui-menu-search-input {
+  width: 100%; border: 0; background: transparent; color: #24324b;
+  font-size: 13px; outline: none;
+ }
+ .app-shell main button.ui-menu-search-clear {
+  min-height: 24px; width: 24px; height: 24px; padding: 0; border-radius: 999px;
+  border: 0; background: #e3e8f2; color: #4a5a75; font-size: 15px; line-height: 1; cursor: pointer;
+ }
+ .ui-menu-search-count { flex-shrink: 0; font-size: 11px; font-weight: 600; color: #4667dc; }
+ .ui-menu-empty {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 22px; border: 1px dashed #cbd5e1; border-radius: 16px; background: #ffffff;
+  color: #52627e; font-size: 14px;
+ }
+ .ui-menu-groups { display: grid; gap: 16px; min-width: 0; }
+ .ui-menu-group { min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+ .ui-menu-group-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #edf0f6;
+ }
+ .app-shell .ui-menu-group-title { margin: 0; font-size: 15px; font-weight: 650; color: #24324b; }
+ .ui-menu-group-badge {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 8px;
+  border-radius: 999px; background: #f0f4fd; color: #4667dc; font-size: 12px; font-weight: 650;
+ }
+ .ui-menu-grid { display: grid; gap: 12px; align-items: stretch; }
+ .ui-menu-grid.is-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .ui-menu-grid.is-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+ .app-shell .ui-menu-option {
+  display: flex; align-items: flex-start; gap: 13px; width: 100%; height: 100%; min-height: 92px;
+  padding: 16px !important; border: 1px solid #e3e8f2; border-radius: 14px !important;
+  background: #ffffff; color: #24324b; text-align: left; box-shadow: none;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+ }
+ .app-shell .ui-menu-option:hover:not(:disabled):not(.is-unavailable) {
+  background: #f6f8ff; border-color: #9eb6f0;
+  box-shadow: 0 6px 18px -12px rgba(45, 76, 179, 0.35);
+  transform: translateY(-1px);
+ }
+ .app-shell .ui-menu-option.is-active { background: #edf2ff; border-color: #7c9ae8; color: #3453be; }
  .app-shell .ui-menu-option:disabled, .ui-menu-option.is-unavailable { opacity: 1; cursor: default; background: #fafbfd; }
- .ui-menu-icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #edf2ff; color: #4667dc; }
- .ui-menu-copy { display: block; flex: 1; min-width: 0; }
- .ui-menu-title { display: block; overflow-wrap: anywhere; font-size: 14px; font-weight: 650; line-height: 1.5; }
- .ui-menu-description { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; line-height: 1.6; color: #71809b; }
- .ui-menu-end { flex-shrink: 0; color: #71809b; }
- .ui-menu-selected { color: #4667dc; font-size: 11px; font-weight: 600; }
+ .ui-menu-icon { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; background: #edf2ff; color: #4667dc; }
+ .ui-menu-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 4px; }
+ .ui-menu-title { display: block; font-size: 14px; font-weight: 650; line-height: 1.38; color: #24324b; }
+ .ui-menu-description {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12.5px; font-weight: 400; line-height: 1.5; color: #64748b;
+ }
+ .ui-menu-end { display: flex; align-items: center; align-self: center; flex-shrink: 0; color: #8592a8; }
+ .ui-menu-arrow { transition: transform .16s ease, color .16s ease; }
+ .app-shell .ui-menu-option:hover:not(:disabled):not(.is-unavailable) .ui-menu-arrow { transform: translateX(3px); color: #4667dc; }
+ .ui-menu-selected { color: #4667dc; font-size: 11px; font-weight: 650; }
  .ui-button-secondary { background: white; border: 1px solid #dce3ef; color: #52627e; }
  .ui-panel { padding: 22px; background: white; border: 1px solid var(--line); border-radius: 18px; }
  .ui-panel-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -137,19 +195,17 @@
  .ui-disclosure > :not(summary) { margin: 0 !important; padding: 18px; }
  .app-shell main label { font-size: 14px; }
  .app-shell main button:not(.ui-menu-option):not([class*="absolute"]):not([class*="h-"]):not([class*="w-"]) { min-height: 40px; font-size: 13px; }
+ @media (max-width: 1023px) {
+  .ui-menu-grid.is-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ }
  @media (max-width: 639px) {
-  .ui-menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .ui-menu-grid, .ui-menu-grid.is-cols-2, .ui-menu-grid.is-cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .ui-menu-search { max-width: none; width: 100%; }
   .app-shell .ui-page-header { padding: 20px !important; }
   .app-shell main h1, .app-shell .ui-page-title { font-size: 24px !important; }
   .ui-menu-group { padding: 14px; }
-  .ui-menu-option { gap: 10px; }
+  .ui-menu-option { gap: 10px; min-height: 80px; }
  }
-}
-
-@media screen and (min-width: 1100px) {
- .ui-menu-groups { display: block; columns: 2; column-gap: 18px; }
- .ui-menu-groups > .ui-menu-group { margin-bottom: 18px; }
- .ui-menu-groups > .ui-menu-group:only-child { column-span: all; margin-bottom: 0; }
 }
 
 /* Compact spacing is limited to the home dashboard. */

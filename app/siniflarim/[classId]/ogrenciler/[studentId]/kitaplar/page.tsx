@@ -2,7 +2,7 @@ import ReturnLink from "../../../../../components/ReturnLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClassById } from "../../../../../data/school";
-import { createClient } from "../../../../../../utils/supabase/server";
+import { createClient } from "../../../../../../utils/local-db/server";
 
 type BookPageProps = {
   params: Promise<{

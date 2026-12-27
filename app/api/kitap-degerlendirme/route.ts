@@ -1,4 +1,3 @@
-import {createClient} from '../../../utils/supabase/server';
 import {criteria,formCriteria,validScores,validFormScores} from '../../sinif-taslaklar/book-model';
 import catalog from '../../data/class-templates.json';
 import {ollamaFetch} from '../ollama';
@@ -27,15 +26,7 @@ export async function POST(request:Request){
       );
     }
 
-    const db=await createClient();
-    const auth=await db.auth.getUser();
-
-    if(auth.error||!auth.data.user){
-      return Response.json(
-        {error:'Hesabına giriş yap.'},
-        {status:401}
-      );
-    }
+    // Yerel masaüstü modu: Supabase oturum kontrolü kaldırıldı.
 
     const raw=await request.text();
 

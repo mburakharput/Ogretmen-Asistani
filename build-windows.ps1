@@ -63,11 +63,6 @@ try {
     $desktopTests = @(Get-ChildItem -LiteralPath (Join-Path $root 'desktop\tests') -Filter '*.test.cjs' -File | ForEach-Object { $_.FullName })
     if ($desktopTests.Count -eq 0) { throw 'Desktop test dosyalari bulunamadi.' }
     Invoke-Native 'Desktop sozlesme testleri' $node.Source (@('--test') + $desktopTests)
-    $url = [Environment]::GetEnvironmentVariable('NEXT_PUBLIC_SUPABASE_URL', 'Process')
-    $publishable = [Environment]::GetEnvironmentVariable('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'Process')
-    if ($url -notmatch '^https://[^/]+/?$' -or $publishable -notmatch '^sb_publishable_[A-Za-z0-9_-]+$') {
-        throw 'NEXT_PUBLIC_SUPABASE_URL (HTTPS host) ve NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (sb_publishable_) gerekli. Gizli servis anahtari kullanmayin.'
-    }
     Invoke-Native 'Next.js derlemesi' $npm.Source @('run', 'build')
     if (-not (Test-Path -LiteralPath (Join-Path $standalone 'server.js') -PathType Leaf)) {
         throw 'Next.js standalone/server.js olusmadi; next.config.ts output=standalone olmalidir.'
@@ -87,12 +82,12 @@ try {
         throw 'Standalone Next.js uretim motoru eksik.'
     }
 
-    # Runtime config contains public Supabase data only; no secret/private keys.
+    # Runtime config for local SQLite desktop mode (no cloud keys required).
     $runtime = Join-Path $electronDir 'server-runtime.json'
     # Avoid modifying the tracked source or leaving runtime config behind.
     $previousRuntime = if (Test-Path -LiteralPath $runtime) { [IO.File]::ReadAllBytes($runtime) } else { $null }
     try {
-        $json = @{ NEXT_PUBLIC_SUPABASE_URL = $url; NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = $publishable } | ConvertTo-Json -Compress
+        $json = @{ LOCAL_DATA_MODE = 'sqlite' } | ConvertTo-Json -Compress
         [IO.File]::WriteAllText($runtime, $json, (New-Object System.Text.UTF8Encoding($false)))
         Copy-Item -LiteralPath $node.Source -Destination (Join-Path $electronDir 'node.exe') -Force
 

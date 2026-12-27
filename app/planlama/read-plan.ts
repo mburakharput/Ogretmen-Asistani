@@ -38,7 +38,64 @@ export function parsePlanRows(rows:string[][],ref:PlanReference):PlanScope {
  for(const w of plan.weeks){const source=rows.find(r=>new RegExp(`^\\s*${w.number}\\s*\\.\\s*Hafta`,'i').test(r[0]||''))?.join(' ')||'';if(/Dikkat/i.test(source)){for(const t of plan.themes){if(source.toLocaleLowerCase('tr-TR').includes(t.title.toLocaleLowerCase('tr-TR'))&&!w.themeIds.includes(t.id))w.themeIds.push(t.id);}}}
  return plan;
 }
-export async function readPlan(buffer:ArrayBuffer,ref:PlanReference):Promise<PlanScope>{
+export async function readPlan(buffer:ArrayBuffer,ref:PlanReference,fileName=''):Promise<PlanScope>{
+ const ext=fileName.toLowerCase().split('.').pop()||'';
+ const bytes=new Uint8Array(buffer);
+ const isPdf=ext==='pdf'||(bytes[0]===37&&bytes[1]===80&&bytes[2]===68&&bytes[3]===70);
+ const isSpreadsheet=['xlsx','xls','ods','csv','tsv'].includes(ext);
+ const isPlainText=['txt','md','rtf'].includes(ext);
+
+ if(isSpreadsheet){
+  const XLSX=await import('xlsx');
+  const workbook=XLSX.read(buffer,{type:'array'});
+  const rows:string[][]=[];
+  for(const sheetName of workbook.SheetNames){
+   const sheet=workbook.Sheets[sheetName];
+   if(!sheet)continue;
+   const sheetRows=XLSX.utils.sheet_to_json<unknown[]>(sheet,{header:1,defval:''});
+   for(const r of sheetRows){
+    const cells=r.map(v=>String(v??'').trim());
+    if(cells.some(Boolean))rows.push(cells);
+   }
+  }
+  return parsePlanRows(rows,ref);
+ }
+
+ if(isPdf){
+  const pdfjs=await import('pdfjs-dist');
+  pdfjs.GlobalWorkerOptions.workerSrc='/pdf.worker.min.mjs';
+  const task=pdfjs.getDocument({data:bytes});
+  const pdf=await task.promise;
+  try{
+   const rows:string[][]=[];
+   for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i);
+    const content=await page.getTextContent();
+    const lines=new Map<number,string[]>();
+    for(const item of content.items){
+     if(!('str' in item)||!item.str.trim())continue;
+     const y=Math.round((item.transform?.[5]??0)/4)*4;
+     if(!lines.has(y))lines.set(y,[]);
+     lines.get(y)!.push(item.str.trim());
+    }
+    const sorted=[...lines.entries()].sort((a,b)=>b[0]-a[0]);
+    for(const [,parts] of sorted){
+     const line=parts.join(' ').trim();
+     if(line)rows.push(parts.length>1?parts:[line]);
+    }
+    page.cleanup();
+   }
+   return parsePlanRows(rows,ref);
+  }finally{await task.destroy();}
+ }
+
+ if(isPlainText){
+  const raw=new TextDecoder('utf-8').decode(bytes);
+  const text=ext==='rtf'?raw.replace(/\\[a-z]+-?\d*\s?/gi,' ').replace(/[{}]/g,' '):raw;
+  const rows=text.split(/\r?\n/).map(line=>line.split(/\t|;|\|/).map(c=>c.trim())).filter(cells=>cells.some(Boolean));
+  return parsePlanRows(rows,ref);
+ }
+
  const mammoth=await import('mammoth');const result=await mammoth.convertToHtml({arrayBuffer:buffer});
  const doc=new DOMParser().parseFromString(result.value,'text/html');
  const rows=[...doc.querySelectorAll('table tr')].map(row=>[...row.querySelectorAll(':scope > td, :scope > th')].map(cell=>{const ps=[...cell.querySelectorAll('p')];return ps.length?ps.map(p=>p.textContent||'').join(' '):cell.textContent||'';}));

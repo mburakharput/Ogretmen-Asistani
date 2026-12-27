@@ -1,7 +1,7 @@
 "use client";
 import {studentName} from "./document-student";
 import {useEffect, useState} from "react";
-import {createClient} from "../../../utils/supabase/client";
+import {createClient} from "../../../utils/local-db/client";
 import usePreparationPreference from "../../sinavlar/usePreparationPreference";
 import {validParents, type Parents} from "../../rehberlik/sinif-yonetimi/veli-bilgileri/model";
 import useClassData from "../../siniflarim/[classId]/useClassData";

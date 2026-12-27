@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import {studentRosterChanged} from "../../data/student-roster";
-import { createClient } from "../../../utils/supabase/client";
+import { createClient } from "../../../utils/local-db/client";
 
 type Student = {
   id: string;

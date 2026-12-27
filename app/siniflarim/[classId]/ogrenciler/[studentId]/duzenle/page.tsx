@@ -5,7 +5,7 @@ import ReturnLink from "../../../../../components/ReturnLink";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { createClient } from "../../../../../../utils/supabase/client";
+import { createClient } from "../../../../../../utils/local-db/client";
 import { classes } from "../../../../../data/school";
 export default function OgrenciDuzenlePage() {
   const { classId, studentId } = useParams<{

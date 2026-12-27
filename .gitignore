@@ -45,3 +45,10 @@ next-env.d.ts
 
 # 2026 MEB Turkce programi kaynak PDF (yerelde tutulur, bkz. docs/meb-2026-kaynak-pdf.md)
 /docs/meb-2026-turkce-programi.pdf
+
+# Windows packaging outputs and local SQLite data
+/dist/
+/test-sonuclari/
+*.db
+*.db-wal
+*.db-shm

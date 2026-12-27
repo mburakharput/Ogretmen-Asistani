@@ -47,6 +47,8 @@ jobs:
         run: npx tsx --test app/dinleme-sinavi/kagit/paper-workspace.test.ts
       - name: Listening multi-class editor lint
         run: npx eslint app/dinleme-sinavi/kagit/ListeningPaperStudio.tsx app/dinleme-sinavi/kagit/onizleme/ListeningFinalPreview.tsx app/dinleme-sinavi/kagit/onizleme/ListeningClassExports.tsx app/dinleme-sinavi/kagit/paper-workspace.ts
+      - name: Local SQLite and file store contract tests
+        run: node --test desktop/tests/local-sqlite-store.test.cjs
       - name: Electron local AI launcher contract tests
         run: node --test desktop/tests/electron-ollama-contract.test.cjs
       - name: Inno Setup and Qwen Windows acceptance contracts

@@ -12,6 +12,7 @@ import ReturnLink from "../components/ReturnLink";
 import {withReturnOrigin} from "../components/return-navigation";
 import PageHeader from "../components/PageHeader";
 import SectionMenu from "../components/SectionMenu";
+import AppIcon, { iconTone } from "../components/AppIcon";
 import {useAccountProfile} from "../components/AccountProfile";
 import useAccountExamStore from "./useAccountExamStore";
 import AccountSaveStatus from "./AccountSaveStatus";
@@ -58,7 +59,7 @@ import QuestionMediaEditor from "./QuestionMediaEditor";
 import ExamBuilder from "./ExamBuilder";
 import PreparationNavigation from "./PreparationNavigation";
 import Grade5BankSeed from "./Grade5BankSeed";
-import { createClient as createBrowserSupabase } from "../../utils/supabase/client";
+import { createClient as createBrowserSupabase } from "../../utils/local-db/client";
 import ExamOutcomeAnalysis from "./ExamOutcomeAnalysis";
 import ExamScorePhotoImport from "./ExamScorePhotoImport";
 import ExamGradeEntry from "./ExamGradeEntry";
@@ -673,20 +674,109 @@ function deleteAllQuestions() {
         </div>
         {tab === "pool" && pendingListeningImport && <div className="ui-panel print:hidden"><h3 className="mb-2 font-semibold">Dinleme sınavını arşive kaydet</h3><div className="grid gap-2 sm:grid-cols-4"><label className="text-sm">Sınıf<select value={classId} onChange={e=>setClassId(e.target.value)} className={input}>{classes.filter(c=>c.branch.trim().toLocaleLowerCase("tr-TR")==="türkçe").map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label className="text-sm">Sınav tarihi<input type="date" value={date} onChange={e=>setDate(e.target.value)} className={input}/></label><label className="text-sm">Dönem<select value={term} onChange={e=>setTerm(e.target.value)} className={input}><option value="1">1</option><option value="2">2</option></select></label><label className="text-sm">Sınav numarası<input type="number" min={1} value={number} onChange={e=>setNumber(e.target.value)} className={input}/></label></div><button type="button" className="ui-button ui-button-primary mt-3" disabled={!loaded||locked} onClick={archiveListeningTransfer}>Soruları onayla ve mevcut Sınavlarım&apos;a kaydet</button><p className="mt-2 text-sm text-slate-600">Kaydetmeden önce soruları ve yanıtları dinleme ekranında gözden geçirin. Bu işlem ayrı bir sınav kâğıdı oluşturmaz.</p></div>}
         {tab === "pool" && pendingListeningImport && <div className="ui-panel print:hidden"><button type="button" className="ui-button ui-button-primary" disabled={!loaded || locked} onClick={acceptListeningTransfer}>🎧 Dinleme sınavı sorularını aktar</button><p className="mt-2 text-sm text-slate-600">Dinleme sınavından hazırladığınız soruları mevcut havuza onaysız taslak olarak ekler. Ardından bu merkezin kendi sınav kâğıdı kullanılır.</p></div>}
-        {tab === "home" && <div className="ui-panel flex flex-wrap gap-3"><Link className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</Link><Link className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</Link><Link className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</Link></div>}
-        {tab === "home" && <SectionMenu label="Sınav Merkezi alt menüsü" activeId={tab} onSelect={navigateTab}
- groups={[
-  {title: "Dosya ve yedekler", ids: ["backups", "files"]},
-  {title: "Soru hazırlama", ids: ["import", "pool", "texts", "altyapi"]},
-  {title: "Sınav hazırlama akışı", ids: ["islenen-ciktilar", "meb-senaryolari", "kapsam-kontrolu", "wizard"]},
-  {title: "Sınavlar ve geçmiş", ids: ["exams"]},
-  {title: "Not ve analiz", ids: ["grades"]},
- ].map(group => ({title: group.title, items: tabs.filter(([id]) => group.ids.includes(id)).map(([id, title]) => ({id, title, icon: "exam"}))}))}/>}
-        {tab === "home" && <SectionMenu label="e-Okul not ve tarih aktarımı" groups={[{title:"e-Okul aktarımı",items:[
-          {id:"eokul-sync",title:"Not ve sınav tarihi aktarımı",description:"Sınav notlarını ve proje tarihlerini e-Okul ile iki yönde aktar.",href:"/e-okul/esitle",icon:"transfer"},
-          {id:"eokul-grades",title:"Hızlı ders notu girişi",description:"Yazılı, dinleme ve konuşma puanlarını hazırla; e-Okul’a aktar.",href:"/e-okul/not-girisi",icon:"transfer"},
-          {id:"eokul-activity",title:"Ders etkinliğine katılım",description:"Değerlendirme ölçeği ve üç katılım puanını e-Okul’a işle.",href:"/e-okul/ders-ici-etkinlik",icon:"transfer"},
-        ]}]}/>}
+        {tab === "home" && (
+          <section aria-label="Hızlı başlangıç" className="ui-panel space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-slate-800">Ne yapmak istiyorsun?</h2>
+              <span className="text-xs text-slate-500">En sık kullanılan 4 işlem</span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <button type="button" className="ui-menu-option" onClick={() => { navigateTab("islenen-ciktilar"); setStep(0); }}>
+                <span className="ui-menu-icon" style={iconTone("exam")}><AppIcon name="exam" /></span>
+                <span className="ui-menu-copy">
+                  <span className="ui-menu-title">Yeni sınav hazırla</span>
+                  <span className="ui-menu-description">1. adımdan başlayarak sınav kâğıdını hazırla.</span>
+                </span>
+              </button>
+              <button type="button" className="ui-menu-option" onClick={() => navigateTab("pool")}>
+                <span className="ui-menu-icon" style={iconTone("list")}><AppIcon name="list" /></span>
+                <span className="ui-menu-copy">
+                  <span className="ui-menu-title">Soru havuzunu aç</span>
+                  <span className="ui-menu-description">Sorularını ara, düzenle ve yeni soru ekle.</span>
+                </span>
+              </button>
+              <button type="button" className="ui-menu-option" onClick={() => navigateTab("exams")}>
+                <span className="ui-menu-icon" style={iconTone("bookmark")}><AppIcon name="bookmark" /></span>
+                <span className="ui-menu-copy">
+                  <span className="ui-menu-title">Hazırlanan sınavlar</span>
+                  <span className="ui-menu-description">Eski sınav kâğıtlarını aç, indir ve kopyala.</span>
+                </span>
+              </button>
+              <button type="button" className="ui-menu-option" onClick={() => navigateTab("grades")}>
+                <span className="ui-menu-icon" style={iconTone("chart")}><AppIcon name="chart" /></span>
+                <span className="ui-menu-copy">
+                  <span className="ui-menu-title">Notlar ve analiz</span>
+                  <span className="ui-menu-description">Öğrenci puanlarını gir ve başarı raporu al.</span>
+                </span>
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link className="ui-button ui-button-secondary" href="/evraklar/araclar/katilim">Ders içi katılım ölçeği</Link>
+              <Link className="ui-button ui-button-secondary" href="/evraklar/araclar/performans">Türkçe performans rubriği</Link>
+              <Link className="ui-button ui-button-secondary" href="/evraklar/araclar/proje">Proje değerlendirme</Link>
+            </div>
+          </section>
+        )}
+        {tab === "home" && (
+          <button
+            type="button"
+            className="ui-menu-option flex w-full items-center justify-between"
+            style={{ minHeight: 68 }}
+            onClick={() => navigateTab("tum-araclar")}
+          >
+            <span className="flex items-center gap-3">
+              <span className="ui-menu-icon" style={iconTone("toolbox")}>
+                <AppIcon name="toolbox" />
+              </span>
+              <span className="ui-menu-copy">
+                <span className="ui-menu-title">Tüm sınav araçları: Hazırlık, e-Okul, dosya ve yedekler (15)</span>
+                <span className="ui-menu-description">Ayrı sayfada kategorilere ayrılmış ve aranabilir tam liste.</span>
+              </span>
+            </span>
+            <span className="ui-menu-end">
+              <AppIcon name="arrow" className="ui-menu-arrow h-5 w-5" />
+            </span>
+          </button>
+        )}
+        {tab === "tum-araclar" && (
+          <SectionMenu
+            label="Sınav Merkezi tüm araçlar"
+            activeId={tab}
+            onSelect={navigateTab}
+            groups={[
+              {
+                title: "1. Hazırla (Soru ve Sınav)",
+                items: [
+                  { id: "islenen-ciktilar", title: "1. İşlenen Çıktılar", description: "Sınıfta işlediğin öğrenme çıktılarını işaretle.", icon: "outcomes" },
+                  { id: "meb-senaryolari", title: "2. MEB Senaryoları", description: "Sınav dağılımını MEB senaryosuna göre seç.", icon: "plan" },
+                  { id: "kapsam-kontrolu", title: "3. Kapsam Kontrolü", description: "Sınavın çıktılarla uyumunu kontrol et.", icon: "shield" },
+                  { id: "wizard", title: "4. Sınav Oluştur", description: "Sınav kâğıdını oluştur, düzenle ve yazdır.", icon: "exam" },
+                  { id: "texts", title: "Metin Havuzu", description: "Kayıtlı okuma metinlerini yönet ve soru üret.", icon: "book" },
+                  { id: "pool", title: "Soru Havuzu", description: "Tüm sorularını ara, düzenle ve seç.", icon: "list" },
+                  { id: "import", title: "Soru İçe Aktar", description: "PDF, Word veya metinden soru ekle.", icon: "documents" },
+                  { id: "altyapi", title: "Sınav Altyapısı", description: "Soru türleri ve ortak ayarlar.", icon: "toolbox" },
+                ],
+              },
+              {
+                title: "2. Değerlendir ve Aktar",
+                items: [
+                  { id: "exams", title: "Hazırlanan Sınavlar", description: "Kayıtlı sınav kâğıtlarını aç, indir ve kopyala.", icon: "bookmark" },
+                  { id: "grades", title: "Notlar ve Analiz", description: "Öğrenci puanlarını gir ve başarı analizi al.", icon: "chart" },
+                  { id: "eokul-grades", title: "Hızlı Ders Notu Girişi", description: "Yazılı, dinleme ve konuşma puanlarını hazırla.", href: "/e-okul/not-girisi", icon: "transfer" },
+                  { id: "eokul-activity", title: "Ders Etkinliğine Katılım", description: "Ölçek ve üç katılım puanını e-Okul'a işle.", href: "/e-okul/ders-ici-etkinlik", icon: "transfer" },
+                  { id: "eokul-sync", title: "Not ve Tarih Aktarımı", description: "Sınav notlarını ve tarihleri e-Okul ile eşitle.", href: "/e-okul/esitle", icon: "transfer" },
+                ],
+              },
+              {
+                title: "3. Dosya ve Yedekler",
+                items: [
+                  { id: "files", title: "Sınav Dosyalarım", description: "Eklediğin PDF, Word ve görsel dosyalar.", icon: "folder" },
+                  { id: "backups", title: "Yerel Yedekler", description: "Sınav havuzu yedekleri al ve geri yükle.", icon: "shield" },
+                ],
+              },
+            ]}
+          />
+        )}
 
 
         {["islenen-ciktilar","meb-senaryolari","kapsam-kontrolu","wizard"].includes(tab) && <PreparationNavigation active={tab} onNavigate={navigateTab}/>}

@@ -4,7 +4,7 @@ import ReturnLink from "../../../../../components/ReturnLink";
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { createClient } from "../../../../../../utils/supabase/client";
+import { createClient } from "../../../../../../utils/local-db/client";
 
 type Student = {
   id: string;

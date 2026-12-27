@@ -5,7 +5,7 @@ import LibraryResearch from "./LibraryResearch";
 import EstimatedPages from "./EstimatedPages";
 import { notFound } from "next/navigation";
 import { getClassById } from "../../../../data/school";
-import { createClient } from "../../../../../utils/supabase/server";
+import { createClient } from "../../../../../utils/local-db/server";
 
 type LibraryPageProps = {
   params: Promise<{

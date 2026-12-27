@@ -22,7 +22,7 @@ export function naturalMinuteBody(t:ReadyText|undefined,title:string,date:string
  case 'sinava-girmeme':context=`${a} sınavına katılımla ilgili olarak`;extra=b?`Katılım bilgisi ${b} üzerinden kontrol edilmiştir.`:'';break;
  case 'sinav-teslim':context=`${a} sınavına ait${b?' '+b:''} evrakın teslimi sırasında`;extra=c?`Teslim eden ve teslim alan kişiler ${c} olarak belirtilmiştir.`:'';break;
  case 'veli-gelmeme':context=`${a} için planlanan veli görüşmesinde`;extra=b?`Görüşmeye ilişkin davet bilgisi ${b} şeklindedir.`:'';break;
- case 'ulasamama':context=`${a} tarihlerinde${b?' '+b+' yoluyla':''} veliye ulaşılmaya çalışıldığında`;break;
+ case 'ulasamama':context=`${/^(bugün|yarın|dün)$/iu.test(a)?a:/günü$/iu.test(a)?`${a} içerisinde`:`${a} tarihlerinde`}${b?' '+b+' yoluyla':''} veliye ulaşılmaya çalışıldığında`;break;
  case 'bildirim':context=`${a} bildirimi için${b?' '+b+' yoluyla':''} yapılan girişimde`;break;
  case 'teslim':context=`${a} malzemesinin${b?' '+b+' tarafından':''}${c?' '+c+' adlı kişiye':''} teslimi sırasında`;break;
  case 'kayip':context=`${a} özelliklerini taşıyan eşya hakkında`;extra=b?`Eşyanın son görüldüğü veya bulunduğu yer ve zaman ${b} olarak belirtilmiştir.`:'';break;
@@ -37,16 +37,21 @@ export function naturalMinuteBody(t:ReadyText|undefined,title:string,date:string
  const grouped=commonClass&&studentSubjects.every(p=>p.startsWith(commonClass))?studentSubjects.map(p=>p.slice(commonClass.length)):studentSubjects;
  const subject=studentSubjects.length>1?(commonClass&&studentSubjects.every(p=>p.startsWith(commonClass))?commonClass:'')+grouped.map(p=>p.replace(' adlı öğrenci','')).slice(0,-1).join(', ')+' ve '+grouped.at(-1)!.replace(' adlı öğrenci','')+' adlı öğrenciler':studentSubjects[0]||'';
 
+ const genericOpening=/^(Öğrenci|Öğrencinin|Öğrenciler|Öğrenciye|Taraflar|Cihaz|Durum|Arıza|Yeni|Kayıtlı|Belirtilen|Önceden|Aşağıda|Okul|Öğretmen|Yapılan|İlgili|Toplam|Telefon|Görüşme|Ders|Derste|Sınav|Veli|Cam|Kırılan|Evrak|Malzeme|Sınıf|Teneffüste|Öğle)(?=\s)/u;
+ const lowerOpening=(s:string)=>s.replace(genericOpening,m=>m.toLocaleLowerCase('tr-TR'));
  if(!a)context='';
  const facts=formalText(v.facts||'');
  // Preserve proper names and the teacher's wording; only lowercase generic sentence openings.
- let connectedFacts=facts.replace(/^(Öğrenci|Öğrencinin|Öğrenciler|Yapılan|İlgili|Toplam|Telefon|Görüşme|Ders|Sınav|Veli|Cam|Kırılan|Evrak|Malzeme|Sınıf)(?=\s)/u,m=>m.toLocaleLowerCase('tr-TR'));
+ let connectedFacts=lowerOpening(facts);
  if(embeddedTime)context=embeddedTime[1];
  const usesSubject=!!subject&&/^öğrenci(?:ler)?(?=\s)/iu.test(connectedFacts);
  if(usesSubject)connectedFacts=connectedFacts.replace(/^öğrenci(?:ler)?(?=\s)/iu,subject);
  const location=locationIn(place);
- const opening=`${when?when+" tarihinde":""}${v.time?.trim()?` ${timeAt(v.time)}`:''}, ${location} ${context}${people&&!usesSubject?', '+people+' ile ilgili olarak':''} ${connectedFacts}`;
+ const normalizedContext=context?context.charAt(0).toLocaleLowerCase('tr-TR')+context.slice(1):'';
+ const datePart=`${when?when+" tarihinde":""}${v.time?.trim()?` ${timeAt(v.time)}`:''}`.trim();
+ const headPart=[location,normalizedContext].filter(Boolean).join(' ');
+ const opening=[datePart,headPart].filter(Boolean).join(location?', ':' ')+`${people&&!usesSubject?', '+people+' ile ilgili olarak':''} ${connectedFacts}`;
  const statements=v.statements?.trim()?formalText(v.statements):'';
- const actions=v.actions?.trim()?`Bunun üzerine ${formalText(v.actions).replace(/^(Ders|Öğrenci|Öğrencinin|İlgili|Veli|Yapılan|Kırılan|Cam|Evrak|Malzeme|Sınıf)(?=\s)/u,m=>m.toLocaleLowerCase('tr-TR'))}`:'';
- return [[sentence(opening.replace(/\s+/g,' ').replace(/^,\s*/,'')),extra,sentence(statements),sentence(actions)].filter(Boolean).join(' '),'İşbu tutanak tarafımızca düzenlenmiştir.'].join('\n\n');
+ const actions=v.actions?.trim()?`Bunun üzerine ${lowerOpening(formalText(v.actions))}`:'';
+ return [[sentence(opening.replace(/\s+/g,' ').replace(/^,\s*/,'').replace(/\s+,/g,',')),extra,sentence(statements),sentence(actions)].filter(Boolean).join(' '),'İşbu tutanak tarafımızca düzenlenmiştir.'].join('\n\n');
 }

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createClient } from "../../../../../utils/supabase/client";
+import { createClient } from "../../../../../utils/local-db/client";
 
 type Book = { id: number; title: string; author: string | null; page_count: number | null; page_count_estimated?: boolean };
 function validPageCount(value: number | null) {

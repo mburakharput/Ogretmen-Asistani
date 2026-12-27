@@ -7,7 +7,7 @@ import { AppDisclosure, DisclosureTitle } from "../../../../components/AppDisclo
 
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createClient } from "../../../../../utils/supabase/client";
+import { createClient } from "../../../../../utils/local-db/client";
 
 type Student = {
   id: string;
@@ -737,40 +737,9 @@ function clearEstimatedBooks() {
         </button>
       </section>
 
-      <section className="space-y-3 rounded-2xl border bg-white p-5 shadow-sm">
-        <label className="block text-sm font-medium">
-          Eklenti kimliği (eski bağlantı için isteğe bağlı)
-          <input value={extensionId} disabled={bridgeBusy} onChange={e => setExtensionId(e.target.value.trim())}
-            placeholder="chrome://extensions sayfasındaki kimlik" autoComplete="off" spellCheck={false}
-            className="mt-1 w-full rounded-lg border px-3 py-2" />
-        </label>
-        <p className="text-sm text-slate-600">Seçili bölümün listesi mevcut eklenti motoruna teslim edilir. Kayıt, e-Okul panelindeki onay ve tek kitap / tek öğrenci denemesiyle başlar.</p>
-        <button type="button" disabled={bridgeBusy} onClick={() => checkBridge()}
-          className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40">{bridgeBusy ? "Kontrol / teslim sürüyor…" : "Bağlantıyı kontrol et"}</button>
-        {bridgeStatus && <p role="status" className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{bridgeStatus}</p>}
-        {targets.map(target => (
-          <label key={targetKey(target)} className="flex items-start gap-2 rounded-lg border p-3 text-sm">
-            <input type="radio" name="eokul-target" value={targetKey(target)} checked={targetId === targetKey(target)}
-              disabled={bridgeBusy || !target.ready || !target.matches}
-              onChange={() => {setTargetId(targetKey(target)); setDeliveryConfirmed(false);}} />
-            <span>Sekme {target.tabId}, ekran {target.frameId}: {target.classKey || "Sınıf okunamadı"}
-              {" · "}{target.matches ? "Sınıf eşleşti" : "Kaynak sınıfla eşleşmiyor"}
-              {target.error && <span className="block text-amber-800">{target.error}</span>}
-              {target.progress > 0 && <span className="block">Önceki ilerleme: {target.progress}/{target.total}. Önce raporu alın; yeni paket için panelde Hazır listeye dön seçin.</span>}
-              {target.matches && target.requestId && <button type="button" className="mt-2 rounded border px-2 py-1"
-                onClick={() => followTransfer({tabId: target.tabId, frameId: target.frameId, requestId: target.requestId!})}>Bu işlemi takip et</button>}
-            </span>
-          </label>
-        ))}
-        {preview && <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
-          <p className="font-semibold">{preview.packet.class_id.toUpperCase()} → e-Okul: {preview.packet.kind === "class-library" ? `${preview.packet.books.length} kitap` : `${preview.packet.records.length} öğrenci–kitap kaydı`}</p>
-          <p className="text-sm">{preview.packet.kind === "class-library" ? `${preview.packet.books.filter(b => b.sayfa_sayisi_tahmini).length} kitabın sayfa sayısı tahmini.` : "Öğrenciler okul numarasıyla, kitaplar e-Okul kitap listesindeki adlarıyla eşleştirilecek."} Seçilen hedefe yalnızca liste teslim edilecek.</p>
-          {preview.packet.kind === "student-reading" && <AppDisclosure><DisclosureTitle>Öğrenci–kitap eşleşmelerini göster</DisclosureTitle><ul className="max-h-60 overflow-auto text-sm">{preview.packet.records.map((r,i) => <li key={i}>{r.okul_no} · {r.ogrenci_adi} → {r.kitap_adi}</li>)}</ul></AppDisclosure>}
-          <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={deliveryConfirmed} disabled={bridgeBusy}
-            onChange={e => setDeliveryConfirmed(e.target.checked)} />Sınıf ve kitap seçimini kontrol ettim.</label>
-          <button type="button" onClick={deliverLibrary} disabled={bridgeBusy || !deliveryConfirmed || !targetId}
-            className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white disabled:opacity-40">Listeyi eklentiye teslim et</button>
-        </div>}
+      <section className="space-y-2 rounded-2xl border bg-slate-50 p-5 text-sm text-slate-600 shadow-sm">
+        <p className="font-semibold text-slate-900">Eklenti bağlantısı devre dışı</p>
+        <p>Tarayıcı eklentisiyle dışarıya veya içeriye veri aktarımı kapatılmıştır. Seçili kitaplık veya okuma kayıtlarını yalnızca bu bilgisayara dosya olarak indirebilirsin.</p>
       </section>
 
       {watch && transferType === "library" && <section className="space-y-3 rounded-2xl border bg-white p-5 shadow-sm" aria-label="Aktarım durumu">

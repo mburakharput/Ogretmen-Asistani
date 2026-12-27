@@ -28,6 +28,7 @@ const paths: Record<string, string> = {
  calendar: "M3 5h18v16H3Z M7 2v6m10-6v6M3 10h18m-14 4h3m4 0h3",
  settings: "M9 3h6l1 4 4 1v8l-4 1-1 4H9l-1-4-4-1V8l4-1Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
  arrow: "M5 12h14m-6-6 6 6-6 6",
+ search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z M21 21l-4.35-4.35",
  menu: "M4 6h16M4 12h16M4 18h16",
 };
 // Each icon pairs a distinct glyph with its own hue; color never carries meaning alone.

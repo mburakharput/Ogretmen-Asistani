@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "../../utils/supabase/client";
+import { createClient } from "../../utils/local-db/client";
 
 export type PersonalTemplate = {
   id: string;
@@ -99,7 +99,7 @@ export default function OzelGundemHavuzu({
         ...current,
       ]);
       setEditing(false);
-      setMessage("Taslak buluttaki kişisel havuzunuza kaydedildi.");
+      setMessage("Taslak yerel veritabanına kaydedildi.");
     } catch {
       setMessage("Taslak kaydedilemedi. Tekrar deneyin.");
     } finally {
@@ -213,7 +213,7 @@ export default function OzelGundemHavuzu({
               onClick={() => void saveTemplate()}
               className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-40"
             >
-              {busy ? "Kaydediliyor…" : "Taslağı buluta kaydet"}
+              {busy ? "Kaydediliyor…" : "Taslağı kaydet"}
             </button>
             <button
               type="button"

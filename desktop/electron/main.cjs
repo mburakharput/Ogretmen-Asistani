@@ -7,6 +7,7 @@ const path=require('node:path');
 const os=require('node:os');
 const secureUpdates=require('./update-security.cjs');
 const {trustedPublicKeyPem}=require('./update-trust.cjs');
+const {registerLocalIpc}=require('./local-ipc.cjs');
 const smokeMode=process.argv.includes('--smoke-test') || process.argv.includes('--ollama-smoke-test');
 // Never reuse the installed application's Electron profile during acceptance tests.
 const isolatedProfile=smokeMode?fs.mkdtempSync(path.join(os.tmpdir(),'teacher-acceptance-')):null;
@@ -20,9 +21,10 @@ function safeAcceptanceReportPath(){
   return resolved;
 }
 if(isolatedProfile)app.setPath('userData',isolatedProfile);
-let window,server,origin;
+let window,server,origin,localBridge;
 let verifiedOffer=null;
 function trustedUpdateSender(event){try{return event.sender===window?.webContents&&new URL(event.senderFrame.url).origin===origin;}catch{return false;}}
+localBridge=registerLocalIpc({ipcMain,dialog,getWindow:()=>window,isTrustedSender:trustedUpdateSender,dataRoot:isolatedProfile||undefined});
 ipcMain.handle('teacher-update:check',async(event)=>{
   if(!trustedUpdateSender(event))throw Error('Güncelleme isteği reddedildi.');
   verifiedOffer=null;
@@ -55,11 +57,12 @@ async function start(){
   const resources=app.isPackaged?process.resourcesPath:path.join(__dirname,'resources');
   const port=await freePort();
   origin='http://127.0.0.1:'+port;
-  const runtime=JSON.parse(fs.readFileSync(path.join(resources,'server-runtime.json'),'utf8'));
+  const runtimePath=path.join(resources,'server-runtime.json');
+  const runtime=fs.existsSync(runtimePath)?JSON.parse(fs.readFileSync(runtimePath,'utf8')):{};
   const env={...process.env,NODE_ENV:'production',HOSTNAME:'127.0.0.1',PORT:String(port),ELECTRON_RUN_AS_NODE:'1',NEXT_TELEMETRY_DISABLED:'1',TEACHER_DESKTOP_LOCAL_AI:'1',TEACHER_DESKTOP_LOCAL_AI_HOST:'127.0.0.1:'+port};
+  // Supabase artık zorunlu değil; varsa geriye dönük uyumluluk için aktarılır.
   for(const key of ['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY']){
-    if(typeof runtime[key]!=='string')throw Error('Yerel sunucu ayarları eksik.');
-    env[key]=runtime[key];
+    if(typeof runtime[key]==='string'&&runtime[key])env[key]=runtime[key];
   }
   const folder=path.join(resources,'server');
   const nodeBinary=path.join(resources,'node.exe');
@@ -84,11 +87,11 @@ async function start(){
   let ready=false;
   for(let i=0;i<120;i++){
     if(stopped)throw Error('Yerel uygulama sunucusu başlatılamadı. '+diagnostic());
-    try { const r=await fetch(origin+'/giris',{signal:AbortSignal.timeout(1500)});if(r.ok){ready=true;break;} } catch{}
+    try { const r=await fetch(origin+'/',{signal:AbortSignal.timeout(1500)});if(r.ok){ready=true;break;} } catch{}
     await sleep(500);
   }
   if(!ready)throw Error('Yerel sunucuya bağlanılamadı.');
-  window=new BrowserWindow({width:1440,height:960,minWidth:1000,minHeight:700,title:'Öğretmen Asistanı',icon:path.join(resources,'app.ico'),show:false,backgroundColor:'#f6f8fc',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,preload:path.join(__dirname,'update-preload.cjs'),partition:'persist:ogretmen-asistani'}});
+  window=new BrowserWindow({width:1440,height:960,minWidth:1000,minHeight:700,title:'Öğretmen Asistanı',icon:path.join(resources,'app.ico'),show:false,backgroundColor:'#f6f8fc',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,preload:path.join(__dirname,'local-preload.cjs'),partition:'persist:ogretmen-asistani'}});
   const own=url=>{try{return new URL(url).origin===origin;}catch{return false;}};
   window.webContents.on('will-navigate',(event,url)=>{if(!own(url))event.preventDefault();});
   window.webContents.setWindowOpenHandler(({url})=>{try{const u=new URL(url);if(u.protocol==='https:')void shell.openExternal(u.href);}catch{}return {action:'deny'};});
@@ -163,4 +166,4 @@ async function start(){
 }
 app.whenReady().then(start).catch(e=>{if(smokeMode){try{fs.writeFileSync(safeAcceptanceReportPath(),JSON.stringify({status:'failed',startup:false,error:String(e.message).slice(0,250)}));}catch{}app.exit(1);}else{dialog.showErrorBox('Öğretmen Asistanı açılamadı',e.message);app.quit();}});
 app.on('window-all-closed',()=>app.quit());
-app.on('will-quit',()=>{if(server&&!server.killed)server.kill();if(isolatedProfile)try{fs.rmSync(isolatedProfile,{recursive:true,force:true});}catch{}});
+app.on('will-quit',()=>{if(localBridge)try{localBridge.close();}catch{}if(server&&!server.killed)server.kill();if(isolatedProfile)try{fs.rmSync(isolatedProfile,{recursive:true,force:true});}catch{}});

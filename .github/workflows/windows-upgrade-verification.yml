@@ -41,25 +41,18 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Build Electron successor with public runtime configuration
+      - name: Build Electron successor in local SQLite mode
         shell: pwsh
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_APP_VERSION: '1.0.1'
         run: |
-          if (-not $env:NEXT_PUBLIC_SUPABASE_URL.StartsWith('https://') -or $env:NEXT_PUBLIC_SUPABASE_URL.Contains('/rest/')) { throw 'Invalid URL' }
-          if (-not $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.StartsWith('sb_publishable_')) { throw 'Invalid public key' }
           npm run build
           if ($LASTEXITCODE -ne 0) { throw 'Next build failed' }
           New-Item '.next/standalone/.next/static' -ItemType Directory -Force | Out-Null
           Copy-Item '.next/static/*' '.next/standalone/.next/static' -Recurse -Force
           if (Test-Path public) { Copy-Item public '.next/standalone/public' -Recurse -Force }
-          @{
-            NEXT_PUBLIC_SUPABASE_URL = $env:NEXT_PUBLIC_SUPABASE_URL
-            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-          } | ConvertTo-Json -Compress | Set-Content -Encoding utf8 'desktop/electron/server-runtime.json'
+          @{ LOCAL_DATA_MODE = 'sqlite' } | ConvertTo-Json -Compress | Set-Content -Encoding utf8 'desktop/electron/server-runtime.json'
           # Next standalone output can omit the Next runtime module when bundled by electron-builder.
           # Install production dependencies inside the packaged server tree.
           Copy-Item 'package.json' '.next/standalone/package.json' -Force

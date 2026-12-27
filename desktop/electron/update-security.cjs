@@ -7,7 +7,7 @@ const {pipeline} = require('node:stream/promises');
 const {Readable,Transform} = require('node:stream');
 
 const APP = 'OgretmenAsistani';
-const RELEASES_API = 'https://api.github.com/repos/mburakharput/uygulama-guncellemeleri/releases?per_page=100';
+const RELEASES_API = 'https://api.github.com/repos/mburakharput/Software-Releases/releases?per_page=100';
 const MAX_MANIFEST_BYTES=16384;
 const MAX_INSTALLER_BYTES=1024*1024*1024;
 const VERSION=/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
@@ -28,7 +28,7 @@ function exactAsset(assets,name){
  const a=matches[0];
  if(typeof a.browser_download_url!=='string')fail('Yayın indirme bağlantısı eksik.');
  const u=new URL(a.browser_download_url);
- if(u.protocol!=='https:'||u.hostname!=='github.com'||!u.pathname.startsWith('/mburakharput/uygulama-guncellemeleri/releases/download/')||decodeURIComponent(u.pathname.split('/').pop())!==name||u.username||u.password||u.search||u.hash)fail('GitHub dosya bağlantısı güvenilir değil.');
+ if(u.protocol!=='https:'||u.hostname!=='github.com'||!u.pathname.startsWith('/mburakharput/Software-Releases/releases/download/')||decodeURIComponent(u.pathname.split('/').pop())!==name||u.username||u.password||u.search||u.hash)fail('GitHub dosya bağlantısı güvenilir değil.');
  return a;
 }
 async function fetchBytes(fetcher,url,limit){

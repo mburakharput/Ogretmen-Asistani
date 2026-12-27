@@ -165,8 +165,8 @@ export default function TeslimPage() {
         )}
 
         <p className="text-sm text-amber-700">
-          Bu ilk sürümde teslim listesi geçicidir; sayfa kapatılır veya
-          yenilenirse silinir. Buluta kaydetme sonraki adımda eklenecek.
+          Bu sürümde teslim listesi geçicidir; sayfa kapatılır veya
+          yenilenirse silinir. Kalıcı yerel kayıt sonraki adımda eklenecek.
         </p>
       </div>
     </main>

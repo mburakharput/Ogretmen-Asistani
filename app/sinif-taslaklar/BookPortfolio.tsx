@@ -1,7 +1,7 @@
 "use client";
 import YearInput from "../components/YearInput";
 import {useEffect,useState} from 'react';
-import {createClient} from '../../utils/supabase/client';
+import {createClient} from '../../utils/local-db/client';
 import {useAccountProfile} from '../components/AccountProfile';
 import PageHeader from '../components/PageHeader';
 import ReturnLink from '../components/ReturnLink';
@@ -161,15 +161,25 @@ async function readText(
       .trim();
   }
 
-  if(/\.txt$/i.test(file.name)){
-    return file.text();
+  if(/\.(txt|md|rtf)$/i.test(file.name)){
+    const raw=await file.text();
+    return /\.rtf$/i.test(file.name)?raw.replace(/\\[a-z]+-?\d*\s?/gi,' ').replace(/[{}]/g,' '):raw;
+  }
+
+  if(/\.(xlsx|xls|ods|csv|tsv)$/i.test(file.name)){
+    const XLSX=await import('xlsx');
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+    return wb.SheetNames.map(name=>{
+      const rows=XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name],{header:1,defval:''});
+      return rows.map(r=>r.map(v=>String(v??'').trim()).filter(Boolean).join(' | ')).filter(Boolean).join('\n');
+    }).filter(Boolean).join('\n\n');
   }
 
   if(/\.pdf$/i.test(file.name)){
     const pdfjs=await import('pdfjs-dist');
 
     pdfjs.GlobalWorkerOptions.workerSrc=
-      '/exam-pdf.worker.min.mjs';
+      '/pdf.worker.min.mjs';
 
     const task=pdfjs.getDocument({
       data:new Uint8Array(
@@ -272,7 +282,7 @@ const imageResult=await imageText(image);
   }
 
   throw Error(
-    'DOCX, PDF, TXT, JPG, PNG veya WebP yükleyin.'
+    'DOCX, PDF, XLSX/XLS/ODS, CSV, TSV, TXT, MD, RTF, JPG, PNG veya WebP yükleyin.'
   );
 }
 export default function BookPortfolio({classId}:{classId:string}){const profile=useAccountProfile(),[year,setYear]=useState(profile.academicYear),[term,setTerm]=useState('1'),[studentId,setStudentId]=useState(''),[selected,setSelected]=useState('');return <main className="mx-auto max-w-7xl space-y-5 p-5 md:p-8"><PageHeader title="Dönem Kitap Dosyaları ve Değerlendirme" icon="book" description="Öğrenci ve kitap formlarını hazırla, yükle ve ölçütlerle değerlendir." actions={<ReturnLink fallbackHref={`/siniflarim/${classId}/kitaplar/degerlendirme`} className="ui-button ui-button-secondary">← Kitap Formları</ReturnLink>}/><section className="ui-panel flex flex-wrap gap-4">
@@ -1027,7 +1037,7 @@ return <section className="ui-panel space-y-5"><fieldset disabled={busy||!ready|
         <input
           type="file"
           multiple
-          accept=".docx,.pdf,.txt,.jpg,.jpeg,.png,.webp"
+          accept=".docx,.pdf,.txt,.xlsx,.xls,.ods,.csv,.tsv,.md,.rtf,.jpg,.jpeg,.png,.webp"
           className="hidden"
           disabled={!ready||busy}
           onChange={e=>{

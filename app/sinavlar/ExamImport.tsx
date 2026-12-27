@@ -85,15 +85,23 @@ export default function ExamImport({ scenarios, onSave }: Props) {
     setMedia({});
 
     try {
-      if (file.size > 15 * 1024 * 1024) {
-        throw new Error("Dosya 15 MB sınırını aşıyor.");
+      if (file.size > 25 * 1024 * 1024) {
+        throw new Error("Dosya 25 MB sınırını aşıyor.");
       }
 
       const extension = file.name.toLowerCase().split(".").pop();
       let text = "";
 
-      if (extension === "txt") {
-        text = await file.text();
+      if (extension === "txt" || extension === "md" || extension === "rtf") {
+        const rawText = await file.text();
+        text = extension === "rtf" ? rawText.replace(/\\[a-z]+-?\d*\s?/gi, " ").replace(/[{}]/g, " ") : rawText;
+      } else if (extension === "xlsx" || extension === "xls" || extension === "ods" || extension === "csv" || extension === "tsv") {
+        const XLSX = await import("xlsx");
+        const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        text = workbook.SheetNames.map((name) => {
+          const rows = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets[name], { header: 1, defval: "" });
+          return rows.map((r) => r.map((v) => String(v ?? "").trim()).filter(Boolean).join(" | ")).filter(Boolean).join("\n");
+        }).filter(Boolean).join("\n\n");
       } else if (extension === "docx" || extension === "pdf") {
         const document = extension === "docx" ? await readWordMedia(file) : await readPdfMedia(file);
         text = document.text;
@@ -101,7 +109,7 @@ export default function ExamImport({ scenarios, onSave }: Props) {
         setNote(document.note);
       } else {
         throw new Error(
-          "DOCX, metin içeren PDF veya TXT seç. Eski DOC dosyasını DOCX olarak kaydet."
+          "DOCX, metin içeren PDF, Excel (XLSX/XLS/ODS), CSV, TSV, TXT, MD veya RTF seç."
         );
       }
 
@@ -119,7 +127,7 @@ export default function ExamImport({ scenarios, onSave }: Props) {
 
       setRaw(text);
 
-      if (extension === "txt") {
+      if (extension === "txt" || extension === "md" || extension === "rtf" || extension === "xlsx" || extension === "xls" || extension === "ods" || extension === "csv" || extension === "tsv") {
         setNote("Metin alındı. Şimdi soruları ayırabilirsin.");
       }
     } catch (error) {
@@ -426,7 +434,7 @@ text: question.sharedPassage
             type="file"
             className="sr-only"
             aria-label="Mevcut sınav dosyası"
-            accept=".docx,.pdf,.txt"
+            accept=".docx,.pdf,.txt,.xlsx,.xls,.ods,.csv,.tsv,.md,.rtf"
             disabled={busy}
             onChange={(event) => {
               void read(event.target.files?.[0]);
@@ -436,7 +444,7 @@ text: question.sharedPassage
         </label>
 
         <p className="mt-3 text-sm text-slate-600">
-          Word (.docx), metin içeren PDF veya TXT · En fazla 15 MB
+          Word (.docx), PDF, Excel (.xlsx/.xls/.ods), CSV, TSV, TXT, MD veya RTF · En fazla 25 MB
         </p>
 
         {source && (

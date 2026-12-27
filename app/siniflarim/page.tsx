@@ -16,7 +16,7 @@ import {
   teacher,
   type SchoolClass,
 } from "../data/school";
-import { createClient } from "../../utils/supabase/client";
+import { createClient } from "../../utils/local-db/client";
 
 export default function SiniflarimPage() {
   const profile=useAccountProfile();

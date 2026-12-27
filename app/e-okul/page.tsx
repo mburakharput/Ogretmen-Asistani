@@ -27,8 +27,8 @@ const groups: {title: string; items: MenuItem[]}[] = [
     {title: "Sosyal Etkinlik Girişi", description: "Sosyal kulüp etkinlikleri ve değerlendirmeleri."},
   ]},
   {title: "Okuduğu Kitaplar", items: [
-    {title: "Sınıf Kitaplığı Oluşturma", description: "Kitap listesini e-Okul paneline teslim et ve aktarım sonuçlarını takip et.", path: "eokul?bolum=library"},
-    {title: "Öğrenci Kitap Bilgileri", description: "Tamamlanan öğrenci okuma kayıtlarını seç ve mevcut eklenti motoruna doğrudan teslim et.", path: "eokul?bolum=reading"},
+    {title: "Sınıf Kitaplığı Oluşturma", description: "Kitap listesini seçip JSON dosyası olarak indirerek e-Okul’a elle işle.", path: "eokul?bolum=library"},
+    {title: "Öğrenci Kitap Bilgileri", description: "Tamamlanan öğrenci okuma kayıtlarını seçip listeleyerek indir.", path: "eokul?bolum=reading"},
   ]},
 ];
 
@@ -54,7 +54,7 @@ export default function EOkulCenterPage() {
         </section>
 
         <SectionMenu label="e-Okul Merkezi alt menüsü" groups={groups.map(group=>({title:group.title,items:group.items.map(item=>({id:item.title,title:item.title,description:item.description,icon:"transfer",unavailable:!item.path,href:eokulMenuHref(item.path,selectedClass)}))}))}/>
-        <p className="pb-4 text-sm leading-6 text-slate-500">Kitaplık aktarımında kayıt, e-Okul panelindeki sınıf onayı ve tek kitap denemesiyle başlar. Not, tarih ve değerlendirme işlemleri ilgili ekrandan hazırlanır; son kontrol ve kaydetme e-Okul’da yapılır.</p>
+        <p className="pb-4 text-sm leading-6 text-slate-500">Tarayıcı eklentisi üzerinden veri aktarımı kapalıdır. Not, tarih, kitaplık ve değerlendirme listelerini buradan hazırlayıp indirerek e-Okul’da kendin işleyebilirsin.</p>
       </div>
     </main>
   );

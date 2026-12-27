@@ -17,7 +17,7 @@ import { distributeSpeakers } from "./konusmaci-dagit";
 import GorusmeKararlar, { type Discussion } from "./GorusmeKararlar";
 import { gundemler } from "./gundemler";
 import { useEffect, useState, type FormEvent } from "react";
-import { createClient } from "../../utils/supabase/client";
+import { createClient } from "../../utils/local-db/client";
 import GundemSecimi from "./GundemSecimi";
 
 type Teacher = {

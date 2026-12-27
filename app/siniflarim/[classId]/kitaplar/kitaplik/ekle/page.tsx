@@ -5,7 +5,7 @@ import ReturnLink from "../../../../../components/ReturnLink";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { createClient } from "../../../../../../utils/supabase/client";
+import { createClient } from "../../../../../../utils/local-db/client";
 
 export default function AddClassBookPage() {
   const params = useParams();

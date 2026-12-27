@@ -16,7 +16,7 @@ export default async function Page({
       <PageHeader
         title="Aylık Maarif Raporu"
         icon="maarif"
-        description="Sınıf, yıl ve ayı seç; rapor yıllık plan ve kayıtlarından hazırlansın. Düzenle, hesabına kaydet, indir veya yazdır."
+        description="Sınıf, yıl ve ayı seç; rapor yıllık plan ve kayıtlarından hazırlansın. Düzenle, bu bilgisayara kaydet, indir veya yazdır."
         actions={<ReturnLink fallbackHref="/maarif" className="ui-button ui-button-secondary">← Maarif Modeli</ReturnLink>}
       />
       <MaarifReportWorkspace startLegacy={startLegacy} initialDocumentId={initialDocumentId} />

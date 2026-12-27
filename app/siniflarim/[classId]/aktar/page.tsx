@@ -1,46 +1,43 @@
 "use client";
+
 import ReturnLink from "../../../components/ReturnLink";
-
-
-import Link from "next/link";
 import { useRef, useState, type ChangeEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
-import readExcelFile, { type Sheet } from "read-excel-file/browser";
 import { getClassById } from "../../../data/school";
-import { createClient } from "../../../../utils/supabase/client";
+import { createClient } from "../../../../utils/local-db/client";
+import { parseRosterFromText, type ParsedRosterStudent } from "../../../data/smart-roster-parser";
 
-type PreviewStudent = {
-  row: number;
-  first_name: string;
-  last_name: string;
-  student_no: number;
-  bep: boolean;
-  inclusion: boolean;
-  issues: string[];
-};
+type SheetResult = { name: string; students: ParsedRosterStudent[] };
 
-function text(value: unknown) {
-  return value === null || value === undefined
-    ? ""
-    : String(value).trim();
-}
-
-function normalize(value: unknown) {
-  return text(value).toLocaleLowerCase("tr-TR");
-}
-
-function parseFlag(value: unknown): boolean | null {
-  const valueText = normalize(value);
-
-  if (["", "hayır", "hayir", "false", "0", "yok"].includes(valueText)) {
-    return false;
+async function extractPdfLines(file: File): Promise<string> {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const allLines: string[] = [];
+  for (let p = 1; p <= Math.min(pdf.numPages, 20); p++) {
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    const byY = new Map<number, Array<{ x: number; str: string }>>();
+    for (const item of content.items as Array<{ str?: string; transform?: number[] }>) {
+      if (!item.str || !item.transform) continue;
+      const y = Math.round(item.transform[5] / 3) * 3;
+      const x = item.transform[4];
+      const bucket = byY.get(y) ?? [];
+      bucket.push({ x, str: item.str });
+      byY.set(y, bucket);
+    }
+    const sortedYs = [...byY.keys()].sort((a, b) => b - a);
+    for (const y of sortedYs) {
+      const line = (byY.get(y) ?? [])
+        .sort((a, b) => a.x - b.x)
+        .map((c) => c.str)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (line) allLines.push(line);
+    }
   }
-
-  if (["evet", "true", "1", "var", "x"].includes(valueText)) {
-    return true;
-  }
-
-  return null;
+  return allLines.join("\n");
 }
 
 export default function OgrenciAktarPage() {
@@ -49,139 +46,18 @@ export default function OgrenciAktarPage() {
   const currentClass = getClassById(classId);
   const busy = useRef(false);
 
-  const [sheets, setSheets] = useState<Sheet[]>([]);
+  const [sheets, setSheets] = useState<SheetResult[]>([]);
   const [selectedSheet, setSelectedSheet] = useState("");
-  const [students, setStudents] = useState<PreviewStudent[]>([]);
+  const [students, setStudents] = useState<ParsedRosterStudent[]>([]);
+  const [pasteText, setPasteText] = useState("");
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
   const [reading, setReading] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  async function checkSheet(sheet: Sheet) {
-    const rows = sheet.data;
-    const headers = (rows[0] ?? []).map(normalize);
-
-    const numberColumn = headers.indexOf("öğrenci no");
-    const firstNameColumn = headers.indexOf("ad");
-    const lastNameColumn = headers.indexOf("soyad");
-    const bepColumn = headers.indexOf("bep");
-    const inclusionColumn = headers.indexOf("kaynaştırma");
-
-    if (
-      numberColumn < 0 ||
-      firstNameColumn < 0 ||
-      lastNameColumn < 0
-    ) {
-      setError(
-        "Seçilen sayfanın ilk satırında Öğrenci No, Ad ve Soyad başlıkları bulunmalı."
-      );
-      return;
-    }
-
-    const preview: PreviewStudent[] = [];
-
-    rows.slice(1).forEach((row, index) => {
-      if (row.every((cell) => text(cell) === "")) return;
-
-      const firstName = text(row[firstNameColumn]);
-      const lastName = text(row[lastNameColumn]);
-      const numberText = text(row[numberColumn]);
-      const number = Number(numberText);
-      const bep = parseFlag(bepColumn < 0 ? "" : row[bepColumn]);
-      const inclusion = parseFlag(
-        inclusionColumn < 0 ? "" : row[inclusionColumn]
-      );
-      const issues: string[] = [];
-
-      if (!firstName) issues.push("Ad eksik");
-      if (!lastName) issues.push("Soyad eksik");
-
-      if (
-        !numberText ||
-        !Number.isSafeInteger(number) ||
-        number < 1
-      ) {
-        issues.push("Öğrenci numarası geçersiz");
-      }
-
-      if (bep === null) issues.push("BEP: Evet veya Hayır yaz");
-      if (inclusion === null) {
-        issues.push("Kaynaştırma: Evet veya Hayır yaz");
-      }
-
-      preview.push({
-        row: index + 2,
-        first_name: firstName,
-        last_name: lastName,
-        student_no: number,
-        bep: bep ?? false,
-        inclusion: inclusion ?? false,
-        issues,
-      });
-    });
-
-    if (preview.length === 0) {
-      setError("Seçilen sayfada aktarılacak öğrenci bulunamadı.");
-      return;
-    }
-
-    if (preview.length > 500) {
-      setError("Tek seferde en fazla 500 öğrenci aktarabilirsin.");
-      return;
-    }
-
-    const frequencies = new Map<number, number>();
-
-    for (const student of preview) {
-      if (
-        Number.isSafeInteger(student.student_no) &&
-        student.student_no > 0
-      ) {
-        frequencies.set(
-          student.student_no,
-          (frequencies.get(student.student_no) ?? 0) + 1
-        );
-      }
-    }
-
-    const numbers = [...frequencies.keys()];
-    const existingNumbers = new Set<number>();
-    const supabase = createClient();
-
-    for (let index = 0; index < numbers.length; index += 100) {
-      const { data, error: queryError } = await supabase
-        .from("students")
-        .select("student_no")
-        .eq("class_id", classId)
-        .in("student_no", numbers.slice(index, index + 100));
-
-      if (queryError) {
-        setError("Mevcut öğrenciler kontrol edilemedi. Sayfayı yeniden seç.");
-        return;
-      }
-
-      for (const student of data ?? []) {
-        existingNumbers.add(Number(student.student_no));
-      }
-    }
-
-    for (const student of preview) {
-      if ((frequencies.get(student.student_no) ?? 0) > 1) {
-        student.issues.push("Seçilen sayfada aynı numara tekrar ediyor");
-      }
-
-      if (existingNumbers.has(student.student_no)) {
-        student.issues.push("Bu numara sınıfta zaten kayıtlı");
-      }
-    }
-
-    setStudents(preview);
-  }
-
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
-
     if (!file || busy.current) return;
 
     setSheets([]);
@@ -190,330 +66,219 @@ export default function OgrenciAktarPage() {
     setError("");
     setFileName(file.name);
 
-    if (!file.name.toLowerCase().endsWith(".xlsx")) {
-      setError("Lütfen .xlsx biçiminde bir Excel dosyası seç.");
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Dosya boyutu en fazla 5 MB olabilir.");
+    const ext = file.name.toLowerCase().split(".").pop() || "";
+    if (!["xlsx", "xls", "csv", "txt", "docx", "pdf"].includes(ext)) {
+      setError("Desteklenen formatlar: PDF, Word (.docx), Excel (.xlsx/.xls), CSV veya TXT.");
       return;
     }
 
     busy.current = true;
     setReading(true);
-
     try {
-      const workbook = await readExcelFile(file);
+      let nextSheets: SheetResult[] = [];
+      if (ext === "pdf") {
+        const text = await extractPdfLines(file);
+        nextSheets = [{ name: "PDF Belgesi", students: parseRosterFromText(text) }];
+      } else {
+        const form = new FormData();
+        form.append("file", file);
+        const res = await fetch("/api/ogrenci-dosya-oku", { method: "POST", body: form });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "Dosya okunamadı.");
+        nextSheets = data.sheets || [];
+      }
 
-      if (workbook.length === 0) {
-        setError("Dosyada Excel sayfası bulunamadı.");
+      if (nextSheets.length === 0) {
+        setError("Dosyada okunabilir sayfa veya tablo bulunamadı.");
         return;
       }
 
-      setSheets(workbook);
-    } catch {
-      setError("Dosya okunamadı. Şifresiz bir .xlsx dosyası seç.");
+      setSheets(nextSheets);
+      if (nextSheets.length === 1) {
+        setSelectedSheet("0");
+        setStudents(nextSheets[0].students);
+        if (nextSheets[0].students.length === 0) {
+          setError("Dosya okundu ancak öğrenci numarası + ad soyad satırı tespit edilemedi. Aşağıdaki Ctrl+V alanını deneyebilirsin.");
+        }
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Dosya okunamadı.");
     } finally {
       busy.current = false;
       setReading(false);
     }
   }
 
-  async function handleSheetChange(
-    event: ChangeEvent<HTMLSelectElement>
-  ) {
-    if (busy.current) return;
+  function handleParsePaste() {
+    setError("");
+    const parsed = parseRosterFromText(pasteText);
+    if (parsed.length === 0) {
+      setError("Yapıştırılan metinde öğrenci numarası ve ad soyad bulunamadı. Örnek: 124  AHMET YILMAZ");
+      return;
+    }
+    setSheets([{ name: "Yapıştırılan Liste", students: parsed }]);
+    setSelectedSheet("0");
+    setFileName("e-Okul / Pano");
+    setStudents(parsed);
+  }
 
+  function handleSheetChange(event: ChangeEvent<HTMLSelectElement>) {
     const value = event.target.value;
     setSelectedSheet(value);
-    setStudents([]);
     setError("");
-
-    if (value === "") return;
-
-    const sheet = sheets[Number(value)];
-    if (!sheet) return;
-
-    busy.current = true;
-    setReading(true);
-
-    try {
-      await checkSheet(sheet);
-    } catch {
-      setError("Sayfa kontrol edilemedi. Lütfen yeniden seç.");
-    } finally {
-      busy.current = false;
-      setReading(false);
+    if (value === "") {
+      setStudents([]);
+      return;
     }
+    const found = sheets[Number(value)];
+    setStudents(found ? found.students : []);
   }
 
   async function handleSave() {
-    if (
-      busy.current ||
-      selectedSheet === "" ||
-      students.length === 0 ||
-      students.some((student) => student.issues.length > 0)
-    ) {
-      return;
-    }
-
+    if (busy.current || students.length === 0 || students.some((s) => s.issues.length > 0)) return;
     busy.current = true;
     setSaving(true);
     setError("");
-
     try {
-      const supabase = createClient();
-      const { data: auth, error: authError } =
-        await supabase.auth.getUser();
-
-      if (authError || !auth.user) {
-        setError("Oturumun açık değil. Önce giriş yap.");
-        return;
-      }
-
-      const records = students.map((student) => ({
-        first_name: student.first_name,
-        last_name: student.last_name,
-        student_no: student.student_no,
-        class_id: classId,
-        bep: student.bep,
-        inclusion: student.inclusion,
-      }));
-
-      const { error: insertError } = await supabase
-        .from("students")
-        .insert(records);
-
-      if (insertError) {
-        setError(
-          insertError.code === "23505"
-            ? "Numaralardan biri artık kayıtlı. Excel sayfasını yeniden seçerek kontrol et."
-            : "Aktarım tamamlanamadı. Hesap izinlerini ve bağlantını kontrol et."
-        );
-        setStudents([]);
-        return;
-      }
-
-      router.replace(`/siniflarim/${classId}`);
-      router.refresh();
-    } catch {
-      setStudents([]);
-      setError(
-        "Bağlantı kesildi. Yeniden denemeden önce sınıf listesini kontrol et."
+      const db = createClient();
+      const { error: insertError } = await db.from("students").insert(
+        students.map((s) => ({
+          class_id: classId,
+          student_no: String(s.student_no),
+          first_name: s.first_name,
+          last_name: s.last_name,
+          bep: s.bep ? 1 : 0,
+          inclusion: s.inclusion ? 1 : 0,
+        }))
       );
+      if (insertError) throw new Error(insertError.message || "Kayıt tamamlanamadı.");
+      router.push(`/siniflarim/${classId}/ogrenciler/liste`);
+      router.refresh();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Öğrenciler kaydedilemedi.");
     } finally {
       busy.current = false;
       setSaving(false);
     }
   }
 
-  if (!currentClass) {
-    return (
-      <main className="min-h-screen bg-slate-50 p-6">
-        <h1 className="text-xl font-bold">Sınıf bulunamadı</h1>
-        <ReturnLink fallbackHref="/siniflarim" className="mt-4 inline-block text-blue-600">
-          ← Sınıflarıma dön
-        </ReturnLink>
-      </main>
-    );
-  }
-
-  const invalidCount = students.filter(
-    (student) => student.issues.length > 0
-  ).length;
-
-  const sheetName =
-    selectedSheet === ""
-      ? ""
-      : sheets[Number(selectedSheet)]?.sheet ?? "";
+  const hasIssues = students.some((s) => s.issues.length > 0);
 
   return (
-    <main className="min-h-screen bg-slate-50 p-6 md:p-10">
-      <div className="mx-auto max-w-5xl">
-        <ReturnLink
-          fallbackHref={`/siniflarim/${classId}`}
-          className="mb-6 inline-block text-sm font-semibold text-blue-600"
-        >
-          ← {currentClass.name} sınıfına dön
-        </ReturnLink>
-
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ui-page-header">
-          <h1 className="text-2xl font-bold">Excel’den Öğrenci Aktar</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Dosyayı ve içindeki öğrenci listesinin bulunduğu sayfayı seç.
+    <main className="mx-auto max-w-5xl space-y-5 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            Öğrenci Listesi Aktar — {currentClass?.name || classId.toUpperCase()}
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            PDF, Word (.docx), Excel (.xlsx/.xls), CSV, TXT yükle veya doğrudan e-Okul&apos;dan kopyalayıp yapıştır.
           </p>
-
-          <div className="mt-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-900">
-            <p>
-              İlk satırın başlıkları: <strong>Öğrenci No, Ad, Soyad</strong>
-            </p>
-            <p className="mt-2">
-              İsteğe bağlı sütunlar: <strong>BEP, Kaynaştırma</strong>.
-              Evet veya Hayır yazabilirsin.
-              Boş bırakılanlar Hayır kabul edilir.
-            </p>
-          </div>
-
-          <label
-            htmlFor="excelFile"
-            className="mb-2 mt-6 block text-sm font-semibold"
-          >
-            Excel dosyası seç (.xlsx)
-          </label>
-          <input
-            id="excelFile"
-            type="file"
-            accept=".xlsx"
-            disabled={reading || saving}
-            onChange={handleFile}
-            className="block w-full text-sm file:mr-4 file:rounded-xl file:border-0 file:bg-blue-50 file:px-4 file:py-3 file:font-semibold file:text-blue-700"
-          />
-
-          {fileName && (
-            <p className="mt-3 text-sm text-slate-500">{fileName}</p>
-          )}
-
-          {sheets.length > 0 && (
-            <div className="mt-5">
-              <label
-                htmlFor="sheetSelect"
-                className="mb-2 block text-sm font-semibold"
-              >
-                Excel sayfası seç
-              </label>
-              <select
-                id="sheetSelect"
-                value={selectedSheet}
-                disabled={reading || saving}
-                onChange={handleSheetChange}
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3"
-              >
-                <option value="">Bir sayfa seç…</option>
-                {sheets.map((sheet, index) => (
-                  <option key={index} value={String(index)}>
-                    {sheet.sheet}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {reading && (
-            <p role="status" className="mt-4 text-sm text-blue-600">
-              Dosya veya seçilen sayfa kontrol ediliyor…
-            </p>
-          )}
-
-          {error && (
-            <div
-              role="alert"
-              className="mt-5 rounded-xl bg-red-50 p-4 text-sm text-red-700"
-            >
-              <p>{error}</p>
-              <Link
-                href="/giris"
-                className="mt-2 inline-block font-semibold underline"
-              >
-                Giriş ekranını aç
-              </Link>
-            </div>
-          )}
-
-          {students.length > 0 && (
-            <div className="mt-6">
-              <h2 className="text-lg font-bold">Aktarım Önizlemesi</h2>
-
-              <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-                <p>
-                  Excel sayfası: <strong>{sheetName}</strong>
-                </p>
-                <p className="mt-1">
-                  Kaydedilecek sınıf: <strong>{currentClass.name}</strong>
-                </p>
-                <p className="mt-2">
-                  Sayfa adı sınıfı değiştirmez. Listeyi doğru sınıfa
-                  aktardığını kontrol et.
-                </p>
-              </div>
-
-              <p className="mt-3 text-sm text-slate-500">
-                {students.length} öğrenci • {invalidCount} sorunlu satır
-              </p>
-
-              {invalidCount > 0 && (
-                <p role="alert" className="mt-3 text-sm text-red-600">
-                  İşaretli satırları Excel’de düzeltip dosyayı yeniden seç.
-                  Tüm satırlar uygun olduğunda aktarım açılacak.
-                </p>
-              )}
-
-              <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50">
-                    <tr>
-                      <th className="p-3">Excel Satırı</th>
-                      <th className="p-3">No</th>
-                      <th className="p-3">Ad Soyad</th>
-                      <th className="p-3">BEP</th>
-                      <th className="p-3">Kaynaştırma</th>
-                      <th className="p-3">Durum</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {students.map((student) => (
-                      <tr
-                        key={student.row}
-                        className={
-                          student.issues.length > 0
-                            ? "border-t border-slate-100 bg-red-50"
-                            : "border-t border-slate-100"
-                        }
-                      >
-                        <td className="p-3">{student.row}</td>
-                        <td className="p-3">
-                          {Number.isFinite(student.student_no)
-                            ? student.student_no
-                            : "—"}
-                        </td>
-                        <td className="p-3">
-                          {student.first_name} {student.last_name}
-                        </td>
-                        <td className="p-3">
-                          {student.bep ? "Evet" : "Hayır"}
-                        </td>
-                        <td className="p-3">
-                          {student.inclusion ? "Evet" : "Hayır"}
-                        </td>
-                        <td className="p-3">
-                          {student.issues.length > 0 ? (
-                            <span className="text-red-700">
-                              {student.issues.join(" • ")}
-                            </span>
-                          ) : (
-                            <span className="text-emerald-700">Uygun</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={saving || reading || invalidCount > 0}
-                className="mt-5 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {saving
-                  ? "Aktarılıyor…"
-                  : `${students.length} Öğrenciyi ${currentClass.name} Sınıfına Kaydet`}
-              </button>
-            </div>
-          )}
-        </section>
+        </div>
+        <ReturnLink fallbackHref={`/siniflarim/${classId}`} className="ui-button ui-button-secondary">
+          ← Sınıfa dön
+        </ReturnLink>
       </div>
+
+      <section className="ui-panel space-y-3">
+        <h2 className="text-base font-bold text-slate-800">1. Dosyadan yükle (PDF / Word / Excel / CSV / TXT)</h2>
+        <input
+          type="file"
+          accept=".pdf,.docx,.xlsx,.xls,.csv,.txt"
+          disabled={reading || saving}
+          onChange={handleFile}
+          className="block w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm"
+        />
+        {reading && <p className="text-sm text-indigo-700">Dosya okunuyor…</p>}
+        {sheets.length > 1 && (
+          <label className="block text-sm font-medium">
+            Sayfa seç ({fileName})
+            <select
+              value={selectedSheet}
+              onChange={handleSheetChange}
+              className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            >
+              <option value="">Sayfa seçin</option>
+              {sheets.map((s, i) => (
+                <option key={s.name} value={String(i)}>
+                  {s.name} ({s.students.length} öğrenci)
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </section>
+
+      <section className="ui-panel space-y-3">
+        <h2 className="text-base font-bold text-slate-800">2. veya e-Okul / Excel&apos;den yapıştır (Ctrl+V)</h2>
+        <textarea
+          rows={5}
+          value={pasteText}
+          onChange={(e) => setPasteText(e.target.value)}
+          placeholder={"124  AHMET YILMAZ\n128  AYŞE DEMİR\n135  MEHMET ALİ KAYA"}
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm"
+        />
+        <button
+          type="button"
+          disabled={!pasteText.trim() || reading || saving}
+          onClick={handleParsePaste}
+          className="ui-button ui-button-secondary"
+        >
+          Yapıştırılan listeyi çözümle
+        </button>
+      </section>
+
+      {error && (
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+
+      {students.length > 0 && (
+        <section className="ui-panel space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              Önizleme ({students.length} öğrenci · {fileName})
+            </h2>
+            <button
+              type="button"
+              disabled={saving || hasIssues}
+              onClick={() => void handleSave()}
+              className="ui-button ui-button-primary"
+            >
+              {saving ? "Kaydediliyor…" : `${students.length} öğrenciyi kaydet`}
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b bg-slate-50 text-left">
+                  <th className="p-2">No</th>
+                  <th className="p-2">Ad</th>
+                  <th className="p-2">Soyad</th>
+                  <th className="p-2">Durum</th>
+                </tr>
+              </thead>
+              <tbody>
+                {students.map((s, idx) => (
+                  <tr key={`${s.student_no}-${idx}`} className="border-b">
+                    <td className="p-2 font-semibold">{s.student_no || "—"}</td>
+                    <td className="p-2">{s.first_name || "—"}</td>
+                    <td className="p-2">{s.last_name || "—"}</td>
+                    <td className="p-2 text-xs">
+                      {s.issues.length > 0 ? (
+                        <span className="text-red-700">{s.issues.join(", ")}</span>
+                      ) : (
+                        <span className="text-emerald-700">Hazır</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -6,7 +6,7 @@ export const navGroups: NavGroup[] = [
   { icon: "calendar", label: "Asistanım", href: "/asistanim" },
  ]},
  { title: "Derslerim", items: [
-  { icon: "plan", label: "Planlama", href: "/planlama", children: [{ icon: "outcomes", label: "Tüm yıl öğrenme çıktıları", href: "/planlama/tum-yil" }] },
+  { icon: "plan", label: "Planlama", href: "/planlama" },
   { icon: "exam", label: "Sınav Merkezi", href: "/sinavlar" },
  ]},
  { title: "Rehberlik ve raporlar", items: [

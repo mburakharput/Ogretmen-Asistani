@@ -11,7 +11,7 @@ const {publicKey,privateKey}=crypto.generateKeyPairSync('ed25519');
 const publicPem=publicKey.export({type:'spki',format:'pem'});
 const tag='OgretmenAsistani-v1.0.20';
 const version='1.0.20';
-function asset(name){return {name,browser_download_url:`https://github.com/mburakharput/uygulama-guncellemeleri/releases/download/${tag}/${encodeURIComponent(name)}`};}
+function asset(name){return {name,browser_download_url:`https://github.com/mburakharput/Software-Releases/releases/download/${tag}/${encodeURIComponent(name)}`};}
 function fixture(name,bytes=Buffer.from('MZ-test-installer')){
  const manifest={app:u.APP,name,schema:1,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),size:bytes.length,tag,version};
  const raw=Buffer.from(JSON.stringify(manifest)+'\n');
