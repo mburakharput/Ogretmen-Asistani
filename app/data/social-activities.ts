@@ -1,268 +1,76 @@
-// MEB EK-4 and EK-8, amendment RG 18/01/2023-32077. Checked 05/10/2026.
+// MEB Türkiye Yüzyılı Maarif Modeli (TYMM) Sosyal Etkinlikler Politika Belgesi & güncel 5 tema / 48 kulüp havuzu.
 export const daysSource="https://www.meb.gov.tr/belirli-gun-ve-haftalar-cizelgesi/duyuru/11814.";
-export const clubsSource="https://seydikemer.meb.gov.tr/meb_iys_dosyalar/2025_04/09114342_geziizinleri.pdf";
-export const sourceChecked="5 Ekim 2026";
-export const officialClubs=[
-  {
-    "id": "afet-hazirlik-kulubu",
-    "number": 1,
-    "title": "Afet Hazırlık Kulübü"
-  },
-  {
-    "id": "bilim-fen-ve-teknoloji-kulubu",
-    "number": 2,
-    "title": "Bilim-Fen ve Teknoloji Kulübü"
-  },
-  {
-    "id": "bilincli-tuketici-kulubu",
-    "number": 3,
-    "title": "Bilinçli Tüketici Kulübü"
-  },
-  {
-    "id": "bilisim-ve-internet-kulubu",
-    "number": 4,
-    "title": "Bilişim ve İnternet Kulübü"
-  },
-  {
-    "id": "cevre-koruma-kulubu",
-    "number": 5,
-    "title": "Çevre Koruma Kulübü"
-  },
-  {
-    "id": "cocuk-haklari-kulubu",
-    "number": 6,
-    "title": "Çocuk Hakları Kulübü"
-  },
-  {
-    "id": "degerler-kulubu",
-    "number": 7,
-    "title": "Değerler Kulübü"
-  },
-  {
-    "id": "demokrasi-insan-haklari-ve-yurttaslik-kulubu",
-    "number": 8,
-    "title": "Demokrasi, İnsan Hakları ve Yurttaşlık Kulübü"
-  },
-  {
-    "id": "denizcilik-kulubu",
-    "number": 9,
-    "title": "Denizcilik Kulübü"
-  },
-  {
-    "id": "enerji-verimliligi-kulubu",
-    "number": 10,
-    "title": "Enerji Verimliliği Kulübü"
-  },
-  {
-    "id": "engellilerle-dayanisma-kulubu",
-    "number": 11,
-    "title": "Engellilerle Dayanışma Kulübü"
-  },
-  {
-    "id": "etwinning-kulubu",
-    "number": 12,
-    "title": "eTwinning Kulübü"
-  },
-  {
-    "id": "felsefe-veya-dusunce-egitimi-kulubu",
-    "number": 13,
-    "title": "Felsefe veya Düşünce Eğitimi Kulübü"
-  },
-  {
-    "id": "fotografcilik-kulubu",
-    "number": 14,
-    "title": "Fotoğrafçılık Kulübü"
-  },
-  {
-    "id": "geleneksel-sanatlar-kulubu",
-    "number": 15,
-    "title": "Geleneksel Sanatlar Kulübü"
-  },
-  {
-    "id": "gezi-tanitma-ve-turizm-kulubu",
-    "number": 16,
-    "title": "Gezi, Tanıtma ve Turizm Kulübü"
-  },
-  {
-    "id": "girisimcilik-kulubu",
-    "number": 17,
-    "title": "Girişimcilik Kulübü"
-  },
-  {
-    "id": "gorsel-sanatlar-kulubu",
-    "number": 18,
-    "title": "Görsel Sanatlar Kulübü"
-  },
-  {
-    "id": "halk-oyunlari-kulubu",
-    "number": 19,
-    "title": "Halk Oyunları Kulübü"
-  },
-  {
-    "id": "havacilik-kulubu",
-    "number": 20,
-    "title": "Havacılık Kulübü"
-  },
-  {
-    "id": "hayvanlari-sevme-ve-koruma-kulubu",
-    "number": 21,
-    "title": "Hayvanları Sevme ve Koruma Kulübü"
-  },
-  {
-    "id": "hos-sada-musiki-kulubu",
-    "number": 22,
-    "title": "Hoş Sadâ Musîki Kulübü"
-  },
-  {
-    "id": "saglik-ve-guvenlik-kulubu",
-    "number": 23,
-    "title": "Sağlık ve Güvenlik Kulübü"
-  },
-  {
-    "id": "izcilik-kulubu",
-    "number": 24,
-    "title": "İzcilik Kulübü"
-  },
-  {
-    "id": "kizilay-ve-kan-bagisi-kulubu",
-    "number": 25,
-    "title": "Kızılay ve Kan Bağışı Kulübü"
-  },
-  {
-    "id": "kisisel-verileri-koruma-kulubu",
-    "number": 26,
-    "title": "Kişisel Verileri Koruma Kulübü"
-  },
-  {
-    "id": "kooperatifcilik-kulubu",
-    "number": 27,
-    "title": "Kooperatifçilik Kulübü"
-  },
-  {
-    "id": "kultur-ve-edebiyat-kulubu",
-    "number": 28,
-    "title": "Kültür ve Edebiyat Kulübü"
-  },
-  {
-    "id": "kultur-ve-tabiat-varliklarini-koruma-ve-okul-muzesi-kulubu",
-    "number": 29,
-    "title": "Kültür ve Tabiat Varlıklarını Koruma ve Okul Müzesi Kulübü"
-  },
-  {
-    "id": "kutuphanecilik-kulubu",
-    "number": 30,
-    "title": "Kütüphanecilik Kulübü"
-  },
-  {
-    "id": "meslek-tanitma-kulubu",
-    "number": 31,
-    "title": "Meslek Tanıtma Kulübü"
-  },
-  {
-    "id": "mesleki-tatbikat-kulubu",
-    "number": 32,
-    "title": "Mesleki Tatbikat Kulübü"
-  },
-  {
-    "id": "mun-model-birlesmis-milletler-kulubu",
-    "number": 33,
-    "title": "MUN (Model Birleşmiş Milletler) Kulübü"
-  },
-  {
-    "id": "munazara-kulubu",
-    "number": 34,
-    "title": "Münazara Kulübü"
-  },
-  {
-    "id": "muzik-kulubu",
-    "number": 35,
-    "title": "Müzik Kulübü"
-  },
-  {
-    "id": "ornek-ve-oncu-sahsiyetler-tanitim-kulubu",
-    "number": 36,
-    "title": "Örnek ve Öncü Şahsiyetler Tanıtım Kulübü"
-  },
-  {
-    "id": "pulculuk-kulubu",
-    "number": 37,
-    "title": "Pulculuk Kulübü"
-  },
-  {
-    "id": "saglik-temizlik-ve-beslenme-kulubu",
-    "number": 38,
-    "title": "Sağlık, Temizlik ve Beslenme Kulübü"
-  },
-  {
-    "id": "satranc-kulubu",
-    "number": 39,
-    "title": "Satranç Kulübü"
-  },
-  {
-    "id": "sehir-ve-medeniyet-kulubu",
-    "number": 40,
-    "title": "Şehir ve Medeniyet Kulübü"
-  },
-  {
-    "id": "siir-ve-tefekkur-kulubu",
-    "number": 41,
-    "title": "Şiir ve Tefekkür Kulübü"
-  },
-  {
-    "id": "sosyal-yardimlasma-ve-dayanisma-cocuk-esirgeme-kulubu",
-    "number": 42,
-    "title": "Sosyal Yardımlaşma ve Dayanışma, Çocuk Esirgeme Kulübü"
-  },
-  {
-    "id": "sosyal-medya-kulubu",
-    "number": 43,
-    "title": "Sosyal Medya Kulübü"
-  },
-  {
-    "id": "spor-kulubu",
-    "number": 44,
-    "title": "Spor Kulübü"
-  },
-  {
-    "id": "siberay-kulubu",
-    "number": 45,
-    "title": "Siberay Kulübü"
-  },
-  {
-    "id": "tiyatro-kulubu",
-    "number": 46,
-    "title": "Tiyatro Kulübü"
-  },
-  {
-    "id": "trafik-guvenligi-ve-ilkyardim-kulubu",
-    "number": 47,
-    "title": "Trafik Güvenliği ve İlkyardım Kulübü"
-  },
-  {
-    "id": "yabanci-diller-kulubu",
-    "number": 48,
-    "title": "Yabancı Diller Kulübü"
-  },
-  {
-    "id": "yayin-ve-iletisim-kulubu",
-    "number": 49,
-    "title": "Yayın ve İletişim Kulübü"
-  },
-  {
-    "id": "yesilay-kulubu",
-    "number": 50,
-    "title": "Yeşilay Kulübü"
-  },
-  {
-    "id": "yesili-koruma-kulubu",
-    "number": 51,
-    "title": "Yeşili Koruma Kulübü"
-  },
-  {
-    "id": "zeka-oyunlari-kulubu",
-    "number": 52,
-    "title": "Zekâ Oyunları Kulübü"
-  }
+export const clubsSource="https://tegm.meb.gov.tr/";
+export const sourceChecked="1 Ocak 2027";
+export type ClubThemeId="bilim"|"doga-cevre-toplum"|"kultur-dunyamiz"|"sanat"|"spor";
+export type OfficialClub={id:string;number:number;title:string;theme:ClubThemeId;mandatory:boolean};
+export const clubThemes:{id:ClubThemeId;code:string;title:string}[]=[
+  { id: "bilim", code: "B", title: "Bilim" },
+  { id: "doga-cevre-toplum", code: "DÇT", title: "Doğa - Çevre - Toplum" },
+  { id: "kultur-dunyamiz", code: "KD", title: "Kültür Dünyamız" },
+  { id: "sanat", code: "S", title: "Sanat" },
+  { id: "spor", code: "SP", title: "Spor" },
+];
+export const officialClubs:OfficialClub[]=[
+  // --- Tüm Okullarda Kurulması Zorunlu 8 Kulüp ---
+  { id: "beyazay-kulubu", number: 1, title: "Beyazay Kulübü", theme: "doga-cevre-toplum", mandatory: true },
+  { id: "kizilay-kulubu", number: 2, title: "Kızılay Kulübü", theme: "doga-cevre-toplum", mandatory: true },
+  { id: "saglikli-yasam-ve-fiziksel-aktivite-kulubu", number: 3, title: "Sağlıklı Yaşam ve Fiziksel Aktivite Kulübü", theme: "spor", mandatory: true },
+  { id: "siberay-kulubu", number: 4, title: "Siberay Kulübü", theme: "bilim", mandatory: true },
+  { id: "tabiat-ve-yasanabilir-cevre-kulubu", number: 5, title: "Tabiat ve Yaşanabilir Çevre Kulübü", theme: "doga-cevre-toplum", mandatory: true },
+  { id: "tarih-ve-kulturel-miras-kulubu", number: 6, title: "Tarih ve Kültürel Miras Kulübü", theme: "kultur-dunyamiz", mandatory: true },
+  { id: "yasam-becerileri-kulubu", number: 7, title: "Yaşam Becerileri Kulübü", theme: "doga-cevre-toplum", mandatory: true },
+  { id: "yesilay-kulubu", number: 8, title: "Yeşilay Kulübü", theme: "doga-cevre-toplum", mandatory: true },
+
+  // --- Doğa - Çevre - Toplum (DÇT) ---
+  { id: "afet-farkindaligi-kulubu", number: 9, title: "Afet Farkındalığı Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+  { id: "iyilik-hareketi-kulubu", number: 10, title: "İyilik Hareketi Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+  { id: "sifir-atik-kulubu", number: 11, title: "Sıfır Atık Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+  { id: "diplomasi-ve-muzakere-kulubu", number: 12, title: "Diplomasi ve Müzakere Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+  { id: "hayvanlari-sevme-ve-koruma-kulubu", number: 13, title: "Hayvanları Sevme ve Koruma Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+  { id: "cocuk-haklari-kulubu", number: 14, title: "Çocuk Hakları Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+  { id: "trafik-guvenligi-ve-ilkyardim-kulubu", number: 15, title: "Trafik Güvenliği ve İlkyardım Kulübü", theme: "doga-cevre-toplum", mandatory: false },
+
+  // --- Kültür Dünyamız (KD) ---
+  { id: "medeniyet-ve-dusunce-kulubu", number: 16, title: "Medeniyet ve Düşünce Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "kultur-ve-yayincilik-kulubu", number: 17, title: "Kültür ve Yayıncılık Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "felsefe-ve-munazara-kulubu", number: 18, title: "Felsefe ve Münazara Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "dil-hitabet-ve-iletisim-kulubu", number: 19, title: "Dil, Hitabet ve İletişim Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "gezi-ve-turizm-kulubu", number: 20, title: "Gezi ve Turizm Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "kapsayici-yasam-kulubu", number: 21, title: "Kapsayıcı Yaşam Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "ahilik-ve-futuvvet-kulubu", number: 22, title: "Ahilik ve Fütüvvet Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "kutuphanecilik-kulubu", number: 23, title: "Kütüphanecilik Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+  { id: "yabanci-diller-kulubu", number: 24, title: "Yabancı Diller Kulübü", theme: "kultur-dunyamiz", mandatory: false },
+
+  // --- Bilim (B) ---
+  { id: "bilim-ve-teknoloji-kulubu", number: 25, title: "Bilim ve Teknoloji Kulübü", theme: "bilim", mandatory: false },
+  { id: "yapay-zeka-kulubu", number: 26, title: "Yapay Zekâ Kulübü", theme: "bilim", mandatory: false },
+  { id: "dijital-beceriler-kulubu", number: 27, title: "Dijital Beceriler Kulübü", theme: "bilim", mandatory: false },
+  { id: "dijital-vatandaslik-ve-guvenli-internet-kulubu", number: 28, title: "Dijital Vatandaşlık ve Güvenli İnternet Kulübü", theme: "bilim", mandatory: false },
+  { id: "medya-ve-bilgi-okuryazarligi-kulubu", number: 29, title: "Medya ve Bilgi Okuryazarlığı Kulübü", theme: "bilim", mandatory: false },
+  { id: "matematik-kulubu", number: 30, title: "Matematik Kulübü", theme: "bilim", mandatory: false },
+  { id: "proje-ve-arastirma-kulubu", number: 31, title: "Proje ve Araştırma Kulübü", theme: "bilim", mandatory: false },
+  { id: "girisimcilik-ve-uretkenlik-kulubu", number: 32, title: "Girişimcilik ve Üretkenlik Kulübü", theme: "bilim", mandatory: false },
+  { id: "havacilik-ve-uzay-kulubu", number: 33, title: "Havacılık ve Uzay Kulübü", theme: "bilim", mandatory: false },
+  { id: "tasarim-ve-muhendislik-kulubu", number: 34, title: "Tasarım ve Mühendislik Kulübü", theme: "bilim", mandatory: false },
+  { id: "sosyal-bilimler-kulubu", number: 35, title: "Sosyal Bilimler Kulübü", theme: "bilim", mandatory: false },
+
+  // --- Sanat (S) ---
+  { id: "edebiyat-ve-yazarlik-kulubu", number: 36, title: "Edebiyat ve Yazarlık Kulübü", theme: "sanat", mandatory: false },
+  { id: "gorsel-sanatlar-kulubu", number: 37, title: "Görsel Sanatlar Kulübü", theme: "sanat", mandatory: false },
+  { id: "dijital-sanatlar-kulubu", number: 38, title: "Dijital Sanatlar Kulübü", theme: "sanat", mandatory: false },
+  { id: "fotografcilik-ve-film-kulubu", number: 39, title: "Fotoğrafçılık ve Film Kulübü", theme: "sanat", mandatory: false },
+  { id: "muzik-kulubu", number: 40, title: "Müzik Kulübü", theme: "sanat", mandatory: false },
+  { id: "sahne-sanatlari-kulubu", number: 41, title: "Sahne Sanatları Kulübü", theme: "sanat", mandatory: false },
+  { id: "gelenekli-sanatlar-kulubu", number: 42, title: "Gelenekli Sanatlar Kulübü", theme: "sanat", mandatory: false },
+
+  // --- Spor (SP) ---
+  { id: "spor-kulubu", number: 43, title: "Spor (Bireysel ve Takım) Kulübü", theme: "spor", mandatory: false },
+  { id: "ata-sporlari-kulubu", number: 44, title: "Ata Sporları Kulübü", theme: "spor", mandatory: false },
+  { id: "halk-oyunlari-kulubu", number: 45, title: "Halk Oyunları Kulübü", theme: "spor", mandatory: false },
+  { id: "izcilik-ve-doga-sporlari-kulubu", number: 46, title: "İzcilik ve Doğa Sporları Kulübü", theme: "spor", mandatory: false },
+  { id: "akil-ve-zeka-oyunlari-kulubu", number: 47, title: "Akıl ve Zekâ Oyunları Kulübü", theme: "spor", mandatory: false },
+  { id: "cocuk-oyunlari-kulubu", number: 48, title: "Çocuk Oyunları Kulübü", theme: "spor", mandatory: false },
 ];
 export const officialDays=[
   {
