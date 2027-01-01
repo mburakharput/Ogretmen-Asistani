@@ -22,8 +22,7 @@ const SOURCE =
 const NOTE =
   "7. sınıf 1. dönem 2. sınav için bu dosyada senaryo dağılımı bulunmuyor.";
 
-const button =
-  "rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700 disabled:opacity-50";
+const button = "ui-button ui-button-primary";
 
 export default function MebScenarioImport({
   disabled,

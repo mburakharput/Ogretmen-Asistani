@@ -12,6 +12,9 @@ import TurkishLanguageAudit from "./TurkishLanguageAudit";
 import QuestionStemAssistant from "./QuestionStemAssistant";
 import {pickVoice,voiceGenderFromName,type VoiceGender} from "./voice-choice";
 import {PILOT_VOICES,type PilotVoice} from "./voxcpm2-pilot";
+import VoiceStudioPanel from "./VoiceStudioPanel";
+import PageHeader from "../components/PageHeader";
+import { StepFlowBar, StepNavFooter } from "../components/StepFlow";
 
 import {draftListeningQuestions,estimateListeningSeconds,questionsReadyForPrint,type ListeningQuestion} from "./listening-questions";
 
@@ -27,8 +30,16 @@ export default function ListeningExamPage() {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [items, setItems] = useState<ListeningQuestion[]>([]);
   const [step,setStep] = useState<1|2>(1);
+  const [subStep,setSubStep] = useState<"text"|"audio">("text");
+  const [audioTab,setAudioTab] = useState<"browser"|"neural"|"vox"|"voicestudio">("browser");
   const [workspaceLoaded,setWorkspaceLoaded] = useState(false);
-  useEffect(()=>{window.scrollTo({top:0,behavior:"instant"});},[step]);
+  useEffect(()=>{window.scrollTo({top:0,behavior:"instant"});},[step,subStep]);
+  const activeStepIndex = step === 2 ? 2 : subStep === "audio" ? 1 : 0;
+  const setStepIndex = (idx: number) => {
+    if (idx === 0) { setStep(1); setSubStep("text"); }
+    else if (idx === 1) { setStep(1); setSubStep("audio"); }
+    else if (idx === 2) { setStep(2); }
+  };
   const [playing, setPlaying] = useState(false);
   const [mp3Busy,setMp3Busy] = useState(false);
   const [voxStatus,setVoxStatus]=useState<{desktop:boolean;available:boolean;mp3:boolean;reason:string}|null>(null);
@@ -390,110 +401,183 @@ export default function ListeningExamPage() {
       setNotice("Aktarım hazırlanamadı. Tarayıcı oturum depolamasını kontrol edin.");
     }
   }
-  const btnBase = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold leading-5 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none";
-  const btn = `${btnBase} border-indigo-700 bg-indigo-700 text-white hover:bg-indigo-800 disabled:hover:bg-indigo-700`;
-  const btnSecondary = `${btnBase} border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:hover:bg-white`;
-  const btnDanger = `${btnBase} border-red-200 bg-white text-red-700 hover:bg-red-50`;
-  return <main className="mx-auto max-w-5xl space-y-5 p-5 text-slate-900">
-    <div className="print:hidden"><Link href="/sinavlar" className="text-indigo-700 underline">← Sınav Merkezi</Link></div>
-    <header><h1 className="text-2xl font-bold">🎧 Dinleme Sınavı Oluştur</h1><p className="text-sm text-slate-600 print:hidden">Metni ekleyin, Türkçe seslendirmeyi dinleyin ve soruları mevcut Sınav Merkezi kâğıdına aktarın.</p></header>
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-3 print:hidden">
-      <p className="text-sm text-slate-700">Yarım kalan çalışmanıza devam edin veya yeni bir dinleme sınavı oluşturun.</p>
-      <button type="button" className={btnSecondary} onClick={()=>{draftsPanel.current?.setAttribute("open", "");draftsPanel.current?.scrollIntoView({behavior:"smooth",block:"start"});}}>📁 Taslaklarım <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-800">{savedDrafts.length}</span></button>
+  const btn = "ui-button ui-button-primary";
+  const btnSecondary = "ui-button ui-button-secondary";
+  const btnDanger = "ui-button ui-button-danger";
+  const wizardSteps = [
+    { id: "text", title: "Metin & dosya", description: "Başlık, sınıf ve taslak" },
+    { id: "audio", title: "Seslendirme", description: "Tarayıcı, nöral veya yerel ses" },
+    { id: "questions", title: "Sorular", description: items.length ? `${items.length} soru hazır` : "Üret veya elle yaz" },
+    { id: "paper", title: "Kâğıt düzeni", description: "Sınav kâğıdı ön izleme" },
+  ];
+  return <main className="mx-auto w-full space-y-5 p-5 text-slate-900">
+    <PageHeader
+      title="Dinleme Sınavı Oluştur"
+      icon="guidance"
+      description="Metni ekleyin, seslendirme motorunu seçin ve soruları adım adım Sınav Merkezi kâğıdına aktarın."
+      actions={
+        <>
+          <Link href="/sinavlar" className={btnSecondary}>← Sınav Merkezi</Link>
+          <button type="button" className={btnSecondary} onClick={()=>{draftsPanel.current?.setAttribute("open", "");draftsPanel.current?.scrollIntoView({behavior:"smooth",block:"start"});}}>Taslaklarım ({savedDrafts.length})</button>
+        </>
+      }
+    />
+    <div className="print:hidden">
+      <StepFlowBar
+        steps={wizardSteps}
+        currentIndex={activeStepIndex}
+        onSelect={(idx) => {
+          if (idx === 3) {
+            if (questionsReadyForPrint(items) && text.trim()) transferToExamCenter();
+            else setNotice("Kâğıt düzenine geçmek için önce metni ve soruları tamamlayın.");
+          } else {
+            setStepIndex(idx);
+          }
+        }}
+        ariaLabel="Dinleme sınavı hazırlama adımları"
+      />
     </div>
-    <details ref={draftsPanel} id="dinleme-taslaklarim" className="scroll-mt-4 rounded-xl border bg-white p-4 print:hidden">
-      <summary className="cursor-pointer font-semibold">📁 Taslaklarım · {savedDrafts.length} kayıt</summary>
-      <p className="mt-2 text-xs text-slate-600">Bu kayıtlar yalnızca bu tarayıcıda tutulur; başka cihazda görünmez. Başka bilgisayara taşımak için JSON indirme/yükleme seçeneğini kullanın.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <select aria-label="Kaydedilmiş dinleme sınavı taslağı" className="min-w-64 flex-1 rounded border p-2" value={selectedDraftId} onChange={e=>setSelectedDraftId(e.target.value)}><option value="">Taslak seçiniz</option>{savedDrafts.map(item=><option key={item.id} value={item.id}>{item.name} · {new Date(item.updatedAt).toLocaleString("tr-TR")}</option>)}</select>
-        <button type="button" className={btnSecondary} disabled={!selectedDraftId} onClick={openLocalDraft}>Seçili taslağı aç</button>
-        <button type="button" className={btnDanger} disabled={!selectedDraftId} onClick={deleteLocalDraft}>Taslağı sil</button>
+    {notice && <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
+    {step===1 && subStep==="text" && <section className="ui-panel space-y-4 print:hidden">
+      <details ref={draftsPanel} id="dinleme-taslaklarim" className="ui-disclosure scroll-mt-4 print:hidden">
+        <summary className="ui-disclosure-title">Taslaklarım · {savedDrafts.length} kayıt</summary>
+        <div className="space-y-3">
+          <p className="text-xs text-slate-600">Bu kayıtlar yalnızca bu tarayıcıda tutulur; başka cihazda görünmez. Başka bilgisayara taşımak için JSON indirme/yükleme seçeneğini kullanın.</p>
+          <div className="flex flex-wrap gap-2">
+            <select aria-label="Kaydedilmiş dinleme sınavı taslağı" className="min-w-64 flex-1 border p-2 text-sm" value={selectedDraftId} onChange={e=>setSelectedDraftId(e.target.value)}><option value="">Taslak seçiniz</option>{savedDrafts.map(item=><option key={item.id} value={item.id}>{item.name} · {new Date(item.updatedAt).toLocaleString("tr-TR")}</option>)}</select>
+            <button type="button" className={btnSecondary} disabled={!selectedDraftId} onClick={openLocalDraft}>Seçili taslağı aç</button>
+            <button type="button" className={btnDanger} disabled={!selectedDraftId} onClick={deleteLocalDraft}>Taslağı sil</button>
+          </div>
+        </div>
+      </details>
+      {items.length>0 && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3"><span className="text-sm text-indigo-900">{items.length} soru, cevap ve düzenlemeniz korunuyor.</span><button type="button" className={btn} onClick={()=>setStep(2)}>Soruları düzenlemeye dön →</button></div>}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="text-sm font-medium">Sınav başlığı<input className="mt-1 w-full border p-2 text-sm" value={title} onChange={e=>setTitle(e.target.value)}/></label>
+        <label className="text-sm font-medium">Dinleme metninin başlığı<input className="mt-1 w-full border p-2 text-sm" value={textTitle} onChange={e=>setTextTitle(e.target.value)} placeholder="Örneğin: Sorumluluk Bilinci"/></label>
+        <label className="text-sm font-medium">Sınıf<select className="mt-1 w-full border p-2 text-sm" value={grade} onChange={e=>setGrade(Number(e.target.value))}>{[5,6,7,8].map(n=><option key={n}>{n}</option>)}</select></label>
       </div>
-    </details>
-    <nav aria-label="Dinleme sınavı hazırlama adımları" className="grid grid-cols-3 gap-2 rounded-xl bg-white p-3 text-center text-sm font-semibold"><span aria-current={step===1?"step":undefined} className={step===1?"rounded-lg bg-indigo-100 p-2 text-indigo-900":"p-2 text-slate-500"}>1. Metin ve ses</span><span aria-current={step===2?"step":undefined} className={step===2?"rounded-lg bg-indigo-100 p-2 text-indigo-900":"p-2 text-slate-500"}>2. Sorular</span><span className="p-2 text-slate-500">3. Kâğıt düzeni</span></nav>
-    {step===1 && items.length>0 && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 print:hidden"><span className="text-sm text-indigo-900">{items.length} soru, cevap ve düzenlemeniz korunuyor.</span><button type="button" className={btn} onClick={()=>setStep(2)}>Soruları düzenlemeye dön →</button></div>}
-    {step===1 && <section className="rounded-xl border bg-white p-4 print:hidden">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-sm">Sınav başlığı<input className="mt-1 w-full rounded border p-2" value={title} onChange={e=>setTitle(e.target.value)}/></label>
-        <label className="text-sm">Dinleme metninin başlığı<input className="mt-1 w-full rounded border p-2" value={textTitle} onChange={e=>setTextTitle(e.target.value)} placeholder="Örneğin: Sorumluluk Bilinci"/></label>
-        <label className="text-sm">Sınıf<select className="mt-1 w-full rounded border p-2" value={grade} onChange={e=>setGrade(Number(e.target.value))}>{[5,6,7,8].map(n=><option key={n}>{n}</option>)}</select></label>
-      </div>
-      <div className={`mt-3 rounded-xl border-2 border-dashed p-3 transition-colors ${dragActive ? "border-indigo-600 bg-indigo-50" : "border-slate-300 bg-slate-50/50"}`}
+      <div className={`rounded-xl border-2 border-dashed p-3 transition-colors ${dragActive ? "border-indigo-600 bg-indigo-50" : "border-slate-300 bg-slate-50/50"}`}
         onDragEnter={e=>{e.preventDefault();setDragActive(true);}}
         onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect="copy";setDragActive(true);}}
         onDragLeave={e=>{e.preventDefault();if(!e.currentTarget.contains(e.relatedTarget as Node))setDragActive(false);}}
         onDrop={handleTextDrop}>
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <label htmlFor="listening-text" className="text-sm font-semibold">Dinleme metni</label>
-          <button type="button" className={btnSecondary} onClick={()=>textFileInput.current?.click()}>📄 Dosyadan metin ekle</button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={btnSecondary} onClick={()=>textFileInput.current?.click()}>Dosyadan metin ekle</button>
+            <button type="button" className={btnSecondary} onClick={()=>draftFileInput.current?.click()}>JSON taslağı içe aktar</button>
+          </div>
         </div>
-        <textarea id="listening-text" className="w-full rounded-lg border border-slate-300 bg-white p-3 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" rows={10} value={text} onChange={e=>{setText(e.target.value);if(items.length)setNotice("Metin değişti. Mevcut sorular ve cevaplar korundu; kaynak dayanaklarını yeniden kontrol edin.");}} placeholder="Metni buraya yazın, yapıştırın veya bir dosyayı bu alana sürükleyin."/>
-        <p className="mt-2 text-xs text-slate-600">📎 TXT, Word (DOCX), PDF ve Markdown (MD) dosyalarını buraya sürükleyip bırakabilirsiniz. PDF&apos;nin seçilebilir metin içermesi gerekir.</p>
+        <textarea id="listening-text" className="w-full border border-slate-300 bg-white p-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" rows={10} value={text} onChange={e=>{setText(e.target.value);if(items.length)setNotice("Metin değişti. Mevcut sorular ve cevaplar korundu; kaynak dayanaklarını yeniden kontrol edin.");}} placeholder="Metni buraya yazın, yapıştırın veya bir dosyayı bu alana sürükleyin."/>
+        <p className="mt-2 text-xs text-slate-600">TXT, Word (DOCX), PDF ve Markdown (MD) dosyalarını buraya sürükleyip bırakabilirsiniz. Tahmini okuma süresi: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· Hedef aralığın dışında" : ""}</p>
         <input ref={textFileInput} aria-label="Dinleme metni dosyası seç" type="file" accept=".txt,.docx,.pdf,.md,.markdown,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={e=>{void loadFile(e.target.files?.[0]);e.target.value="";}}/>
-      </div>
-      <TurkishLanguageAudit value={text} label="Dinleme metni" onApply={updated=>{setText(updated);if(items.length)setNotice("Metin düzeltildi. Sorular ve cevaplar korundu; dayanakları kontrol edin.");}}/>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3">
-        <p className="text-xs text-slate-600">Eski bir çalışmanızı JSON dosyasından da açabilirsiniz.</p>
-        <button type="button" className={btnSecondary} onClick={()=>draftFileInput.current?.click()}>↥ JSON taslağı içe aktar</button>
         <input ref={draftFileInput} aria-label="JSON dinleme taslağı seç" type="file" accept=".json,application/json" className="sr-only" onChange={e=>{void restoreDraft(e.target.files?.[0]);e.target.value="";}}/>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <label className="text-sm">Ses seçimi <select className="mt-1 mb-2 w-full rounded border p-2" value={gender} onChange={e=>{const next=e.target.value as VoiceGender;setGender(next);setVoiceURI(pickVoice(voices,next)?.voiceURI||"");}}><option value="female">Kadın</option><option value="male">Erkek</option></select>Türkçe ses <select value={voiceURI} className="mt-1 w-full rounded border p-2" onChange={e=>setVoiceURI(e.target.value)}>{voices.filter(v=>voiceGenderFromName(v.name)===gender).length ? voices.filter(v=>voiceGenderFromName(v.name)===gender).map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>):<option value="">Uygun Türkçe ses bulunamadı</option>}</select></label>
-        <label className="text-sm">Okuma hızı: {speed.toFixed(2)}x<input type="range" min=".75" max="1.25" step=".05" className="mt-3 w-full" value={speed} onChange={e=>changeSpeed(Number(e.target.value))}/></label>
+      <TurkishLanguageAudit value={text} label="Dinleme metni" onApply={updated=>{setText(updated);if(items.length)setNotice("Metin düzeltildi. Sorular ve cevaplar korundu; dayanakları kontrol edin.");}}/>
+      <StepNavFooter
+        currentIndex={0}
+        totalSteps={4}
+        onPrev={() => {}}
+        onNext={() => setSubStep("audio")}
+        nextLabel="Seslendirmeye geç →"
+        center={<span>Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong></span>}
+      />
+    </section>}
+    {step===1 && subStep==="audio" && <section className="ui-panel space-y-4 print:hidden">
+      <div className="ui-menu-tabs" role="tablist" aria-label="Seslendirme motorları">
+        <button type="button" role="tab" aria-selected={audioTab==="browser"} className={`ui-menu-tab${audioTab==="browser"?" is-active":""}`} onClick={()=>setAudioTab("browser")}>Tarayıcı Sesi</button>
+        <button type="button" role="tab" aria-selected={audioTab==="neural"} className={`ui-menu-tab${audioTab==="neural"?" is-active":""}`} onClick={()=>setAudioTab("neural")}>Nöral MP3</button>
+        {voxStatus?.desktop && <button type="button" role="tab" aria-selected={audioTab==="vox"} className={`ui-menu-tab${audioTab==="vox"?" is-active":""}`} onClick={()=>setAudioTab("vox")}>Yerel VoxCPM2</button>}
+        <button type="button" role="tab" aria-selected={audioTab==="voicestudio"} className={`ui-menu-tab${audioTab==="voicestudio"?" is-active":""}`} onClick={()=>setAudioTab("voicestudio")}>Yerel VoiceStudio</button>
       </div>
-      <p className="mt-2 text-sm">Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· ⚠ Hedef aralığın dışında" : ""}</p>
-      {!voices.length && <p role="alert" className="mt-2 text-sm text-amber-800">Bu cihazda kullanılabilir Türkçe ses yok. Sesli önizleme için işletim sisteminin Türkçe konuşma sesini yükleyin.</p>}
-      <p className="mt-1 text-xs text-slate-600">Kadın ve erkek sesi seçilebilir. Tarayıcı cinsiyeti bildirmediğinden yalnızca adıyla belirlenebilen sesler gösterilir; tanınmayan sesler yanlış etiketlenmez. Tahmini süre gerçek seslendirmeden farklı olabilir. MP3 oluşturma, sunucuda ayrıca yapılandırılmış bir ses servisi gerektirir; metin bu servise gönderilir.</p>
-      <details className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
-        <summary className="cursor-pointer font-semibold">Yanlış okunan sözcüklerin telaffuzunu düzelt (isteğe bağlı)</summary>
-        <p className="mt-2 text-xs text-slate-600">Her satıra yazılış = okunuş yazın. Örnek: Ziyâ = Ziya. Sadece seslendirmede uygulanır; yazılı metin ve sınav soruları değişmez. Türkçe sesin doğal telaffuzu cihazınıza bağlıdır.</p>
-        <textarea rows={3} className="mt-2 w-full rounded border p-2" aria-label="Okunuş düzeltmeleri" placeholder="Ziyâ = Ziya" value={pronunciationRules} onChange={e=>setPronunciationRules(e.target.value)}/>
-      </details>
-      <div className="mt-3 grid gap-3 rounded-lg border border-indigo-100 bg-indigo-50 p-3 sm:grid-cols-2">
-        <label className="text-sm">Cümleler arası duraklama: {pauseMs} ms
-          <input type="range" min="0" max="1000" step="50" value={pauseMs} onChange={e=>setPauseMs(Number(e.target.value))} className="mt-2 w-full"/>
-        </label>
-        <label className="text-sm">Nöral ses perdesi: {pitch>0?"+":""}{pitch}%
-          <input type="range" min="-10" max="10" step="1" value={pitch} onChange={e=>setPitch(Number(e.target.value))} className="mt-2 w-full"/>
-        </label>
-        <p className="sm:col-span-2 text-xs text-slate-600">Bu ayarlar nöral MP3 için geçerlidir. Metin yalnız ses hazırlanırken sunucu üzerinden ses servisine iletilir. Sözcük vurgusu ve duygusal tonlama her seste aynı düzeyde desteklenmez.</p>
-      </div>
-      {voxStatus?.desktop&&<section className="mt-3 rounded-lg border border-violet-200 bg-violet-50 p-3 text-sm" aria-label="VoxCPM2 yerel seslendirme pilotu">
-        <h3 className="font-semibold">🎙️ Yerel VoxCPM2 — Deneysel seslendirme</h3>
-        <p className="my-1 text-xs text-slate-600">Mevcut seslendirme değişmez. Metin yalnızca bilgisayarınızdaki yerel motora gönderilir. Oluşturulan sesi yayımlamadan önce dinleyin.</p>
+      {audioTab==="browser" && <div className="space-y-4">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="text-sm font-medium">Ses cinsiyeti
+            <select className="mt-1 w-full border p-2 text-sm" value={gender} onChange={e=>{const next=e.target.value as VoiceGender;setGender(next);setVoiceURI(pickVoice(voices,next)?.voiceURI||"");}}><option value="female">Kadın</option><option value="male">Erkek</option></select>
+          </label>
+          <label className="text-sm font-medium">Türkçe ses
+            <select value={voiceURI} className="mt-1 w-full border p-2 text-sm" onChange={e=>setVoiceURI(e.target.value)}>{voices.filter(v=>voiceGenderFromName(v.name)===gender).length ? voices.filter(v=>voiceGenderFromName(v.name)===gender).map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>):<option value="">Uygun Türkçe ses bulunamadı</option>}</select>
+          </label>
+          <label className="text-sm font-medium">Okuma hızı: {speed.toFixed(2)}x
+            <input type="range" min=".75" max="1.25" step=".05" className="mt-3 w-full" value={speed} onChange={e=>changeSpeed(Number(e.target.value))}/>
+          </label>
+        </div>
+        <p className="text-sm">Tahmini süre: <strong>{Math.floor(seconds/60)} dk {seconds%60} sn</strong> · hedef 3–4 dakika {seconds > 0 && (seconds < 180 || seconds > 240) ? "· Hedef aralığın dışında" : ""}</p>
+        {!voices.length && <p role="alert" className="text-sm text-amber-800">Bu cihazda kullanılabilir Türkçe ses yok. Sesli önizleme için işletim sisteminin Türkçe konuşma sesini yükleyin.</p>}
+        <details className="ui-disclosure text-sm">
+          <summary className="ui-disclosure-title">Yanlış okunan sözcüklerin telaffuzunu düzelt (isteğe bağlı)</summary>
+          <div className="space-y-2">
+            <p className="text-xs text-slate-600">Her satıra yazılış = okunuş yazın. Örnek: Ziyâ = Ziya. Sadece seslendirmede uygulanır; yazılı metin ve sınav soruları değişmez.</p>
+            <textarea rows={3} className="w-full border p-2 text-sm" aria-label="Okunuş düzeltmeleri" placeholder="Ziyâ = Ziya" value={pronunciationRules} onChange={e=>setPronunciationRules(e.target.value)}/>
+          </div>
+        </details>
+        {playing && <p role="status" className="text-xs text-slate-600">Seslendirme: {speechProgress}. Hız değişince geçerli cümle yeniden başlayacak.</p>}
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button>
+          <button type="button" className={btnSecondary} disabled={!playing} onClick={stopSpeaking}>■ Durdur</button>
+        </div>
+      </div>}
+      {audioTab==="neural" && <div className="space-y-4">
+        <div className="grid gap-3 rounded-xl border border-indigo-100 bg-indigo-50 p-4 sm:grid-cols-2">
+          <label className="text-sm font-medium">Cümleler arası duraklama: {pauseMs} ms
+            <input type="range" min="0" max="1000" step="50" value={pauseMs} onChange={e=>setPauseMs(Number(e.target.value))} className="mt-2 w-full"/>
+          </label>
+          <label className="text-sm font-medium">Nöral ses perdesi: {pitch>0?"+":""}{pitch}%
+            <input type="range" min="-10" max="10" step="1" value={pitch} onChange={e=>setPitch(Number(e.target.value))} className="mt-2 w-full"/>
+          </label>
+          <p className="sm:col-span-2 text-xs text-slate-600">Bu ayarlar nöral MP3 için geçerlidir. Metin yalnız ses hazırlanırken sunucu üzerinden ses servisine iletilir.</p>
+        </div>
+        {serviceNotice&&<p role="status" className="text-xs text-amber-700">{serviceNotice}</p>}
+        {services&&<p role="status" className="text-xs text-slate-600">Servis durumu: Nöral ses {services.neuralAudio?"yapılandırılmış":"henüz yapılandırılmamış"}.</p>}
+        {currentAudioPreview&&<div className="rounded-xl border bg-white p-3"><p className="mb-2 text-sm font-semibold">Nöral ses önizlemesi</p><audio controls preload="metadata" className="w-full" src={currentAudioPreview}>Tarayıcınız ses önizlemesini desteklemiyor.</audio></div>}
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={btnSecondary} disabled={!text.trim()||mp3Busy} onClick={()=>void prepareNeuralAudio(false)}>{mp3Busy?"Hazırlanıyor…":"Doğal sesi hazırla ve dinle"}</button>
+          <button type="button" className={btn} disabled={!text.trim()||mp3Busy} onClick={()=>void prepareNeuralAudio(true)}>{mp3Busy?"MP3 hazırlanıyor…":"MP3 indir (doğal ses)"}</button>
+        </div>
+      </div>}
+      {audioTab==="vox" && voxStatus?.desktop && <section className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm" aria-label="VoxCPM2 yerel seslendirme pilotu">
+        <h3 className="font-semibold">Yerel VoxCPM2 — Deneysel seslendirme</h3>
+        <p className="my-1 text-xs text-slate-600">Metin yalnızca bilgisayarınızdaki yerel motora gönderilir. Oluşturulan sesi yayımlamadan önce dinleyin.</p>
         <p role="status" className={voxStatus.available?"text-emerald-800":"text-amber-800"}>{voxStatus.reason}</p>
-        <label className="mt-2 block">Anlatıcı sesi
-          <select className="mt-1 w-full rounded border bg-white p-2" value={voxVoice} onChange={e=>setVoxVoice(e.target.value as PilotVoice)}>
+        <label className="mt-2 block font-medium">Anlatıcı sesi
+          <select className="mt-1 w-full border bg-white p-2 text-sm" value={voxVoice} onChange={e=>setVoxVoice(e.target.value as PilotVoice)}>
             {Object.entries(PILOT_VOICES).map(([key,name])=><option key={key} value={key}>{name}</option>)}
           </select>
         </label>
-        <p className="mt-2 text-xs text-slate-600">Cümle arası duraklama: {pauseMs} ms (üstteki ayar). Önce üç sesi aynı metinle karşılaştırın. Motor sayıların yazıyla yazılmasını ister.</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" className={btnSecondary} disabled={!voxStatus.available||voxBusy||!text.trim()} onClick={()=>void makeVoxAudio("wav")}>🎧 WAV üret ve dinle</button>
-          <button type="button" className={btnSecondary} disabled={!voxStatus.mp3||voxBusy||!text.trim()} onClick={()=>void makeVoxAudio("mp3")}>MP3 üret ve indir</button>
+        <p className="mt-2 text-xs text-slate-600">Cümle arası duraklama: {pauseMs} ms. Motor sayıların yazıyla yazılmasını ister.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className={btnSecondary} disabled={!voxStatus.available||voxBusy||!text.trim()} onClick={()=>void makeVoxAudio("wav")}>WAV üret ve dinle</button>
+          <button type="button" className={btn} disabled={!voxStatus.mp3||voxBusy||!text.trim()} onClick={()=>void makeVoxAudio("mp3")}>MP3 üret ve indir</button>
           <button type="button" className={btnSecondary} disabled={!voxBusy} onClick={()=>voxAbort.current?.abort()}>İptal et</button>
         </div>
         {voxProgress&&<p role="status" className="mt-2">{voxProgress}</p>}
         {!voxStatus.mp3&&<p className="mt-2 text-xs text-amber-800">MP3 için FFmpeg yolu ayrıca tanımlanmalıdır; WAV ön izlemesi kullanılabilir.</p>}
         {voxAudio&&voxAudioSignature===voxSignature&&<audio className="mt-2 w-full" controls src={voxAudio} preload="metadata" aria-label="VoxCPM2 ses önizlemesi"/>}
       </section>}
-      {localAi?.desktop&&<div className="mt-3 rounded-lg border border-emerald-200 p-3 text-sm">
-        <p><strong>Ücretsiz yerel yapay zekâ · Qwen3 4B</strong></p>
-        <p className="mt-1 text-slate-700">{localAi.reason}</p>
-        <p className="mt-1 text-xs text-slate-600">Soru üretimi bilgisayarınızdaki Ollama ile gerçekleşir. Metin üçüncü taraf yapay zekâ servisine gönderilmez. Üretilen soru ve cevapları öğretmen kontrol etmelidir.</p>
-        <button type="button" className={btnSecondary} disabled={localAiLoading} onClick={()=>void refreshLocalAi()}>{localAiLoading?"Kontrol ediliyor…":"Ollama bağlantısını yeniden kontrol et"}</button>
-      </div>}
-      {serviceNotice&&<p role="status" className="mt-2 text-xs text-amber-700">{serviceNotice}</p>}
-      {services&&<p role="status" className="mt-2 text-xs text-slate-600">Servis durumu: Yapay zekâ soru önerisi {services.aiQuestions?"yapılandırılmış":"henüz yapılandırılmamış"} · Nöral ses {services.neuralAudio?"yapılandırılmış":"henüz yapılandırılmamış"}. Yapılandırma, gerçek API erişiminin ve kotanın doğrulandığı anlamına gelmez.</p>}
-      {currentAudioPreview&&<div className="mt-3 rounded-lg border bg-white p-3"><p className="mb-2 text-sm font-semibold">Nöral ses önizlemesi</p><audio controls preload="metadata" className="w-full" src={currentAudioPreview}>Tarayıcınız ses önizlemesini desteklemiyor.</audio></div>}
-      {playing && <p role="status" className="mt-2 text-xs text-slate-600">Seslendirme: {speechProgress}. Hız değişince geçerli cümle yeniden başlayacak.</p>}
-      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><button type="button" className={btn} disabled={!pickVoice(voices,gender,voiceURI)} onClick={speak}>▶ Seslendir</button><button type="button" className={btnSecondary} disabled={!playing} onClick={stopSpeaking}>■ Durdur</button><button type="button" className={btnSecondary} disabled={!text.trim()||mp3Busy} onClick={()=>void prepareNeuralAudio(false)}>{mp3Busy?"Hazırlanıyor…":"🎧 Doğal sesi hazırla ve dinle"}</button><button type="button" className={btn} disabled={!text.trim()||mp3Busy} onClick={()=>void prepareNeuralAudio(true)}>{mp3Busy?"MP3 hazırlanıyor…":"MP3 indir (doğal ses)"}</button><button type="button" className={btnSecondary} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text).slice(0,4);const draft=draftListeningQuestions(text);setItems([...pattern,...Array.from({length:Math.max(0,4-pattern.length)},(_,i)=>draft.filter(q=>q.type==="Kısa cevaplı")[i]||{id:`empty-${i}`,type:"Kısa cevaplı" as const,question:"",answer:"",evidence:""}),...draft.filter(q=>q.type==="Sözcük anlamı")].map(q=>({...q,id:makeId()})));setStep(2);setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Çevrimdışı soru taslağı oluştur</button><button type="button" className={btnSecondary} onClick={()=>newManualQuestions(true)}>Elle soru hazırla</button><button type="button" className={btn} disabled={!text.trim()||questionsBusy||(!localAi?.desktop&&services?.aiQuestions===false)} onClick={()=>void generateAiQuestions()}>{questionsBusy?"Sorular hazırlanıyor…":localAi?.desktop?"Ücretsiz Qwen3 ile soru öner":"Yapay zekâ ile soru öner"}</button></div>
+      {audioTab==="voicestudio" && <VoiceStudioPanel text={text} onNotice={setNotice} />}
+      <StepNavFooter
+        currentIndex={1}
+        totalSteps={4}
+        onPrev={() => setSubStep("text")}
+        onNext={() => setStep(2)}
+        prevLabel="← Metne dön"
+        nextLabel="Sorulara geç →"
+      />
     </section>}
-    {notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm print:hidden">{notice}</p>}
-    {step===2 && <section className="rounded-xl border bg-white p-5 print:hidden" id="dinleme-sorular">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><button type="button" className={btnSecondary} onClick={()=>setStep(1)}>← Metne ve ses ayarlarına dön</button><span className="text-sm text-slate-500">Metin, ses ve mevcut sorular korunur.</span></div>
-      <h2 className="mb-2 text-lg font-bold">2. Soruları oluştur ve düzenle · {grade}. sınıf</h2>
-      <p className="mb-3 text-sm text-slate-600">Dört kısa cevaplı ve bir adet dört-beş sözcüklü anlam/bulmaca sorusu hazırlayın. İster öneri üretin, ister tamamen elle yazın.</p>
+    {step===2 && <section className="ui-panel space-y-4 print:hidden" id="dinleme-sorular">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-bold">3. Soruları oluştur ve düzenle · {grade}. sınıf</h2>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={btnSecondary} disabled={!text.trim()} onClick={()=>{const pattern=proposeEvidenceQuestions(text).slice(0,4);const draft=draftListeningQuestions(text);setItems([...pattern,...Array.from({length:Math.max(0,4-pattern.length)},(_,i)=>draft.filter(q=>q.type==="Kısa cevaplı")[i]||{id:`empty-${i}`,type:"Kısa cevaplı" as const,question:"",answer:"",evidence:""}),...draft.filter(q=>q.type==="Sözcük anlamı")].map(q=>({...q,id:makeId()})));setNotice(pattern.length ? `${pattern.length} kısa cevaplı soru metindeki açık bilgilerden önerildi. Diğer soruları ve sözcük anlamlarını öğretmen kontrol etmelidir.` : "Metinde güvenilir otomatik soru kalıbı bulunamadı. Soru alanlarını öğretmen doldurmalıdır.");}}>Çevrimdışı taslak üret</button>
+          <button type="button" className={btnSecondary} onClick={()=>newManualQuestions(true)}>Elle soru hazırla</button>
+          <button type="button" className={btn} disabled={!text.trim()||questionsBusy||(!localAi?.desktop&&services?.aiQuestions===false)} onClick={()=>void generateAiQuestions()}>{questionsBusy?"Sorular hazırlanıyor…":localAi?.desktop?"Ücretsiz Qwen3 ile soru öner":"Yapay zekâ ile soru öner"}</button>
+        </div>
+      </div>
+      {localAi?.desktop&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm">
+        <span><strong>Yerel Qwen3 4B:</strong> {localAi.reason}</span>
+        <button type="button" className={btnSecondary} disabled={localAiLoading} onClick={()=>void refreshLocalAi()}>{localAiLoading?"Kontrol ediliyor…":"Bağlantıyı kontrol et"}</button>
+      </div>}
+      <p className="text-sm text-slate-600">Dört kısa cevaplı ve bir adet dört-beş sözcüklü anlam/bulmaca sorusu hazırlayın.</p>
       {!items.length && <button type="button" className={btn} onClick={()=>newManualQuestions()}>+ Beş soruyu elle hazırla</button>}
       <p className="mb-4 text-sm text-slate-600">Burada yalnızca soruları düzenleyin. Sınav kâğıdı mevcut Sınav Merkezi üzerinden hazırlanır.</p>
       {items.map((item,i)=><div key={item.id} className="mb-5 rounded-lg border p-3">
@@ -532,6 +616,15 @@ export default function ListeningExamPage() {
         <button type="button" className={btnSecondary} onClick={()=>{const blob=new Blob([JSON.stringify(currentDraft(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="dinleme-sinavi-taslak.json";a.click();URL.revokeObjectURL(url);}}>Taslağı indir (JSON)</button>
       </div>
       <p className="mt-3 text-xs text-slate-600">Dört veya beş sözcük, tek bir anlam sorusu veya kesişen bulmaca olarak aktarılır. Kesişme sağlanamazsa aktarım uyarır. Sorular onaysız taslak olarak aktarılır; mevcut sınav hazırlama ve yazdırma akışı kullanılır.</p>
+      <StepNavFooter
+        currentIndex={2}
+        totalSteps={4}
+        onPrev={() => { setStep(1); setSubStep("audio"); }}
+        onNext={transferToExamCenter}
+        prevLabel="← Seslendirmeye dön"
+        nextLabel="Kâğıt düzenine geç →"
+        nextDisabled={!questionsReadyForPrint(items)}
+      />
     </section>}
   </main>;
 }

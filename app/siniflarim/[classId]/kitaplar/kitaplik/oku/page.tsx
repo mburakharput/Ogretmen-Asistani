@@ -1,6 +1,7 @@
 "use client";
 import DateInput from "../../../../../components/DateInput";
 import ReturnLink from "../../../../../components/ReturnLink";
+import { StepFlowBar, StepNavFooter } from "../../../../../components/StepFlow";
 
 
 import { useParams, useRouter } from "next/navigation";
@@ -80,6 +81,8 @@ export default function ProcessBookPage() {
 
   const [success, setSuccess] =
     useState("");
+
+  const [step, setStep] = useState(0);
 
   const selectedBooks = useMemo(
   () =>
@@ -613,6 +616,18 @@ if (
           </div>
         )}
 
+        <StepFlowBar
+          steps={[
+            { id: "books", title: "Kitapları Seç", badge: selectedBooks.length },
+            { id: "students", title: "Öğrencileri Seç", badge: selectedStudentIds.length },
+            { id: "save", title: "Durum & Kaydet", description: "Tarih ve onay" },
+          ]}
+          currentIndex={step}
+          onSelect={setStep}
+          ariaLabel="Toplu okuma kaydı adımları"
+        />
+
+        {step === 0 && (
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 p-5 md:p-6">
             <h2 className="text-xl font-bold text-slate-900">
@@ -718,7 +733,9 @@ bir veya birden fazla kitabı seç.
             </div>
           )}
         </section>
+        )}
 
+        {step === 1 && (
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 p-5 md:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -859,7 +876,10 @@ bir veya birden fazla kitabı seç.
             </div>
           )}
         </section>
+        )}
 
+        {step === 2 && (
+        <>
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 p-5 md:p-6">
             <h2 className="text-xl font-bold text-slate-900">
@@ -1008,48 +1028,41 @@ bir veya birden fazla kitabı seç.
       </div>
     </section>
   )}
+        </>
+        )}
 
-        <section className="sticky bottom-4 z-10 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              {selectedBooks.length > 0 ? (
-  <>
-    <p className="text-xs font-medium text-slate-400">
-      Seçim özeti
-    </p>
-
-    <p className="font-bold text-slate-900">
-      📚 {selectedBooks.length} kitap •{" "}
-      {selectedStudentIds.length} öğrenci
-    </p>
-
-    <p className="text-xs text-slate-500">
-      {selectedBooks.length * selectedStudentIds.length} olası kayıt
-    </p>
-  </>
-) : (
-  <p className="text-sm text-slate-500">
-    Önce en az bir kitap seç.
-  </p>
-)}
-            </div>
-
+        <StepNavFooter
+          currentIndex={step}
+          totalSteps={3}
+          onPrev={() => setStep((s) => Math.max(0, s - 1))}
+          onNext={() => setStep((s) => Math.min(2, s + 1))}
+          nextDisabled={(step === 0 && selectedBooks.length === 0) || (step === 1 && selectedStudentIds.length === 0)}
+          center={
+            selectedBooks.length > 0 ? (
+              <span>
+                <strong>{selectedBooks.length}</strong> kitap ·{" "}
+                <strong>{selectedStudentIds.length}</strong> öğrenci ·{" "}
+                {selectedBooks.length * selectedStudentIds.length} kayıt
+              </span>
+            ) : (
+              <span>Önce en az bir kitap seç.</span>
+            )
+          }
+          endAction={
             <button
               type="button"
               onClick={saveBookRecords}
               disabled={
-  saving ||
-  selectedBooks.length === 0 ||
-  selectedStudentIds.length === 0
-}
-              className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                saving ||
+                selectedBooks.length === 0 ||
+                selectedStudentIds.length === 0
+              }
+              className="ui-button ui-button-primary"
             >
-              {saving
-                ? "Kaydediliyor..."
-                : "✓ Kitapları Kaydet"}
+              {saving ? "Kaydediliyor..." : "✓ Kitapları Kaydet"}
             </button>
-          </div>
-        </section>
+          }
+        />
       </div>
     </main>
   );

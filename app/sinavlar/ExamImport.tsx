@@ -34,8 +34,7 @@ type ClassificationResult = {
 const field =
   "w-full rounded-xl border border-slate-300 bg-white p-3 text-sm";
 
-const button =
-  "rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40";
+const button = "ui-button ui-button-primary";
 
 export default function ExamImport({ scenarios, onSave }: Props) {
   const localAi=useLocalAiAvailable();

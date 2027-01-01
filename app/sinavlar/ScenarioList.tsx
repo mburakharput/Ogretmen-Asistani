@@ -17,11 +17,9 @@ type ScenarioMetadata = Scenario & {
   scenarioNumber?: number;
 };
 
-const selectedButton =
-  "rounded-xl bg-blue-600 px-6 py-3 font-bold text-white shadow-sm";
+const selectedButton = "ui-button ui-button-primary";
 
-const normalButton =
-  "rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 hover:bg-blue-50";
+const normalButton = "ui-button ui-button-secondary";
 
 export default function ScenarioList({ scenarios,manualEditor,initialGrade=5 }: Props) {
   const [manualOpen,setManualOpen]=useState(false);

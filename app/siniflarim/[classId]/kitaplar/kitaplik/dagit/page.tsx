@@ -1,5 +1,6 @@
 "use client";
 import ReturnLink from "../../../../../components/ReturnLink";
+import { StepFlowBar, StepNavFooter } from "../../../../../components/StepFlow";
 
 
 import { useParams, useRouter } from "next/navigation";
@@ -83,6 +84,7 @@ export default function DistributeBooksPage() {
   >([]);
 
   const [loading, setLoading] = useState(true);
+  const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
 
   const [error, setError] = useState("");
@@ -697,6 +699,18 @@ function toggleAllBooks() {
           </div>
         )}
 
+        <StepFlowBar
+          steps={[
+            { id: "students", title: "Öğrencileri Seç", badge: selectedStudentIds.length },
+            { id: "books", title: "Kitapları Seç", badge: selectedBookIds.length },
+            { id: "preview", title: "Dağıtım Önizlemesi", badge: assignments.length },
+          ]}
+          currentIndex={step}
+          onSelect={setStep}
+          ariaLabel="Kitap dağıtım adımları"
+        />
+
+        {step === 0 && (
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="flex flex-col gap-4 border-b border-slate-200 p-5 md:flex-row md:items-center md:justify-between md:p-6">
             <div>
@@ -789,7 +803,9 @@ function toggleAllBooks() {
             </button>
           </div>
         </section>
+        )}
 {/* KİTAP SEÇİMİ */}
+{step === 1 && (
 <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
   <div className="flex flex-col gap-4 border-b border-slate-200 p-5 md:flex-row md:items-center md:justify-between md:p-6">
     <div>
@@ -893,13 +909,31 @@ function toggleAllBooks() {
     </button>
   </div>
 </section>
+)}
 
-        {assignments.length > 0 && (
+        {step === 2 && assignments.length === 0 && (
+          <section className="ui-panel space-y-3 text-center">
+            <h2 className="text-lg font-bold text-slate-900">3. Dağıtım Önizlemesi</h2>
+            <p className="text-sm text-slate-600">
+              {selectedStudentIds.length} öğrenci ve {selectedBookIds.length} kitap seçili. Önizlemeyi oluşturmak için dağıtım başlat.
+            </p>
+            <button
+              type="button"
+              className="ui-button ui-button-primary"
+              disabled={selectedStudentIds.length === 0 || selectedBookIds.length === 0}
+              onClick={generateAssignments}
+            >
+              Rastgele Dağıt
+            </button>
+          </section>
+        )}
+
+        {step === 2 && assignments.length > 0 && (
           <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
             <div className="flex flex-col gap-4 border-b border-slate-200 p-5 md:flex-row md:items-center md:justify-between md:p-6">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">
-                  2. Dağıtım Önizlemesi
+                  3. Dağıtım Önizlemesi
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-500">
@@ -1018,6 +1052,21 @@ function toggleAllBooks() {
             </div>
           </section>
         )}
+
+        <StepNavFooter
+          currentIndex={step}
+          totalSteps={3}
+          onPrev={() => setStep((s) => Math.max(0, s - 1))}
+          onNext={() => setStep((s) => Math.min(2, s + 1))}
+          nextDisabled={(step === 0 && selectedStudentIds.length === 0) || (step === 1 && selectedBookIds.length === 0)}
+          center={
+            <span>
+              <strong>{selectedStudentIds.length}</strong> öğrenci ·{" "}
+              <strong>{selectedBookIds.length}</strong> kitap ·{" "}
+              <strong>{assignments.length}</strong> eşleştirme
+            </span>
+          }
+        />
       </div>
     </main>
   );

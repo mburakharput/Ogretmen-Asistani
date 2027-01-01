@@ -101,6 +101,7 @@ export default function MaarifTemaDosyalariPage() {
   const [loadingList, setLoadingList] = useState(false);
   const [loadingDoc, setLoadingDoc] = useState(false);
   const [opened, setOpened] = useState<OpenedDoc | null>(null);
+  const [activeGroup, setActiveGroup] = useState<"all" | ThemeFileEntry["group"]>("student");
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
   const [classId, setClassId] = useState(classes[0].id);
@@ -348,7 +349,41 @@ export default function MaarifTemaDosyalariPage() {
               <p className="py-6 text-center text-sm text-slate-500">Şablonlar hazırlanıyor…</p>
             ) : (
               <div className="space-y-4">
-                {groups.map((groupKey) => {
+                <div className="ui-menu-tabs" role="tablist" aria-label="Şablon grupları">
+                  {groups.map((groupKey) => {
+                    const count = files.filter(
+                      (f) => f.group === groupKey && (!q || f.title.toLocaleLowerCase("tr-TR").includes(q))
+                    ).length;
+                    return (
+                      <button
+                        key={groupKey}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeGroup === groupKey}
+                        className={`ui-menu-tab${activeGroup === groupKey ? " is-active" : ""}`}
+                        onClick={() => setActiveGroup(groupKey)}
+                      >
+                        <span>{GROUP_LABELS[groupKey]}</span>
+                        <span className="ui-menu-tab-count">{count}</span>
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeGroup === "all"}
+                    className={`ui-menu-tab${activeGroup === "all" ? " is-active" : ""}`}
+                    onClick={() => setActiveGroup("all")}
+                  >
+                    <span>Tümü</span>
+                    <span className="ui-menu-tab-count">
+                      {files.filter((f) => !q || f.title.toLocaleLowerCase("tr-TR").includes(q)).length}
+                    </span>
+                  </button>
+                </div>
+                {groups
+                  .filter((groupKey) => q || activeGroup === "all" || activeGroup === groupKey)
+                  .map((groupKey) => {
                   const list = files.filter(
                     (f) => f.group === groupKey && (!q || f.title.toLocaleLowerCase("tr-TR").includes(q))
                   );

@@ -115,11 +115,9 @@ export function customScenario(
 const field =
   "w-full rounded-xl border border-slate-300 bg-white p-3 text-sm";
 
-const button =
-  "rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white disabled:opacity-40";
+const button = "ui-button ui-button-primary";
 
-const secondary =
-  "rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold disabled:opacity-40";
+const secondary = "ui-button ui-button-secondary";
 
 export default function ExamBuilder({
   isActive=true,

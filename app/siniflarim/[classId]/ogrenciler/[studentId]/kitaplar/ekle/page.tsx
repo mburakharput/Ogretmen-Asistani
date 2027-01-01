@@ -1,6 +1,7 @@
 "use client";
 import DateInput from "../../../../../../components/DateInput";
 import ReturnLink from "../../../../../../components/ReturnLink";
+import { StepFlowBar, StepNavFooter } from "../../../../../../components/StepFlow";
 
 
 import Link from "next/link";
@@ -43,6 +44,7 @@ export default function AddBookPage() {
     useState<BookStatus>("reading");
 
   const [startedAt, setStartedAt] = useState("");
+  const [step, setStep] = useState(0);
   const [finishedAt, setFinishedAt] = useState("");
 
   const [classBooks, setClassBooks] = useState<ClassBook[]>(
@@ -325,7 +327,18 @@ export default function AddBookPage() {
           </div>
         </section>
 
+        <StepFlowBar
+          steps={[
+            { id: "pick", title: "Kitap Seç", description: "Kitaplıktan seç veya elle geç" },
+            { id: "details", title: "Okuma Bilgileri", description: "Durum, tarih ve kaydet" },
+          ]}
+          currentIndex={step}
+          onSelect={setStep}
+          ariaLabel="Öğrenci kitap ekleme adımları"
+        />
+
         {/* SINIF KİTAPLIĞI */}
+        {step === 0 && (
         <section className="rounded-3xl border border-amber-200 bg-white p-6 shadow-sm md:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
@@ -504,8 +517,10 @@ export default function AddBookPage() {
             </>
           )}
         </section>
+        )}
 
         {/* FORM */}
+        {step === 1 && (
         <form
           onSubmit={handleSubmit}
           className="space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7"
@@ -746,7 +761,7 @@ export default function AddBookPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+              className="ui-button ui-button-primary"
             >
               {saving
                 ? "Kaydediliyor..."
@@ -754,6 +769,32 @@ export default function AddBookPage() {
             </button>
           </div>
         </form>
+        )}
+
+        <StepNavFooter
+          currentIndex={step}
+          totalSteps={2}
+          onPrev={() => setStep(0)}
+          onNext={() => setStep(1)}
+          nextLabel="Bilgilere geç →"
+          center={
+            title.trim() ? (
+              <span>
+                Seçili kitap: <strong>{title.trim()}</strong>
+              </span>
+            ) : (
+              <span>Kitap seç veya doğrudan elle gir.</span>
+            )
+          }
+          endAction={
+            <Link
+              href={booksUrl}
+              className="ui-button ui-button-secondary"
+            >
+              İptal
+            </Link>
+          }
+        />
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 "use client";
 import ReturnLink from "../../../../../components/ReturnLink";
+import PageHeader from "../../../../../components/PageHeader";
 
 import { AppDisclosure, DisclosureTitle } from "../../../../../components/AppDisclosure";
 
@@ -36,6 +37,7 @@ export default function BookPagesPage() {
   const [drafts, setDrafts] = useState<PageDraft>({});
   const [search, setSearch] = useState("");
   const [onlyMissing, setOnlyMissing] = useState(true);
+  const [activeTab, setActiveTab] = useState<"list" | "online" | "bulk">("list");
   const [bulkText, setBulkText] = useState("");
   const bulkPreview = useMemo(() => previewBulkPages(bulkText, books), [bulkText, books]);
   const bulkMatches = bulkPreview.filter((row) => row.status === "matched");
@@ -353,30 +355,25 @@ export default function BookPagesPage() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+    <main className="mx-auto w-full space-y-5 p-6">
+      <PageHeader
+        title="Sayfa Sayılarını Tamamla"
+        icon="book"
+        description="Sınıf kitaplığındaki eksik veya yanlış sayfa sayılarını topluca düzenleyin."
+        actions={
           <ReturnLink
             fallbackHref={`/siniflarim/${classId}/kitaplar/kitaplik`}
-            className="text-sm font-medium text-slate-500 hover:text-slate-800"
+            className="ui-button ui-button-secondary"
           >
             ← Sınıf Kitaplığı
           </ReturnLink>
-
-          <h1 className="mt-2 text-3xl font-bold text-slate-900">
-            📄 Sayfa Sayılarını Tamamla
-          </h1>
-
-          <p className="mt-2 text-slate-600">
-            Sınıf kitaplığındaki eksik veya yanlış sayfa
-            sayılarını topluca düzenle.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-blue-200 bg-blue-50 px-5 py-3 text-sm text-blue-800">
-          Sınıf: <strong>{classId.toUpperCase()}</strong>
-        </div>
-      </div>
+        }
+        corner={
+          <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm text-blue-800">
+            Sınıf: <strong>{classId.toUpperCase()}</strong>
+          </div>
+        }
+      />
 
       <section className="grid gap-4 sm:grid-cols-3">
         <SummaryCard
@@ -411,6 +408,38 @@ export default function BookPagesPage() {
         </div>
       )}
 
+      <div className="ui-menu-tabs" role="tablist" aria-label="Sayfa sayısı araçları">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "list"}
+          className={`ui-menu-tab${activeTab === "list" ? " is-active" : ""}`}
+          onClick={() => setActiveTab("list")}
+        >
+          <span>Kitap Listesi</span>
+          <span className="ui-menu-tab-count">{books.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "online"}
+          className={`ui-menu-tab${activeTab === "online" ? " is-active" : ""}`}
+          onClick={() => setActiveTab("online")}
+        >
+          <span>İnternetten Bul</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "bulk"}
+          className={`ui-menu-tab${activeTab === "bulk" ? " is-active" : ""}`}
+          onClick={() => setActiveTab("bulk")}
+        >
+          <span>Toplu Metinden Aktar</span>
+        </button>
+      </div>
+
+      {activeTab === "online" && (
       <section aria-labelledby="online-heading" className="rounded-2xl border bg-white p-5 shadow-sm">
         <h2 id="online-heading" className="text-xl font-bold text-slate-900">🌐 İnternetten Sayfa Sayılarını Bul</h2>
         <p className="mt-2 text-sm text-slate-600">
@@ -465,7 +494,9 @@ export default function BookPagesPage() {
           </div>
         )}
       </section>
+      )}
 
+      {activeTab === "bulk" && (
       <section aria-labelledby="bulk-pages-heading" className="rounded-2xl border bg-white p-5 shadow-sm">
         <h2 id="bulk-pages-heading" className="text-xl font-bold text-slate-900">
           📋 Toplu Sayfa Sayısı Aktar
@@ -525,6 +556,8 @@ export default function BookPagesPage() {
           </p>
         </div>
       </section>
+      )}
+      {activeTab === "list" && (
       <section className="rounded-2xl border bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -642,6 +675,7 @@ export default function BookPagesPage() {
           )}
         </div>
       </section>
+      )}
 
       <section className="sticky bottom-4 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-4">

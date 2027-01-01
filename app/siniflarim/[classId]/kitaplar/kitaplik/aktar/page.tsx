@@ -1,5 +1,6 @@
 "use client";
 import ReturnLink from "../../../../../components/ReturnLink";
+import { StepFlowBar, StepNavFooter } from "../../../../../components/StepFlow";
 
 
 import Link from "next/link";
@@ -41,6 +42,7 @@ export default function ImportClassLibraryPage() {
     `/siniflarim/${classId}/kitaplar/kitaplik`;
 
   const [books, setBooks] = useState<ImportedBook[]>([]);
+  const [step, setStep] = useState(0);
   const [fileName, setFileName] = useState("");
   const [fileType, setFileType] = useState("");
 
@@ -410,7 +412,19 @@ numericValue <= 0)
           </div>
         </section>
 
+        <StepFlowBar
+          steps={[
+            { id: "upload", title: "Dosya Yükle", description: "Excel, Word veya PDF" },
+            { id: "preview", title: "Önizle & Aktar", badge: books.length },
+          ]}
+          currentIndex={step}
+          onSelect={setStep}
+          ariaLabel="Kitaplık içe aktarma adımları"
+        />
+
         {/* DOSYA SEÇ */}
+        {step === 0 && (
+        <>
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
           <div className="grid gap-5 md:grid-cols-3">
             <FormatCard
@@ -528,7 +542,9 @@ numericValue <= 0)
         )}
 
         {/* ÖZET */}
-        {books.length > 0 && (
+        </>
+        )}
+        {step === 1 && books.length > 0 && (
           <>
             <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <SummaryCard
@@ -757,7 +773,7 @@ numericValue <= 0)
                     importing ||
                     selectedBooks.length === 0
                   }
-                  className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
+                  className="ui-button ui-button-primary"
                 >
                   {importing
                     ? "⏳ Aktarılıyor..."
@@ -767,6 +783,25 @@ numericValue <= 0)
             </section>
           </>
         )}
+
+        <StepNavFooter
+          currentIndex={step}
+          totalSteps={2}
+          onPrev={() => setStep(0)}
+          onNext={() => setStep(1)}
+          nextDisabled={books.length === 0}
+          nextLabel="Önizlemeye geç →"
+          center={
+            books.length > 0 ? (
+              <span>
+                <strong>{books.length}</strong> kitap bulundu ·{" "}
+                <strong>{selectedBooks.length}</strong> seçili
+              </span>
+            ) : (
+              <span>Önce Excel, Word veya PDF dosyası seç.</span>
+            )
+          }
+        />
       </div>
     </main>
   );

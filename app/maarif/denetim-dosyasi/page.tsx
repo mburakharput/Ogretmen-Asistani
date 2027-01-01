@@ -46,6 +46,7 @@ export default function DenetimDosyasiPage() {
   const [customBodyHtml, setCustomBodyHtml] = useState<Record<string, string>>({});
   const [excelSheets, setExcelSheets] = useState<Record<string, string[][]>>({});
   const [activeSheet, setActiveSheet] = useState("");
+  const [activeCategory, setActiveCategory] = useState<DossierCategory>("ogretmen");
   const previewEditorRef = useRef<HTMLDivElement>(null);
 
   const savedDocsPref = useAccountPreference<Record<string, string>>("dossier-custom-docs-v1");
@@ -441,9 +442,33 @@ export default function DenetimDosyasiPage() {
         )}
       </section>
 
-      {/* 3 Dosya Kartı */}
+      {/* 3 Dosya Kartı — Sekmeli Görünüm */}
       <section className="space-y-4">
-        {(Object.keys(dossierCategories) as DossierCategory[]).map((cat) => {
+        <div className="ui-menu-tabs" role="tablist" aria-label="Dosya kategorileri">
+          {(Object.keys(dossierCategories) as DossierCategory[]).map((cat) => {
+            const meta = dossierCategories[cat];
+            const docs = DOSSIER_DOCS.filter((d) => d.category === cat);
+            const selectedInCat = docs.filter((d) => selectedIds.includes(d.id)).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat}
+                className={`ui-menu-tab${activeCategory === cat ? " is-active" : ""}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                <span>{meta.title}</span>
+                <span className="ui-menu-tab-count">
+                  {selectedInCat}/{docs.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {(Object.keys(dossierCategories) as DossierCategory[])
+          .filter((cat) => cat === activeCategory)
+          .map((cat) => {
           const meta = dossierCategories[cat];
           const docs = DOSSIER_DOCS.filter((d) => d.category === cat);
           const allSelected = docs.every((d) => selectedIds.includes(d.id));
